@@ -124,10 +124,25 @@ Before a spell, scroll, or effect is added or changed, answer the relevant quest
 10. Does the change remain consistent with the shared VARI tier reference?
 11. If it breaks a rule, is the exception recorded with its reason?
 
-## 10. Validation
+## 10. Source and Build
 
-Automated checks may verify record structure and formal design rules once the source format has been established.
+`VSRI.json` is the canonical editable source for the plugin header and all future spell, enchantment, and scroll-item records. The ESP is a generated build artifact; do not edit it by hand.
 
-A successful data conversion or automated check does not prove that a spell is balanced, behaves correctly in game, or is compatible with another mod. In-game testing and compatibility testing must be recorded separately from structural validation.
+`tools/build_vsri.py` uses Greatness7's `tes3conv` to:
 
-Do not present untested balance or compatibility as verified.
+1. Convert `VSRI.json` to a candidate ESP in a temporary directory.
+2. Convert that ESP back to JSON.
+3. Compare the normalized source and round-trip data.
+4. Copy the candidate to `dist/VSRI.ESP` only after the round-trip succeeds.
+
+The builder defaults to `tes3conv` on `PATH` and supports an explicit `--converter` path and `--output` destination. The repository CI uses the pinned `tes3conv` v0.4.1 release and verifies its archive checksum.
+
+`tools/check_rules.py` currently checks only source structure: the TES3 Header, declared object count, record types, and case-insensitive ID uniqueness within each record type. It does not yet check spell or scroll balance. Gameplay rules will be added only after they are established in this document.
+
+**Current source state:** `VSRI.json` contains only a Header record, with no gameplay records or master dependencies. A successful build at this stage verifies the build pipeline's empty-plugin path; it is not a playable release.
+
+## 11. Validation and Testing
+
+A successful JSON → ESP → JSON round trip verifies serialized-data consistency. It does not prove that a spell is balanced, behaves correctly in game, or is compatible with another mod.
+
+In-game testing and compatibility testing must be recorded separately from structural validation. Do not present untested balance or compatibility as verified.
