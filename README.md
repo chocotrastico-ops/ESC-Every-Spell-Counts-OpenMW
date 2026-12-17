@@ -12,7 +12,7 @@ VSRI is a companion project to [VARI — Vanilla Alchemy Re-Implemented](https:/
 
 **Design phase. No playable plugin release is available yet.**
 
-This repository currently contains the project overview and foundational design records. Spell values, scroll values, costs, durations, record scope, and implementation tooling have not yet been established.
+This repository now includes the canonical JSON source scaffold and the JSON-to-ESP build pipeline. The source currently contains only a TES3 Header: no spell or scroll records have been added. Spell values, scroll values, costs, durations, record scope, and gameplay balance rules remain undecided.
 
 Do not treat the proposed framework or open questions in the design documents as finalized gameplay rules.
 
@@ -40,16 +40,49 @@ The projects should share compatible tier definitions without being mechanically
 
 | Path | Purpose |
 | --- | --- |
+| `VSRI.json` | Canonical editable source for the TES3 plugin. Currently contains only the Header record. |
+| `tools/build_vsri.py` | Builds an ESP from the JSON source and verifies a JSON round trip. |
+| `tools/check_rules.py` | Checks the current structural rules for the JSON source. |
+| `.github/workflows/ci.yml` | Runs Python, structure, and JSON → ESP → JSON checks. |
 | `docs/DESIGN.md` | Design goals, balancing principles, and the rules to be established. |
 | `docs/DECISIONS.md` | Accepted decisions, trade-offs, and unresolved questions. |
 | `CHANGELOG.md` | Project and release history. |
 | `LICENSE` | MIT License. |
 
-Implementation files, data sources, build tools, and automated checks will be added after the record scope and data model have been agreed.
+## Building from source
+
+### Requirements
+
+- Python 3.10 or newer.
+- [`tes3conv` v0.4.1](https://github.com/Greatness7/tes3conv/releases/tag/v0.4.1), or a compatible version, available on `PATH`.
+
+### Check the source structure
+
+```sh
+python3 tools/check_rules.py
+```
+
+The validator currently checks the TES3 Header, record structure, object count, and record ID uniqueness. Gameplay balance rules will be added after they are established in `docs/DESIGN.md`.
+
+### Build
+
+From the repository root, run:
+
+```sh
+python3 tools/build_vsri.py
+```
+
+The default output is `dist/VSRI.ESP`. The builder creates the ESP in a temporary directory, converts it back to JSON, compares the round-trip data, and writes the requested output only if the serialized records are preserved. You can specify the converter and output path:
+
+```sh
+python3 tools/build_vsri.py --converter /path/to/tes3conv --output /path/to/VSRI.ESP
+```
+
+**Current limitation:** `VSRI.json` contains only a Header record. The resulting ESP is an empty build-pipeline test artifact, not a playable mod. Record scope, master files, compatibility, and installation requirements remain to be decided.
 
 ## Requirements and installation
 
-There is no plugin to install at this stage. Requirements, supported game versions, masters, compatibility, and installation instructions will be documented when an initial plugin is available.
+There is no playable plugin to install at this stage. Supported game versions, master files, compatibility, and installation instructions will be documented when the initial gameplay records are ready.
 
 ## License
 
