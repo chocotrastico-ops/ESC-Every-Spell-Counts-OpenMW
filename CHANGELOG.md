@@ -14,6 +14,14 @@ Notable project and release changes are recorded here.
 - Added the initial design framework in `docs/DESIGN.md`.
 - Added accepted project facts, provisional design direction, and open questions in `docs/DECISIONS.md`.
 
-### Implementation
-- No plugin, spell records, scroll records, source data, build tools, or automated checks have been added.
-- No gameplay values or balance rules have been finalized.
+### Source and build tooling
+- Added `VSRI.json` as the canonical JSON source scaffold. It currently contains only a Header record and no masters.
+- Added `tools/build_vsri.py` to build an ESP through `tes3conv` and verify a JSON → ESP → JSON round trip before writing output.
+- Added `tools/check_rules.py` for structural validation; gameplay balance checks remain pending.
+- Added GitHub Actions CI with pinned `tes3conv` v0.4.1, Python syntax checks, structural validation, and an ESP round-trip build.
+- Added `.gitignore` entries for Python cache files and the generated `dist/` directory.
+
+### Gameplay data
+- No spell, enchantment, or scroll records have been added.
+- No gameplay values, master requirements, or balance rules have been finalized.
+- The current empty ESP build is a pipeline test artifact, not a playable plugin.
