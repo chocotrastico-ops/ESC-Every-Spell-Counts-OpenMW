@@ -22,7 +22,19 @@ VARI's current design document states that it defines its own spell and scroll t
 
 ### 4. Repository license
 
-The repository currently contains an MIT License. The license file is retained as part of the initial repository state.
+The repository uses the MIT License. The existing license file is retained.
+
+### 5. Canonical JSON source and ESP build pipeline
+
+`VSRI.json` is the canonical editable source. The generated plugin is `dist/VSRI.ESP` and must not be edited by hand.
+
+`tools/build_vsri.py` uses Greatness7's `tes3conv` v0.4.1 (or a compatible version) to convert JSON to ESP and back to JSON. It compares the round-trip result with the source and writes the output only when serialized data is preserved.
+
+`tools/check_rules.py` validates the current structural rules: one Header first, a matching object count, non-empty record types and IDs, and case-insensitive ID uniqueness within each record type. It does not yet validate gameplay balance.
+
+GitHub Actions runs Python syntax checks, the source structure validator, and the JSON → ESP → JSON round-trip build. The CI workflow pins the `tes3conv` v0.4.1 Linux release by SHA-256.
+
+**Current limitation:** `VSRI.json` contains only a Header record and declares no masters. The empty ESP build is a pipeline test artifact, not a playable plugin. Master requirements and record scope remain undecided.
 
 ## Provisional Design Direction
 
@@ -75,9 +87,8 @@ These points describe the working direction, not finalized mechanics:
 24. Which game masters and expansions are required?
 25. Is the target a standard ESP without gameplay scripts, like VARI?
 26. Which game versions and engines are supported, including OpenMW?
-27. What source format will be canonical?
-28. Which build and validation tools are needed?
-29. Which design rules can be checked automatically, and which require in-game testing?
+27. Which master files and expansions should VSRI depend on? The current empty source declares no masters.
+28. Which gameplay design rules can be checked automatically, and which require in-game testing?
 
 ## Change Log
 
