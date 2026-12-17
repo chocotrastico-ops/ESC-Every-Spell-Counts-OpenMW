@@ -1,0 +1,48 @@
+name: VSRI checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  json-esp-roundtrip:
+    name: Build ESP and verify JSON round-trip
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Download pinned tes3conv v0.4.1
+        run: |
+          curl --fail --location --silent --show-error \
+            https://github.com/Greatness7/tes3conv/releases/download/v0.4.1/ubuntu-latest.zip \
+            --output "$RUNNER_TEMP/tes3conv.zip"
+          echo "36f3cda426e1144a4218f3cbcb5fec3e3c511479c7befca0348735c08f755148  $RUNNER_TEMP/tes3conv.zip" \
+            | sha256sum --check
+          mkdir "$RUNNER_TEMP/tes3conv"
+          unzip -q "$RUNNER_TEMP/tes3conv.zip" -d "$RUNNER_TEMP/tes3conv"
+          binary="$(find "$RUNNER_TEMP/tes3conv" -type f -name tes3conv -print -quit)"
+          test -n "$binary"
+          install -m 755 "$binary" "$RUNNER_TEMP/tes3conv-bin"
+
+      - name: Check Python source
+        run: python -m py_compile tools/build_vsri.py tools/check_rules.py
+
+      - name: Check JSON structure
+        run: python tools/check_rules.py
+
+      - name: Build VSRI.ESP and verify round-trip
+        run: |
+          python tools/build_vsri.py --converter "$RUNNER_TEMP/tes3conv-bin" --output "$RUNNER_TEMP/VSRI.ESP"
+
+      - name: Confirm build output exists
+        run: test -s "$RUNNER_TEMP/VSRI.ESP"
