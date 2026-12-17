@@ -46,6 +46,9 @@ The projects should share compatible tier definitions without being mechanically
 | `.github/workflows/ci.yml` | Runs Python, structure, and JSON → ESP → JSON checks. |
 | `docs/DESIGN.md` | Design goals, balancing principles, and the rules to be established. |
 | `docs/DECISIONS.md` | Accepted decisions, trade-offs, and unresolved questions. |
+| `VSRI.omwscripts`, `scripts/VSRI/` | OpenMW Lua: gives auto-stat NPCs their spells (see below). |
+| `tools/gen_npc_spell_data.py` | Generates `scripts/VSRI/npc_spell_data.lua` from the three master files. |
+| `dev/check_npc_spells.py` | Offline check of the NPC spell script against a Python port of OpenMW's rules. |
 | `CHANGELOG.md` | Project and release history. |
 | `LICENSE` | MIT License. |
 
@@ -80,9 +83,26 @@ python3 tools/build_vsri.py --converter /path/to/tes3conv --output /path/to/VSRI
 
 **Current limitation:** `VSRI.json` contains only a Header record. The resulting ESP is an empty build-pipeline test artifact, not a playable mod. Record scope, master files, compatibility, and installation requirements remain to be decided.
 
+## NPC spell script (OpenMW)
+
+VSRI turns auto-calc off on every spell so it can set its own magicka costs. OpenMW only gives NPCs with auto-calculated stats ("auto-stat" NPCs) spells that keep the auto-calc flag, so without help about 1,700 vanilla NPCs would lose all their spells. NPCs with hand-made spell lists, creatures and spell vendors are not affected.
+
+`scripts/VSRI/npc_spells.lua` fixes this. When an auto-stat NPC loads, it runs OpenMW 0.51's own spell-picking rules with vanilla's spell costs and record order (baked into `npc_spell_data.lua`), so every auto-stat NPC gets exactly the spell IDs it gets in vanilla. Those spells carry VSRI's effects.
+
+- Runs once per NPC type per session; after that, each NPC load is one table lookup. Stores nothing in the save.
+- **Check mode:** if `VSRI.ESP` is not loaded, the script changes nothing and prints `[VSRI check] MATCH` or `MISMATCH` for each auto-stat NPC, comparing its pick with the engine's.
+- Set `DEBUG = true` in `npc_spells.lua` to print every NPC type's picked spells.
+- Known difference: OpenMW gives auto-calc spells only to the first copy of an auto-stat NPC loaded at the same time; the script gives every copy its spells.
+
+To regenerate the data table (needs `tes3conv`):
+
+```sh
+python3 tools/gen_npc_spell_data.py Morrowind.esm Tribunal.esm Bloodmoon.esm
+```
+
 ## Requirements and installation
 
-There is no playable plugin to install at this stage. Supported game versions, master files, compatibility, and installation instructions will be documented when the initial gameplay records are ready.
+There is no playable plugin to install at this stage. To try the NPC spell script, add the repository folder as an OpenMW data directory (OpenMW 0.51 or newer) and enable `VSRI.omwscripts`. Supported game versions, master files, compatibility, and installation instructions will be documented when the initial gameplay records are ready.
 
 ## License
 

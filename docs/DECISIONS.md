@@ -36,6 +36,27 @@ GitHub Actions runs Python syntax checks, the source structure validator, and th
 
 **Current limitation:** `VSRI.json` contains only a Header record and declares no masters. The empty ESP build is a pipeline test artifact, not a playable plugin. Master requirements and record scope remain undecided.
 
+### 6. Auto-calc off on every spell, plus an NPC spell script (2026-12-17)
+
+Every base spell has auto-calc turned off and uses a cost VSRI sets by hand. Spellmaking is not changed.
+
+*Why (Remmy):* "All spells will have 'automatic calculation' disabled; this means they will use the cost we set, rather than the cost derived from the formula (which simplifies everything). The spellmaking system remains as is for those who want to create overpowered spells, but the base spells will all now be useful."
+
+**Consequence found in OpenMW's code:** auto-stat NPCs only receive spells that keep the auto-calc flag (`apps/openmw/mwmechanics/autocalcspell.cpp`). The check is in the engine's C++ and cannot be switched off by a mod. Remmy confirmed it in game with a test ESP.
+
+**Chosen fix:** an OpenMW Lua global script (`scripts/VSRI/npc_spells.lua`) gives auto-stat NPCs their spells, using vanilla's own picking rules with vanilla's baked costs and record order, so the distribution stays exactly vanilla's.
+
+*Why (Remmy):* "The idea, obviously, is for players to be affected by the negative spells." He also asked that the vanilla distribution be kept, so that "spells characteristic of certain enemies are still distributed as they were originally", and that the script be "as optimized and lightweight as possible, without compromising functionality".
+
+**Rejected:**
+- *Fixed-cost copies sold by vendors, vanilla records kept for NPCs:* edits 88 vendor NPC records, which any mod touching those NPCs would undo.
+- *Removing never-picked spells from the table* (360 of 715 are never given to a vanilla auto-stat NPC): halves the table but NPCs added by other mods could no longer receive them.
+- *A precomputed spell list per NPC:* no runtime picking, but a 284 KB table, and NPCs from other mods or changed by other mods would get wrong or no spells.
+
+The table stays one file in record order (the picking rules depend on that order), written with named fields for readability (Remmy's choice).
+
+**Platform:** OpenMW is the official target; MWSE is secondary. Remmy: "if it doesn't work in OpenMW, the project is cancelled." An MWSE version of the script is not written yet.
+
 ## Provisional Design Direction
 
 These points describe the working direction, not finalized mechanics:
@@ -95,3 +116,4 @@ These points describe the working direction, not finalized mechanics:
 | Date | Entry |
 | --- | --- |
 | 2026-12-17 | Initial project decisions and open questions recorded. |
+| 2026-12-17 | Decision 6: auto-calc off on every spell, plus the OpenMW NPC spell script. |
