@@ -1,0 +1,241 @@
+-- VSRI: gives auto-stat NPCs the spells vanilla would give them.
+--
+-- OpenMW only gives auto-stat NPCs spells that carry the auto-calc flag, and VSRI
+-- turns that flag off on every spell so it can set its own costs. This global
+-- script re-runs OpenMW 0.51.0's picking rules (mwmechanics/autocalcspell.cpp,
+-- autoCalcNpcSpells) with vanilla's baked costs and record order, so each NPC gets
+-- exactly the spell IDs it gets in vanilla. Those IDs carry VSRI's effects.
+--
+-- Cost: the picking runs once per NPC record per session (cached), then each
+-- activation is one table lookup and, at most, one spell check. No saved data:
+-- added spells are stored in the save by the engine itself.
+
+local core = require('openmw.core')
+local types = require('openmw.types')
+
+local DATA = require('scripts.VSRI.npc_spell_data')
+
+local SCHOOLS = { 'alteration', 'conjuration', 'destruction', 'illusion', 'mysticism', 'restoration' }
+local CAP_GMST = {
+    alteration = 'iAutoSpellAlterationMax',
+    conjuration = 'iAutoSpellConjurationMax',
+    destruction = 'iAutoSpellDestructionMax',
+    illusion = 'iAutoSpellIllusionMax',
+    mysticism = 'iAutoSpellMysticismMax',
+    restoration = 'iAutoSpellRestorationMax',
+}
+
+local DEBUG = false -- true: print each NPC type's picked spells to the console (~) and openmw.log
+
+local gmstLoaded = false
+local fNPCbaseMagickaMult, iTimesCanCast, iAttSkillMin, fAutoSpellChance
+local schoolLimit = {}
+
+local function loadGmst()
+    fNPCbaseMagickaMult = core.getGMST('fNPCbaseMagickaMult')
+    iTimesCanCast = core.getGMST('iAutoSpellTimesCanCast')
+    iAttSkillMin = core.getGMST('iAutoSpellAttSkillMin')
+    fAutoSpellChance = core.getGMST('fAutoSpellChance')
+    for _, school in ipairs(SCHOOLS) do
+        schoolLimit[school] = core.getGMST(CAP_GMST[school])
+    end
+    gmstLoaded = true
+end
+
+local skillStats = types.NPC.stats.skills
+local attrStats = types.Actor.stats.attributes
+
+-- Port of autoCalcNpcSpells. Returns the list of picked spell IDs (may be empty).
+local function pickSpells(actor, record)
+    if not gmstLoaded then loadGmst() end
+
+    -- Base values read lazily: most NPCs touch only a few skills.
+    local skillCache = {}
+    local function skill(id)
+        local v = skillCache[id]
+        if v == nil then
+            local getter = skillStats[id]
+            v = getter and getter(actor).base or 0
+            skillCache[id] = v
+        end
+        return v
+    end
+    local attrCache = {}
+    local function attr(id)
+        local v = attrCache[id]
+        if v == nil then
+            local getter = attrStats[id]
+            v = getter and getter(actor).base or 0
+            attrCache[id] = v
+        end
+        return v
+    end
+
+    local baseMagicka = fNPCbaseMagickaMult * attr('intelligence')
+    local willLuck = 0.2 * attr('willpower') + 0.1 * attr('luck')
+
+    local racePowers = {}
+    local race = types.NPC.races.record(record.race)
+    if race then
+        for _, id in ipairs(race.spells) do racePowers[id:lower()] = true end
+    end
+
+    local caps = {}
+    for _, school in ipairs(SCHOOLS) do
+        local limit = schoolLimit[school]
+        caps[school] = { count = 0, limit = limit, reached = limit <= 0, minCost = math.huge, weakest = nil }
+    end
+
+    local selected = {} -- array of DATA rows, in pick order
+
+    for i = 1, #DATA do
+        local row = DATA[i]
+        local cost = row.cost
+        if baseMagicka >= iTimesCanCast * cost and not racePowers[row.id] then
+            -- attrSkillCheck
+            local ok = true
+            local req = row.skills
+            if req then
+                for k = 1, #req do
+                    if skill(req[k]) < iAttSkillMin then ok = false break end
+                end
+            end
+            req = row.attrs
+            if ok and req then
+                for k = 1, #req do
+                    if attr(req[k]) < iAttSkillMin then ok = false break end
+                end
+            end
+
+            if ok then
+                -- calcWeakestSchool
+                local effects = row.effects
+                local school, skillTerm
+                local minChance = math.huge
+                for k = 1, #effects do
+                    local effect = effects[k] -- { school, cost term }
+                    local s = 2 * skill(effect[1])
+                    if s - effect[2] < minChance then
+                        minChance = s - effect[2]
+                        school = effect[1]
+                        skillTerm = s
+                    end
+                end
+
+                local cap = caps[school]
+                if not (cap.reached and cost <= cap.minCost) then
+                    -- calcAutoCastChance (the spell type is always "Spell" here)
+                    local chance = row.always and 100 or (skillTerm - cost + willLuck)
+                    if chance >= fAutoSpellChance then
+                        selected[#selected + 1] = row
+                        if cap.reached then
+                            -- Vanilla quirk kept on purpose: the weakest spell is searched
+                            -- across ALL schools, as in OpenMW (see its comment there).
+                            for k = 1, #selected do
+                                if selected[k] == cap.weakest then
+                                    table.remove(selected, k)
+                                    break
+                                end
+                            end
+                            cap.minCost = math.huge
+                            for k = 1, #selected do
+                                local c = selected[k].cost
+                                if c < cap.minCost then
+                                    cap.minCost = c
+                                    cap.weakest = selected[k]
+                                end
+                            end
+                        else
+                            cap.count = cap.count + 1
+                            if cap.count == cap.limit then cap.reached = true end
+                            if cost < cap.minCost then
+                                cap.weakest = row
+                                cap.minCost = cost
+                            end
+                        end
+                    end
+                end
+            end
+        end
+    end
+
+    local ids = {}
+    for k = 1, #selected do ids[k] = selected[k].id end
+    return ids
+end
+
+local cache = {} -- NPC record id -> picked spell IDs
+
+local function getPick(actor, record)
+    local ids = cache[record.id]
+    if not ids then
+        ids = pickSpells(actor, record)
+        cache[record.id] = ids
+        if DEBUG then
+            print(string.format('[VSRI] %s (%s): %s', record.name, record.id, table.concat(ids, ', ')))
+        end
+    end
+    return ids
+end
+
+-- CHECK MODE: runs when VSRI's ESP is NOT loaded. The engine then hands out vanilla
+-- spells itself, and the script only compares its own pick with what the engine gave,
+-- printing MATCH or MISMATCH to the console (~) and openmw.log. Nothing is changed.
+local ESP_NAME = 'vsri.esp'
+local checkMode = true
+for _, file in ipairs(core.contentFiles.list) do
+    if file:lower() == ESP_NAME then checkMode = false break end
+end
+
+local inData = {}
+for i = 1, #DATA do inData[DATA[i].id] = true end
+local checked = {}
+
+local function check(actor, record)
+    if checked[record.id] then return end
+    checked[record.id] = true
+    local ids = getPick(actor, record)
+    local want = {}
+    for k = 1, #ids do want[ids[k]] = true end
+    local got, extra, missing = {}, {}, {}
+    for _, spell in ipairs(types.Actor.spells(actor)) do
+        local id = spell.id:lower()
+        if inData[id] then
+            got[id] = true
+            if not want[id] then extra[#extra + 1] = id end
+        end
+    end
+    for k = 1, #ids do
+        if not got[ids[k]] then missing[#missing + 1] = ids[k] end
+    end
+    if #extra == 0 and #missing == 0 then
+        print(string.format('[VSRI check] MATCH %s (%s): %d spells', record.name, record.id, #ids))
+    else
+        print(string.format('[VSRI check] MISMATCH %s (%s): engine-only {%s}, script-only {%s}',
+            record.name, record.id, table.concat(extra, ', '), table.concat(missing, ', ')))
+    end
+end
+
+local function onActorActive(actor)
+    if actor.type ~= types.NPC then return end
+    local record = types.NPC.record(actor)
+    if not record.isAutocalc then return end
+
+    if checkMode then return check(actor, record) end
+
+    local ids = getPick(actor, record)
+    if #ids == 0 then return end
+    local spells = types.Actor.spells(actor)
+    if spells[ids[1]] then return end -- already given (or known from an older save)
+    for k = 1, #ids do spells:add(ids[k]) end
+end
+
+if checkMode then
+    print('[VSRI] VSRI ESP not loaded: CHECK MODE, comparing picks with the engine (nothing is changed)')
+end
+
+return {
+    engineHandlers = {
+        onActorActive = onActorActive,
+    },
+}
