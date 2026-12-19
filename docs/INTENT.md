@@ -1,0 +1,131 @@
+# ESC - Every Spell Counts: what Remmy wants, and why
+
+**Sibling document:** [DESIGN.md](DESIGN.md) holds the *how* (rules, numbers, names, tools). This one holds the *why*: what Remmy wants from the mod, in his own words. Read this one first. **Authority:** this document carries slightly more authority than the design (Remmy, 2026-12-19: "`intent.md` carries slightly more authority than `design.md`, in the sense that 'the rules serve the cause, not the other way around.'"). If the two disagree, lean toward this one and raise the conflict with Remmy.
+
+**How this file works.** Every quote is Remmy's, word for word, with its date. Claude only groups the quotes under headings and adds short notes in *italics*, marked as Claude's. Nobody rewrites a quote. New intent is added as a new quote, and older quotes stay, so it's visible when an idea changed. (VARI's design doc drifted "like a game of telephone" because AIs kept rewriting it. This file exists to stop that.)
+
+---
+
+## 1. Why the mod exists
+
+> "This mod was born from the idea that the **base spells** in vanilla Morrowind are far too useless. […] Take "Resist Disease," for example—how long did it last? […] What kind of protection could that possibly offer in such a short time?" (2026-12-17)
+
+*Claude: the audit that followed agreed for most buffs and protections. The best Resist Common Disease spell for sale gave 30% for 10 s. Summons, Bound items, the Shield barriers, travel spells, cures and heals already worked.*
+
+> "**What's the point of having so many diverse spells if the first thing players do is head straight for spellmaking?** To me, this just feels like poor game design. It's fine for spellmaking to exist, but its existence shouldn't mean it's the only viable option—and, **worse yet, it's just boring**.
+> All the base spells in the game should be usable, genuinely useful, and have a real reason to exist." (2026-12-17)
+
+> "The spellmaking system remains as is for those who want to create overpowered spells, but the base spells will all now be useful." (2026-12-17)
+
+## 2. Personality: what every spell should be
+
+> "Give each spell its own personality. It's a great opportunity to add some flavor to the magic.
+> This mod won't just be a companion to *Vari*; it's a chance to create something cool and provide an alternative to the spellmaking system.
+> In my opinion, every spell should:
+> - Follow the magnitude/duration themes established in *Vari*.
+> - Be at least as powerful as a spell created via the spellmaking system (this applies primarily to Destruction magic).
+> - Be, quite literally, better than a spell created via the spellmaking system.
+> - Offer genuine, practical, and fun utility.
+> - Be... actually usable." (2026-12-17)
+
+> "A spell should always be useful at every level." (2026-12-18)
+
+> "My idea is to keep the numbers mostly "vanilla," but to give the spells a bit more personality. I should emphasize that this applies to all damage-dealing spells, not just those in the Destruction school. […] Poison has a low potency (1–3), but its duration ranges from long to immense. (This is great because it gives a real purpose to antidotes and poison-cleansing spells—items and abilities that were previously useless junk.)" (2026-12-17)
+
+> "The fire damage was +20% damage over 5 seconds, but the base damage remains the same—in other words, there are now two separate effects." (2026-12-18, correcting the 40% figure he gave on 2026-12-17)
+
+> "I want to live in a world where this is a viable option." (2026-12-18, about Drain skills)
+
+> "[…] instead of just an upgrade, why not turn it into an imaginative, creative variable (~)? And I don't mean just a "random magnitude." (It would also be great if you did the same for the rest of those items that are just "exact copies with different names.")" (2026-12-19)
+
+## 3. Vanilla is the starting point
+
+> "Additionally: the vanilla magic costs are generally appropriate." (2026-12-18)
+
+> "Remember that we are starting from the premise—and operating based on it—that the balance originally provided by Bethesda is non-functional and inadequate. "WW" requires 300 seconds to be useful. […] **Ignore the vanilla formula and think about what is appropriate and balanced.**" (2026-12-18)
+
+*Claude: these two quotes don't contradict each other. Vanilla **costs** are mostly right, but many vanilla **durations and magnitudes** are useless (Water Walking for 60 s). Remmy's later corrections kept more vanilla than Claude's drafts did.*
+
+> "We should keep things mostly vanilla, though, because... well, it's already quite well-balanced (especially Conjuration). **Of course, there are exceptions.**" (2026-12-19)
+
+> "Restorations (instantly heal life) are quite balanced in vanilla; without any modifications, we only improve the numbers as a courtesy, so that it doesn't fall behind the rest of the spells and so that the player doesn't go straight to spellmaking." (2026-12-19)
+
+## 4. Magicka is scarce, and spells can fail
+
+> "IMPORTANT: Magic does not regenerate during gameplay; it only recovers by resting or consuming potions. **We are balancing the game with this in mind.**" (2026-12-18)
+
+> "Spells should be able to fail, and mana costs should be appropriate for what the spells do." (2026-12-18)
+
+> "Regarding magic capacity: a casual magic user versus a min-maxed mage character would range from 35 to 90–100 (max)—with 90 being what I consider "late game"" (2026-12-18)
+
+> "[…] a potion should generally be weaker than a spell that costs mana, requires proficiency, and carries a chance of failure." (2026-12-18)
+
+## 5. VARI is the foundation
+
+> "Vari serves as the guide and template for these spells; the general principle is that a potion is typically 2–4 points "weaker" than a spell of an equivalent level—though this isn't always the case, as sometimes they are on par." (2026-12-18)
+
+> "This is not 100% true; it is just a generalization to convey that potions are weaker than spells." (2026-12-17, about VARI's "a potion is 25% of a spell")
+
+## 6. How a spell is judged
+
+> "Tiers are there to help us with additional context, but the important thing is always "what is the balance, cost, and magnitude of this spell?"" (2026-12-18)
+
+> "To gauge this, try asking yourself: "Okay, at level 1 with 40 in Destruction, is it fair for my character to be able to do this to an enemy?"" (2026-12-18)
+
+> "[…] after all, why would anyone use one of these spells instead of just casting a damage spell... twice?" (2026-12-18, about Elemental Weakness)
+
+> "(There should be a certain degree of alignment between the tiers [I–V] and the novice-to-master progression—not a 1:1 ratio, as that unfortunately isn't possible with the vanilla spells, but at least some form of correspondence.)" (2026-12-19)
+
+> "You have my permission to resolve all of these however you see fit; when in doubt, lean toward a nerf." (2026-12-19)
+
+> "95% for 30 seconds was fine; I was the one who was afraid of success." (2026-12-19, about the wards)
+
+> "I feared this, but it's not as serious a problem as you think (it's a trade-off; in practice, many would call it balanced)." (2026-12-19, about Levitate)
+
+## 7. Names the player can read at a glance
+
+> "[…] let's decide whether to rename the spells in a logical way—a feature found in other similar mods. Players who don't use HUD mods will appreciate this, and it simply looks better to have clear, well-thought-out labels or names. They should be sorted alphabetically for the sake of quality of life (QoL)." (2026-12-19)
+
+> "I don't like this; the variable isn't a "tier"—it's more of an "oh, and you can also have this" kind of thing." (2026-12-19)
+
+> "[…] Place the range tags immediately after the tier so that the player can see all the relevant information at a single glance." (2026-12-19)
+
+> "This is because a ranged spell isn't necessarily an upgrade over a touch spell." (2026-12-19)
+
+> "If a spell in the vanilla game contains a proper noun, try to incorporate it into the new name—for example, "Veloth's Benison." The word "Benison" can be removed or replaced, but since the spell was created by Veloth, that is the part of the lore that matters." (2026-12-19)
+
+## 8. NPCs and creatures
+
+> "The idea, obviously, is for players to be affected by the negative spells." (2026-12-17, when turning auto-calc off stripped NPCs of their spells)
+
+> "Many spells exist in the game but are not for sale." (2026-12-18)
+
+> "[…] it's better to buff them (without overdoing it) than to nerf them." (2026-12-19, about NPC and creature damage spells)
+
+> "[…] you shouldn't touch it because it's a starting spell." (2026-12-19, about Hearth Heal)
+
+## 9. Platform and code
+
+> "OpenMW is the official target now; MWSE is secondary. Ideally, both should be supported, but if it doesn't work in OpenMW, the project is cancelled." (2026-12-17)
+
+> Code should be "as optimized and lightweight as possible, without compromising functionality". (2026-12-17)
+
+> "**but We'll leave the scrolls and MWSE for later**" (2026-12-19)
+
+## 10. How Remmy works on it
+
+> "[…] keep in mind that if I decide to edit all of this a month from now, I'll be looking at the .md files first, and only then the .esp files." (2026-12-19)
+
+> "do NOT write esp yet" (2026-12-18)
+
+> "Try to understand my intentions and do everything yourself; I'll correct the spells at the end. Remember, Vari is the foundation." (2026-12-18)
+
+> "Don't get lazy." (2026-12-18)
+
+> "New rule: from now on, we only edit via the Git repository. Please stop providing .esp files here; I will download them manually from the Git repository. Also, do not create any .esp files until I instruct you to do so. The .md files containing the spells are exempt from this rule; we will continue to edit them here for convenience." (2026-12-19)
+
+## 11. The name
+
+> "[…] the name "VSRI." It's kind of odd. […] I think it would be a good idea to change the name to something more appropriate and better-sounding." (2026-12-19)
+
+*Claude: Remmy picked **ESC - Every Spell Counts** on 2026-12-19. The name is his rule from §1 turned into a title: every base spell should be usable, useful and worth casting, including the ones only NPCs and creatures cast. In this file the old name stays only inside quotes.*
