@@ -10,7 +10,7 @@ The mod was called VSRI (Vanilla Spells Re-Implemented). Remmy renamed it before
 
 *Why (Remmy):* "the name "VSRI." It's kind of odd. "VARI" … is passable… but "VSRI"? I think it would be a good idea to change the name to something more appropriate and better-sounding. This is my last real chance to do it…" He picked "ESC - Every Spell Counts", which states the mod's rule as a title: every base spell should be usable, useful and worth casting.
 
-The plugin, the OpenMW script file and the source are all named after it (decision 6). The GitHub repository keeps its old name until Remmy renames it (DESIGN.md §13).
+The plugin, the OpenMW script file and the source are all named after it (decision 6). Remmy renamed the GitHub repository to `ESC-Every-Spell-Counts-OpenMW` the same day (it was `Vanilla-Spells-Re-Implemented-Morrowind`; GitHub redirects old links).
 
 ## 2. Companion to VARI
 

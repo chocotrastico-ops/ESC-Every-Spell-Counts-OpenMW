@@ -219,9 +219,9 @@ python3 tools/build_esc.py
 
 **What the plugin holds:** every spell in the tables, with its ESC name, effects and cost, auto-calc off; and every other vanilla spell that had auto-calc on, unchanged except that auto-calc is off and its cost is fixed at the vanilla auto-calc value (decision 4 in DECISIONS.md). Abilities, powers, diseases and blights are not in the plugin.
 
-## 13. Repository name
+## 13. Repository
 
-The repository is still called `Vanilla-Spells-Re-Implemented-Morrowind`. Renaming it on GitHub (Settings, General) is Remmy's call; GitHub redirects the old links. Everything inside the repository already uses the ESC name.
+`chocotrastico-ops/ESC-Every-Spell-Counts-OpenMW` (renamed by Remmy on 2026-12-19 from `Vanilla-Spells-Re-Implemented-Morrowind`; GitHub redirects old links). It is public, so Bethesda data beyond the plugin's own records (the vanilla tables and ESM extracts) stays in the private project folder (§12).
 
 ## 14. History
 
