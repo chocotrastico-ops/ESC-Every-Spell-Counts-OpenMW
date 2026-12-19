@@ -1,10 +1,10 @@
--- VSRI: gives auto-stat NPCs the spells vanilla would give them.
+-- ESC - Every Spell Counts: gives auto-stat NPCs the spells vanilla would give them.
 --
--- OpenMW only gives auto-stat NPCs spells that carry the auto-calc flag, and VSRI
+-- OpenMW only gives auto-stat NPCs spells that carry the auto-calc flag, and ESC
 -- turns that flag off on every spell so it can set its own costs. This global
 -- script re-runs OpenMW 0.51.0's picking rules (mwmechanics/autocalcspell.cpp,
 -- autoCalcNpcSpells) with vanilla's baked costs and record order, so each NPC gets
--- exactly the spell IDs it gets in vanilla. Those IDs carry VSRI's effects.
+-- exactly the spell IDs it gets in vanilla. Those IDs carry ESC's effects.
 --
 -- Cost: the picking runs once per NPC record per session (cached), then each
 -- activation is one table lookup and, at most, one spell check. No saved data:
@@ -13,7 +13,7 @@
 local core = require('openmw.core')
 local types = require('openmw.types')
 
-local DATA = require('scripts.VSRI.npc_spell_data')
+local DATA = require('scripts.ESC.npc_spell_data')
 
 local SCHOOLS = { 'alteration', 'conjuration', 'destruction', 'illusion', 'mysticism', 'restoration' }
 local CAP_GMST = {
@@ -172,16 +172,16 @@ local function getPick(actor, record)
         ids = pickSpells(actor, record)
         cache[record.id] = ids
         if DEBUG then
-            print(string.format('[VSRI] %s (%s): %s', record.name, record.id, table.concat(ids, ', ')))
+            print(string.format('[ESC] %s (%s): %s', record.name, record.id, table.concat(ids, ', ')))
         end
     end
     return ids
 end
 
--- CHECK MODE: runs when VSRI's ESP is NOT loaded. The engine then hands out vanilla
+-- CHECK MODE: runs when ESC's ESP is NOT loaded. The engine then hands out vanilla
 -- spells itself, and the script only compares its own pick with what the engine gave,
 -- printing MATCH or MISMATCH to the console (~) and openmw.log. Nothing is changed.
-local ESP_NAME = 'vsri.esp'
+local ESP_NAME = 'esc - every spell counts.esp'
 local checkMode = true
 for _, file in ipairs(core.contentFiles.list) do
     if file:lower() == ESP_NAME then checkMode = false break end
@@ -209,9 +209,9 @@ local function check(actor, record)
         if not got[ids[k]] then missing[#missing + 1] = ids[k] end
     end
     if #extra == 0 and #missing == 0 then
-        print(string.format('[VSRI check] MATCH %s (%s): %d spells', record.name, record.id, #ids))
+        print(string.format('[ESC check] MATCH %s (%s): %d spells', record.name, record.id, #ids))
     else
-        print(string.format('[VSRI check] MISMATCH %s (%s): engine-only {%s}, script-only {%s}',
+        print(string.format('[ESC check] MISMATCH %s (%s): engine-only {%s}, script-only {%s}',
             record.name, record.id, table.concat(extra, ', '), table.concat(missing, ', ')))
     end
 end
@@ -231,7 +231,7 @@ local function onActorActive(actor)
 end
 
 if checkMode then
-    print('[VSRI] VSRI ESP not loaded: CHECK MODE, comparing picks with the engine (nothing is changed)')
+    print('[ESC] ESC ESP not loaded: CHECK MODE, comparing picks with the engine (nothing is changed)')
 end
 
 return {

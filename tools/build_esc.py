@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Build VSRI.ESP from the canonical VSRI.json source.
+"""Build "ESC - Every Spell Counts.ESP" from the canonical ESC.json source.
 
 Requires Greatness7/tes3conv (v0.4.1 or compatible) on PATH.
-The checked-in VSRI.json is the source of truth. The ESP is built in a
-temporary directory and copied to dist/ only after a JSON -> ESP -> JSON
-round-trip check confirms that serialized records were preserved.
+The checked-in ESC.json is the source of truth (tools/sync_spells.py writes it
+from the spell tables). The ESP is built in a temporary directory and written
+only after a JSON -> ESP -> JSON round-trip check confirms that serialized
+records were preserved. The built ESP is committed at the repository root so it
+can be downloaded and tested as-is; --check verifies that it matches ESC.json.
 """
 
 from __future__ import annotations
@@ -21,8 +23,9 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "VSRI.json"
-DEFAULT_OUTPUT = ROOT / "dist" / "VSRI.ESP"
+SOURCE = ROOT / "ESC.json"
+PLUGIN_NAME = "ESC - Every Spell Counts.ESP"
+DEFAULT_OUTPUT = ROOT / PLUGIN_NAME
 
 
 def find_converter(explicit: str | None) -> str:
@@ -71,7 +74,7 @@ def validate_source(source_data: Any) -> list[dict[str, Any]]:
             if isinstance(item, dict) and item.get("type") == "Header"
         ) != 1
     ):
-        raise ValueError("VSRI.json must contain exactly one Header record, placed first.")
+        raise ValueError("ESC.json must contain exactly one Header record, placed first.")
 
     header = source_data[0]
     records = source_data[1:]
@@ -192,7 +195,7 @@ def first_differences(left: Any, right: Any, limit: int = 10) -> list[str]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Build VSRI.ESP from the canonical VSRI.json source."
+        description=f"Build {PLUGIN_NAME} from the canonical ESC.json source."
     )
     parser.add_argument(
         "--converter",
@@ -201,8 +204,14 @@ def main() -> int:
     parser.add_argument(
         "--output",
         default=str(DEFAULT_OUTPUT.relative_to(ROOT)),
-        help="Output ESP path (relative to the VSRI repository root, or absolute). "
-        "Defaults to dist/VSRI.ESP.",
+        help="Output ESP path (relative to the repository root, or absolute). "
+        f"Defaults to {PLUGIN_NAME!r} at the repository root.",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Build in a temporary directory and fail if the result differs from the "
+        "output file (default: the committed ESP). Writes nothing.",
     )
     args = parser.parse_args()
 
@@ -224,9 +233,9 @@ def main() -> int:
         raise SystemExit(f"Output must have an .esp extension: {output}")
 
     try:
-        with tempfile.TemporaryDirectory(prefix="vsri-build-") as temp_dir:
+        with tempfile.TemporaryDirectory(prefix="esc-build-") as temp_dir:
             temp = Path(temp_dir)
-            candidate = temp / "VSRI.ESP"
+            candidate = temp / "candidate.esp"
             roundtrip = temp / "roundtrip.json"
             composed = temp / "source.json"
 
@@ -247,10 +256,21 @@ def main() -> int:
                 if not summary:
                     summary = "  - No scalar difference found."
                 raise RuntimeError(
-                    "Round-trip mismatch: VSRI.json -> ESP -> JSON changed one or "
+                    "Round-trip mismatch: ESC.json -> ESP -> JSON changed one or "
                     "more typed fields. No output file was written.\n"
                     "First differences:\n" + summary
                 )
+
+            if args.check:
+                if not output.is_file():
+                    raise RuntimeError(f"{output} does not exist; build it first.")
+                if candidate.read_bytes() != output.read_bytes():
+                    raise RuntimeError(
+                        f"{output.name} is out of date: it differs from a fresh build of "
+                        "ESC.json. Re-run tools/build_esc.py and commit the result."
+                    )
+                print(f"{output.name} matches a fresh build of ESC.json.")
+                return 0
 
             output.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(candidate, output)
