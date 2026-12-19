@@ -1,96 +1,80 @@
-# VSRI — Vanilla Spells Re-Implemented
+# ESC - Every Spell Counts
 
-**A gameplay-focused rework of Morrowind's vanilla spells and scrolls.**
+**A Morrowind mod for OpenMW that reworks every vanilla spell so that it is usable, useful and worth casting.**
 
-VSRI aims to give spells and scrolls a clearer progression, distinct gameplay roles, and a consistent place within Morrowind's magic system.
+> "What's the point of having so many diverse spells if the first thing players do is head straight for spellmaking?" (Remmy)
 
-The project follows the design philosophy established by VARI: balance through purpose and utility rather than indiscriminate reductions in power. Magic should remain rewarding without making other gameplay systems irrelevant or allowing individual effects to trivialize the game.
+In vanilla Morrowind most spells for sale are too weak or too short to matter (the best Resist Common Disease spell gave 30% for 10 seconds), so players go straight to spellmaking. ESC keeps vanilla where it works and fixes what doesn't:
 
-VSRI is a companion project to [VARI — Vanilla Alchemy Re-Implemented](https://github.com/chocotrastico-ops/VARI---morrowind). VARI's current design explicitly anticipates a shared spell-and-scroll tier framework, with five tiers (I–V). VSRI is intended to define that framework. Its exact rules and the integration contract with VARI remain to be formalized in the design documents.
+- **Every spell earns its place.** Buffs last long enough to use (most 300 s), harmful spells hit hard enough to beat casting damage twice, and no spell is matched or beaten by another for the same magicka.
+- **Spells have a personality.** Fire burns on after the hit, frost lingers, shock is cheaper, poison is weak but long. Vanilla's identical twins became creative variants.
+- **Magicka stays scarce, and spells can fail.** Costs are set by hand (auto-calc is off), mostly near vanilla. Cost is still the skill gate.
+- **Names you can read at a glance.** "Fire II (RA) Greater Fireball": effect, step, range tag, lore name, sorted so each ladder reads in order.
+- **NPCs and creatures keep their spells** and cast the new versions; their damage spells are never weaker than the ones you can buy.
 
-## Project status
+Spellmaking is untouched. ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.com/chocotrastico-ops/VARI-Vanilla-Alchemy-Re-Implemented-Morrowind), its foundation.
 
-**Design phase. No playable plugin release is available yet.**
+## Status
 
-This repository now includes the canonical JSON source scaffold and the JSON-to-ESP build pipeline. The source currently contains only a TES3 Header: no spell or scroll records have been added. Spell values, scroll values, costs, durations, record scope, and gameplay balance rules remain undecided.
+**Testing phase.** The first full plugin is built: 423 spells redesigned, and 325 more vanilla spells carried over with auto-calc off. It has not been tested in game yet. Scrolls and an MWSE version come later.
 
-Do not treat the proposed framework or open questions in the design documents as finalized gameplay rules.
+## Installation (OpenMW 0.51 or newer)
 
-## Design principles
+1. Download `ESC - Every Spell Counts.ESP`, `ESC - Every Spell Counts.omwscripts` and the `scripts/` folder (or the whole repository).
+2. Add the folder as an OpenMW data directory.
+3. In the launcher, enable both **ESC - Every Spell Counts.ESP** and **ESC - Every Spell Counts.omwscripts**.
 
-- **Balanced, not dominant.** Magic should be powerful and rewarding without trivializing the game's challenges.
-- **Every spell has a purpose.** Effects should have distinct roles and meaningful applications.
-- **Spells and scrolls have different roles.** Their convenience, reliability, availability, and consumable nature must be considered when balancing them.
-- **Consistent progression.** Magnitudes, durations, costs, and tiers should follow deliberate rules rather than isolated adjustments.
-- **Lore-friendly design.** Names, effects, and progression should fit the world and the established magic system.
-- **No exploits.** Repeated use or combinations should not create unintended, repeatable sources of power.
+Requires Morrowind, Tribunal and Bloodmoon. Without the `.omwscripts` file, about 520 NPCs would lose their spells (see below).
 
-See [docs/DESIGN.md](docs/DESIGN.md) for the working design framework and [docs/DECISIONS.md](docs/DECISIONS.md) for recorded decisions and unresolved questions.
+## Documentation
 
-## Relationship with VARI
+| Document | What it holds |
+| --- | --- |
+| [docs/INTENT.md](docs/INTENT.md) | What the mod is for and why, in Remmy's own words. Carries slightly more authority than the design: "the rules serve the cause, not the other way around." |
+| [docs/DESIGN.md](docs/DESIGN.md) | The single source of truth for the rules: engine facts, how a spell is judged, numbers, durations, personalities, values by school, names, NPCs, exceptions and open questions, workflow, files. |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Project decisions with their whys and the rejected alternatives. |
+| [CHANGELOG.md](CHANGELOG.md) | History. |
 
-VSRI and VARI address different parts of the same gameplay system:
+The spell-by-spell tables (every spell's vanilla and ESC values) are kept privately because they contain Bethesda data; the plugin is built from them (DESIGN.md §12).
 
-- **VSRI:** spells and scrolls; establishes their progression and balancing framework.
-- **VARI:** vendor-sold potions and ingredient effects; uses equivalent spell tiers as a reference for potion potency.
-
-The projects should share compatible tier definitions without being mechanically dependent on one another unless a later implementation decision requires it.
-
-## Repository structure
+## Repository layout
 
 | Path | Purpose |
 | --- | --- |
-| `VSRI.json` | Canonical editable source for the TES3 plugin. Currently contains only the Header record. |
-| `tools/build_vsri.py` | Builds an ESP from the JSON source and verifies a JSON round trip. |
-| `tools/check_rules.py` | Checks the current structural rules for the JSON source. |
-| `.github/workflows/ci.yml` | Runs Python, structure, and JSON → ESP → JSON checks. |
-| `docs/DESIGN.md` | Design goals, balancing principles, and the rules to be established. |
-| `docs/DECISIONS.md` | Accepted decisions, trade-offs, and unresolved questions. |
-| `VSRI.omwscripts`, `scripts/VSRI/` | OpenMW Lua: gives auto-stat NPCs their spells (see below). |
-| `tools/gen_npc_spell_data.py` | Generates `scripts/VSRI/npc_spell_data.lua` from the three master files. |
+| `ESC - Every Spell Counts.ESP` | The plugin. Built from `ESC.json`; don't edit it by hand. |
+| `ESC.json` | The plugin's source (tes3conv JSON), generated from the spell tables by `tools/sync_spells.py`. |
+| `ESC - Every Spell Counts.omwscripts`, `scripts/ESC/` | OpenMW Lua: gives auto-stat NPCs their spells. |
+| `tools/sync_spells.py` | Spell tables + master files → `ESC.json`, with consistency checks. |
+| `tools/check_rules.py` | Checks `ESC.json`: structure, masters, and spell rules (no auto-calc, 1–8 effects, names of at most 31 characters, valid effect fields). |
+| `tools/build_esc.py` | `ESC.json` → ESP, with a JSON → ESP → JSON round-trip check; `--check` verifies the committed ESP is up to date. |
+| `tools/gen_npc_spell_data.py` | Generates `scripts/ESC/npc_spell_data.lua` from the three master files. |
+| `tools/hardcoded_effect_flags.txt` | Magic effect flags the engine keeps outside the ESM (from OpenMW 0.51.0). |
 | `dev/check_npc_spells.py` | Offline check of the NPC spell script against a Python port of OpenMW's rules. |
-| `CHANGELOG.md` | Project and release history. |
-| `LICENSE` | MIT License. |
+| `.github/workflows/ci.yml` | CI: Python and Lua syntax, `check_rules.py`, the round-trip build and the up-to-date check. |
 
-## Building from source
+## Building
 
-### Requirements
-
-- Python 3.10 or newer.
-- [`tes3conv` v0.4.1](https://github.com/Greatness7/tes3conv/releases/tag/v0.4.1), or a compatible version, available on `PATH`.
-
-### Check the source structure
+Needs Python 3.10+ and [`tes3conv` v0.4.1](https://github.com/Greatness7/tes3conv/releases/tag/v0.4.1) on `PATH` (or pass `--converter`).
 
 ```sh
+# 1. Spell tables -> ESC.json (needs the private tables and the three master files)
+python3 tools/sync_spells.py --design /path/to/spells Morrowind.esm Tribunal.esm Bloodmoon.esm
+# 2. Check the source
 python3 tools/check_rules.py
+# 3. Build "ESC - Every Spell Counts.ESP" at the repository root
+python3 tools/build_esc.py
 ```
 
-The validator currently checks the TES3 Header, record structure, object count, and record ID uniqueness. Gameplay balance rules will be added after they are established in `docs/DESIGN.md`.
-
-### Build
-
-From the repository root, run:
-
-```sh
-python3 tools/build_vsri.py
-```
-
-The default output is `dist/VSRI.ESP`. The builder creates the ESP in a temporary directory, converts it back to JSON, compares the round-trip data, and writes the requested output only if the serialized records are preserved. You can specify the converter and output path:
-
-```sh
-python3 tools/build_vsri.py --converter /path/to/tes3conv --output /path/to/VSRI.ESP
-```
-
-**Current limitation:** `VSRI.json` contains only a Header record. The resulting ESP is an empty build-pipeline test artifact, not a playable mod. Record scope, master files, compatibility, and installation requirements remain to be decided.
+`build_esc.py --check` rebuilds in a temporary folder and fails if the committed ESP differs (tes3conv's output is deterministic). These checks prove the data is consistent, not that the balance is right or that it plays well in game.
 
 ## NPC spell script (OpenMW)
 
-VSRI turns auto-calc off on every spell so it can set its own magicka costs. OpenMW only gives NPCs with auto-calculated stats ("auto-stat" NPCs) spells that keep the auto-calc flag, so without help about 1,700 vanilla NPCs would lose all their spells. NPCs with hand-made spell lists, creatures and spell vendors are not affected.
+ESC turns auto-calc off on every spell so it can set its own costs. OpenMW only gives NPCs with auto-calculated stats ("auto-stat" NPCs) spells that keep the auto-calc flag, so without help the 523 vanilla NPCs that get spells this way (of 1,939 auto-stat NPCs) would lose them. NPCs with hand-made spell lists, creatures and spell vendors are not affected.
 
-`scripts/VSRI/npc_spells.lua` fixes this. When an auto-stat NPC loads, it runs OpenMW 0.51's own spell-picking rules with vanilla's spell costs and record order (baked into `npc_spell_data.lua`), so every auto-stat NPC gets exactly the spell IDs it gets in vanilla. Those spells carry VSRI's effects.
+`scripts/ESC/npc_spells.lua` fixes this. When an auto-stat NPC loads, it runs OpenMW 0.51's own spell-picking rules with vanilla's spell costs and load order (baked into `npc_spell_data.lua`), so every auto-stat NPC gets exactly the spell IDs it gets in vanilla. Those spells carry ESC's effects.
 
 - Runs once per NPC type per session; after that, each NPC load is one table lookup. Stores nothing in the save.
-- **Check mode:** if `VSRI.ESP` is not loaded, the script changes nothing and prints `[VSRI check] MATCH` or `MISMATCH` for each auto-stat NPC, comparing its pick with the engine's.
+- **Check mode:** if `ESC - Every Spell Counts.ESP` is not loaded, the script changes nothing and prints `[ESC check] MATCH` or `MISMATCH` for each auto-stat NPC, comparing its pick with the engine's.
 - Set `DEBUG = true` in `npc_spells.lua` to print every NPC type's picked spells.
 - Known difference: OpenMW gives auto-calc spells only to the first copy of an auto-stat NPC loaded at the same time; the script gives every copy its spells.
 
@@ -100,10 +84,6 @@ To regenerate the data table (needs `tes3conv`):
 python3 tools/gen_npc_spell_data.py Morrowind.esm Tribunal.esm Bloodmoon.esm
 ```
 
-## Requirements and installation
-
-There is no playable plugin to install at this stage. To try the NPC spell script, add the repository folder as an OpenMW data directory (OpenMW 0.51 or newer) and enable `VSRI.omwscripts`. Supported game versions, master files, compatibility, and installation instructions will be documented when the initial gameplay records are ready.
-
 ## License
 
-VSRI is released under the [MIT License](LICENSE).
+ESC is released under the [MIT License](LICENSE).

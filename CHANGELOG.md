@@ -2,6 +2,32 @@
 
 Notable project and release changes are recorded here.
 
+## Unreleased — First plugin build (2026-12-19)
+
+### Project
+- Renamed from VSRI (Vanilla Spells Re-Implemented) to **ESC - Every Spell Counts** (decision 1). Files renamed: `ESC.json`, `tools/build_esc.py`, `scripts/ESC/`, `ESC - Every Spell Counts.omwscripts`.
+- Git-only workflow (decision 7).
+
+### Plugin
+- First full plugin, `ESC - Every Spell Counts.ESP` (748 spell records; masters Morrowind, Tribunal, Bloodmoon), committed at the repository root:
+  - 423 spells from the design tables (357 sold spells, named by the new scheme, plus NPC-only and creature spells with new damage), each with its hand-set cost and auto-calc off.
+  - The other 325 vanilla spells that had auto-calc on: unchanged, except auto-calc is off and the cost is fixed at the vanilla auto-calc value.
+- Not tested in game yet.
+
+### Tools
+- Added `tools/sync_spells.py`: builds `ESC.json` from the spell tables and the three master files, checking every row against the masters.
+- `tools/check_rules.py` now checks the masters and spell rules (no auto-calc, 1–8 effects, whole costs, names of at most 31 Windows-1252 characters, valid effect fields).
+- `tools/build_esc.py` writes the ESP at the repository root and has a `--check` mode; CI uses it to fail when the committed ESP is out of date.
+
+### Fixed
+- The NPC spell script's data (`scripts/ESC/npc_spell_data.lua`) listed the spells in alphabetical order instead of the engine's load order, so 441 of 1,939 auto-stat NPCs would have got a different spell list from vanilla. `tools/gen_npc_spell_data.py` now reads the order from the master files.
+- README: the number of NPCs that depend on the script is 523, not about 1,700.
+
+### Documentation
+- `docs/DESIGN.md` is now the finished design (replacing the pre-design framework) and `docs/INTENT.md` holds Remmy's intent in his own words; the two are siblings, and the intent carries slightly more authority.
+- `docs/DECISIONS.md` rewritten: decisions 1–7 with their whys; the old list of open questions was answered by the design.
+- README rewritten for players and contributors.
+
 ## Unreleased — Initial design phase (2026-12-17)
 
 ### Project

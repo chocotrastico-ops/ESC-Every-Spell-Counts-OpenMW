@@ -1,119 +1,86 @@
-# VSRI — Decisions and Open Questions
+# ESC - Every Spell Counts: decisions
 
-This file records project decisions separately from the design rules in [DESIGN.md](DESIGN.md) and the history in [CHANGELOG.md](../CHANGELOG.md).
+Project-level decisions, each with its why and the alternatives that were turned down, so they aren't argued again. The design rules are in [DESIGN.md](DESIGN.md); Remmy's intent, in his own words, is in [INTENT.md](INTENT.md), which carries slightly more authority than both. Spell-level choices live in the design and the spell tables, not here.
 
-Do not silently resolve an open question while making an unrelated change. Record the decision here and update the design document when the rule is established.
+Don't silently undo a decision while making an unrelated change. Record a new decision here instead.
 
-## Accepted Project Facts
+## 1. Name: ESC - Every Spell Counts (2026-12-19)
 
-### 1. Project identity
+The mod was called VSRI (Vanilla Spells Re-Implemented). Remmy renamed it before the testing phase.
 
-The project is named **VSRI — Vanilla Spells Re-Implemented** and is maintained in the repository `chocotrastico-ops/Vanilla-Spells-Re-Implemented-Morrowind`.
+*Why (Remmy):* "the name "VSRI." It's kind of odd. "VARI" … is passable… but "VSRI"? I think it would be a good idea to change the name to something more appropriate and better-sounding. This is my last real chance to do it…" He picked "ESC - Every Spell Counts", which states the mod's rule as a title: every base spell should be usable, useful and worth casting.
 
-### 2. Companion to VARI
+The plugin, the OpenMW script file and the source are all named after it (decision 6). Remmy renamed the GitHub repository to `ESC-Every-Spell-Counts-OpenMW` the same day (it was `Vanilla-Spells-Re-Implemented-Morrowind`; GitHub redirects old links).
 
-VSRI is a companion project to [VARI — Vanilla Alchemy Re-Implemented](https://github.com/chocotrastico-ops/VARI---morrowind). VSRI covers spells and scrolls; VARI covers vendor-sold potions and ingredient effects.
+## 2. Companion to VARI
 
-### 3. Shared spell-and-scroll tiers are part of the intended architecture
+ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.com/chocotrastico-ops/VARI-Vanilla-Alchemy-Re-Implemented-Morrowind). VARI is its foundation: durations follow VARI's categories, and a potion is generally a little weaker than a spell of the same level.
 
-VARI's current design document states that it defines its own spell and scroll tiers I–V, which a future spells-and-scrolls mod will also use. VSRI is intended to formalize that spell-and-scroll framework.
+*Why (Remmy):* "Vari serves as the guide and template for these spells; the general principle is that a potion is typically 2–4 points "weaker" than a spell of an equivalent level—though this isn't always the case, as sometimes they are on par." The older plan of a strict shared tier table ("a potion is 25% of a spell") was dropped: "This is not 100% true; it is just a generalization to convey that potions are weaker than spells."
 
-**Status:** The shared five-tier direction is established by VARI's existing design. The exact tier definitions, values, and integration contract remain open until VSRI's design is agreed.
+## 3. License: MIT
 
-### 4. Repository license
+*Why:* Remmy wants his mods "100% free for anyone to do whatever they want with". The MIT license file is kept.
 
-The repository uses the MIT License. The existing license file is retained.
+## 4. Auto-calc off on every spell, plus an NPC spell script (2026-12-17)
 
-### 5. Canonical JSON source and ESP build pipeline
-
-`VSRI.json` is the canonical editable source. The generated plugin is `dist/VSRI.ESP` and must not be edited by hand.
-
-`tools/build_vsri.py` uses Greatness7's `tes3conv` v0.4.1 (or a compatible version) to convert JSON to ESP and back to JSON. It compares the round-trip result with the source and writes the output only when serialized data is preserved.
-
-`tools/check_rules.py` validates the current structural rules: one Header first, a matching object count, non-empty record types and IDs, and case-insensitive ID uniqueness within each record type. It does not yet validate gameplay balance.
-
-GitHub Actions runs Python syntax checks, the source structure validator, and the JSON → ESP → JSON round-trip build. The CI workflow pins the `tes3conv` v0.4.1 Linux release by SHA-256.
-
-**Current limitation:** `VSRI.json` contains only a Header record and declares no masters. The empty ESP build is a pipeline test artifact, not a playable plugin. Master requirements and record scope remain undecided.
-
-### 6. Auto-calc off on every spell, plus an NPC spell script (2026-12-17)
-
-Every base spell has auto-calc turned off and uses a cost VSRI sets by hand. Spellmaking is not changed.
+Every spell has auto-calc turned off and uses a cost set by hand. Spellmaking is not changed.
 
 *Why (Remmy):* "All spells will have 'automatic calculation' disabled; this means they will use the cost we set, rather than the cost derived from the formula (which simplifies everything). The spellmaking system remains as is for those who want to create overpowered spells, but the base spells will all now be useful."
 
-**Consequence found in OpenMW's code:** auto-stat NPCs only receive spells that keep the auto-calc flag (`apps/openmw/mwmechanics/autocalcspell.cpp`). The check is in the engine's C++ and cannot be switched off by a mod. Remmy confirmed it in game with a test ESP.
+**Consequence found in OpenMW's code:** auto-stat NPCs only receive spells that keep the auto-calc flag (`apps/openmw/mwmechanics/autocalcspell.cpp`). The check is in the engine's C++ and can't be switched off by a mod. Remmy confirmed it in game with a test ESP.
 
-**Chosen fix:** an OpenMW Lua global script (`scripts/VSRI/npc_spells.lua`) gives auto-stat NPCs their spells, using vanilla's own picking rules with vanilla's baked costs and record order, so the distribution stays exactly vanilla's.
+**Chosen fix:** an OpenMW Lua global script (`scripts/ESC/npc_spells.lua`) gives auto-stat NPCs their spells, using vanilla's own picking rules with vanilla's baked costs and record order, so the distribution stays exactly vanilla's.
 
 *Why (Remmy):* "The idea, obviously, is for players to be affected by the negative spells." He also asked that the vanilla distribution be kept, so that "spells characteristic of certain enemies are still distributed as they were originally", and that the script be "as optimized and lightweight as possible, without compromising functionality".
 
 **Rejected:**
 - *Fixed-cost copies sold by vendors, vanilla records kept for NPCs:* edits 88 vendor NPC records, which any mod touching those NPCs would undo.
-- *Removing never-picked spells from the table* (360 of 715 are never given to a vanilla auto-stat NPC): halves the table but NPCs added by other mods could no longer receive them.
-- *A precomputed spell list per NPC:* no runtime picking, but a 284 KB table, and NPCs from other mods or changed by other mods would get wrong or no spells.
+- *Removing never-picked spells from the table* (360 of 715 are never given to a vanilla auto-stat NPC): halves the table, but NPCs added by other mods could no longer receive them.
+- *A precomputed spell list per NPC:* no runtime picking, but a 284 KB table, and NPCs from other mods, or changed by other mods, would get wrong or no spells.
 
 The table stays one file in record order (the picking rules depend on that order), written with named fields for readability (Remmy's choice).
 
-**Platform:** OpenMW is the official target; MWSE is secondary. Remmy: "if it doesn't work in OpenMW, the project is cancelled." An MWSE version of the script is not written yet.
+**Correction (2026-12-19):** "record order" must be the engine's load order: OpenMW keeps spells in the order the master files store them (`mwworld/store.cpp`). PR 1 took the order from tes3conv's JSON, which sorts records by ID, so 441 of 1,939 auto-stat NPCs would have got a different spell list from vanilla. The generator now reads the order from the ESM files themselves.
 
-## Provisional Design Direction
+**Spells nobody designed by hand:** the other 325 vanilla spells that had auto-calc on (NPC-only spells without damage, quest spells) also get auto-calc off, with their cost fixed at the value the vanilla formula gave them, and nothing else changed. *Why:* decision 4 is "auto-calc off on every spell", and the NPC script only works if the engine hands out no auto-calc spells itself; fixing the cost at the vanilla value keeps them exactly as they played. This is the same cost the NPC script bakes in, and the build checks both agree.
 
-These points describe the working direction, not finalized mechanics:
+**Platform:** OpenMW is the official target; MWSE is secondary. Remmy: "if it doesn't work in OpenMW, the project is cancelled." An MWSE version of the script isn't written yet ("We'll leave the scrolls and MWSE for later").
 
-- Balance should come from purposeful roles, coherent progression, and meaningful costs, not indiscriminate reductions in power.
-- Spells and scrolls should be evaluated as related but distinct ways to access magic.
-- The design should preserve meaningful choices between spellcasting, scroll use, and custom spell creation, if custom spell creation remains in scope.
-- VSRI should provide a reliable tier reference for VARI without allowing potion balance to dictate spell balance.
+## 5. The spell tables are the source; the plugin is built from them (2026-12-19)
 
-## Open Questions
+Spell values are designed in Markdown tables, one per school plus the NPC and creature files. `tools/sync_spells.py` reads them, together with the three master files, and writes `ESC.json`; `tools/build_esc.py` turns that into the ESP.
 
-### Scope
+*Why (Remmy):* "if I decide to edit all of this a month from now, I'll be looking at the .md files first, and only then the .esp files." The tables are what he reads and edits, so the plugin must follow them, not the other way round.
 
-1. Does VSRI change every vanilla spell record, or only spells normally obtainable by players?
-2. Are player-created spells affected directly, or does VSRI only rebalance the spells that serve as templates and references?
-3. Is the vanilla spellmaking system itself within scope?
-4. Which scroll records are included?
-5. Do quest-specific and unique spells or scrolls remain vanilla?
-6. Are spell and scroll vendor prices, inventories, and availability part of the rework?
-7. Are enchanted items and other sources of magical effects explicitly outside scope?
+**The tables stay private**, in the project folder, not in this repository: they contain vanilla Bethesda data (the Vanilla column), and Remmy keeps editing them there ("The .md files containing the spells are exempt from this rule; we will continue to edit them here for convenience"). The cost of this: the sync step needs the master files, so CI can't run it. CI checks everything after it (rules, build, and that the committed ESP matches `ESC.json`).
 
-### Tiers and progression
+**Safety checks in the sync:** each row is matched to its record by spell ID (a column added for this), each row's Vanilla column must still describe the master files' record, every effect is read back after writing, and a spell listed twice must have the same values both times. Any failure stops the build.
 
-8. What does each of the five tiers (I–V) mean in gameplay?
-9. How are effects assigned to tiers?
-10. Do all effects follow the same magnitude progression, or do threshold effects need separate rules?
-11. How should duration and area progress within a tier?
-12. How are spells and scrolls of the same tier related?
-13. How should custom spells fit into the tier framework?
-14. How should tier identity be represented in spell and scroll names or descriptions?
+**Rejected:** *editing `ESC.json` or the ESP by hand* (two sources that drift apart, which is what happened to VARI's design doc); *keeping the table generators as the source* (they hold drafts, and re-running them erases hand edits to the tables).
 
-### Spell balance
+## 6. One plugin, "ESC - Every Spell Counts.ESP", committed to the repository (2026-12-19)
 
-15. Which parts of vanilla casting behavior remain unchanged?
-16. How should magnitude, duration, area, casting cost, and casting difficulty be balanced against one another?
-17. Should spell costs be derived from effect values, standardized by tier, or handled through another rule?
-18. How should effects with no magnitude or unusual mechanics be classified?
-19. How should the design preserve the value of investing in magic skills and attributes?
+The whole mod is one ESP, named in full "ESC - Every Spell Counts.ESP", with Morrowind.esm, Tribunal.esm and Bloodmoon.esm as masters. The script file is "ESC - Every Spell Counts.omwscripts".
 
-### Scroll balance
+*Why (Remmy):* "create the .esp file—naming it in full as "ESC - Every Spell Counts"—and I will merge it and download it directly from there." He downloads it from GitHub, so the built ESP is committed at the repository root instead of a build folder. CI rebuilds it from `ESC.json` and fails if the committed file is out of date. One ESP rather than one per school (an open question until then): Remmy asked for "the .esp file".
 
-20. What makes a scroll worth carrying and consuming rather than casting an equivalent spell?
-21. How should scroll prices and scarcity relate to their tier and effect?
-22. Should a scroll generally match, exceed, or fall below an equivalent spell, and what exceptions are justified?
-23. Do scrolls use the same effect magnitudes as spells, or do they need their own balancing rules?
+**Masters:** all three, because the tables cover Tribunal and Bloodmoon spells too.
 
-### Implementation and compatibility
+## 7. Git-only workflow (2026-12-19)
 
-24. Which game masters and expansions are required?
-25. Is the target a standard ESP without gameplay scripts, like VARI?
-26. Which game versions and engines are supported, including OpenMW?
-27. Which master files and expansions should VSRI depend on? The current empty source declares no masters.
-28. Which gameplay design rules can be checked automatically, and which require in-game testing?
+Everything is edited through this repository, by branch and pull request; ESP files are never handed over in chat, and no new ESP is made until Remmy asks.
 
-## Change Log
+*Why (Remmy):* "from now on, we only edit via the Git repository. Please stop providing .esp files here; I will download them manually from the Git repository. Also, do not create any .esp files until I instruct you to do so. The .md files containing the spells are exempt from this rule."
+
+## Parked
+
+- **Scrolls and an MWSE version:** later (Remmy, 2026-12-19).
+- **Open design questions** are listed in [DESIGN.md](DESIGN.md) §10.
+
+## History
 
 | Date | Entry |
 | --- | --- |
-| 2026-12-17 | Initial project decisions and open questions recorded. |
-| 2026-12-17 | Decision 6: auto-calc off on every spell, plus the OpenMW NPC spell script. |
+| 2026-12-17 | Project started as VSRI; auto-calc decision and NPC spell script (PR 1). |
+| 2026-12-19 | Renamed to ESC. The pre-design framework (old DESIGN.md and its 28 open questions) was replaced by the finished design; the questions are answered there. Decisions 5–7 added, decision 4 corrected (load order). |

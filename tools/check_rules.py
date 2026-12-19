@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Check the structural rules of the canonical VSRI.json source.
+"""Check the rules of the canonical ESC.json source.
 
-The spell and scroll balance rules have not been finalized yet. This first
-validator therefore checks only TES3 source structure, the Header record,
-record IDs, and the declared object count. Gameplay rules will be added when
-they are accepted in docs/DESIGN.md.
+Structure: one Header record first, the declared object count, record IDs, and the
+three masters in load order. Spell records: no auto-calc (docs/DECISIONS.md, decision 6),
+1 to 8 effects, whole non-negative costs, names the game can show (at most 31
+characters, Windows-1252), valid effect fields. Balance itself is not checked here:
+it lives in the spell tables (docs/DESIGN.md) that tools/sync_spells.py reads.
 
 Exit code 0: no structural errors.
 Exit code 1: one or more structural errors.
@@ -22,7 +23,9 @@ from typing import Any
 
 
 ROOT = Path(__file__).resolve().parent.parent
-SOURCE = ROOT / "VSRI.json"
+SOURCE = ROOT / "ESC.json"
+MASTERS = ["Morrowind.esm", "Tribunal.esm", "Bloodmoon.esm"]
+RANGES = {"OnSelf", "OnTouch", "OnTarget"}
 
 
 def check(records: Any) -> tuple[list[str], Counter[str]]:
@@ -30,7 +33,7 @@ def check(records: Any) -> tuple[list[str], Counter[str]]:
     counts: Counter[str] = Counter()
 
     if not isinstance(records, list) or not records:
-        return ["VSRI.json must be a non-empty JSON array of TES3 records."], counts
+        return ["ESC.json must be a non-empty JSON array of TES3 records."], counts
 
     headers = [
         (index, item)
@@ -78,6 +81,9 @@ def check(records: Any) -> tuple[list[str], Counter[str]]:
                 errors.append(
                     f"Header master at index {index} must be [non-empty filename, integer size]."
                 )
+        names = [m[0] for m in masters if isinstance(m, list) and m]
+        if names != MASTERS:
+            errors.append(f"Header masters are {names}; expected {MASTERS} in this order.")
 
     seen: dict[tuple[str, str], str] = {}
     for index, record in enumerate(records):
@@ -109,18 +115,60 @@ def check(records: Any) -> tuple[list[str], Counter[str]]:
         else:
             seen[key] = record_id
 
+        if record_type == "Spell":
+            errors += check_spell(record)
+
     return errors, counts
+
+
+def check_spell(record: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    where = f"Spell {record['id']!r}"
+    for field, value in (("id", record["id"]), ("name", record.get("name"))):
+        if not isinstance(value, str):
+            errors.append(f"{where}: {field} must be a string.")
+            continue
+        if len(value) > 31:
+            errors.append(f"{where}: {field} {value!r} is {len(value)} characters; the game shows at most 31.")
+        try:
+            value.encode("cp1252")
+        except UnicodeEncodeError:
+            errors.append(f"{where}: {field} {value!r} has characters outside Windows-1252.")
+    data = record.get("data", {})
+    flags = str(data.get("flags", ""))
+    if data.get("spell_type") == "Spell" and "AUTO_CALCULATE" in flags:
+        errors.append(f"{where}: auto-calc is on; ESC sets every spell's cost by hand (decision 6).")
+    cost = data.get("cost")
+    if not isinstance(cost, int) or isinstance(cost, bool) or cost < 0:
+        errors.append(f"{where}: cost must be a whole number of at least 0; found {cost!r}.")
+    effects = record.get("effects")
+    if not isinstance(effects, list) or not 1 <= len(effects) <= 8:
+        errors.append(f"{where}: must have 1 to 8 effects.")
+        return errors
+    for i, e in enumerate(effects, start=1):
+        if e.get("range") not in RANGES:
+            errors.append(f"{where}, effect {i}: range {e.get('range')!r} is not one of {sorted(RANGES)}.")
+        for field in ("area", "duration", "min_magnitude", "max_magnitude"):
+            v = e.get(field)
+            if not isinstance(v, int) or isinstance(v, bool) or v < 0:
+                errors.append(f"{where}, effect {i}: {field} must be a whole number of at least 0.")
+        if isinstance(e.get("min_magnitude"), int) and isinstance(e.get("max_magnitude"), int):
+            if e["min_magnitude"] > e["max_magnitude"]:
+                errors.append(f"{where}, effect {i}: min_magnitude is above max_magnitude.")
+        if e.get("range") == "OnSelf" and e.get("area"):
+            errors.append(f"{where}, effect {i}: a Self effect cannot have an area.")
+    return errors
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Check VSRI.json against the current structural rules."
+        description="Check ESC.json against the current rules."
     )
     parser.add_argument(
         "source",
         nargs="?",
         default=str(SOURCE),
-        help="Path to the canonical JSON file (defaults to VSRI.json).",
+        help="Path to the canonical JSON file (defaults to ESC.json).",
     )
     args = parser.parse_args()
 
@@ -142,8 +190,8 @@ def main() -> int:
         summary = "no data records"
 
     print(
-        f"Checked {summary}: {len(errors)} structural error(s). "
-        "Gameplay balance rules are not yet implemented in this validator."
+        f"Checked {summary}: {len(errors)} error(s). "
+        "Balance is not checked here; see docs/DESIGN.md."
     )
     return 1 if errors else 0
 

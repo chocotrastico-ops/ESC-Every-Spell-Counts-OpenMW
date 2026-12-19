@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Bake vanilla's NPC spell-distribution data into scripts/VSRI/npc_spell_data.lua.
+"""Bake vanilla's NPC spell-distribution data into scripts/ESC/npc_spell_data.lua.
 
-OpenMW gives auto-stat NPCs only spells that carry the auto-calc flag. VSRI turns
-that flag off on every spell, so scripts/VSRI/npc_spells.lua re-runs OpenMW's own
+OpenMW gives auto-stat NPCs only spells that carry the auto-calc flag. ESC turns
+that flag off on every spell, so scripts/ESC/npc_spells.lua re-runs OpenMW's own
 picking rules (apps/openmw/mwmechanics/autocalcspell.cpp, OpenMW 0.51.0) with the
 data baked here. Baking the VANILLA costs and record order means every auto-stat
-NPC gets exactly the spell IDs it gets in vanilla, whatever VSRI later changes in
+NPC gets exactly the spell IDs it gets in vanilla, whatever ESC later changes in
 those spells.
 
 Usage:
@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import struct
 import shutil
 import subprocess
 import sys
@@ -26,7 +27,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTPUT = ROOT / "scripts" / "VSRI" / "npc_spell_data.lua"
+OUTPUT = ROOT / "scripts" / "ESC" / "npc_spell_data.lua"
 
 # Effect flags the original engine keeps in its executable, not in the ESM
 # (tools/hardcoded_effect_flags.txt, copied from OpenMW 0.51.0).
@@ -59,6 +60,33 @@ def to_json(converter: str, esm: Path, workdir: Path) -> list[dict]:
     return json.loads(out.read_text(encoding="utf-8"))
 
 
+def spell_order(esm: Path) -> list[str]:
+    """Spell IDs (lower case) in the order the ESM file stores them.
+
+    OpenMW keeps spells in load order (each new ID is appended when first read;
+    mwworld/store.cpp, TypedDynamicStore::load), and the NPC picking rules walk the
+    spells in that order. tes3conv's JSON lists records sorted by ID instead, so the
+    order is read from the file itself: 16-byte record headers, then sub-records.
+    """
+    data = esm.read_bytes()
+    ids: list[str] = []
+    i = 0
+    while i < len(data):
+        tag = data[i:i + 4]
+        size = struct.unpack_from("<I", data, i + 4)[0]
+        if tag == b"SPEL":
+            body = data[i + 16:i + 16 + size]
+            j = 0
+            while j < len(body):
+                sub_size = struct.unpack_from("<I", body, j + 4)[0]
+                if body[j:j + 4] == b"NAME":
+                    ids.append(body[j + 8:j + 8 + sub_size].rstrip(b"\0").decode("cp1252").lower())
+                    break
+                j += 8 + sub_size
+        i += 16 + size
+    return ids
+
+
 def c_round(x: float) -> int:
     """std::round: halves go away from zero."""
     return int(math.floor(x + 0.5)) if x >= 0 else -int(math.floor(-x + 0.5))
@@ -72,11 +100,13 @@ def main() -> int:
     args = parser.parse_args()
 
     converter = shutil.which(args.converter) or args.converter
-    spells: dict[str, dict] = {}  # lower id -> record; dict keeps first-seen order (OpenMW keeps a record's first position)
+    spells: dict[str, dict] = {}  # lower id -> record (the last master's version wins)
+    load_order: list[str] = []  # lower ids in OpenMW's load order (a record keeps its first position)
     effects: dict[str, dict] = {}
     gmst: dict[str, float] = {}
     with tempfile.TemporaryDirectory() as tmp:
         for esm in args.masters:
+            load_order += [sid for sid in spell_order(esm) if sid not in load_order]
             for rec in to_json(converter, esm, Path(tmp)):
                 t = rec["type"]
                 if t == "Spell":
@@ -88,7 +118,9 @@ def main() -> int:
 
     cost_mult = float(gmst["fEffectCostMult"])
     rows = []
-    for sid, rec in spells.items():
+    assert set(load_order) == set(spells), "ESM spell list and tes3conv output disagree"
+    for sid in load_order:
+        rec = spells[sid]
         data = rec["data"]
         if data["spell_type"] != "Spell" or "AUTO_CALCULATE" not in data["flags"]:
             continue

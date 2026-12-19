@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline check of scripts/VSRI/npc_spells.lua against an independent Python port of
+"""Offline check of scripts/ESC/npc_spells.lua against an independent Python port of
 OpenMW 0.51.0's C++ (npc.cpp autoCalculateAttributes/Skills, autocalcspell.cpp
 autoCalcNpcSpells), with float32 arithmetic like the C++.
 
@@ -150,7 +150,7 @@ def py_pick(attrs, skills, race_spells, data, gmst):
 
 def lua_data(lua):
     rows = []
-    for row in lua.eval("require('scripts.VSRI.npc_spell_data')").values():
+    for row in lua.eval("require('scripts.ESC.npc_spell_data')").values():
         effs = [(e[1], e[2]) for e in row.effects.values()]
         rows.append((row.id, row.cost, row.always, effs,
                      list(row.skills.values()) if row.skills else None,
@@ -193,9 +193,9 @@ def main():
     package.preload['openmw.types'] = function() return { NPC = NPC, Actor = Actor } end
     package.preload['openmw.core'] = function() return {
         getGMST = function(k) return py_gmst[k] end,
-        contentFiles = { list = { 'Morrowind.esm', 'VSRI.ESP' } } } end
+        contentFiles = { list = { 'Morrowind.esm', 'ESC - Every Spell Counts.ESP' } } } end
     """)
-    script = lua.eval("require('scripts.VSRI.npc_spells')")
+    script = lua.eval("require('scripts.ESC.npc_spells')")
     on_active = script.engineHandlers.onActorActive
     npc_type = lua.eval("require('openmw.types').NPC")
 
