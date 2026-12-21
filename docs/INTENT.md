@@ -129,3 +129,19 @@
 > "[…] the name "VSRI." It's kind of odd. […] I think it would be a good idea to change the name to something more appropriate and better-sounding." (2026-12-19)
 
 *Claude: Remmy picked **ESC - Every Spell Counts** on 2026-12-19. The name is his rule from §1 turned into a title: every base spell should be usable, useful and worth casting, including the ones only NPCs and creatures cast. In this file the old name stays only inside quotes.*
+
+## 12. Economy and progression
+
+> "BALANCE INTENT: A large part of the balance is progression. We will indirectly nerf powerful spells: instead of increasing the gold cost of each spell, we will simply make the targeted spells they sell only high-level ones, so accessing them will simply be expensive. We will also nerf their base cost." (2026-12-21)
+
+> "It's not that they're overpowered—it's just that they're actually worth buying now. Before, you might have paid 75 gold for garbage, but now that price point feels too low." (2026-12-21)
+
+> "I'm interested in nerfing effects like Paralysis and, above all, Absorb Health; also Invisibility, which should only be twice as costly." (2026-12-21)
+
+> "[…] don't nerf Sanctuary too hard." (2026-12-21)
+
+## 13. Sound
+
+> "I like the idea of variable sound; it adds flavor to the "noise is preventing you from thinking" or "it interrupts your casting" scenario." (2026-12-21)
+
+> "All noise spells will have a second, more powerful noise effect lasting 5 seconds, a loving reminder of the useless durations of the vanilla versions." (2026-12-21)

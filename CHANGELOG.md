@@ -2,6 +2,33 @@
 
 Notable project and release changes are recorded here.
 
+## Unreleased — Economy, Sound and NPC spells (2026-12-21)
+
+### Economy
+- Spells cost twice as much gold (`fSpellValueMult` 10 → 20). Spellmaking gold: `fSpellMakingValueMult` 7 → 10.
+- Effect base costs, which drive spellmaking and enchanting: Paralyze 40 → 80, Absorb Health 8 → 24, Invisibility 20 → 40.
+
+### Spells for sale
+- Sound rebuilt: all Ranged with an area, a strong burst for 5 s plus a weaker, random noise for 30 s.
+- Silence 15/40 → 25/50 magicka. Paralysis 10 → 25, Medusa's Gaze 45 → 75.
+- Invisibility 10/30 → 20/60, Concealment 90 → 120, Hide 40 → 80. Effects unchanged.
+- Sanctuary 15 → 25, Sotha's Grace 5 → 10, Father's Hand 15 → 20, Shadow Weave 25 → 35. Effects unchanged.
+
+### NPC spells
+- 77 combat spells that only NPCs cast now have tiers, new names and rounded costs; curses are marked (!). Noise and Cruel Earwig joined the Sound ladders.
+
+### Compatibility
+- Vanilla spells ESC doesn't change are no longer in the plugin (decision 8). The plugin now has 456 spells, 2 game settings and 3 magic effects (it had 748 spells).
+- About 500 auto-stat NPCs know some extra vanilla spells as a result.
+
+### Fixed
+- The NPC spell script stopped if an NPC already knew the first spell on its list. With unchanged spells back in the engine's hands, that would have cost 153 NPCs part of their spells. It now checks each one.
+
+### Tools
+- `sync_spells.py` reads game settings and base costs from `economy.md`; `check_rules.py` and `build_esc.py` accept game settings and magic effects; `dev/check_npc_spells.py` also simulates the engine's own picks.
+
+Not tested in game yet.
+
 ## Unreleased — First plugin build (2026-12-19)
 
 ### Project

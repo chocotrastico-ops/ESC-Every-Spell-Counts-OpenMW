@@ -92,7 +92,7 @@ def validate_source(source_data: Any) -> list[dict[str, Any]]:
         if not isinstance(record, dict):
             raise ValueError(f"Record at JSON index {index} is not an object.")
         record_type = record.get("type")
-        record_id = record.get("id")
+        record_id = record.get("effect_id" if record_type == "MagicEffect" else "id")
         if not isinstance(record_type, str) or not record_type:
             raise ValueError(f"Record at JSON index {index} has no non-empty type.")
         if not isinstance(record_id, str) or not record_id:
