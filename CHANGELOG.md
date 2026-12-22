@@ -11,6 +11,7 @@ Notable project and release changes are recorded here.
 - **Strengths and personalities:** also the same as the spells and potions. Celerity is Speed 50, elemental shields 40, Weakness 50, Demoralize 85, Frenzy 55, Detect 150. Fire burns on, frost lingers, poison is slow and long, and Damage Health and Absorb Health are instant. Scrolls named after a spell do what that spell does (Flameguard 95% for 30 s, Hoptoad Jump 20 for 300 s, Feather with Jump). The exceptions are in DESIGN §16.6.
 - **Restoring is instant**, also for three spells: Veloth's Grace (20 health), Rest of St. Merris (100 fatigue) and Stamina (400 fatigue). Same totals and magicka as before.
 - **Healing:** 75 health at once for 50 gold (was 50 in 5 s for 107). Purity of Body heals 50 and cures poison too (was 200).
+- **Vigor:** 2 fatigue per second for 300 s (was 5 for 120 s), now 50 gold.
 - **Invisibility:** still 60 s, now 100 gold.
 - **Useless scrolls now work:** calm, fear, frenzy, Burden, Blind, Charm, Weakness, Resist, elemental shields, Detect, Telekinesis, Feather and more.
 - **Barriers:** as strong as the ESC spells of the same name (Shield 15-60), for 60 s. Ninth Barrier: Shield 90 and Resist Fire, Frost and Shock 75% for 60 s.

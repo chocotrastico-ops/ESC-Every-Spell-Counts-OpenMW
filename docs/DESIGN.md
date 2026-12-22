@@ -256,7 +256,7 @@ The goal: players buy scrolls to use them, not only to sell them (INTENT §15). 
    - **Flameguard, Frostguard and Shockguard** 30 s: they are wards, like the spells of the same name (§6.4).
    - **Reflect and Spell Absorption** 30 s, like the spells.
    - **Uth's Hand of Heaven** 30 s and **Windform** 10 s of flight: 5 s takes you nowhere.
-   - **Vigor** 300 s: it is for the road (Remmy likes it as it is). **Bloodfire** 60 s: it is for a fight.
+   - **Vigor** 2 per second for 300 s: it is for the road (Remmy). **Bloodfire** 60 s: it is for a fight.
    - **Damage over time** keeps its own time, and so do the exceptional (rule 10) and special scrolls.
    - A scroll that got longer costs more now: the Fortify attribute scrolls 80 gold, Feather 100, water and light 60-80.
 6. **Strengths and personalities follow the spells and the potions too** (Remmy, about Celerity: "it ought to have a magnitude of 50"). The build checks the first four points and stops if a scroll breaks them (`tools/balance_checks.py`).
@@ -264,7 +264,7 @@ The goal: players buy scrolls to use them, not only to sell them (INTENT §15). 
    - **Damage** follows §6.3: fire burns on, frost lingers, shock doesn't. Poison is 1-3 per second for 30 s or more.
    - **Damage Health and Magicka, Absorb Health and Magicka, and Damage attribute** are instant. The total stays what it was.
    - **Exceptions** are listed in `tools/balance_checks.py`, each with a reason: restoring (Healing 75), a few vanilla strengths (Black Death, Red Death, Spelltrap, Golnara's Eye-Maze and others), the exceptional scrolls, Calm (85 instead of the spells' 30, so that it works), Charm 40, the Gambler's Prayer, Grey Death, Galmes' Seal, and the Black and Red families.
-   - **Same name, same job:** a scroll named after a spell does what that spell does. The Barriers are as strong as theirs, the -guards are 95% wards, Hoptoad is Jump 20 without Slow Fall (§7), Ulm Juiceda's Feather also has Jump, and Elevram's Sty is a gamble. Vigor is the exception, because Remmy likes it as it is.
+   - **Same name, same job:** a scroll named after a spell does what that spell does. The Barriers are as strong as theirs, the -guards are 95% wards, Hoptoad is Jump 20 without Slow Fall (§7), Ulm Juiceda's Feather also has Jump, and Elevram's Sty is a gamble. Vigor is the exception: it restores fatigue for 300 s, which Remmy likes.
 7. **What already works stays vanilla:** 22 scrolls are not in the plugin at all, and 13 only get a new price. Names, texts, weights, shops and loot lists are not touched.
 8. **No two scrolls do the same thing,** and none is a worse copy of another (the build checks the second part). The three vanilla pairs were split: Breva's Averted Eyes is the thief's Invisibility, Spelltwist is half Reflect and half Spell Absorption, and Windform is a 10 s dash.
 9. **Three color families for attributes:** Grey drains 30 from a distance (plus 100 Fatigue), Red absorbs 30 by touch (plus 25 Health), Black damages 50 for good by touch (plus 50 Health). The second effect gives even Luck and Personality a use.

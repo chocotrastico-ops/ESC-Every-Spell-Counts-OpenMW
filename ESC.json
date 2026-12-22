@@ -14942,8 +14942,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 5,
-        "max_magnitude": 5
+        "min_magnitude": 2,
+        "max_magnitude": 2
       }
     ],
     "data": {

@@ -40,7 +40,7 @@ OWN_STRENGTH: dict[tuple[str, str], str] = {
     **{(i, e): "restoring has its own numbers: a whole use for the gold" for i, e in (
         ("sc_healing", "RestoreHealth"), ("sc_purityofbody", "RestoreHealth"), ("sc_purityofbody", "RestoreFatigue"),
         ("sc_restoration", "RestoreMagicka"), ("sc_argentglow", "RestoreFatigue"), ("sc_argentglow", "RestoreMagicka"),
-        ("sc_bloodfire", "RestoreFatigue"), ("sc_manarape", "AbsorbMagicka"))},
+        ("sc_bloodfire", "RestoreFatigue"), ("sc_vigor", "RestoreFatigue"), ("sc_manarape", "AbsorbMagicka"))},
     **{(i, e): "vanilla's strength" for i, e in (
         ("sc_warriorsblessing", "RestoreHealth"), ("sc_warriorsblessing", "RestoreFatigue"),
         ("sc_warriorsblessing", "FortifyAttackBonus"), ("sc_golnaraseyemaze", "Chameleon"),

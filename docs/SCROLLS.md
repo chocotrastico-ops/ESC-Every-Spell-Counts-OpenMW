@@ -17,7 +17,7 @@ The 112 scrolls ESC changes, with the new values. This list is made by `tools/ma
 | Purity of Body | Cure Common Disease + Cure Blight Disease + Cure Poison + Restore Health 50 + Restore Fatigue 200 | Self | vanilla |
 | The Argent Glow | Restore Fatigue 2 for 100 s + Restore Health 1 for 100 s + Restore Magicka 1 for 100 s | Self | 100 |
 | Salen's Vivication | Cure Poison + Cure Common Disease + Resist Poison 70% for 600 s + Resist Paralysis 50% for 60 s | Self | vanilla |
-| Vigor | Restore Fatigue 5 for 300 s | Self | 50 |
+| Vigor | Restore Fatigue 2 for 300 s | Self | 50 |
 | Bloodfire | Restore Fatigue 10 for 60 s + Fortify Attack Bonus 10 for 60 s | Self | 60 |
 
 ## Escape and stealth (5)
