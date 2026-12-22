@@ -4,9 +4,9 @@ Notable project and release changes are recorded here.
 
 ## Unreleased — Scrolls (2026-12-22)
 
-112 of the 134 vanilla scrolls changed: 101 prices and 99 effects (decision 12). Every value is in `docs/SCROLLS.md`.
+113 of the 134 vanilla scrolls changed: 102 prices and 99 effects (decision 12). Every value is in `docs/SCROLLS.md`.
 
-- **Prices:** most ordinary scrolls cost 40-120 gold (the median was 112, now 95). Windwalker, Golden Saint, the Ninth Barrier and the two big Dominations keep theirs.
+- **Prices:** most ordinary scrolls cost 40-120 gold. The cheapest are the Detect scrolls (10), Inasi's Mystic Finger (20), Summon Skeleton (25) and the water scrolls (30-40). The two scrolls that open locks cost 150 (Ondusi's Unhinging) and 300 (Ekash's Lock Splitter). Windwalker, Golden Saint, the Ninth Barrier and the two big Dominations keep theirs.
 - **Durations:** the same as the spells and VARI's potions. Adventure scrolls (water, light, Feather, Hoptoad) last 300 s, regeneration 100 s, fights 60 s, and Detect, Telekinesis, Charm and Heartwise 5 s. The exceptions are in DESIGN §16.5.
 - **Strengths and personalities:** also the same as the spells and potions. Celerity is Speed 50, elemental shields 40, Weakness 50, Demoralize 85, Frenzy 55, Detect 150. Fire burns on, frost lingers, poison is slow and long, and Damage Health and Absorb Health are instant. Scrolls named after a spell do what that spell does (Flameguard 95% for 30 s, Hoptoad Jump 20 for 300 s, Feather with Jump). The exceptions are in DESIGN §16.6.
 - **Restoring is instant**, also for three spells: Veloth's Grace (20 health), Rest of St. Merris (100 fatigue) and Stamina (400 fatigue). Same totals and magicka as before.
@@ -19,7 +19,7 @@ Notable project and release changes are recorded here.
 - **Attribute scrolls:** Grey drains 30 from a distance, Red absorbs 30 by touch, Black damages 50 by touch. Each has a second effect.
 - **Weaker:** Manarape gives 100 magicka (was 225), the Black family takes 50 of an attribute (was about 100).
 - **Domination:** level 10 / 20 / 50 for 60 s (was 6 / 10 / 20 for 20-30 s).
-- 22 scrolls, and all shops and loot lists, stay vanilla.
+- 21 scrolls, and all shops and loot lists, stay vanilla.
 
 ### Tools
 - The scroll table is part of the build. `sync_spells.py` checks it against the master files and stops if a scroll is a worse copy of another or breaks a convention of the spells.

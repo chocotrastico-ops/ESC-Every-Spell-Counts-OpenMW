@@ -123,7 +123,7 @@ Remmy made Claude project director for one plan and approved it as a whole. It c
 
 ## 12. Scrolls: a price for each job, and an effect you can count on (2026-12-22)
 
-All 134 vanilla scrolls were audited in the game data and in the running engine. 101 get a new price and 99 a new effect; 22 stay fully vanilla. The rules are in DESIGN §16, and the reason for each scroll is in the table.
+All 134 vanilla scrolls were audited in the game data and in the running engine. 102 get a new price and 99 a new effect; 21 stay fully vanilla. The rules are in DESIGN §16, and the reason for each scroll is in the table.
 
 *Why (Remmy):* "The problem with scrolls is that nobody uses them and everyone sells them". The audit found two causes. Vanilla prices barely follow the effect: 51 scrolls cost exactly 112 gold, whatever they do. And about 38 scrolls were too weak, too short or too random to help, so a lower price alone would not save them.
 
@@ -132,6 +132,7 @@ All 134 vanilla scrolls were audited in the game data and in the running engine.
 - **The same strengths and personalities as the spells and potions** (DESIGN §16.6). The first version followed only the durations. Remmy: "The scrolls don’t follow the conventions used for other spells, aside from their durations." So 55 scrolls were corrected, and the build now checks it.
 - **Restoring is instant, for scrolls and spells.** *Why (Remmy):* "that way, they would objectively be better than potions". So three spells change too: Veloth's Grace (20 health), Rest of St. Merris (100 fatigue) and Stamina (400 fatigue) give the same total as before, at once.
 - **Healing is the scroll to carry:** 75 health at once for 50 gold (Remmy's numbers; it was 100 for 100 at first). Purity of Body healed 200 for 119, so it now heals 50 and cures everything instead.
+- **A second look at the prices** (Remmy, 2026-12-22): Detect 10 gold, Mystic Finger 20, Summon Skeleton 25, water scrolls half price, the two scrolls that open locks twice the price. He gave no separate reason for these; about Healing he said "scrolls should be better than potions".
 - **Paralyze, Silence and Invisibility keep their full strength.** Claude first wanted to nerf the first two, because ESC nerfed the spells. Remmy: "Just because a spell in the game has been nerfed, it doesn't mean that a scroll with the same magical effect should also be nerfed."
 - **Nerfed on their own account:** Purity of Body, Manarape (about 225 magicka from any target, now 100) and the Black family (about 100 points of an attribute for good, now 50 plus some damage).
 

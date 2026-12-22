@@ -1,10 +1,10 @@
 # The scrolls
 
-The 112 scrolls ESC changes, with the new values. This list is made by `tools/make_spell_list.py` from the plugin itself, so don't edit it by hand. The rules behind the numbers are in [DESIGN.md](DESIGN.md), section 16.
+The 113 scrolls ESC changes, with the new values. This list is made by `tools/make_spell_list.py` from the plugin itself, so don't edit it by hand. The rules behind the numbers are in [DESIGN.md](DESIGN.md), section 16.
 
 - **vanilla** means that ESC leaves that part as it is in the original game.
 - **Gold** is the base price. Haggling changes it, and you sell for about half.
-- The other 22 scrolls are not in the plugin and stay fully vanilla.
+- The other 21 scrolls are not in the plugin and stay fully vanilla.
 
 ## Healing (9)
 
@@ -142,28 +142,29 @@ The 112 scrolls ESC changes, with the new values. This list is made by `tools/ma
 
 | Scroll of | Effect | Range | Gold |
 | --- | --- | --- | --- |
-| Summon Skeleton | vanilla | vanilla | 60 |
+| Summon Skeleton | vanilla | vanilla | 25 |
 | Summon Flame Atronach | vanilla | vanilla | 120 |
 | Summon Frost Atronach | vanilla | vanilla | 140 |
 | Lord Mhas' Vengeance | vanilla | vanilla | 120 |
 
-## Everyday helpers (13)
+## Everyday helpers (14)
 
 | Scroll of | Effect | Range | Gold |
 | --- | --- | --- | --- |
-| Ekash's Lock Splitter | vanilla | vanilla | 150 |
+| Ondusi's Unhinging | vanilla | vanilla | 150 |
+| Ekash's Lock Splitter | vanilla | vanilla | 300 |
 | Galmes' Seal | Lock 100, area 1 | Target | 40 |
 | Fphyggi's Gem-Feeder | vanilla | vanilla | 40 |
-| Daynar's Airy Bubble | Water Breathing for 300 s | Self | 60 |
-| Selyn's Mist Slippers | Water Walking for 300 s | Self | 60 |
-| Reynos' Fins | Swift Swim 80 for 300 s + Water Breathing for 300 s | Self | 80 |
+| Daynar's Airy Bubble | Water Breathing for 300 s | Self | 30 |
+| Selyn's Mist Slippers | Water Walking for 300 s | Self | 30 |
+| Reynos' Fins | Swift Swim 80 for 300 s + Water Breathing for 300 s | Self | 40 |
 | Ulm Juiceda's Feather | Feather 200 for 300 s + Jump 10 for 300 s | Self | 100 |
 | Lliros' Glowing Eye | Night Eye 40 for 300 s | Self | 60 |
 | Prince Ov's Brightbal | Light 50 for 300 s | Self | 60 |
-| The Mage's Eye | Detect Enchantment 150 for 5 s | Self | 40 |
-| Reynos' Beast Finder | Detect Animal 150 for 5 s | Self | 40 |
-| Tevral's Hawkshaw | Detect Key 150 for 5 s | Self | 40 |
-| Inasi's Mystic Finger | Telekinesis 25 for 5 s | Self | 40 |
+| The Mage's Eye | Detect Enchantment 150 for 5 s | Self | 10 |
+| Reynos' Beast Finder | Detect Animal 150 for 5 s | Self | 10 |
+| Tevral's Hawkshaw | Detect Key 150 for 5 s | Self | 10 |
+| Inasi's Mystic Finger | Telekinesis 25 for 5 s | Self | 20 |
 
 ## Exceptional (3)
 

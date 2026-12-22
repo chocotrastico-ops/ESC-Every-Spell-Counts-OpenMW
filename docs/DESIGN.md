@@ -248,7 +248,7 @@ The goal: players buy scrolls to use them, not only to sell them (INTENT §15). 
    - The same scroll twice replaces itself; different scrolls add up (tested). For the Barriers that matters little, because armor never removes more than 75% of a hit.
    - Dispel removes spells but not scroll effects (tested).
    - Clicking a scroll in the inventory only opens its text. It is cast from the magic menu or a quick key.
-2. **A price fits a job, not a formula.** Small helpers cost 40-60 gold, emergency tools 80-120, strong ones about 150, and exceptional ones 500 and up. The median went from 112 to 95.
+2. **A price fits a job, not a formula.** Small helpers cost 10-60 gold, emergency tools 80-120, strong ones about 150, and exceptional ones 500 and up. The median of the ordinary scrolls went from 112 to 80. Scrolls should be better than potions (Remmy, about Healing). Two scrolls cost about twice their first ESC price (Remmy): Ondusi's Unhinging 150 and Ekash's Lock Splitter 300.
 3. **A scroll must do its job when you read it.** No rolls that start near zero, unless the gamble is the point (The Gambler's Prayer), and nothing below the point where the engine ignores it (§2.10).
 4. **A nerfed spell doesn't mean a nerfed scroll** (Remmy). You pay for every use and get one try, so a scroll is judged by itself: 15 s of Paralyze, 30 s of Silence and 60 s of Invisibility stay.
 5. **Durations follow §5, like the spells and the potions** (Remmy). In short: Restore is instant, regeneration 100 s, adventure 300 s, Resist Poison 600 s, one fight 60 s, one action 5 s (Detect, Telekinesis, Charm, Personality: talking and the map pause the game), and fear, frenzy, calm and Burden 10 s. The exceptions:
@@ -258,18 +258,18 @@ The goal: players buy scrolls to use them, not only to sell them (INTENT §15). 
    - **Uth's Hand of Heaven** 30 s and **Windform** 10 s of flight: 5 s takes you nowhere.
    - **Vigor** 2 per second for 300 s: it is for the road (Remmy). **Bloodfire** 60 s: it is for a fight.
    - **Damage over time** keeps its own time, and so do the exceptional (rule 10) and special scrolls.
-   - A scroll that got longer costs more now: the Fortify attribute scrolls 80 gold, Feather 100, water and light 60-80.
+   - A scroll that got longer costs more now: the Fortify attribute scrolls 80 gold, Feather 100, light 60. The water scrolls got cheaper all the same (30-40).
 6. **Strengths and personalities follow the spells and the potions too** (Remmy, about Celerity: "it ought to have a magnitude of 50"). The build checks the first four points and stops if a scroll breaks them (`tools/balance_checks.py`).
    - **A known step:** a scroll uses a strength that a spell for sale or a VARI potion already has, for example Fortify attribute 40 and Speed 50 (the best potions), elemental shields 40, Weakness 50, Demoralize 85, Frenzy 55, Detect 150.
    - **Damage** follows §6.3: fire burns on, frost lingers, shock doesn't. Poison is 1-3 per second for 30 s or more.
    - **Damage Health and Magicka, Absorb Health and Magicka, and Damage attribute** are instant. The total stays what it was.
    - **Exceptions** are listed in `tools/balance_checks.py`, each with a reason: restoring (Healing 75), a few vanilla strengths (Black Death, Red Death, Spelltrap, Golnara's Eye-Maze and others), the exceptional scrolls, Calm (85 instead of the spells' 30, so that it works), Charm 40, the Gambler's Prayer, Grey Death, Galmes' Seal, and the Black and Red families.
    - **Same name, same job:** a scroll named after a spell does what that spell does. The Barriers are as strong as theirs, the -guards are 95% wards, Hoptoad is Jump 20 without Slow Fall (§7), Ulm Juiceda's Feather also has Jump, and Elevram's Sty is a gamble. Vigor is the exception: it restores fatigue for 300 s, which Remmy likes.
-7. **What already works stays vanilla:** 22 scrolls are not in the plugin at all, and 13 only get a new price. Names, texts, weights, shops and loot lists are not touched.
+7. **What already works stays vanilla:** 21 scrolls are not in the plugin at all, and 14 only get a new price. Names, texts, weights, shops and loot lists are not touched.
 8. **No two scrolls do the same thing,** and none is a worse copy of another (the build checks the second part). The three vanilla pairs were split: Breva's Averted Eyes is the thief's Invisibility, Spelltwist is half Reflect and half Spell Absorption, and Windform is a 10 s dash.
 9. **Three color families for attributes:** Grey drains 30 from a distance (plus 100 Fatigue), Red absorbs 30 by touch (plus 25 Health), Black damages 50 for good by touch (plus 50 Health). The second effect gives even Luck and Personality a use.
 10. **Exceptional scrolls** keep their vanilla price: Windwalker, Summon Golden Saint, The Ninth Barrier, Greater and Supreme Domination. The last three were expensive without being powerful, so they got stronger. The Ninth Barrier is the ninth step of the Barriers: the Sixth is 60 and each step adds 10, so it is 90.
-11. **Loot is worth less:** the 240 scrolls lying around the world lose 25% of their total value (42,179 to 31,824 gold).
+11. **Loot is worth less:** the 240 scrolls lying around the world lose 25% of their total value (42,179 to 31,464 gold).
 12. **Compatibility:** a Book or Enchanting record is replaced whole, so another mod that edits the same scroll conflicts, and the last one loaded wins.
 
 **Open**
