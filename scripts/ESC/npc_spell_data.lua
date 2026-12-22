@@ -4,1439 +4,1441 @@
 -- Vanilla's auto-calc spells, in record order (the order matters to the picking rules).
 -- id:      spell ID
 -- cost:    vanilla magicka cost (the auto-calc formula, as vanilla saw it)
--- always:  the spell always succeeds
--- effects: one {school, cost term} pair per effect, used to find the spell's weakest school
--- skills / attrs: skills or attributes the spell's effects target; the NPC needs
---          iAutoSpellAttSkillMin (70) in each. false = none.
+-- school:  the school of all its effects
+-- effects: only if the effects have different schools: one {school, cost term} pair per
+--          effect, used to find the spell's weakest school
+-- needs:   attributes and skills the spell's effects target, if any; the NPC needs
+--          iAutoSpellAttSkillMin (70) in each
+-- always:  the spell always succeeds (left out if not)
 return {
     -- Test Spell 
-    { id = "test_spell", cost = 12, always = false, effects = { { "destruction", 24.3 } }, skills = false, attrs = false },
+    { id = "test_spell", cost = 12, school = "destruction" },
     -- Hearth Heal
-    { id = "hearth heal", cost = 13, always = false, effects = { { "restoration", 25.125 } }, skills = false, attrs = false },
+    { id = "hearth heal", cost = 13, school = "restoration" },
     -- Frost Shield
-    { id = "frost_shield", cost = 27, always = false, effects = { { "alteration", 27.975 } }, skills = false, attrs = false },
+    { id = "frost_shield", cost = 27, school = "alteration" },
     -- Buoyancy
-    { id = "buoyancy", cost = 2, always = false, effects = { { "alteration", 2.15 } }, skills = false, attrs = false },
+    { id = "buoyancy", cost = 2, school = "alteration" },
     -- Burden
-    { id = "burden", cost = 15, always = false, effects = { { "alteration", 16.5375 } }, skills = false, attrs = false },
+    { id = "burden", cost = 15, school = "alteration" },
     -- Burden Touch
-    { id = "burden touch", cost = 10, always = false, effects = { { "alteration", 11.025 } }, skills = false, attrs = false },
+    { id = "burden touch", cost = 10, school = "alteration" },
     -- Burden of Sin
-    { id = "burden of sin", cost = 50, always = false, effects = { { "alteration", 52.525 } }, skills = false, attrs = false },
+    { id = "burden of sin", cost = 50, school = "alteration" },
     -- Heavy Burden
-    { id = "heavy burden", cost = 30, always = false, effects = { { "alteration", 33.0375 } }, skills = false, attrs = false },
+    { id = "heavy burden", cost = 30, school = "alteration" },
     -- Heavy Burden Touch
-    { id = "heavy burden touch", cost = 20, always = false, effects = { { "alteration", 22.025 } }, skills = false, attrs = false },
+    { id = "heavy burden touch", cost = 20, school = "alteration" },
     -- Great Burden of Sin
-    { id = "great burden of sin", cost = 30, always = false, effects = { { "alteration", 33.0375 } }, skills = false, attrs = false },
+    { id = "great burden of sin", cost = 30, school = "alteration" },
     -- Crushing Burden
-    { id = "crushing burden", cost = 45, always = false, effects = { { "alteration", 49.5375 } }, skills = false, attrs = false },
+    { id = "crushing burden", cost = 45, school = "alteration" },
     -- Crushing Burden Touch
-    { id = "crushing burden touch", cost = 30, always = false, effects = { { "alteration", 33.025 } }, skills = false, attrs = false },
+    { id = "crushing burden touch", cost = 30, school = "alteration" },
     -- Crushing Burden of Sin
-    { id = "crushing burden of sin", cost = 158, always = false, effects = { { "alteration", 162.7875 } }, skills = false, attrs = false },
+    { id = "crushing burden of sin", cost = 158, school = "alteration" },
     -- Weary
-    { id = "weary", cost = 34, always = false, effects = { { "alteration", 37.1625 } }, skills = false, attrs = false },
+    { id = "weary", cost = 34, school = "alteration" },
     -- Cruel Weary
-    { id = "cruel weary", cost = 45, always = false, effects = { { "alteration", 49.5375 } }, skills = false, attrs = false },
+    { id = "cruel weary", cost = 45, school = "alteration" },
     -- Dire Weary
-    { id = "dire weary", cost = 56, always = false, effects = { { "alteration", 61.9125 } }, skills = false, attrs = false },
+    { id = "dire weary", cost = 56, school = "alteration" },
     -- Great Feather
-    { id = "great feather", cost = 50, always = false, effects = { { "alteration", 55.025 } }, skills = false, attrs = false },
+    { id = "great feather", cost = 50, school = "alteration" },
     -- Strong Feather
-    { id = "strong feather", cost = 25, always = false, effects = { { "alteration", 27.525 } }, skills = false, attrs = false },
+    { id = "strong feather", cost = 25, school = "alteration" },
     -- Feather
-    { id = "feather", cost = 10, always = false, effects = { { "alteration", 11.025 } }, skills = false, attrs = false },
+    { id = "feather", cost = 10, school = "alteration" },
     -- Ulms's Juicedaw's Feather
-    { id = "ulms juicedaw's feather", cost = 25, always = false, effects = { { "alteration", 27.525 } }, skills = false, attrs = false },
+    { id = "ulms juicedaw's feather", cost = 25, school = "alteration" },
     -- Fire Barrier
-    { id = "fire barrier", cost = 8, always = false, effects = { { "alteration", 9.15 } }, skills = false, attrs = false },
+    { id = "fire barrier", cost = 8, school = "alteration" },
     -- Fire Shield
-    { id = "fire shield", cost = 45, always = false, effects = { { "alteration", 46.575 } }, skills = false, attrs = false },
+    { id = "fire shield", cost = 45, school = "alteration" },
     -- Strong Fire Shield
-    { id = "strong fire shield", cost = 54, always = false, effects = { { "alteration", 55.875 } }, skills = false, attrs = false },
+    { id = "strong fire shield", cost = 54, school = "alteration" },
     -- Fierce Fire Shield
-    { id = "fierce fire shield", cost = 12, always = false, effects = { { "alteration", 13.275 } }, skills = false, attrs = false },
+    { id = "fierce fire shield", cost = 12, school = "alteration" },
     -- Frost Barrier
-    { id = "frost barrier", cost = 5, always = false, effects = { { "alteration", 5.025 } }, skills = false, attrs = false },
+    { id = "frost barrier", cost = 5, school = "alteration" },
     -- Strong Frost Shield
-    { id = "strong frost shield", cost = 54, always = false, effects = { { "alteration", 55.875 } }, skills = false, attrs = false },
+    { id = "strong frost shield", cost = 54, school = "alteration" },
     -- Fierce Frost Shield
-    { id = "fierce frost shield", cost = 12, always = false, effects = { { "alteration", 13.275 } }, skills = false, attrs = false },
+    { id = "fierce frost shield", cost = 12, school = "alteration" },
     -- Jump
-    { id = "jump", cost = 8, always = false, effects = { { "alteration", 8.325 } }, skills = false, attrs = false },
+    { id = "jump", cost = 8, school = "alteration" },
     -- Tinur's Hoptoad
-    { id = "tinur's hoptoad", cost = 30, always = false, effects = { { "alteration", 33.075 } }, skills = false, attrs = false },
+    { id = "tinur's hoptoad", cost = 30, school = "alteration" },
     -- Great Levitate
-    { id = "great levitate", cost = 45, always = false, effects = { { "alteration", 49.575 } }, skills = false, attrs = false },
+    { id = "great levitate", cost = 45, school = "alteration" },
     -- Strong Levitate
-    { id = "strong levitate", cost = 30, always = false, effects = { { "alteration", 33.075 } }, skills = false, attrs = false },
+    { id = "strong levitate", cost = 30, school = "alteration" },
     -- Levitate
-    { id = "levitate", cost = 45, always = false, effects = { { "alteration", 46.575 } }, skills = false, attrs = false },
+    { id = "levitate", cost = 45, school = "alteration" },
     -- Wild Levitate
-    { id = "wild levitate", cost = 115, always = false, effects = { { "alteration", 118.65 } }, skills = false, attrs = false },
+    { id = "wild levitate", cost = 115, school = "alteration" },
     -- Fenrick's Doorjam
-    { id = "fenrick's doorjam", cost = 1, always = false, effects = { { "alteration", 1.05 } }, skills = false, attrs = false },
+    { id = "fenrick's doorjam", cost = 1, school = "alteration" },
     -- Lock
-    { id = "lock", cost = 1, always = false, effects = { { "alteration", 0.55 } }, skills = false, attrs = false },
+    { id = "lock", cost = 1, school = "alteration" },
     -- Great Open
-    { id = "great open", cost = 15, always = false, effects = { { "alteration", 15.15 } }, skills = false, attrs = false },
+    { id = "great open", cost = 15, school = "alteration" },
     -- Strong Open
-    { id = "strong open", cost = 15, always = false, effects = { { "alteration", 15.15 } }, skills = false, attrs = false },
+    { id = "strong open", cost = 15, school = "alteration" },
     -- Wild Open
-    { id = "wild open", cost = 15, always = false, effects = { { "alteration", 15.3 } }, skills = false, attrs = false },
+    { id = "wild open", cost = 15, school = "alteration" },
     -- Open
-    { id = "open", cost = 6, always = false, effects = { { "alteration", 6.15 } }, skills = false, attrs = false },
+    { id = "open", cost = 6, school = "alteration" },
     -- Ondusi's Open Door
-    { id = "ondusi's open door", cost = 15, always = false, effects = { { "alteration", 15.15 } }, skills = false, attrs = false },
+    { id = "ondusi's open door", cost = 15, school = "alteration" },
     -- Shield
-    { id = "shield", cost = 15, always = false, effects = { { "alteration", 15.55 } }, skills = false, attrs = false },
+    { id = "shield", cost = 15, school = "alteration" },
     -- First Barrier
-    { id = "first barrier", cost = 30, always = false, effects = { { "alteration", 31.05 } }, skills = false, attrs = false },
+    { id = "first barrier", cost = 30, school = "alteration" },
     -- Second Barrier
-    { id = "second barrier", cost = 60, always = false, effects = { { "alteration", 62.05 } }, skills = false, attrs = false },
+    { id = "second barrier", cost = 60, school = "alteration" },
     -- Third Barrier
-    { id = "third barrier", cost = 90, always = false, effects = { { "alteration", 93.05 } }, skills = false, attrs = false },
+    { id = "third barrier", cost = 90, school = "alteration" },
     -- Fourth Barrier
-    { id = "fourth barrier", cost = 120, always = false, effects = { { "alteration", 124.05 } }, skills = false, attrs = false },
+    { id = "fourth barrier", cost = 120, school = "alteration" },
     -- Fifth Barrier
-    { id = "fifth barrier", cost = 150, always = false, effects = { { "alteration", 155.05 } }, skills = false, attrs = false },
+    { id = "fifth barrier", cost = 150, school = "alteration" },
     -- Sixth Barrier
-    { id = "sixth barrier", cost = 180, always = false, effects = { { "alteration", 186.05 } }, skills = false, attrs = false },
+    { id = "sixth barrier", cost = 180, school = "alteration" },
     -- Shock Barrier
-    { id = "shock barrier", cost = 8, always = false, effects = { { "alteration", 9.15 } }, skills = false, attrs = false },
+    { id = "shock barrier", cost = 8, school = "alteration" },
     -- Shock Shield
-    { id = "shock shield", cost = 9, always = false, effects = { { "alteration", 9.525 } }, skills = false, attrs = false },
+    { id = "shock shield", cost = 9, school = "alteration" },
     -- Strong Shock Shield
-    { id = "strong shock shield", cost = 54, always = false, effects = { { "alteration", 55.875 } }, skills = false, attrs = false },
+    { id = "strong shock shield", cost = 54, school = "alteration" },
     -- Fierce Shock Shield
-    { id = "fierce shock shield", cost = 12, always = false, effects = { { "alteration", 13.275 } }, skills = false, attrs = false },
+    { id = "fierce shock shield", cost = 12, school = "alteration" },
     -- Water Breathing
-    { id = "water breathing", cost = 5, always = false, effects = { { "alteration", 4.725 } }, skills = false, attrs = false },
+    { id = "water breathing", cost = 5, school = "alteration" },
     -- Vivec's Kiss
-    { id = "vivec's kiss", cost = 15, always = false, effects = { { "alteration", 15.225 } }, skills = false, attrs = false },
+    { id = "vivec's kiss", cost = 15, school = "alteration" },
     -- Water Walking
-    { id = "water walking", cost = 9, always = false, effects = { { "alteration", 9.225 } }, skills = false, attrs = false },
+    { id = "water walking", cost = 9, school = "alteration" },
     -- Holy Touch
-    { id = "holy touch", cost = 6, always = false, effects = { { "conjuration", 6.105 } }, skills = false, attrs = false },
+    { id = "holy touch", cost = 6, school = "conjuration" },
     -- Holy Word
-    { id = "holy word", cost = 5, always = false, effects = { { "conjuration", 4.5825 } }, skills = false, attrs = false },
+    { id = "holy word", cost = 5, school = "conjuration" },
     -- Saintly Touch
-    { id = "saintly touch", cost = 15, always = false, effects = { { "conjuration", 15.255 } }, skills = false, attrs = false },
+    { id = "saintly touch", cost = 15, school = "conjuration" },
     -- Saintly Word
-    { id = "saintly word", cost = 23, always = false, effects = { { "conjuration", 22.8825 } }, skills = false, attrs = false },
+    { id = "saintly word", cost = 23, school = "conjuration" },
     -- Bound Dagger
-    { id = "bound dagger", cost = 6, always = false, effects = { { "conjuration", 6.15 } }, skills = false, attrs = false },
+    { id = "bound dagger", cost = 6, school = "conjuration" },
     -- Bound Longsword
-    { id = "bound longsword", cost = 6, always = false, effects = { { "conjuration", 6.15 } }, skills = false, attrs = false },
+    { id = "bound longsword", cost = 6, school = "conjuration" },
     -- Bound Mace
-    { id = "bound mace", cost = 6, always = false, effects = { { "conjuration", 6.15 } }, skills = false, attrs = false },
+    { id = "bound mace", cost = 6, school = "conjuration" },
     -- Bound Battle-Axe
-    { id = "bound battle-axe", cost = 6, always = false, effects = { { "conjuration", 6.15 } }, skills = false, attrs = false },
+    { id = "bound battle-axe", cost = 6, school = "conjuration" },
     -- Bound Spear
-    { id = "bound spear", cost = 6, always = false, effects = { { "conjuration", 6.15 } }, skills = false, attrs = false },
+    { id = "bound spear", cost = 6, school = "conjuration" },
     -- Bound Longbow
-    { id = "bound longbow", cost = 6, always = false, effects = { { "conjuration", 6.15 } }, skills = false, attrs = false },
+    { id = "bound longbow", cost = 6, school = "conjuration" },
     -- Bound Cuirass
-    { id = "bound cuirass", cost = 6, always = false, effects = { { "conjuration", 6.15 } }, skills = false, attrs = false },
+    { id = "bound cuirass", cost = 6, school = "conjuration" },
     -- Bound Helm
-    { id = "bound helm", cost = 6, always = false, effects = { { "conjuration", 6.15 } }, skills = false, attrs = false },
+    { id = "bound helm", cost = 6, school = "conjuration" },
     -- Bound Gauntlets
-    { id = "bound gauntlets", cost = 6, always = false, effects = { { "conjuration", 6.15 } }, skills = false, attrs = false },
+    { id = "bound gauntlets", cost = 6, school = "conjuration" },
     -- Bound Boots
-    { id = "bound boots", cost = 6, always = false, effects = { { "conjuration", 6.15 } }, skills = false, attrs = false },
+    { id = "bound boots", cost = 6, school = "conjuration" },
     -- Bound Shield
-    { id = "bound shield", cost = 6, always = false, effects = { { "conjuration", 6.15 } }, skills = false, attrs = false },
+    { id = "bound shield", cost = 6, school = "conjuration" },
     -- Ghost Guard
-    { id = "ghost guard", cost = 11, always = false, effects = { { "conjuration", 11.025 } }, skills = false, attrs = false },
+    { id = "ghost guard", cost = 11, school = "conjuration" },
     -- Summon Ancestral Ghost
-    { id = "summon ancestral ghost", cost = 21, always = false, effects = { { "conjuration", 21.525 } }, skills = false, attrs = false },
+    { id = "summon ancestral ghost", cost = 21, school = "conjuration" },
     -- Summon Bonelord
-    { id = "summon bonelord", cost = 75, always = false, effects = { { "conjuration", 76.875 } }, skills = false, attrs = false },
+    { id = "summon bonelord", cost = 75, school = "conjuration" },
     -- Summon Clannfear
-    { id = "summon clanfear", cost = 66, always = false, effects = { { "conjuration", 67.65 } }, skills = false, attrs = false },
+    { id = "summon clanfear", cost = 66, school = "conjuration" },
     -- Summon Daedroth
-    { id = "summon daedroth", cost = 96, always = false, effects = { { "conjuration", 98.4 } }, skills = false, attrs = false },
+    { id = "summon daedroth", cost = 96, school = "conjuration" },
     -- Summon Dremora
-    { id = "summon dremora", cost = 84, always = false, effects = { { "conjuration", 86.1 } }, skills = false, attrs = false },
+    { id = "summon dremora", cost = 84, school = "conjuration" },
     -- Summon Golden Saint
-    { id = "summon golden saint", cost = 165, always = false, effects = { { "conjuration", 169.125 } }, skills = false, attrs = false },
+    { id = "summon golden saint", cost = 165, school = "conjuration" },
     -- Summon Greater Bonewalker
-    { id = "summon greater bonewalker", cost = 45, always = false, effects = { { "conjuration", 46.125 } }, skills = false, attrs = false },
+    { id = "summon greater bonewalker", cost = 45, school = "conjuration" },
     -- Summon Least Bonewalker
-    { id = "summon least bonewalker", cost = 39, always = false, effects = { { "conjuration", 39.975 } }, skills = false, attrs = false },
+    { id = "summon least bonewalker", cost = 39, school = "conjuration" },
     -- Summon Scamp
-    { id = "summon scamp", cost = 36, always = false, effects = { { "conjuration", 36.9 } }, skills = false, attrs = false },
+    { id = "summon scamp", cost = 36, school = "conjuration" },
     -- Bone Guard
-    { id = "bone guard", cost = 7, always = false, effects = { { "conjuration", 7.475 } }, skills = false, attrs = false },
+    { id = "bone guard", cost = 7, school = "conjuration" },
     -- Summon Winged Twilight
-    { id = "summon winged twilight", cost = 156, always = false, effects = { { "conjuration", 159.9 } }, skills = false, attrs = false },
+    { id = "summon winged twilight", cost = 156, school = "conjuration" },
     -- Turn Undead
-    { id = "turn undead", cost = 5, always = false, effects = { { "conjuration", 5.505 } }, skills = false, attrs = false },
+    { id = "turn undead", cost = 5, school = "conjuration" },
     -- Curse Agility
-    { id = "curse agility", cost = 5, always = false, effects = { { "destruction", 4.675 } }, skills = false, attrs = { "agility" } },
+    { id = "curse agility", cost = 5, school = "destruction", needs = { "agility" } },
     -- Grave Curse: Agilitiy
-    { id = "grave curse: agility", cost = 14, always = false, effects = { { "destruction", 13.7625 } }, skills = false, attrs = { "agility" } },
+    { id = "grave curse: agility", cost = 14, school = "destruction", needs = { "agility" } },
     -- Dread Curse: Agility
-    { id = "dread curse: agility", cost = 5, always = false, effects = { { "destruction", 10.5 } }, skills = false, attrs = { "agility" } },
+    { id = "dread curse: agility", cost = 5, school = "destruction", needs = { "agility" } },
     -- Stumble
-    { id = "stumble", cost = 4, always = false, effects = { { "destruction", 8.6 } }, skills = false, attrs = { "agility" } },
+    { id = "stumble", cost = 4, school = "destruction", needs = { "agility" } },
     -- Curse Endurance
-    { id = "curse endurance", cost = 7, always = false, effects = { { "destruction", 7.0125 } }, skills = false, attrs = { "endurance" } },
+    { id = "curse endurance", cost = 7, school = "destruction", needs = { "endurance" } },
     -- Grave Curse: Endurance
-    { id = "grave curse: endurance", cost = 14, always = false, effects = { { "destruction", 13.7625 } }, skills = false, attrs = { "endurance" } },
+    { id = "grave curse: endurance", cost = 14, school = "destruction", needs = { "endurance" } },
     -- Dread Curse: Endurance
-    { id = "dread curse: endurance", cost = 3, always = false, effects = { { "destruction", 7.0 } }, skills = false, attrs = { "endurance" } },
+    { id = "dread curse: endurance", cost = 3, school = "destruction", needs = { "endurance" } },
     -- Gripes
-    { id = "gripes", cost = 4, always = false, effects = { { "destruction", 8.6 } }, skills = false, attrs = { "endurance" } },
+    { id = "gripes", cost = 4, school = "destruction", needs = { "endurance" } },
     -- Curse Fatigue
-    { id = "curse fatigue", cost = 3, always = false, effects = { { "destruction", 3.7 } }, skills = false, attrs = false },
+    { id = "curse fatigue", cost = 3, school = "destruction" },
     -- Grave Curse: Fatigue
-    { id = "grave curse: fatigue", cost = 9, always = false, effects = { { "destruction", 10.05 } }, skills = false, attrs = false },
+    { id = "grave curse: fatigue", cost = 9, school = "destruction" },
     -- Dread Curse: Fatigue
-    { id = "dread curse: fatigue", cost = 2, always = false, effects = { { "destruction", 3.5 } }, skills = false, attrs = false },
+    { id = "dread curse: fatigue", cost = 2, school = "destruction" },
     -- Doze
-    { id = "doze", cost = 2, always = false, effects = { { "destruction", 4.3 } }, skills = false, attrs = false },
+    { id = "doze", cost = 2, school = "destruction" },
     -- Fleabite
-    { id = "fleabite", cost = 1, always = false, effects = { { "destruction", 2.3 } }, skills = false, attrs = false },
+    { id = "fleabite", cost = 1, school = "destruction" },
     -- Hornhand
-    { id = "hornhand", cost = 5, always = false, effects = { { "destruction", 10.3 } }, skills = false, attrs = false },
+    { id = "hornhand", cost = 5, school = "destruction" },
     -- Ironhand
-    { id = "ironhand", cost = 6, always = false, effects = { { "destruction", 12.7 } }, skills = false, attrs = false },
+    { id = "ironhand", cost = 6, school = "destruction" },
     -- Knuckle Luck
-    { id = "knuckle luck", cost = 12, always = false, effects = { { "destruction", 24.7 } }, skills = false, attrs = false },
+    { id = "knuckle luck", cost = 12, school = "destruction" },
     -- Ash Curse: Fatigue
-    { id = "ash curse: fatigue", cost = 128, always = false, effects = { { "destruction", 6.1 }, { "destruction", 312.5 } }, skills = false, attrs = false },
+    { id = "ash curse: fatigue", cost = 128, school = "destruction" },
     -- Curse Health
-    { id = "curse health", cost = 3, always = false, effects = { { "destruction", 3.7 } }, skills = false, attrs = false },
+    { id = "curse health", cost = 3, school = "destruction" },
     -- Grave Curse: Health
-    { id = "grave curse: health", cost = 15, always = false, effects = { { "destruction", 16.8 } }, skills = false, attrs = false },
+    { id = "grave curse: health", cost = 15, school = "destruction" },
     -- Dread Curse: Health
-    { id = "dread curse: health", cost = 3, always = false, effects = { { "destruction", 7.0 } }, skills = false, attrs = false },
+    { id = "dread curse: health", cost = 3, school = "destruction" },
     -- Spirit Knife
-    { id = "spirit knife", cost = 4, always = false, effects = { { "destruction", 8.6 } }, skills = false, attrs = false },
+    { id = "spirit knife", cost = 4, school = "destruction" },
     -- Blood Sacrifice
-    { id = "blood sacrifice", cost = 10, always = false, effects = { { "destruction", 20.2 } }, skills = false, attrs = false },
+    { id = "blood sacrifice", cost = 10, school = "destruction" },
     -- Heartbite
-    { id = "heartbite", cost = 12, always = false, effects = { { "destruction", 24.2 } }, skills = false, attrs = false },
+    { id = "heartbite", cost = 12, school = "destruction" },
     -- Ash Curse: Health
-    { id = "ash curse: health", cost = 131, always = false, effects = { { "destruction", 12.2 }, { "destruction", 312.5 } }, skills = false, attrs = false },
+    { id = "ash curse: health", cost = 131, school = "destruction" },
     -- Firefist
-    { id = "firefist", cost = 11, always = false, effects = { { "destruction", 13.8 }, { "destruction", 8.625 } }, skills = false, attrs = false },
+    { id = "firefist", cost = 11, school = "destruction" },
     -- Five Fingers of Pain
-    { id = "five fingers of pain", cost = 5, always = false, effects = { { "destruction", 3.4 }, { "destruction", 2.125 }, { "destruction", 2.125 }, { "destruction", 2.975 }, { "mysticism", 0.425 } }, skills = false, attrs = false },
+    { id = "five fingers of pain", cost = 5, effects = { { "destruction", 3.4 }, { "destruction", 2.125 }, { "destruction", 2.125 }, { "destruction", 2.975 }, { "mysticism", 0.425 } } },
     -- Black Hand
-    { id = "black hand", cost = 7, always = false, effects = { { "destruction", 7.0 }, { "destruction", 7.875 } }, skills = false, attrs = false },
+    { id = "black hand", cost = 7, school = "destruction" },
     -- Stormhand
-    { id = "stormhand", cost = 6, always = false, effects = { { "destruction", 7.0 }, { "destruction", 6.125 } }, skills = false, attrs = false },
+    { id = "stormhand", cost = 6, school = "destruction" },
     -- Curse Intelligence
-    { id = "curse intelligence", cost = 5, always = false, effects = { { "destruction", 4.675 } }, skills = false, attrs = { "intelligence" } },
+    { id = "curse intelligence", cost = 5, school = "destruction", needs = { "intelligence" } },
     -- Grave Curse: Intelligence
-    { id = "grave curse: intelligence", cost = 14, always = false, effects = { { "destruction", 13.7625 } }, skills = false, attrs = { "intelligence" } },
+    { id = "grave curse: intelligence", cost = 14, school = "destruction", needs = { "intelligence" } },
     -- Dread Curse: Intelligence
-    { id = "dread curse: intelligence", cost = 3, always = false, effects = { { "destruction", 7.0 } }, skills = false, attrs = { "intelligence" } },
+    { id = "dread curse: intelligence", cost = 3, school = "destruction", needs = { "intelligence" } },
     -- Fuddle
-    { id = "fuddle", cost = 4, always = false, effects = { { "destruction", 8.6 } }, skills = false, attrs = { "intelligence" } },
+    { id = "fuddle", cost = 4, school = "destruction", needs = { "intelligence" } },
     -- Curse Luck
-    { id = "curse luck", cost = 5, always = false, effects = { { "destruction", 4.675 } }, skills = false, attrs = { "luck" } },
+    { id = "curse luck", cost = 5, school = "destruction", needs = { "luck" } },
     -- Grave Curse: Luck
-    { id = "grave curse: luck", cost = 14, always = false, effects = { { "destruction", 13.7625 } }, skills = false, attrs = { "luck" } },
+    { id = "grave curse: luck", cost = 14, school = "destruction", needs = { "luck" } },
     -- Dread Curse: Luck
-    { id = "dread curse: luck", cost = 3, always = false, effects = { { "destruction", 7.0 } }, skills = false, attrs = { "luck" } },
+    { id = "dread curse: luck", cost = 3, school = "destruction", needs = { "luck" } },
     -- Hex
-    { id = "hex", cost = 4, always = false, effects = { { "destruction", 8.6 } }, skills = false, attrs = { "luck" } },
+    { id = "hex", cost = 4, school = "destruction", needs = { "luck" } },
     -- Curse Personality
-    { id = "curse personality", cost = 5, always = false, effects = { { "destruction", 4.675 } }, skills = false, attrs = { "personality" } },
+    { id = "curse personality", cost = 5, school = "destruction", needs = { "personality" } },
     -- Grave Curse: Personality
-    { id = "grave curse: personality", cost = 14, always = false, effects = { { "destruction", 13.7625 } }, skills = false, attrs = { "personality" } },
+    { id = "grave curse: personality", cost = 14, school = "destruction", needs = { "personality" } },
     -- Dread Curse: Personality
-    { id = "dread curse: personality", cost = 3, always = false, effects = { { "destruction", 7.0 } }, skills = false, attrs = { "personality" } },
+    { id = "dread curse: personality", cost = 3, school = "destruction", needs = { "personality" } },
     -- Evil Eye
-    { id = "evil eye", cost = 2, always = false, effects = { { "destruction", 4.6 } }, skills = false, attrs = { "personality" } },
+    { id = "evil eye", cost = 2, school = "destruction", needs = { "personality" } },
     -- Curse Speed
-    { id = "curse speed", cost = 5, always = false, effects = { { "destruction", 4.675 } }, skills = false, attrs = { "speed" } },
+    { id = "curse speed", cost = 5, school = "destruction", needs = { "speed" } },
     -- Grave Curse: Speed
-    { id = "grave curse: speed", cost = 14, always = false, effects = { { "destruction", 13.7625 } }, skills = false, attrs = { "speed" } },
+    { id = "grave curse: speed", cost = 14, school = "destruction", needs = { "speed" } },
     -- Dread Curse: Speed
-    { id = "dread curse: speed", cost = 3, always = false, effects = { { "destruction", 7.0 } }, skills = false, attrs = { "speed" } },
+    { id = "dread curse: speed", cost = 3, school = "destruction", needs = { "speed" } },
     -- Clench
-    { id = "clench", cost = 4, always = false, effects = { { "destruction", 8.6 } }, skills = false, attrs = { "speed" } },
+    { id = "clench", cost = 4, school = "destruction", needs = { "speed" } },
     -- Curse Spell Points
-    { id = "curse spell points", cost = 6, always = false, effects = { { "destruction", 7.4 } }, skills = false, attrs = false },
+    { id = "curse spell points", cost = 6, school = "destruction" },
     -- Grave Curse: Magicka
-    { id = "grave curse: spell points", cost = 18, always = false, effects = { { "destruction", 20.1 } }, skills = false, attrs = false },
+    { id = "grave curse: spell points", cost = 18, school = "destruction" },
     -- Dread Curse: Spell Points
-    { id = "dread curse: spell points", cost = 3, always = false, effects = { { "destruction", 7.0 } }, skills = false, attrs = false },
+    { id = "dread curse: spell points", cost = 3, school = "destruction" },
     -- Soulpinch
-    { id = "soulpinch", cost = 4, always = false, effects = { { "destruction", 8.6 } }, skills = false, attrs = false },
+    { id = "soulpinch", cost = 4, school = "destruction" },
     -- Ash Curse: Spell Points
-    { id = "ash curse: spell points", cost = 131, always = false, effects = { { "destruction", 12.2 }, { "destruction", 312.5 } }, skills = false, attrs = false },
+    { id = "ash curse: spell points", cost = 131, school = "destruction" },
     -- Curse Strength
-    { id = "curse strength", cost = 5, always = false, effects = { { "destruction", 4.675 } }, skills = false, attrs = { "strength" } },
+    { id = "curse strength", cost = 5, school = "destruction", needs = { "strength" } },
     -- Grave Curse: Strength
-    { id = "grave curse: strength", cost = 14, always = false, effects = { { "destruction", 13.7625 } }, skills = false, attrs = { "strength" } },
+    { id = "grave curse: strength", cost = 14, school = "destruction", needs = { "strength" } },
     -- Dread Curse: Strength
-    { id = "dread curse: strength", cost = 3, always = false, effects = { { "destruction", 7.0 } }, skills = false, attrs = { "strength" } },
+    { id = "dread curse: strength", cost = 3, school = "destruction", needs = { "strength" } },
     -- Curse Willpower
-    { id = "curse willpower", cost = 5, always = false, effects = { { "destruction", 4.675 } }, skills = false, attrs = { "willpower" } },
+    { id = "curse willpower", cost = 5, school = "destruction", needs = { "willpower" } },
     -- Grave Curse: Willpower
-    { id = "grave curse: willpower", cost = 14, always = false, effects = { { "destruction", 13.7625 } }, skills = false, attrs = { "willpower" } },
+    { id = "grave curse: willpower", cost = 14, school = "destruction", needs = { "willpower" } },
     -- Dread Curse: Willpower
-    { id = "dread curse: willpower", cost = 3, always = false, effects = { { "destruction", 7.0 } }, skills = false, attrs = { "willpower" } },
+    { id = "dread curse: willpower", cost = 3, school = "destruction", needs = { "willpower" } },
     -- Woe
-    { id = "woe", cost = 4, always = false, effects = { { "destruction", 8.6 } }, skills = false, attrs = { "willpower" } },
+    { id = "woe", cost = 4, school = "destruction", needs = { "willpower" } },
     -- Armor Eater
-    { id = "armor eater", cost = 6, always = false, effects = { { "destruction", 12.15 } }, skills = false, attrs = false },
+    { id = "armor eater", cost = 6, school = "destruction" },
     -- Disintegrate Armor
-    { id = "disintegrate armor", cost = 7, always = false, effects = { { "destruction", 14.175 } }, skills = false, attrs = false },
+    { id = "disintegrate armor", cost = 7, school = "destruction" },
     -- Weapon Eater
-    { id = "weapon eater", cost = 5, always = false, effects = { { "destruction", 9.45 } }, skills = false, attrs = false },
+    { id = "weapon eater", cost = 5, school = "destruction" },
     -- Disintegrate Weapon
-    { id = "disintegrate weapon", cost = 7, always = false, effects = { { "destruction", 14.175 } }, skills = false, attrs = false },
+    { id = "disintegrate weapon", cost = 7, school = "destruction" },
     -- Clumsy Touch
-    { id = "clumsy touch", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = false, attrs = { "agility" } },
+    { id = "clumsy touch", cost = 19, school = "destruction", needs = { "agility" } },
     -- Clumsiness
-    { id = "clumsiness", cost = 28, always = false, effects = { { "destruction", 29.1 } }, skills = false, attrs = { "agility" } },
+    { id = "clumsiness", cost = 28, school = "destruction", needs = { "agility" } },
     -- Wild Clumsiness
-    { id = "wild clumsiness", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = false, attrs = { "agility" } },
+    { id = "wild clumsiness", cost = 56, school = "destruction", needs = { "agility" } },
     -- Straining Touch
-    { id = "straining touch", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = false, attrs = { "agility" } },
+    { id = "straining touch", cost = 19, school = "destruction", needs = { "agility" } },
     -- Strain
-    { id = "strain", cost = 28, always = false, effects = { { "destruction", 29.1 } }, skills = false, attrs = { "agility" } },
+    { id = "strain", cost = 28, school = "destruction", needs = { "agility" } },
     -- Wild Strain
-    { id = "wild strain", cost = 2, always = false, effects = { { "destruction", 3.1875 } }, skills = false, attrs = { "agility" } },
+    { id = "wild strain", cost = 2, school = "destruction", needs = { "agility" } },
     -- Exhausting Touch
-    { id = "exhausting touch", cost = 75, always = false, effects = { { "destruction", 76.3 } }, skills = false, attrs = false },
+    { id = "exhausting touch", cost = 75, school = "destruction" },
     -- Exhaustion
-    { id = "exhaustion", cost = 169, always = false, effects = { { "destruction", 170.7 } }, skills = false, attrs = false },
+    { id = "exhaustion", cost = 169, school = "destruction" },
     -- Ordeal of St. Olms
-    { id = "ordeal of st. olms", cost = 75, always = false, effects = { { "destruction", 76.3 } }, skills = false, attrs = false },
+    { id = "ordeal of st. olms", cost = 75, school = "destruction" },
     -- Sleep
-    { id = "sleep", cost = 45, always = false, effects = { { "destruction", 46.575 } }, skills = false, attrs = false },
+    { id = "sleep", cost = 45, school = "destruction" },
     -- Wild Exhaustion
-    { id = "wild exhaustion", cost = 90, always = false, effects = { { "destruction", 91.575 } }, skills = false, attrs = false },
+    { id = "wild exhaustion", cost = 90, school = "destruction" },
     -- Wearying Touch
-    { id = "wearying touch", cost = 38, always = false, effects = { { "destruction", 38.8 } }, skills = false, attrs = false },
+    { id = "wearying touch", cost = 38, school = "destruction" },
     -- Weariness
-    { id = "weariness", cost = 1, always = false, effects = { { "destruction", 1.725 } }, skills = false, attrs = false },
+    { id = "weariness", cost = 1, school = "destruction" },
     -- Sphere of Negation
-    { id = "sphere of negation", cost = 8, always = false, effects = { { "destruction", 13.8 } }, skills = false, attrs = false },
+    { id = "sphere of negation", cost = 8, school = "destruction" },
     -- Wild Weeping Wound
-    { id = "wild weeping wound", cost = 3, always = false, effects = { { "destruction", 6.45 } }, skills = false, attrs = false },
+    { id = "wild weeping wound", cost = 3, school = "destruction" },
     -- Wounding Touch
-    { id = "wounding touch", cost = 3, always = false, effects = { { "destruction", 4.5 } }, skills = false, attrs = false },
+    { id = "wounding touch", cost = 3, school = "destruction" },
     -- Weeping Wound
-    { id = "weeping wound", cost = 5, always = false, effects = { { "destruction", 6.75 } }, skills = false, attrs = false },
+    { id = "weeping wound", cost = 5, school = "destruction" },
     -- Wizard's Fire
-    { id = "wizard's fire", cost = 8, always = false, effects = { { "destruction", 15.45 } }, skills = false, attrs = false },
+    { id = "wizard's fire", cost = 8, school = "destruction" },
     -- Wound
-    { id = "wound", cost = 2, always = false, effects = { { "destruction", 3.45 } }, skills = false, attrs = false },
+    { id = "wound", cost = 2, school = "destruction" },
     -- Distracting Touch
-    { id = "distracting touch", cost = 38, always = false, effects = { { "destruction", 38.15 } }, skills = false, attrs = { "intelligence" } },
+    { id = "distracting touch", cost = 38, school = "destruction", needs = { "intelligence" } },
     -- Distraction
-    { id = "distraction", cost = 28, always = false, effects = { { "destruction", 29.1 } }, skills = false, attrs = { "intelligence" } },
+    { id = "distraction", cost = 28, school = "destruction", needs = { "intelligence" } },
     -- Wild Distraction
-    { id = "wild distraction", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = false, attrs = { "intelligence" } },
+    { id = "wild distraction", cost = 56, school = "destruction", needs = { "intelligence" } },
     -- Scourge Blade
-    { id = "scourge blade", cost = 56, always = false, effects = { { "destruction", 29.1 }, { "destruction", 29.1 } }, skills = { "longblade", "shortblade" }, attrs = false },
+    { id = "scourge blade", cost = 56, school = "destruction", needs = { "longblade", "shortblade" } },
     -- Misfortunate Touch
-    { id = "misfortunate touch", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = false, attrs = { "luck" } },
+    { id = "misfortunate touch", cost = 19, school = "destruction", needs = { "luck" } },
     -- Misfortune
-    { id = "misfortune", cost = 28, always = false, effects = { { "destruction", 29.1 } }, skills = false, attrs = { "luck" } },
+    { id = "misfortune", cost = 28, school = "destruction", needs = { "luck" } },
     -- Wild Misfortune
-    { id = "wild misfortune", cost = 84, always = false, effects = { { "destruction", 85.35 } }, skills = false, attrs = { "luck" } },
+    { id = "wild misfortune", cost = 84, school = "destruction", needs = { "luck" } },
     -- Spite Touch
-    { id = "spite touch", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = false, attrs = { "personality" } },
+    { id = "spite touch", cost = 19, school = "destruction", needs = { "personality" } },
     -- Spite
-    { id = "spite", cost = 28, always = false, effects = { { "destruction", 29.1 } }, skills = false, attrs = { "personality" } },
+    { id = "spite", cost = 28, school = "destruction", needs = { "personality" } },
     -- Wild Spite
-    { id = "wild spite", cost = 84, always = false, effects = { { "destruction", 85.35 } }, skills = false, attrs = { "personality" } },
+    { id = "wild spite", cost = 84, school = "destruction", needs = { "personality" } },
     -- Drain Enchant
-    { id = "drain enchant", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "enchant" }, attrs = false },
+    { id = "drain enchant", cost = 56, school = "destruction", needs = { "enchant" } },
     -- Drain Destruction
-    { id = "drain destruction", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "destruction" }, attrs = false },
+    { id = "drain destruction", cost = 56, school = "destruction", needs = { "destruction" } },
     -- Drain Alteration
-    { id = "drain alteration", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "alteration" }, attrs = false },
+    { id = "drain alteration", cost = 56, school = "destruction", needs = { "alteration" } },
     -- Drain Illusion
-    { id = "drain illusion", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "illusion" }, attrs = false },
+    { id = "drain illusion", cost = 56, school = "destruction", needs = { "illusion" } },
     -- Drain Conjuration
-    { id = "drain conjuration", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "conjuration" }, attrs = false },
+    { id = "drain conjuration", cost = 56, school = "destruction", needs = { "conjuration" } },
     -- Drain Mysticism
-    { id = "drain mysticism", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "mysticism" }, attrs = false },
+    { id = "drain mysticism", cost = 56, school = "destruction", needs = { "mysticism" } },
     -- Drain Restoration
-    { id = "drain restoration", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "restoration" }, attrs = false },
+    { id = "drain restoration", cost = 56, school = "destruction", needs = { "restoration" } },
     -- Drain Alchemy
-    { id = "drain alchemy", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "alchemy" }, attrs = false },
+    { id = "drain alchemy", cost = 56, school = "destruction", needs = { "alchemy" } },
     -- Drain Unarmored
-    { id = "drain unarmored", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "unarmored" }, attrs = false },
+    { id = "drain unarmored", cost = 56, school = "destruction", needs = { "unarmored" } },
     -- Drain Block
-    { id = "drain block", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "block" }, attrs = false },
+    { id = "drain block", cost = 56, school = "destruction", needs = { "block" } },
     -- Drain Armorer
-    { id = "drain armorer", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "armorer" }, attrs = false },
+    { id = "drain armorer", cost = 56, school = "destruction", needs = { "armorer" } },
     -- Drain Medium Armor
-    { id = "drain medium armor", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "mediumarmor" }, attrs = false },
+    { id = "drain medium armor", cost = 56, school = "destruction", needs = { "mediumarmor" } },
     -- Drain Heavy Armor
-    { id = "drain heavy armor", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "heavyarmor" }, attrs = false },
+    { id = "drain heavy armor", cost = 56, school = "destruction", needs = { "heavyarmor" } },
     -- Drain Blunt Weapon
-    { id = "drain blunt weapon", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "bluntweapon" }, attrs = false },
+    { id = "drain blunt weapon", cost = 56, school = "destruction", needs = { "bluntweapon" } },
     -- Drain Long Blade
-    { id = "drain long blade", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "longblade" }, attrs = false },
+    { id = "drain long blade", cost = 56, school = "destruction", needs = { "longblade" } },
     -- Drain Axe
-    { id = "drain axe", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "axe" }, attrs = false },
+    { id = "drain axe", cost = 56, school = "destruction", needs = { "axe" } },
     -- Drain Spear
-    { id = "drain spear", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "spear" }, attrs = false },
+    { id = "drain spear", cost = 56, school = "destruction", needs = { "spear" } },
     -- Drain Athletics
-    { id = "drain athletics", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "athletics" }, attrs = false },
+    { id = "drain athletics", cost = 56, school = "destruction", needs = { "athletics" } },
     -- Drain Security
-    { id = "drain security", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "security" }, attrs = false },
+    { id = "drain security", cost = 56, school = "destruction", needs = { "security" } },
     -- Drain Sneak
-    { id = "drain sneak", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "sneak" }, attrs = false },
+    { id = "drain sneak", cost = 56, school = "destruction", needs = { "sneak" } },
     -- Drain Acrobatics
-    { id = "drain acrobatics", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "sneak" }, attrs = false },
+    { id = "drain acrobatics", cost = 56, school = "destruction", needs = { "sneak" } },
     -- Drain Light Armor
-    { id = "drain light armor", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "lightarmor" }, attrs = false },
+    { id = "drain light armor", cost = 56, school = "destruction", needs = { "lightarmor" } },
     -- Drain Short Blade
-    { id = "drain short blade", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "shortblade" }, attrs = false },
+    { id = "drain short blade", cost = 56, school = "destruction", needs = { "shortblade" } },
     -- Drain Marksman
-    { id = "drain marksman", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "marksman" }, attrs = false },
+    { id = "drain marksman", cost = 56, school = "destruction", needs = { "marksman" } },
     -- Drain Mercantile
-    { id = "drain mercantile", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "mercantile" }, attrs = false },
+    { id = "drain mercantile", cost = 56, school = "destruction", needs = { "mercantile" } },
     -- Drain Speechcraft
-    { id = "drain speechcraft", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "speechcraft" }, attrs = false },
+    { id = "drain speechcraft", cost = 56, school = "destruction", needs = { "speechcraft" } },
     -- Drain Hand-to-Hand
-    { id = "drain hand-to-hand", cost = 56, always = false, effects = { { "destruction", 57.225 } }, skills = { "speechcraft" }, attrs = false },
+    { id = "drain hand-to-hand", cost = 56, school = "destruction", needs = { "speechcraft" } },
     -- TouchDrain Enchant
-    { id = "touchdrain enchant", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "enchant" }, attrs = false },
+    { id = "touchdrain enchant", cost = 19, school = "destruction", needs = { "enchant" } },
     -- TouchDrain Destruction
-    { id = "touchdrain destruction", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "destruction" }, attrs = false },
+    { id = "touchdrain destruction", cost = 19, school = "destruction", needs = { "destruction" } },
     -- TouchDrain Alteration
-    { id = "touchdrain alteration", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "destruction" }, attrs = false },
+    { id = "touchdrain alteration", cost = 19, school = "destruction", needs = { "destruction" } },
     -- TouchDrain Illusion
-    { id = "touchdrain illusion", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "illusion" }, attrs = false },
+    { id = "touchdrain illusion", cost = 19, school = "destruction", needs = { "illusion" } },
     -- TouchDrain Conjuration
-    { id = "touchdrain conjuration", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "conjuration" }, attrs = false },
+    { id = "touchdrain conjuration", cost = 19, school = "destruction", needs = { "conjuration" } },
     -- TouchDrain Mysticism
-    { id = "touchdrain mysticism", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "mysticism" }, attrs = false },
+    { id = "touchdrain mysticism", cost = 19, school = "destruction", needs = { "mysticism" } },
     -- TouchDrain Restoration
-    { id = "touchdrain restoration", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "restoration" }, attrs = false },
+    { id = "touchdrain restoration", cost = 19, school = "destruction", needs = { "restoration" } },
     -- TouchDrain Alchemy
-    { id = "touchdrain alchemy", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "alchemy" }, attrs = false },
+    { id = "touchdrain alchemy", cost = 19, school = "destruction", needs = { "alchemy" } },
     -- TouchDrain Unarmored
-    { id = "touchdrain unarmored", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "unarmored" }, attrs = false },
+    { id = "touchdrain unarmored", cost = 19, school = "destruction", needs = { "unarmored" } },
     -- TouchDrain Block
-    { id = "touchdrain block", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "block" }, attrs = false },
+    { id = "touchdrain block", cost = 19, school = "destruction", needs = { "block" } },
     -- TouchDrain Armorer
-    { id = "touchdrain armorer", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "armorer" }, attrs = false },
+    { id = "touchdrain armorer", cost = 19, school = "destruction", needs = { "armorer" } },
     -- TouchDrain Light Armor
-    { id = "touchdrain light armor", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "lightarmor" }, attrs = false },
+    { id = "touchdrain light armor", cost = 19, school = "destruction", needs = { "lightarmor" } },
     -- TouchDrain Medium Armor
-    { id = "touchdrain medium armor", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "mediumarmor" }, attrs = false },
+    { id = "touchdrain medium armor", cost = 19, school = "destruction", needs = { "mediumarmor" } },
     -- TouchDrain Heavy Armor
-    { id = "touchdrain heavy armor", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "heavyarmor" }, attrs = false },
+    { id = "touchdrain heavy armor", cost = 19, school = "destruction", needs = { "heavyarmor" } },
     -- TouchDrain Blunt Weapon
-    { id = "touchdrain blunt weapon", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "lightarmor" }, attrs = false },
+    { id = "touchdrain blunt weapon", cost = 19, school = "destruction", needs = { "lightarmor" } },
     -- TouchDrain Long Blade
-    { id = "touchdrain long blade", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "longblade" }, attrs = false },
+    { id = "touchdrain long blade", cost = 19, school = "destruction", needs = { "longblade" } },
     -- TouchDrain Axe
-    { id = "touchdrain axe", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "axe" }, attrs = false },
+    { id = "touchdrain axe", cost = 19, school = "destruction", needs = { "axe" } },
     -- TouchDrain Spear
-    { id = "touchdrain spear", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "spear" }, attrs = false },
+    { id = "touchdrain spear", cost = 19, school = "destruction", needs = { "spear" } },
     -- TouchDrain Athletics
-    { id = "touchdrain athletics", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "athletics" }, attrs = false },
+    { id = "touchdrain athletics", cost = 19, school = "destruction", needs = { "athletics" } },
     -- TouchDrain Security
-    { id = "touchdrain security", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "security" }, attrs = false },
+    { id = "touchdrain security", cost = 19, school = "destruction", needs = { "security" } },
     -- TouchDrain Sneak
-    { id = "touchdrain sneak", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "sneak" }, attrs = false },
+    { id = "touchdrain sneak", cost = 19, school = "destruction", needs = { "sneak" } },
     -- TouchDrain Acrobatics
-    { id = "touchdrain acrobatics", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "acrobatics" }, attrs = false },
+    { id = "touchdrain acrobatics", cost = 19, school = "destruction", needs = { "acrobatics" } },
     -- TouchDrain Short Blade
-    { id = "touchdrain short blade", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "shortblade" }, attrs = false },
+    { id = "touchdrain short blade", cost = 19, school = "destruction", needs = { "shortblade" } },
     -- TouchDrain Marksman
-    { id = "touchdrain marksman", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "marksman" }, attrs = false },
+    { id = "touchdrain marksman", cost = 19, school = "destruction", needs = { "marksman" } },
     -- TouchDrain Mercantile
-    { id = "touchdrain mercantile", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "mercantile" }, attrs = false },
+    { id = "touchdrain mercantile", cost = 19, school = "destruction", needs = { "mercantile" } },
     -- TouchDrain Speechcraft
-    { id = "touchdrain speechcraft", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "speechcraft" }, attrs = false },
+    { id = "touchdrain speechcraft", cost = 19, school = "destruction", needs = { "speechcraft" } },
     -- TouchDrain Hand to Hand
-    { id = "touchdrain hand to hand", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = { "handtohand" }, attrs = false },
+    { id = "touchdrain hand to hand", cost = 19, school = "destruction", needs = { "handtohand" } },
     -- Torpor Touch
-    { id = "torpor touch", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = false, attrs = { "speed" } },
+    { id = "torpor touch", cost = 19, school = "destruction", needs = { "speed" } },
     -- Torpor
-    { id = "torpor", cost = 28, always = false, effects = { { "destruction", 29.1 } }, skills = false, attrs = { "speed" } },
+    { id = "torpor", cost = 28, school = "destruction", needs = { "speed" } },
     -- Wild Torpor
-    { id = "wild torpor", cost = 28, always = false, effects = { { "destruction", 29.1 } }, skills = false, attrs = { "speed" } },
+    { id = "wild torpor", cost = 28, school = "destruction", needs = { "speed" } },
     -- Flay Spirit
-    { id = "flay spirit", cost = 150, always = false, effects = { { "destruction", 152.6 } }, skills = false, attrs = false },
+    { id = "flay spirit", cost = 150, school = "destruction" },
     -- Flay Spirit [Ranged]
-    { id = "flay spirit [ranged]", cost = 225, always = false, effects = { { "destruction", 228.9 } }, skills = false, attrs = false },
+    { id = "flay spirit [ranged]", cost = 225, school = "destruction" },
     -- Gash Spirit
-    { id = "gash spirit", cost = 75, always = false, effects = { { "destruction", 77.6 } }, skills = false, attrs = false },
+    { id = "gash spirit", cost = 75, school = "destruction" },
     -- Gash Spirit [Ranged]
-    { id = "gash spirit [ranged]", cost = 113, always = false, effects = { { "destruction", 116.4 } }, skills = false, attrs = false },
+    { id = "gash spirit [ranged]", cost = 113, school = "destruction" },
     -- Magicka Leech
-    { id = "magicka leech", cost = 126, always = false, effects = { { "destruction", 128.2 } }, skills = false, attrs = false },
+    { id = "magicka leech", cost = 126, school = "destruction" },
     -- Spell Drain
-    { id = "spell drain", cost = 180, always = false, effects = { { "destruction", 186.15 } }, skills = false, attrs = false },
+    { id = "spell drain", cost = 180, school = "destruction" },
     -- Wild Flay Spirit
-    { id = "wild flay spirit", cost = 9, always = false, effects = { { "destruction", 12.75 } }, skills = false, attrs = false },
+    { id = "wild flay spirit", cost = 9, school = "destruction" },
     -- Strength Leech
-    { id = "strength leech", cost = 30, always = false, effects = { { "destruction", 31.025 } }, skills = false, attrs = { "strength" } },
+    { id = "strength leech", cost = 30, school = "destruction", needs = { "strength" } },
     -- Wild Weakness
-    { id = "wild weakness", cost = 2, always = false, effects = { { "destruction", 3.1875 } }, skills = false, attrs = { "strength" } },
+    { id = "wild weakness", cost = 2, school = "destruction", needs = { "strength" } },
     -- Weakening Touch
-    { id = "weakening touch", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = false, attrs = { "strength" } },
+    { id = "weakening touch", cost = 19, school = "destruction", needs = { "strength" } },
     -- Weakness
-    { id = "weakness", cost = 28, always = false, effects = { { "destruction", 29.1 } }, skills = false, attrs = { "strength" } },
+    { id = "weakness", cost = 28, school = "destruction", needs = { "strength" } },
     -- Tempting Touch
-    { id = "tempting touch", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = false, attrs = { "willpower" } },
+    { id = "tempting touch", cost = 19, school = "destruction", needs = { "willpower" } },
     -- Temptation
-    { id = "temptation", cost = 28, always = false, effects = { { "destruction", 29.1 } }, skills = false, attrs = { "willpower" } },
+    { id = "temptation", cost = 28, school = "destruction", needs = { "willpower" } },
     -- Wild Temptation
-    { id = "wild temptation", cost = 2, always = false, effects = { { "destruction", 3.1875 } }, skills = false, attrs = { "willpower" } },
+    { id = "wild temptation", cost = 2, school = "destruction", needs = { "willpower" } },
     -- Burning Touch
-    { id = "burning touch", cost = 3, always = false, effects = { { "destruction", 6.625 } }, skills = false, attrs = false },
+    { id = "burning touch", cost = 3, school = "destruction" },
     -- Fire Storm
-    { id = "fire storm", cost = 23, always = false, effects = { { "destruction", 24.5625 } }, skills = false, attrs = false },
+    { id = "fire storm", cost = 23, school = "destruction" },
     -- Fireball
-    { id = "fireball", cost = 5, always = false, effects = { { "destruction", 9.1875 } }, skills = false, attrs = false },
+    { id = "fireball", cost = 5, school = "destruction" },
     -- God's Fire
-    { id = "god's fire", cost = 135, always = false, effects = { { "destruction", 148.3125 } }, skills = false, attrs = false },
+    { id = "god's fire", cost = 135, school = "destruction" },
     -- Firebloom
-    { id = "firebloom", cost = 26, always = false, effects = { { "destruction", 31.125 } }, skills = false, attrs = false },
+    { id = "firebloom", cost = 26, school = "destruction" },
     -- Cruel Firebloom
-    { id = "cruel firebloom", cost = 7, always = false, effects = { { "destruction", 11.625 } }, skills = false, attrs = false },
+    { id = "cruel firebloom", cost = 7, school = "destruction" },
     -- Fire Bite
-    { id = "fire bite", cost = 6, always = false, effects = { { "destruction", 11.375 } }, skills = false, attrs = false },
+    { id = "fire bite", cost = 6, school = "destruction" },
     -- Flame
-    { id = "flame", cost = 2, always = false, effects = { { "destruction", 4.125 } }, skills = false, attrs = false },
+    { id = "flame", cost = 2, school = "destruction" },
     -- Flamebolt
-    { id = "flamebolt", cost = 24, always = false, effects = { { "destruction", 35.625 } }, skills = false, attrs = false },
+    { id = "flamebolt", cost = 24, school = "destruction" },
     -- Freezing Touch
-    { id = "freezing touch", cost = 6, always = false, effects = { { "destruction", 11.375 } }, skills = false, attrs = false },
+    { id = "freezing touch", cost = 6, school = "destruction" },
     -- Frostbite
-    { id = "frostbite", cost = 6, always = false, effects = { { "destruction", 11.375 } }, skills = false, attrs = false },
+    { id = "frostbite", cost = 6, school = "destruction" },
     -- Frostball
-    { id = "frostball", cost = 5, always = false, effects = { { "destruction", 9.1875 } }, skills = false, attrs = false },
+    { id = "frostball", cost = 5, school = "destruction" },
     -- Frostbloom
-    { id = "frostbloom", cost = 26, always = false, effects = { { "destruction", 31.125 } }, skills = false, attrs = false },
+    { id = "frostbloom", cost = 26, school = "destruction" },
     -- Shockbloom
-    { id = "shockbloom", cost = 37, always = false, effects = { { "destruction", 43.575 } }, skills = false, attrs = false },
+    { id = "shockbloom", cost = 37, school = "destruction" },
     -- Wild Shockbloom
-    { id = "wild shockbloom", cost = 14, always = false, effects = { { "destruction", 24.675 } }, skills = false, attrs = false },
+    { id = "wild shockbloom", cost = 14, school = "destruction" },
     -- Shard
-    { id = "shard", cost = 5, always = false, effects = { { "destruction", 9.1875 } }, skills = false, attrs = false },
+    { id = "shard", cost = 5, school = "destruction" },
     -- Deadly Poison
-    { id = "deadly poison", cost = 47, always = false, effects = { { "destruction", 52.2 } }, skills = false, attrs = false },
+    { id = "deadly poison", cost = 47, school = "destruction" },
     -- Deadly Poison [Ranged]
-    { id = "deadly poison [ranged]", cost = 71, always = false, effects = { { "destruction", 78.3 } }, skills = false, attrs = false },
+    { id = "deadly poison [ranged]", cost = 71, school = "destruction" },
     -- Poison
-    { id = "poison", cost = 9, always = false, effects = { { "destruction", 16.5375 } }, skills = false, attrs = false },
+    { id = "poison", cost = 9, school = "destruction" },
     -- Potent Poison
-    { id = "potent poison", cost = 68, always = false, effects = { { "destruction", 81.225 } }, skills = false, attrs = false },
+    { id = "potent poison", cost = 68, school = "destruction" },
     -- Potent Poison [Ranged]
-    { id = "potent poison [ranged]", cost = 101, always = false, effects = { { "destruction", 121.8375 } }, skills = false, attrs = false },
+    { id = "potent poison [ranged]", cost = 101, school = "destruction" },
     -- Alit Bite
-    { id = "alit bite", cost = 3, always = false, effects = { { "destruction", 4.275 } }, skills = false, attrs = false },
+    { id = "alit bite", cost = 3, school = "destruction" },
     -- Poisonbloom
-    { id = "poisonbloom", cost = 39, always = false, effects = { { "destruction", 45.9 } }, skills = false, attrs = false },
+    { id = "poisonbloom", cost = 39, school = "destruction" },
     -- Sting
-    { id = "sting", cost = 6, always = false, effects = { { "destruction", 11.925 } }, skills = false, attrs = false },
+    { id = "sting", cost = 6, school = "destruction" },
     -- Viper
-    { id = "viper", cost = 2, always = false, effects = { { "destruction", 4.725 } }, skills = false, attrs = false },
+    { id = "viper", cost = 2, school = "destruction" },
     -- Viperbolt
-    { id = "viperbolt", cost = 44, always = false, effects = { { "destruction", 64.125 } }, skills = false, attrs = false },
+    { id = "viperbolt", cost = 44, school = "destruction" },
     -- Lightning Bolt
-    { id = "lightning bolt", cost = 34, always = false, effects = { { "destruction", 49.875 } }, skills = false, attrs = false },
+    { id = "lightning bolt", cost = 34, school = "destruction" },
     -- Lightning Storm
-    { id = "lightning storm", cost = 34, always = false, effects = { { "destruction", 37.275 } }, skills = false, attrs = false },
+    { id = "lightning storm", cost = 34, school = "destruction" },
     -- Shockball
-    { id = "shockball", cost = 14, always = false, effects = { { "destruction", 24.675 } }, skills = false, attrs = false },
+    { id = "shockball", cost = 14, school = "destruction" },
     -- Shocking Touch
-    { id = "shocking touch", cost = 6, always = false, effects = { { "destruction", 11.725 } }, skills = false, attrs = false },
+    { id = "shocking touch", cost = 6, school = "destruction" },
     -- Smite the Ungodly
-    { id = "smite the ungodly", cost = 13, always = false, effects = { { "destruction", 27.0375 } }, skills = false, attrs = false },
+    { id = "smite the ungodly", cost = 13, school = "destruction" },
     -- Shockbite
-    { id = "shockbite", cost = 28, always = false, effects = { { "destruction", 42.175 } }, skills = false, attrs = false },
+    { id = "shockbite", cost = 28, school = "destruction" },
     -- Spark
-    { id = "spark", cost = 7, always = false, effects = { { "destruction", 12.8625 } }, skills = false, attrs = false },
+    { id = "spark", cost = 7, school = "destruction" },
     -- Weakness to Blight Disease
-    { id = "weakness to blight disease", cost = 21, always = false, effects = { { "destruction", 23.2 } }, skills = false, attrs = false },
+    { id = "weakness to blight disease", cost = 21, school = "destruction" },
     -- Weakness to Corpus Disease
-    { id = "weakness to corpus disease", cost = 21, always = false, effects = { { "destruction", 23.2 } }, skills = false, attrs = false },
+    { id = "weakness to corpus disease", cost = 21, school = "destruction" },
     -- Weakness to Common Disease
-    { id = "weakness to common disease", cost = 16, always = false, effects = { { "destruction", 17.4 } }, skills = false, attrs = false },
+    { id = "weakness to common disease", cost = 16, school = "destruction" },
     -- Dire Weakness to Fire
-    { id = "dire weakness to fire", cost = 47, always = false, effects = { { "destruction", 51.225 } }, skills = false, attrs = false },
+    { id = "dire weakness to fire", cost = 47, school = "destruction" },
     -- Weakness to Fire
-    { id = "weakness to fire", cost = 8, always = false, effects = { { "destruction", 9.075 } }, skills = false, attrs = false },
+    { id = "weakness to fire", cost = 8, school = "destruction" },
     -- Dire Weakness to Frost
-    { id = "dire weakness to frost", cost = 47, always = false, effects = { { "destruction", 51.225 } }, skills = false, attrs = false },
+    { id = "dire weakness to frost", cost = 47, school = "destruction" },
     -- Weakness to Frost
-    { id = "weakness to frost", cost = 8, always = false, effects = { { "destruction", 9.075 } }, skills = false, attrs = false },
+    { id = "weakness to frost", cost = 8, school = "destruction" },
     -- Dire Weakness to Magicka
-    { id = "dire weakness to magicka", cost = 47, always = false, effects = { { "destruction", 51.225 } }, skills = false, attrs = false },
+    { id = "dire weakness to magicka", cost = 47, school = "destruction" },
     -- Weakness to Magicka
-    { id = "weakness to magicka", cost = 8, always = false, effects = { { "destruction", 9.075 } }, skills = false, attrs = false },
+    { id = "weakness to magicka", cost = 8, school = "destruction" },
     -- Dire Weakness to Poison
-    { id = "dire weakness to poison", cost = 47, always = false, effects = { { "destruction", 51.225 } }, skills = false, attrs = false },
+    { id = "dire weakness to poison", cost = 47, school = "destruction" },
     -- Weakness to Poison
-    { id = "weakness to poison", cost = 8, always = false, effects = { { "destruction", 9.075 } }, skills = false, attrs = false },
+    { id = "weakness to poison", cost = 8, school = "destruction" },
     -- Dire Weakness to Shock
-    { id = "dire weakness to shock", cost = 47, always = false, effects = { { "destruction", 51.225 } }, skills = false, attrs = false },
+    { id = "dire weakness to shock", cost = 47, school = "destruction" },
     -- Weakness to Shock
-    { id = "weakness to shock", cost = 8, always = false, effects = { { "destruction", 9.075 } }, skills = false, attrs = false },
+    { id = "weakness to shock", cost = 8, school = "destruction" },
     -- Force Bolt
-    { id = "force bolt", cost = 125, always = false, effects = { { "destruction", 116.4 }, { "illusion", 16.5 } }, skills = false, attrs = false },
+    { id = "force bolt", cost = 125, effects = { { "destruction", 116.4 }, { "illusion", 16.5 } } },
     -- Wizard Rend
-    { id = "wizard rend", cost = 39, always = false, effects = { { "destruction", 33.9 }, { "illusion", 16.5 } }, skills = false, attrs = false },
+    { id = "wizard rend", cost = 39, effects = { { "destruction", 33.9 }, { "illusion", 16.5 } } },
     -- Blind
-    { id = "blind", cost = 10, always = false, effects = { { "illusion", 11.025 } }, skills = false, attrs = false },
+    { id = "blind", cost = 10, school = "illusion" },
     -- Alad's Caliginy
-    { id = "alad's caliginy", cost = 30, always = false, effects = { { "illusion", 31.025 } }, skills = false, attrs = false },
+    { id = "alad's caliginy", cost = 30, school = "illusion" },
     -- Erelvam's Wild Sty
-    { id = "erelvam's wild sty", cost = 10, always = false, effects = { { "illusion", 11.3 } }, skills = false, attrs = false },
+    { id = "erelvam's wild sty", cost = 10, school = "illusion" },
     -- Crying Eye
-    { id = "crying eye", cost = 2, always = false, effects = { { "illusion", 2.5125 } }, skills = false, attrs = false },
+    { id = "crying eye", cost = 2, school = "illusion" },
     -- Soothe the Savage Beast
-    { id = "soothe the savage beast", cost = 15, always = false, effects = { { "illusion", 16.525 } }, skills = false, attrs = false },
+    { id = "soothe the savage beast", cost = 15, school = "illusion" },
     -- Calming Touch
-    { id = "calming touch", cost = 15, always = false, effects = { { "illusion", 16.525 } }, skills = false, attrs = false },
+    { id = "calming touch", cost = 15, school = "illusion" },
     -- Command Beast
-    { id = "command beast", cost = 225, always = false, effects = { { "conjuration", 229.125 } }, skills = false, attrs = false },
+    { id = "command beast", cost = 225, school = "conjuration" },
     -- Commanding Touch
-    { id = "commanding touch", cost = 38, always = false, effects = { { "conjuration", 41.625 } }, skills = false, attrs = false },
+    { id = "commanding touch", cost = 38, school = "conjuration" },
     -- Frenzy Beast
-    { id = "frenzy beast", cost = 3, always = false, effects = { { "illusion", 2.775 } }, skills = false, attrs = false },
+    { id = "frenzy beast", cost = 3, school = "illusion" },
     -- Frenzying Touch
-    { id = "frenzying touch", cost = 3, always = false, effects = { { "illusion", 2.775 } }, skills = false, attrs = false },
+    { id = "frenzying touch", cost = 3, school = "illusion" },
     -- Demoralize Beast
-    { id = "demoralize beast", cost = 4, always = false, effects = { { "illusion", 4.1625 } }, skills = false, attrs = false },
+    { id = "demoralize beast", cost = 4, school = "illusion" },
     -- Demoralizing Touch
-    { id = "demoralizing touch", cost = 3, always = false, effects = { { "mysticism", 2.775 } }, skills = false, attrs = false },
+    { id = "demoralizing touch", cost = 3, school = "mysticism" },
     -- Rally Beast
-    { id = "rally beast", cost = 2, always = false, effects = { { "illusion", 2.3325 } }, skills = false, attrs = false },
+    { id = "rally beast", cost = 2, school = "illusion" },
     -- Rallying Touch
-    { id = "rallying touch", cost = 2, always = false, effects = { { "illusion", 1.555 } }, skills = false, attrs = false },
+    { id = "rallying touch", cost = 2, school = "illusion" },
     -- Calm Creature
-    { id = "calm creature", cost = 23, always = false, effects = { { "illusion", 24.7875 } }, skills = false, attrs = false },
+    { id = "calm creature", cost = 23, school = "illusion" },
     -- Calm Humanoid
-    { id = "calm humanoid", cost = 23, always = false, effects = { { "illusion", 24.7875 } }, skills = false, attrs = false },
+    { id = "calm humanoid", cost = 23, school = "illusion" },
     -- Command Creature
-    { id = "command creature", cost = 169, always = false, effects = { { "conjuration", 174.9375 } }, skills = false, attrs = false },
+    { id = "command creature", cost = 169, school = "conjuration" },
     -- Command Humanoid
-    { id = "command humanoid", cost = 169, always = false, effects = { { "conjuration", 174.9375 } }, skills = false, attrs = false },
+    { id = "command humanoid", cost = 169, school = "conjuration" },
     -- Frenzy Creature
-    { id = "frenzy creature", cost = 4, always = false, effects = { { "illusion", 4.1625 } }, skills = false, attrs = false },
+    { id = "frenzy creature", cost = 4, school = "illusion" },
     -- Frenzy Humanoid
-    { id = "frenzy humanoid", cost = 4, always = false, effects = { { "illusion", 4.1625 } }, skills = false, attrs = false },
+    { id = "frenzy humanoid", cost = 4, school = "illusion" },
     -- Demoralize Creature
-    { id = "demoralize creature", cost = 4, always = false, effects = { { "illusion", 4.1625 } }, skills = false, attrs = false },
+    { id = "demoralize creature", cost = 4, school = "illusion" },
     -- Demoralize Humanoid
-    { id = "demoralize humanoid", cost = 4, always = false, effects = { { "mysticism", 4.1625 } }, skills = false, attrs = false },
+    { id = "demoralize humanoid", cost = 4, school = "mysticism" },
     -- Rally Creature
-    { id = "rally creature", cost = 2, always = false, effects = { { "illusion", 2.3325 } }, skills = false, attrs = false },
+    { id = "rally creature", cost = 2, school = "illusion" },
     -- Rally Humanoid
-    { id = "rally humanoid", cost = 2, always = false, effects = { { "illusion", 2.3325 } }, skills = false, attrs = false },
+    { id = "rally humanoid", cost = 2, school = "illusion" },
     -- Chameleon
-    { id = "chameleon", cost = 15, always = false, effects = { { "illusion", 15.525 } }, skills = false, attrs = false },
+    { id = "chameleon", cost = 15, school = "illusion" },
     -- Shadowmask
-    { id = "shadowmask", cost = 83, always = false, effects = { { "illusion", 85.275 } }, skills = false, attrs = false },
+    { id = "shadowmask", cost = 83, school = "illusion" },
     -- Golanar's Eye-Maze
-    { id = "golanar's eye-maze", cost = 13, always = false, effects = { { "illusion", 13.775 } }, skills = false, attrs = false },
+    { id = "golanar's eye-maze", cost = 13, school = "illusion" },
     -- Shadow Form
-    { id = "shadow form", cost = 16, always = false, effects = { { "illusion", 16.3 } }, skills = false, attrs = false },
+    { id = "shadow form", cost = 16, school = "illusion" },
     -- Charming Touch
-    { id = "charming touch", cost = 225, always = false, effects = { { "illusion", 232.625 } }, skills = false, attrs = false },
+    { id = "charming touch", cost = 225, school = "illusion" },
     -- Charm Mortal
-    { id = "charm mortal", cost = 225, always = false, effects = { { "illusion", 232.6875 } }, skills = false, attrs = false },
+    { id = "charm mortal", cost = 225, school = "illusion" },
     -- Brevusa's Averted Eyes
-    { id = "brevusa's averted eyes", cost = 10, always = false, effects = { { "illusion", 11.5 } }, skills = false, attrs = false },
+    { id = "brevusa's averted eyes", cost = 10, school = "illusion" },
     -- Invisibility
-    { id = "invisibility", cost = 30, always = false, effects = { { "illusion", 31.5 } }, skills = false, attrs = false },
+    { id = "invisibility", cost = 30, school = "illusion" },
     -- Hide
-    { id = "hide", cost = 30, always = false, effects = { { "illusion", 31.5 } }, skills = false, attrs = false },
+    { id = "hide", cost = 30, school = "illusion" },
     -- Concealment
-    { id = "concealment", cost = 90, always = false, effects = { { "illusion", 91.5 } }, skills = false, attrs = false },
+    { id = "concealment", cost = 90, school = "illusion" },
     -- Light
-    { id = "light", cost = 9, always = false, effects = { { "illusion", 9.525 } }, skills = false, attrs = false },
+    { id = "light", cost = 9, school = "illusion" },
     -- Night-Eye
-    { id = "night-eye", cost = 6, always = false, effects = { { "illusion", 6.205 } }, skills = false, attrs = false },
+    { id = "night-eye", cost = 6, school = "illusion" },
     -- Paralysis
-    { id = "paralysis", cost = 10, always = false, effects = { { "illusion", 13.0 } }, skills = false, attrs = false },
+    { id = "paralysis", cost = 10, school = "illusion" },
     -- Medusa's Gaze
-    { id = "medusa's gaze", cost = 45, always = false, effects = { { "illusion", 49.5 } }, skills = false, attrs = false },
+    { id = "medusa's gaze", cost = 45, school = "illusion" },
     -- Sanctuary
-    { id = "sanctuary", cost = 15, always = false, effects = { { "illusion", 15.525 } }, skills = false, attrs = false },
+    { id = "sanctuary", cost = 15, school = "illusion" },
     -- Father's Hand
-    { id = "father's hand", cost = 5, always = false, effects = { { "illusion", 6.175 } }, skills = false, attrs = false },
+    { id = "father's hand", cost = 5, school = "illusion" },
     -- Sotha's Grace
-    { id = "sotha's grace", cost = 3, always = false, effects = { { "illusion", 3.175 } }, skills = false, attrs = false },
+    { id = "sotha's grace", cost = 3, school = "illusion" },
     -- Far Silence
-    { id = "far silence", cost = 30, always = false, effects = { { "illusion", 34.5 } }, skills = false, attrs = false },
+    { id = "far silence", cost = 30, school = "illusion" },
     -- Silence
-    { id = "silence", cost = 15, always = false, effects = { { "illusion", 19.5 } }, skills = false, attrs = false },
+    { id = "silence", cost = 15, school = "illusion" },
     -- Noise
-    { id = "noise", cost = 4, always = false, effects = { { "illusion", 5.025 } }, skills = false, attrs = false },
+    { id = "noise", cost = 4, school = "illusion" },
     -- Cruel Noise
-    { id = "cruel noise", cost = 12, always = false, effects = { { "illusion", 14.475 } }, skills = false, attrs = false },
+    { id = "cruel noise", cost = 12, school = "illusion" },
     -- Dire Noise
-    { id = "dire noise", cost = 35, always = false, effects = { { "illusion", 41.9625 } }, skills = false, attrs = false },
+    { id = "dire noise", cost = 35, school = "illusion" },
     -- Earwig
-    { id = "earwig", cost = 6, always = false, effects = { { "illusion", 7.5375 } }, skills = false, attrs = false },
+    { id = "earwig", cost = 6, school = "illusion" },
     -- Cruel Earwig
-    { id = "cruel earwig", cost = 9, always = false, effects = { { "illusion", 10.9125 } }, skills = false, attrs = false },
+    { id = "cruel earwig", cost = 9, school = "illusion" },
     -- Dire Earwig
-    { id = "dire earwig", cost = 13, always = false, effects = { { "illusion", 15.6375 } }, skills = false, attrs = false },
+    { id = "dire earwig", cost = 13, school = "illusion" },
     -- Wild Earwig
-    { id = "wild earwig", cost = 17, always = false, effects = { { "illusion", 21.0375 } }, skills = false, attrs = false },
+    { id = "wild earwig", cost = 17, school = "illusion" },
     -- Almsivi Intervention
-    { id = "almsivi intervention", cost = 8, always = false, effects = { { "mysticism", 11.25 } }, skills = false, attrs = false },
+    { id = "almsivi intervention", cost = 8, school = "mysticism" },
     -- Detect Enchantment
-    { id = "detect enchantment", cost = 5, always = false, effects = { { "mysticism", 5.525 } }, skills = false, attrs = false },
+    { id = "detect enchantment", cost = 5, school = "mysticism" },
     -- Tevral's Hawkshaw
-    { id = "tevral's hawkshaw", cost = 5, always = false, effects = { { "mysticism", 5.525 } }, skills = false, attrs = false },
+    { id = "tevral's hawkshaw", cost = 5, school = "mysticism" },
     -- Purge Magic
-    { id = "purge magic", cost = 2, always = false, effects = { { "mysticism", 2.0625 } }, skills = false, attrs = false },
+    { id = "purge magic", cost = 2, school = "mysticism" },
     -- Self Dispel
-    { id = "self dispel", cost = 1, always = false, effects = { { "mysticism", 1.375 } }, skills = false, attrs = false },
+    { id = "self dispel", cost = 1, school = "mysticism" },
     -- Touch Dispel
-    { id = "touch dispel", cost = 1, always = false, effects = { { "mysticism", 1.375 } }, skills = false, attrs = false },
+    { id = "touch dispel", cost = 1, school = "mysticism" },
     -- Almalexia's Grace
-    { id = "almalexia's grace", cost = 5, always = false, effects = { { "mysticism", 5.125 } }, skills = false, attrs = false },
+    { id = "almalexia's grace", cost = 5, school = "mysticism" },
     -- Divine Intervention
-    { id = "divine intervention", cost = 8, always = false, effects = { { "mysticism", 11.25 } }, skills = false, attrs = false },
+    { id = "divine intervention", cost = 8, school = "mysticism" },
     -- Mark
-    { id = "mark", cost = 18, always = false, effects = { { "mysticism", 26.25 } }, skills = false, attrs = false },
+    { id = "mark", cost = 18, school = "mysticism" },
     -- Recall
-    { id = "recall", cost = 18, always = false, effects = { { "mysticism", 26.25 } }, skills = false, attrs = false },
+    { id = "recall", cost = 18, school = "mysticism" },
     -- Reflect
-    { id = "reflect", cost = 38, always = false, effects = { { "mysticism", 45.25 } }, skills = false, attrs = false },
+    { id = "reflect", cost = 38, school = "mysticism" },
     -- Llivam's Reversal
-    { id = "llivam's reversal", cost = 125, always = false, effects = { { "mysticism", 137.75 } }, skills = false, attrs = false },
+    { id = "llivam's reversal", cost = 125, school = "mysticism" },
     -- Strong Reflect
-    { id = "strong reflect", cost = 63, always = false, effects = { { "mysticism", 75.25 } }, skills = false, attrs = false },
+    { id = "strong reflect", cost = 63, school = "mysticism" },
     -- Wild Reflect
-    { id = "wild reflect", cost = 103, always = false, effects = { { "mysticism", 113.0 } }, skills = false, attrs = false },
+    { id = "wild reflect", cost = 103, school = "mysticism" },
     -- Sotha's Mirror
-    { id = "sotha's mirror", cost = 25, always = false, effects = { { "mysticism", 30.25 } }, skills = false, attrs = false },
+    { id = "sotha's mirror", cost = 25, school = "mysticism" },
     -- Weak Spelldrinker
-    { id = "weak spelldrinker", cost = 38, always = false, effects = { { "mysticism", 45.25 } }, skills = false, attrs = false },
+    { id = "weak spelldrinker", cost = 38, school = "mysticism" },
     -- Tranasa's Spelltrap
-    { id = "tranasa's spelltrap", cost = 125, always = false, effects = { { "mysticism", 137.75 } }, skills = false, attrs = false },
+    { id = "tranasa's spelltrap", cost = 125, school = "mysticism" },
     -- Strong Spelldrinker
-    { id = "strong spelldrinker", cost = 63, always = false, effects = { { "mysticism", 75.25 } }, skills = false, attrs = false },
+    { id = "strong spelldrinker", cost = 63, school = "mysticism" },
     -- Wild Spelldrinker
-    { id = "wild spelldrinker", cost = 51, always = false, effects = { { "mysticism", 61.75 } }, skills = false, attrs = false },
+    { id = "wild spelldrinker", cost = 51, school = "mysticism" },
     -- Vivec's Feast
-    { id = "vivec's feast", cost = 25, always = false, effects = { { "mysticism", 30.25 } }, skills = false, attrs = false },
+    { id = "vivec's feast", cost = 25, school = "mysticism" },
     -- Spell Absorption
-    { id = "spell absorption", cost = 25, always = false, effects = { { "mysticism", 30.25 } }, skills = false, attrs = false },
+    { id = "spell absorption", cost = 25, school = "mysticism" },
     -- Telekinesis
-    { id = "telekinesis", cost = 6, always = false, effects = { { "mysticism", 7.525 } }, skills = false, attrs = false },
+    { id = "telekinesis", cost = 6, school = "mysticism" },
     -- Shalidor's Mirror
-    { id = "shalidor's mirror", cost = 100, always = false, effects = { { "mysticism", 110.25 } }, skills = false, attrs = false },
+    { id = "shalidor's mirror", cost = 100, school = "mysticism" },
     -- Absorb Agility
-    { id = "absorb agility", cost = 38, always = false, effects = { { "mysticism", 38.8 } }, skills = false, attrs = { "agility" } },
+    { id = "absorb agility", cost = 38, school = "mysticism", needs = { "agility" } },
     -- Absorb Agility [Ranged]
-    { id = "absorb agility [ranged]", cost = 56, always = false, effects = { { "mysticism", 58.2 } }, skills = false, attrs = { "agility" } },
+    { id = "absorb agility [ranged]", cost = 56, school = "mysticism", needs = { "agility" } },
     -- Absorb Endurance
-    { id = "absorb endurance", cost = 38, always = false, effects = { { "mysticism", 38.8 } }, skills = false, attrs = { "endurance" } },
+    { id = "absorb endurance", cost = 38, school = "mysticism", needs = { "endurance" } },
     -- Absorb Endurance [Ranged]
-    { id = "absorb endurance [ranged]", cost = 56, always = false, effects = { { "mysticism", 58.2 } }, skills = false, attrs = { "endurance" } },
+    { id = "absorb endurance [ranged]", cost = 56, school = "mysticism", needs = { "endurance" } },
     -- Absorb Fatigue
-    { id = "absorb fatigue", cost = 75, always = false, effects = { { "mysticism", 77.6 } }, skills = false, attrs = false },
+    { id = "absorb fatigue", cost = 75, school = "mysticism" },
     -- Absorb Fatigue [Ranged]
-    { id = "absorb fatigue [ranged]", cost = 113, always = false, effects = { { "mysticism", 116.4 } }, skills = false, attrs = false },
+    { id = "absorb fatigue [ranged]", cost = 113, school = "mysticism" },
     -- Energy Leech
-    { id = "energy leech", cost = 75, always = false, effects = { { "mysticism", 77.6 } }, skills = false, attrs = false },
+    { id = "energy leech", cost = 75, school = "mysticism" },
     -- Absorb Health
-    { id = "absorb health", cost = 11, always = false, effects = { { "mysticism", 23.0 } }, skills = false, attrs = false },
+    { id = "absorb health", cost = 11, school = "mysticism" },
     -- Absorb Health [Ranged]
-    { id = "absorb health [ranged]", cost = 8, always = false, effects = { { "mysticism", 15.3 } }, skills = false, attrs = false },
+    { id = "absorb health [ranged]", cost = 8, school = "mysticism" },
     -- Righteousness
-    { id = "righteousness", cost = 4, always = false, effects = { { "mysticism", 8.2 } }, skills = false, attrs = false },
+    { id = "righteousness", cost = 4, school = "mysticism" },
     -- Drain Blood
-    { id = "drain blood", cost = 60, always = false, effects = { { "destruction", 31.1 }, { "destruction", 31.1 } }, skills = false, attrs = false },
+    { id = "drain blood", cost = 60, school = "destruction" },
     -- Absorb Intelligence
-    { id = "absorb intelligence", cost = 38, always = false, effects = { { "mysticism", 38.8 } }, skills = false, attrs = { "intelligence" } },
+    { id = "absorb intelligence", cost = 38, school = "mysticism", needs = { "intelligence" } },
     -- Absorb Intelligence [Ranged]
-    { id = "absorb intelligence [ranged]", cost = 126, always = false, effects = { { "mysticism", 130.275 } }, skills = false, attrs = { "agility" } },
+    { id = "absorb intelligence [ranged]", cost = 126, school = "mysticism", needs = { "agility" } },
     -- Absorb Luck
-    { id = "absorb luck", cost = 38, always = false, effects = { { "mysticism", 38.8 } }, skills = false, attrs = { "luck" } },
+    { id = "absorb luck", cost = 38, school = "mysticism", needs = { "luck" } },
     -- Absorb Luck [Ranged]
-    { id = "absorb luck [ranged]", cost = 56, always = false, effects = { { "mysticism", 58.2 } }, skills = false, attrs = { "agility" } },
+    { id = "absorb luck [ranged]", cost = 56, school = "mysticism", needs = { "agility" } },
     -- Absorb Personality
-    { id = "absorb personality", cost = 38, always = false, effects = { { "mysticism", 38.8 } }, skills = false, attrs = { "personality" } },
+    { id = "absorb personality", cost = 38, school = "mysticism", needs = { "personality" } },
     -- Absorb Personality [Ranged]
-    { id = "absorb personality [ranged]", cost = 56, always = false, effects = { { "mysticism", 58.2 } }, skills = false, attrs = { "personality" } },
+    { id = "absorb personality [ranged]", cost = 56, school = "mysticism", needs = { "personality" } },
     -- Absorb Speed
-    { id = "absorb speed", cost = 38, always = false, effects = { { "mysticism", 38.8 } }, skills = false, attrs = { "speed" } },
+    { id = "absorb speed", cost = 38, school = "mysticism", needs = { "speed" } },
     -- Absorb Speed [Ranged]
-    { id = "absorb speed [ranged]", cost = 56, always = false, effects = { { "mysticism", 58.2 } }, skills = false, attrs = { "speed" } },
+    { id = "absorb speed [ranged]", cost = 56, school = "mysticism", needs = { "speed" } },
     -- Absorb Spell Points
-    { id = "absorb spell points", cost = 150, always = false, effects = { { "mysticism", 155.2 } }, skills = false, attrs = false },
+    { id = "absorb spell points", cost = 150, school = "mysticism" },
     -- Absorb Spell Points [Ranged]
-    { id = "absorb spell points [ranged]", cost = 225, always = false, effects = { { "mysticism", 232.8 } }, skills = false, attrs = false },
+    { id = "absorb spell points [ranged]", cost = 225, school = "mysticism" },
     -- Absorb Strength
-    { id = "absorb strength", cost = 38, always = false, effects = { { "mysticism", 38.8 } }, skills = false, attrs = { "strength" } },
+    { id = "absorb strength", cost = 38, school = "mysticism", needs = { "strength" } },
     -- Absorb Strength [Ranged]
-    { id = "absorb strength [ranged]", cost = 56, always = false, effects = { { "mysticism", 58.2 } }, skills = false, attrs = { "strength" } },
+    { id = "absorb strength [ranged]", cost = 56, school = "mysticism", needs = { "strength" } },
     -- Absorb Willpower
-    { id = "absorb willpower", cost = 38, always = false, effects = { { "mysticism", 38.8 } }, skills = false, attrs = { "willpower" } },
+    { id = "absorb willpower", cost = 38, school = "mysticism", needs = { "willpower" } },
     -- Absorb Willpower [Ranged]
-    { id = "absorb willpower [ranged]", cost = 56, always = false, effects = { { "mysticism", 58.2 } }, skills = false, attrs = { "agility" } },
+    { id = "absorb willpower [ranged]", cost = 56, school = "mysticism", needs = { "agility" } },
     -- Red Despair
-    { id = "red despair", cost = 5, always = false, effects = { { "mysticism", 5.475 } }, skills = false, attrs = { "willpower" } },
+    { id = "red despair", cost = 5, school = "mysticism", needs = { "willpower" } },
     -- Crimson Despair
-    { id = "crimson despair", cost = 113, always = false, effects = { { "mysticism", 114.45 } }, skills = false, attrs = { "willpower" } },
+    { id = "crimson despair", cost = 113, school = "mysticism", needs = { "willpower" } },
     -- Blood Despair
-    { id = "blood despair", cost = 47, always = false, effects = { { "destruction", 48.075 } }, skills = false, attrs = { "willpower" } },
+    { id = "blood despair", cost = 47, school = "destruction", needs = { "willpower" } },
     -- Cure Common Disease
-    { id = "cure common disease", cost = 15, always = false, effects = { { "restoration", 37.5 } }, skills = false, attrs = false },
+    { id = "cure common disease", cost = 15, school = "restoration" },
     -- Rilm's Cure
-    { id = "rilm's cure", cost = 15, always = false, effects = { { "restoration", 37.5 } }, skills = false, attrs = false },
+    { id = "rilm's cure", cost = 15, school = "restoration" },
     -- Free Action
-    { id = "free action", cost = 5, always = false, effects = { { "restoration", 12.5 } }, skills = false, attrs = false },
+    { id = "free action", cost = 5, school = "restoration" },
     -- Balyna's Antidote
-    { id = "balyna's antidote", cost = 5, always = false, effects = { { "restoration", 12.5 } }, skills = false, attrs = false },
+    { id = "balyna's antidote", cost = 5, school = "restoration" },
     -- Cure Poison
-    { id = "cure poison", cost = 5, always = false, effects = { { "restoration", 12.5 } }, skills = false, attrs = false },
+    { id = "cure poison", cost = 5, school = "restoration" },
     -- Seryn's Gift
-    { id = "seryn's gift", cost = 5, always = false, effects = { { "restoration", 12.5 } }, skills = false, attrs = false },
+    { id = "seryn's gift", cost = 5, school = "restoration" },
     -- Resist Fire
-    { id = "resist fire", cost = 5, always = false, effects = { { "restoration", 6.05 } }, skills = false, attrs = false },
+    { id = "resist fire", cost = 5, school = "restoration" },
     -- Resist Cold
-    { id = "resist cold", cost = 5, always = false, effects = { { "restoration", 6.05 } }, skills = false, attrs = false },
+    { id = "resist cold", cost = 5, school = "restoration" },
     -- Resist Poison
-    { id = "resist poison", cost = 10, always = false, effects = { { "restoration", 12.05 } }, skills = false, attrs = false },
+    { id = "resist poison", cost = 10, school = "restoration" },
     -- Resist Shock
-    { id = "resist shock", cost = 10, always = false, effects = { { "restoration", 12.05 } }, skills = false, attrs = false },
+    { id = "resist shock", cost = 10, school = "restoration" },
     -- Fortify Acrobatics Skill
-    { id = "fortify acrobatics skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "acrobatics" }, attrs = false },
+    { id = "fortify acrobatics skill", cost = 30, school = "restoration", needs = { "acrobatics" } },
     -- Fortify Alchemy Skill
-    { id = "fortify alchemy skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "alchemy" }, attrs = false },
+    { id = "fortify alchemy skill", cost = 30, school = "restoration", needs = { "alchemy" } },
     -- Fortify Alteration Skill
-    { id = "fortify alteration skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "alteration" }, attrs = false },
+    { id = "fortify alteration skill", cost = 30, school = "restoration", needs = { "alteration" } },
     -- Fortify Armorer Skill
-    { id = "fortify armorer skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "armorer" }, attrs = false },
+    { id = "fortify armorer skill", cost = 30, school = "restoration", needs = { "armorer" } },
     -- Fortify Athletics Skill
-    { id = "fortify athletics skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "athletics" }, attrs = false },
+    { id = "fortify athletics skill", cost = 30, school = "restoration", needs = { "athletics" } },
     -- Fortify Axe Skill
-    { id = "fortify axe skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "axe" }, attrs = false },
+    { id = "fortify axe skill", cost = 30, school = "restoration", needs = { "axe" } },
     -- Fortify Block Skill
-    { id = "fortify block skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "block" }, attrs = false },
+    { id = "fortify block skill", cost = 30, school = "restoration", needs = { "block" } },
     -- Fortify Blunt Weapons Skill
-    { id = "fortify blunt weapons skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "bluntweapon" }, attrs = false },
+    { id = "fortify blunt weapons skill", cost = 30, school = "restoration", needs = { "bluntweapon" } },
     -- Fortify Conjuration Skill
-    { id = "fortify conjuration skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "conjuration" }, attrs = false },
+    { id = "fortify conjuration skill", cost = 30, school = "restoration", needs = { "conjuration" } },
     -- Fortify Destruction Skill
-    { id = "fortify destruction skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "destruction" }, attrs = false },
+    { id = "fortify destruction skill", cost = 30, school = "restoration", needs = { "destruction" } },
     -- Fortify Enchant Skill
-    { id = "fortify enchant skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "enchant" }, attrs = false },
+    { id = "fortify enchant skill", cost = 30, school = "restoration", needs = { "enchant" } },
     -- Fortify Hand to Hand Skill
-    { id = "fortify hand to hand skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "handtohand" }, attrs = false },
+    { id = "fortify hand to hand skill", cost = 30, school = "restoration", needs = { "handtohand" } },
     -- Fortify Heavy Armor Skill
-    { id = "fortify heavy armor skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "heavyarmor" }, attrs = false },
+    { id = "fortify heavy armor skill", cost = 30, school = "restoration", needs = { "heavyarmor" } },
     -- Fortify Illusion Skill
-    { id = "fortify illusion skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "illusion" }, attrs = false },
+    { id = "fortify illusion skill", cost = 30, school = "restoration", needs = { "illusion" } },
     -- Fortify Light Armor Skill
-    { id = "fortify light armor skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "lightarmor" }, attrs = false },
+    { id = "fortify light armor skill", cost = 30, school = "restoration", needs = { "lightarmor" } },
     -- Fortify Unarmored Skill
-    { id = "fortify unarmored skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "unarmored" }, attrs = false },
+    { id = "fortify unarmored skill", cost = 30, school = "restoration", needs = { "unarmored" } },
     -- Fortify Long Blade Skill
-    { id = "fortify long blade skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "longblade" }, attrs = false },
+    { id = "fortify long blade skill", cost = 30, school = "restoration", needs = { "longblade" } },
     -- Fortify Marksman Skill
-    { id = "fortify marksman skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "marksman" }, attrs = false },
+    { id = "fortify marksman skill", cost = 30, school = "restoration", needs = { "marksman" } },
     -- Fortify Medium Armor Skill
-    { id = "fortify medium armor skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "mediumarmor" }, attrs = false },
+    { id = "fortify medium armor skill", cost = 30, school = "restoration", needs = { "mediumarmor" } },
     -- Fortify Mercantile Skill
-    { id = "fortify mercantile skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "mercantile" }, attrs = false },
+    { id = "fortify mercantile skill", cost = 30, school = "restoration", needs = { "mercantile" } },
     -- Fortify Mysticism Skill
-    { id = "fortify mysticism skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "mysticism" }, attrs = false },
+    { id = "fortify mysticism skill", cost = 30, school = "restoration", needs = { "mysticism" } },
     -- Fortify Restoration Skill
-    { id = "fortify restoration skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "restoration" }, attrs = false },
+    { id = "fortify restoration skill", cost = 30, school = "restoration", needs = { "restoration" } },
     -- Fortify Security Skill
-    { id = "fortify security skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "security" }, attrs = false },
+    { id = "fortify security skill", cost = 30, school = "restoration", needs = { "security" } },
     -- Fortify Short Blade Skill
-    { id = "fortify short blade skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "shortblade" }, attrs = false },
+    { id = "fortify short blade skill", cost = 30, school = "restoration", needs = { "shortblade" } },
     -- Fortify Sneak Skill
-    { id = "fortify sneak skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "sneak" }, attrs = false },
+    { id = "fortify sneak skill", cost = 30, school = "restoration", needs = { "sneak" } },
     -- Fortify Spear Skill
-    { id = "fortify spear skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "spear" }, attrs = false },
+    { id = "fortify spear skill", cost = 30, school = "restoration", needs = { "spear" } },
     -- Fortify Speechcraft Skill
-    { id = "fortify speechcraft skill", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "speechcraft" }, attrs = false },
+    { id = "fortify speechcraft skill", cost = 30, school = "restoration", needs = { "speechcraft" } },
     -- Saguine Leaping
-    { id = "saguine leaping", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "acrobatics" }, attrs = false },
+    { id = "saguine leaping", cost = 15, school = "restoration", needs = { "acrobatics" } },
     -- Assured Leaping
-    { id = "assured leaping", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "acrobatics" }, attrs = false },
+    { id = "assured leaping", cost = 30, school = "restoration", needs = { "acrobatics" } },
     -- Masterful Leaping
-    { id = "masterful leaping", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "acrobatics" }, attrs = false },
+    { id = "masterful leaping", cost = 45, school = "restoration", needs = { "acrobatics" } },
     -- Surpassing Leaping
-    { id = "surpassing leaping", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "acrobatics" }, attrs = false },
+    { id = "surpassing leaping", cost = 36, school = "restoration", needs = { "acrobatics" } },
     -- Nimbleness
-    { id = "nimbleness", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = false, attrs = { "agility" } },
+    { id = "nimbleness", cost = 30, school = "restoration", needs = { "agility" } },
     -- Assured Sublime Wisdom
-    { id = "assured sublime wisdom", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "alchemy" }, attrs = false },
+    { id = "assured sublime wisdom", cost = 30, school = "restoration", needs = { "alchemy" } },
     -- Masterful Sublime Wisdom
-    { id = "masterful sublime wisdom", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "alchemy" }, attrs = false },
+    { id = "masterful sublime wisdom", cost = 45, school = "restoration", needs = { "alchemy" } },
     -- Surpassing Sublime Wisdom
-    { id = "surpassing sublime wisdom", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "alchemy" }, attrs = false },
+    { id = "surpassing sublime wisdom", cost = 36, school = "restoration", needs = { "alchemy" } },
     -- Assured Golden Wisdom
-    { id = "assured golden wisdom", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "alteration" }, attrs = false },
+    { id = "assured golden wisdom", cost = 30, school = "restoration", needs = { "alteration" } },
     -- Masterful Golden Wisdom
-    { id = "masterful golden wisdom", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "alteration" }, attrs = false },
+    { id = "masterful golden wisdom", cost = 45, school = "restoration", needs = { "alteration" } },
     -- Surpassing Golden Wisdom
-    { id = "surpassing golden wisdom", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "alteration" }, attrs = false },
+    { id = "surpassing golden wisdom", cost = 36, school = "restoration", needs = { "alteration" } },
     -- Assured Martial Craft
-    { id = "assured martial craft", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "armorer" }, attrs = false },
+    { id = "assured martial craft", cost = 30, school = "restoration", needs = { "armorer" } },
     -- Masterful Martial Craft
-    { id = "masterful martial craft", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "armorer" }, attrs = false },
+    { id = "masterful martial craft", cost = 45, school = "restoration", needs = { "armorer" } },
     -- Surpassing Martial Craft
-    { id = "surpassing martial craft", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "armorer" }, attrs = false },
+    { id = "surpassing martial craft", cost = 36, school = "restoration", needs = { "armorer" } },
     -- Assured Fleetness
-    { id = "assured fleetness", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "athletics" }, attrs = false },
+    { id = "assured fleetness", cost = 30, school = "restoration", needs = { "athletics" } },
     -- Masterful Fleetness
-    { id = "masterful fleetness", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "athletics" }, attrs = false },
+    { id = "masterful fleetness", cost = 45, school = "restoration", needs = { "athletics" } },
     -- Surpassing Fleetness
-    { id = "surpassing fleetness", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "athletics" }, attrs = false },
+    { id = "surpassing fleetness", cost = 36, school = "restoration", needs = { "athletics" } },
     -- Assured Deep Biting
-    { id = "assured deep biting", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "axe" }, attrs = false },
+    { id = "assured deep biting", cost = 30, school = "restoration", needs = { "axe" } },
     -- Masterful Deep Biting
-    { id = "masterful deep biting", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "axe" }, attrs = false },
+    { id = "masterful deep biting", cost = 45, school = "restoration", needs = { "axe" } },
     -- Surpassing Deep Biting
-    { id = "surpassing deep biting", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "axe" }, attrs = false },
+    { id = "surpassing deep biting", cost = 36, school = "restoration", needs = { "axe" } },
     -- Assured Denial
-    { id = "assured denial", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "block" }, attrs = false },
+    { id = "assured denial", cost = 30, school = "restoration", needs = { "block" } },
     -- Masterful Denial
-    { id = "masterful denial", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "block" }, attrs = false },
+    { id = "masterful denial", cost = 45, school = "restoration", needs = { "block" } },
     -- Surpassing Denial
-    { id = "surpassing denial", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "block" }, attrs = false },
+    { id = "surpassing denial", cost = 36, school = "restoration", needs = { "block" } },
     -- Assured Smiting
-    { id = "assured smiting", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "bluntweapon" }, attrs = false },
+    { id = "assured smiting", cost = 30, school = "restoration", needs = { "bluntweapon" } },
     -- Masterful Smiting
-    { id = "masterful smiting", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "bluntweapon" }, attrs = false },
+    { id = "masterful smiting", cost = 45, school = "restoration", needs = { "bluntweapon" } },
     -- Surpassing Smiting
-    { id = "surpassing smiting", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "bluntweapon" }, attrs = false },
+    { id = "surpassing smiting", cost = 36, school = "restoration", needs = { "bluntweapon" } },
     -- Assured Transcendant Wisdom
-    { id = "assured transcendant wisdom", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "conjuration" }, attrs = false },
+    { id = "assured transcendant wisdom", cost = 30, school = "restoration", needs = { "conjuration" } },
     -- Masterful Transcendant Wisdom
-    { id = "masterful transcendant wisdom", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "conjuration" }, attrs = false },
+    { id = "masterful transcendant wisdom", cost = 45, school = "restoration", needs = { "conjuration" } },
     -- Surpassing Transcendant Wisdom
-    { id = "surpassing transcendant wisdom", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "conjuration" }, attrs = false },
+    { id = "surpassing transcendant wisdom", cost = 36, school = "restoration", needs = { "conjuration" } },
     -- Assured Red Wisdom
-    { id = "assured red wisdom", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "destruction" }, attrs = false },
+    { id = "assured red wisdom", cost = 30, school = "restoration", needs = { "destruction" } },
     -- Masterful Red Wisdom
-    { id = "masteful red wisdom", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "destruction" }, attrs = false },
+    { id = "masteful red wisdom", cost = 45, school = "restoration", needs = { "destruction" } },
     -- Surpassing Red Wisdom
-    { id = "surpassing red wisdom", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "destruction" }, attrs = false },
+    { id = "surpassing red wisdom", cost = 36, school = "restoration", needs = { "destruction" } },
     -- Assured Transfiguring Wisdom
-    { id = "assured transfiguring wisdom", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "enchant" }, attrs = false },
+    { id = "assured transfiguring wisdom", cost = 30, school = "restoration", needs = { "enchant" } },
     -- Masterful Transfiguring Wisdom
-    { id = "masterful transfiguring wisdom", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "enchant" }, attrs = false },
+    { id = "masterful transfiguring wisdom", cost = 45, school = "restoration", needs = { "enchant" } },
     -- Surpassing Transfiguring Wisdom
-    { id = "surpassing transfiguring wisdom", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "enchant" }, attrs = false },
+    { id = "surpassing transfiguring wisdom", cost = 36, school = "restoration", needs = { "enchant" } },
     -- Fortitude
-    { id = "fortitude", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = false, attrs = { "endurance" } },
+    { id = "fortitude", cost = 30, school = "restoration", needs = { "endurance" } },
     -- Vigor
-    { id = "vigor", cost = 9, always = false, effects = { { "restoration", 9.7 } }, skills = false, attrs = false },
+    { id = "vigor", cost = 9, school = "restoration" },
     -- Assured Horny Fist
-    { id = "assured horny fist", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "handtohand" }, attrs = false },
+    { id = "assured horny fist", cost = 30, school = "restoration", needs = { "handtohand" } },
     -- Masterful Horny Fist
-    { id = "masterful horny fist", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "handtohand" }, attrs = false },
+    { id = "masterful horny fist", cost = 45, school = "restoration", needs = { "handtohand" } },
     -- Surpassing Horny Fist
-    { id = "surpassing horny fist", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "handtohand" }, attrs = false },
+    { id = "surpassing horny fist", cost = 36, school = "restoration", needs = { "handtohand" } },
     -- Vitality
-    { id = "vitality", cost = 19, always = false, effects = { { "restoration", 19.4 } }, skills = false, attrs = false },
+    { id = "vitality", cost = 19, school = "restoration" },
     -- Blood Gift
-    { id = "blood gift", cost = 38, always = false, effects = { { "restoration", 38.775 } }, skills = false, attrs = false },
+    { id = "blood gift", cost = 38, school = "restoration" },
     -- Assured Stolid Armor
-    { id = "assured stolid armor", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "heavyarmor" }, attrs = false },
+    { id = "assured stolid armor", cost = 30, school = "restoration", needs = { "heavyarmor" } },
     -- Masterful Stolid Armor
-    { id = "masteful stolid armor", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "heavyarmor" }, attrs = false },
+    { id = "masteful stolid armor", cost = 45, school = "restoration", needs = { "heavyarmor" } },
     -- Surpassing Stolid Armor
-    { id = "surpassing stolid armor", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "heavyarmor" }, attrs = false },
+    { id = "surpassing stolid armor", cost = 36, school = "restoration", needs = { "heavyarmor" } },
     -- Assured Silver Wisdom
-    { id = "assured silver wisdom", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "illusion" }, attrs = false },
+    { id = "assured silver wisdom", cost = 30, school = "restoration", needs = { "illusion" } },
     -- Masterful Silver Wisdom
-    { id = "masterful silver wisdom", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "illusion" }, attrs = false },
+    { id = "masterful silver wisdom", cost = 45, school = "restoration", needs = { "illusion" } },
     -- Surpassing Silver Wisdom
-    { id = "surpassing silver wisdom", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "illusion" }, attrs = false },
+    { id = "surpassing silver wisdom", cost = 36, school = "restoration", needs = { "illusion" } },
     -- Wisdom
-    { id = "wisdom", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = false, attrs = { "intelligence" } },
+    { id = "wisdom", cost = 30, school = "restoration", needs = { "intelligence" } },
     -- Assured Nimble Armor
-    { id = "assured nimble armor", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "lightarmor" }, attrs = false },
+    { id = "assured nimble armor", cost = 30, school = "restoration", needs = { "lightarmor" } },
     -- Masterful Nimble Armor
-    { id = "masterful nimble armor", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "lightarmor" }, attrs = false },
+    { id = "masterful nimble armor", cost = 45, school = "restoration", needs = { "lightarmor" } },
     -- Surpassing Nimble Armor
-    { id = "surpassing nimble armor", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "lightarmor" }, attrs = false },
+    { id = "surpassing nimble armor", cost = 36, school = "restoration", needs = { "lightarmor" } },
     -- Assured Hewing
-    { id = "assured hewing", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "longblade" }, attrs = false },
+    { id = "assured hewing", cost = 30, school = "restoration", needs = { "longblade" } },
     -- Masterful Hewing
-    { id = "masterful hewing", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "longblade" }, attrs = false },
+    { id = "masterful hewing", cost = 45, school = "restoration", needs = { "longblade" } },
     -- Surpassing Hewing
-    { id = "surpassing hewing", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "longblade" }, attrs = false },
+    { id = "surpassing hewing", cost = 36, school = "restoration", needs = { "longblade" } },
     -- Jack of Trades
-    { id = "jack of trades", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = false, attrs = { "luck" } },
+    { id = "jack of trades", cost = 30, school = "restoration", needs = { "luck" } },
     -- Assured Sureflight
-    { id = "assured sureflight", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "marksman" }, attrs = false },
+    { id = "assured sureflight", cost = 30, school = "restoration", needs = { "marksman" } },
     -- Masterful Sureflight
-    { id = "masterful sureflight", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "marksman" }, attrs = false },
+    { id = "masterful sureflight", cost = 45, school = "restoration", needs = { "marksman" } },
     -- Surpassing Sunlight
-    { id = "surpassing sureflight", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "marksman" }, attrs = false },
+    { id = "surpassing sureflight", cost = 36, school = "restoration", needs = { "marksman" } },
     -- Assured Balanced Armor
-    { id = "assured balanced armor", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "mediumarmor" }, attrs = false },
+    { id = "assured balanced armor", cost = 30, school = "restoration", needs = { "mediumarmor" } },
     -- Masterful Balanced Armor
-    { id = "masterful balanced armor", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "mediumarmor" }, attrs = false },
+    { id = "masterful balanced armor", cost = 45, school = "restoration", needs = { "mediumarmor" } },
     -- Surpassing Balanced Armor
-    { id = "surpassing balanced armor", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "mediumarmor" }, attrs = false },
+    { id = "surpassing balanced armor", cost = 36, school = "restoration", needs = { "mediumarmor" } },
     -- Assured Enterprise
-    { id = "assured enterprise", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "mercantile" }, attrs = false },
+    { id = "assured enterprise", cost = 30, school = "restoration", needs = { "mercantile" } },
     -- Masterful Enterprise
-    { id = "masterful enterprise", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "mercantile" }, attrs = false },
+    { id = "masterful enterprise", cost = 45, school = "restoration", needs = { "mercantile" } },
     -- Surpassing Enterprise
-    { id = "surpassing enterprise", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "mercantile" }, attrs = false },
+    { id = "surpassing enterprise", cost = 36, school = "restoration", needs = { "mercantile" } },
     -- Assured Unseen Wisdom
-    { id = "assured unseen wisdom", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "mysticism" }, attrs = false },
+    { id = "assured unseen wisdom", cost = 30, school = "restoration", needs = { "mysticism" } },
     -- Masterful Unseen Wisdom
-    { id = "masterful unseen wisdom", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "mysticism" }, attrs = false },
+    { id = "masterful unseen wisdom", cost = 45, school = "restoration", needs = { "mysticism" } },
     -- Surpassing Unseen Wisdom
-    { id = "surpassing unseen wisdom", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "mysticism" }, attrs = false },
+    { id = "surpassing unseen wisdom", cost = 36, school = "restoration", needs = { "mysticism" } },
     -- Charisma
-    { id = "charisma", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = false, attrs = { "personality" } },
+    { id = "charisma", cost = 30, school = "restoration", needs = { "personality" } },
     -- Assured Green Wisdom
-    { id = "assured green wisdom", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "restoration" }, attrs = false },
+    { id = "assured green wisdom", cost = 30, school = "restoration", needs = { "restoration" } },
     -- Masterful Green Wisdom
-    { id = "masterful green wisdom", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "restoration" }, attrs = false },
+    { id = "masterful green wisdom", cost = 45, school = "restoration", needs = { "restoration" } },
     -- Surpassing Green Wisdom
-    { id = "surpassing green wisdom", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "restoration" }, attrs = false },
+    { id = "surpassing green wisdom", cost = 36, school = "restoration", needs = { "restoration" } },
     -- Assured Safekeeping
-    { id = "assured safekeeping", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "security" }, attrs = false },
+    { id = "assured safekeeping", cost = 30, school = "restoration", needs = { "security" } },
     -- Masterful Safekeeping
-    { id = "masterful safekeeping", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "security" }, attrs = false },
+    { id = "masterful safekeeping", cost = 45, school = "restoration", needs = { "security" } },
     -- Surpassing Safekeeping
-    { id = "surpassing safekeeping", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "security" }, attrs = false },
+    { id = "surpassing safekeeping", cost = 36, school = "restoration", needs = { "security" } },
     -- Assured Swiftblade
-    { id = "assured swiftblade", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "shortblade" }, attrs = false },
+    { id = "assured swiftblade", cost = 30, school = "restoration", needs = { "shortblade" } },
     -- Masterful Swiftblade
-    { id = "masterful swiftblade", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "shortblade" }, attrs = false },
+    { id = "masterful swiftblade", cost = 45, school = "restoration", needs = { "shortblade" } },
     -- Surpassing Swiftblade
-    { id = "surpassing swiftblade", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "shortblade" }, attrs = false },
+    { id = "surpassing swiftblade", cost = 36, school = "restoration", needs = { "shortblade" } },
     -- Assured Stalking
-    { id = "assured stalking", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "sneak" }, attrs = false },
+    { id = "assured stalking", cost = 30, school = "restoration", needs = { "sneak" } },
     -- Masterful Stalking
-    { id = "masterful stalking", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "sneak" }, attrs = false },
+    { id = "masterful stalking", cost = 45, school = "restoration", needs = { "sneak" } },
     -- Surpassing Stalking
-    { id = "surpassing stalking", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "sneak" }, attrs = false },
+    { id = "surpassing stalking", cost = 36, school = "restoration", needs = { "sneak" } },
     -- Assured Impaling Thrust
-    { id = "assured impaling thrust", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "spear" }, attrs = false },
+    { id = "assured impaling thrust", cost = 30, school = "restoration", needs = { "spear" } },
     -- Masterful Impaling Thrust
-    { id = "masterful impaling thrust", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "spear" }, attrs = false },
+    { id = "masterful impaling thrust", cost = 45, school = "restoration", needs = { "spear" } },
     -- Surpassing Impaling Thrust
-    { id = "surpassing impaling thrust", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "spear" }, attrs = false },
+    { id = "surpassing impaling thrust", cost = 36, school = "restoration", needs = { "spear" } },
     -- Assured Glib Speech
-    { id = "assured glib speech", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "speechcraft" }, attrs = false },
+    { id = "assured glib speech", cost = 30, school = "restoration", needs = { "speechcraft" } },
     -- Masterful Glib Speech
-    { id = "masterful glib speech", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "speechcraft" }, attrs = false },
+    { id = "masterful glib speech", cost = 45, school = "restoration", needs = { "speechcraft" } },
     -- Surpassing Glib Speech
-    { id = "surpassing glib speech", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "speechcraft" }, attrs = false },
+    { id = "surpassing glib speech", cost = 36, school = "restoration", needs = { "speechcraft" } },
     -- Feet of Notorgo
-    { id = "feet of notorgo", cost = 45, always = false, effects = { { "restoration", 45.525 } }, skills = false, attrs = { "speed" } },
+    { id = "feet of notorgo", cost = 45, school = "restoration", needs = { "speed" } },
     -- Skylamp's Shadow
-    { id = "skylamp's shadow", cost = 19, always = false, effects = { { "restoration", 19.4 } }, skills = false, attrs = { "speed" } },
+    { id = "skylamp's shadow", cost = 19, school = "restoration", needs = { "speed" } },
     -- Powerwell
-    { id = "powerwell", cost = 38, always = false, effects = { { "restoration", 38.15 } }, skills = false, attrs = false },
+    { id = "powerwell", cost = 38, school = "restoration" },
     -- Orc Strength
-    { id = "orc's strength", cost = 38, always = false, effects = { { "restoration", 38.15 } }, skills = false, attrs = { "strength" } },
+    { id = "orc's strength", cost = 38, school = "restoration", needs = { "strength" } },
     -- Assured Fluid Evasion
-    { id = "assured fluid evasion", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = { "unarmored" }, attrs = false },
+    { id = "assured fluid evasion", cost = 30, school = "restoration", needs = { "unarmored" } },
     -- Masterful Fluid Evasion
-    { id = "masterful fluid evasion", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "unarmored" }, attrs = false },
+    { id = "masterful fluid evasion", cost = 45, school = "restoration", needs = { "unarmored" } },
     -- Surpassing Fluid Evasion
-    { id = "surpassing fluid evasion", cost = 36, always = false, effects = { { "restoration", 36.625 } }, skills = { "unarmored" }, attrs = false },
+    { id = "surpassing fluid evasion", cost = 36, school = "restoration", needs = { "unarmored" } },
     -- Iron Will
-    { id = "iron will", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = false, attrs = { "willpower" } },
+    { id = "iron will", cost = 30, school = "restoration", needs = { "willpower" } },
     -- Divine Aid
-    { id = "divine aid", cost = 60, always = false, effects = { { "restoration", 30.525 }, { "restoration", 30.525 } }, skills = false, attrs = { "willpower", "luck" } },
+    { id = "divine aid", cost = 60, school = "restoration", needs = { "willpower", "luck" } },
     -- Shield of the Armiger
-    { id = "shield of the armiger", cost = 75, always = false, effects = { { "restoration", 82.625 } }, skills = false, attrs = false },
+    { id = "shield of the armiger", cost = 75, school = "restoration" },
     -- Vivec's Mercy
-    { id = "vivec's mercy", cost = 50, always = false, effects = { { "restoration", 55.125 } }, skills = false, attrs = false },
+    { id = "vivec's mercy", cost = 50, school = "restoration" },
     -- Poet's Whim
-    { id = "poet's whim", cost = 39, always = false, effects = { { "restoration", 42.75 } }, skills = false, attrs = false },
+    { id = "poet's whim", cost = 39, school = "restoration" },
     -- Blightguard
-    { id = "blightguard", cost = 13, always = false, effects = { { "restoration", 15.125 } }, skills = false, attrs = false },
+    { id = "blightguard", cost = 13, school = "restoration" },
     -- Great Resist Common Disease
-    { id = "great resist common disease", cost = 30, always = false, effects = { { "restoration", 33.05 } }, skills = false, attrs = false },
+    { id = "great resist common disease", cost = 30, school = "restoration" },
     -- Seryn's Blessing
-    { id = "seryn's blessing", cost = 20, always = false, effects = { { "restoration", 22.05 } }, skills = false, attrs = false },
+    { id = "seryn's blessing", cost = 20, school = "restoration" },
     -- Variable Resist Common Disease
-    { id = "variable resist common disease", cost = 16, always = false, effects = { { "restoration", 17.1 } }, skills = false, attrs = false },
+    { id = "variable resist common disease", cost = 16, school = "restoration" },
     -- Resist Common Disease
-    { id = "resist common disease", cost = 5, always = false, effects = { { "restoration", 6.05 } }, skills = false, attrs = false },
+    { id = "resist common disease", cost = 5, school = "restoration" },
     -- Great Resist Fire
-    { id = "great resist fire", cost = 30, always = false, effects = { { "restoration", 33.05 } }, skills = false, attrs = false },
+    { id = "great resist fire", cost = 30, school = "restoration" },
     -- Strong Resist Fire
-    { id = "strong resist fire", cost = 20, always = false, effects = { { "restoration", 22.05 } }, skills = false, attrs = false },
+    { id = "strong resist fire", cost = 20, school = "restoration" },
     -- Flameguard
-    { id = "flameguard", cost = 90, always = false, effects = { { "restoration", 93.05 } }, skills = false, attrs = false },
+    { id = "flameguard", cost = 90, school = "restoration" },
     -- Variable Resist Fire
-    { id = "variable resist fire", cost = 16, always = false, effects = { { "restoration", 17.1 } }, skills = false, attrs = false },
+    { id = "variable resist fire", cost = 16, school = "restoration" },
     -- Great Resist Frost
-    { id = "great resist frost", cost = 30, always = false, effects = { { "restoration", 33.05 } }, skills = false, attrs = false },
+    { id = "great resist frost", cost = 30, school = "restoration" },
     -- Frostguard
-    { id = "frostguard", cost = 90, always = false, effects = { { "restoration", 93.05 } }, skills = false, attrs = false },
+    { id = "frostguard", cost = 90, school = "restoration" },
     -- Strong Resist Frost
-    { id = "strong resist frost", cost = 20, always = false, effects = { { "restoration", 22.05 } }, skills = false, attrs = false },
+    { id = "strong resist frost", cost = 20, school = "restoration" },
     -- Variable Resist Frost
-    { id = "variable resist frost", cost = 16, always = false, effects = { { "restoration", 17.1 } }, skills = false, attrs = false },
+    { id = "variable resist frost", cost = 16, school = "restoration" },
     -- Resist Frost
-    { id = "resist frost", cost = 5, always = false, effects = { { "restoration", 6.05 } }, skills = false, attrs = false },
+    { id = "resist frost", cost = 5, school = "restoration" },
     -- Great Resist Magicka
-    { id = "great resist magicka", cost = 30, always = false, effects = { { "restoration", 33.05 } }, skills = false, attrs = false },
+    { id = "great resist magicka", cost = 30, school = "restoration" },
     -- Shockguard
-    { id = "shockguard", cost = 90, always = false, effects = { { "restoration", 93.05 } }, skills = false, attrs = false },
+    { id = "shockguard", cost = 90, school = "restoration" },
     -- Strong Resist Magicka
-    { id = "strong resist magicka", cost = 20, always = false, effects = { { "restoration", 22.05 } }, skills = false, attrs = false },
+    { id = "strong resist magicka", cost = 20, school = "restoration" },
     -- Variable Resist Magicka
-    { id = "variable resist magicka", cost = 16, always = false, effects = { { "restoration", 17.1 } }, skills = false, attrs = false },
+    { id = "variable resist magicka", cost = 16, school = "restoration" },
     -- Resist Magicka
-    { id = "resist magicka", cost = 5, always = false, effects = { { "restoration", 6.05 } }, skills = false, attrs = false },
+    { id = "resist magicka", cost = 5, school = "restoration" },
     -- Greater Resist Poison
-    { id = "greater resist poison", cost = 30, always = false, effects = { { "restoration", 33.05 } }, skills = false, attrs = false },
+    { id = "greater resist poison", cost = 30, school = "restoration" },
     -- Magickguard
-    { id = "magickguard", cost = 30, always = false, effects = { { "restoration", 33.05 } }, skills = false, attrs = false },
+    { id = "magickguard", cost = 30, school = "restoration" },
     -- Strong Resist Poison
-    { id = "strong resist poison", cost = 20, always = false, effects = { { "restoration", 22.05 } }, skills = false, attrs = false },
+    { id = "strong resist poison", cost = 20, school = "restoration" },
     -- Variable Resist Poison
-    { id = "variable resist poison", cost = 16, always = false, effects = { { "restoration", 17.1 } }, skills = false, attrs = false },
+    { id = "variable resist poison", cost = 16, school = "restoration" },
     -- Great Resist Shock
-    { id = "great resist shock", cost = 30, always = false, effects = { { "restoration", 33.05 } }, skills = false, attrs = false },
+    { id = "great resist shock", cost = 30, school = "restoration" },
     -- Poisonguard
-    { id = "poisonguard", cost = 90, always = false, effects = { { "restoration", 93.05 } }, skills = false, attrs = false },
+    { id = "poisonguard", cost = 90, school = "restoration" },
     -- Strong Resist Shock
-    { id = "strong resist shock", cost = 20, always = false, effects = { { "restoration", 22.05 } }, skills = false, attrs = false },
+    { id = "strong resist shock", cost = 20, school = "restoration" },
     -- Variable Resist Shock
-    { id = "variable resist shock", cost = 16, always = false, effects = { { "restoration", 17.1 } }, skills = false, attrs = false },
+    { id = "variable resist shock", cost = 16, school = "restoration" },
     -- Restore Agility
-    { id = "restore agility", cost = 19, always = false, effects = { { "restoration", 19.4 } }, skills = false, attrs = { "agility" } },
+    { id = "restore agility", cost = 19, school = "restoration", needs = { "agility" } },
     -- Restore Endurance
-    { id = "restore endurance", cost = 19, always = false, effects = { { "restoration", 19.4 } }, skills = false, attrs = { "endurance" } },
+    { id = "restore endurance", cost = 19, school = "restoration", needs = { "endurance" } },
     -- Rest of St. Merris
-    { id = "rest of st. merris", cost = 6, always = false, effects = { { "restoration", 5.8 } }, skills = false, attrs = false },
+    { id = "rest of st. merris", cost = 6, school = "restoration" },
     -- Stamina
-    { id = "stamina", cost = 30, always = false, effects = { { "restoration", 31.025 } }, skills = false, attrs = false },
+    { id = "stamina", cost = 30, school = "restoration" },
     -- Balyna's Efficacious Balm
-    { id = "balyna's efficacious balm", cost = 3, always = false, effects = { { "restoration", 6.375 } }, skills = false, attrs = false },
+    { id = "balyna's efficacious balm", cost = 3, school = "restoration" },
     -- Balyna's Perfect Balm
-    { id = "balyna's perfect balm", cost = 4, always = false, effects = { { "restoration", 8.375 } }, skills = false, attrs = false },
+    { id = "balyna's perfect balm", cost = 4, school = "restoration" },
     -- Balyna's Soothing Balm
-    { id = "balyna's soothing balm", cost = 2, always = false, effects = { { "restoration", 3.875 } }, skills = false, attrs = false },
+    { id = "balyna's soothing balm", cost = 2, school = "restoration" },
     -- Great Heal Companion
-    { id = "great heal companion", cost = 6, always = false, effects = { { "restoration", 12.375 } }, skills = false, attrs = false },
+    { id = "great heal companion", cost = 6, school = "restoration" },
     -- Regenerate
-    { id = "regenerate", cost = 15, always = false, effects = { { "restoration", 15.875 } }, skills = false, attrs = false },
+    { id = "regenerate", cost = 15, school = "restoration" },
     -- Rapid Regenerate
-    { id = "rapid regenerate", cost = 38, always = false, effects = { { "restoration", 39.5 } }, skills = false, attrs = false },
+    { id = "rapid regenerate", cost = 38, school = "restoration" },
     -- Strong Heal Companion
-    { id = "strong heal companion", cost = 4, always = false, effects = { { "restoration", 7.875 } }, skills = false, attrs = false },
+    { id = "strong heal companion", cost = 4, school = "restoration" },
     -- Troll's Blood
-    { id = "troll's blood", cost = 5, always = false, effects = { { "restoration", 5.625 } }, skills = false, attrs = false },
+    { id = "troll's blood", cost = 5, school = "restoration" },
     -- Veloth's Benison
-    { id = "veloth's benison", cost = 3, always = false, effects = { { "restoration", 5.125 } }, skills = false, attrs = false },
+    { id = "veloth's benison", cost = 3, school = "restoration" },
     -- Veloth's Gift
-    { id = "veloth's gift", cost = 3, always = false, effects = { { "restoration", 5.125 } }, skills = false, attrs = false },
+    { id = "veloth's gift", cost = 3, school = "restoration" },
     -- Veloth's Grace
-    { id = "veloth's grace", cost = 5, always = false, effects = { { "restoration", 7.625 } }, skills = false, attrs = false },
+    { id = "veloth's grace", cost = 5, school = "restoration" },
     -- Heal Companion
-    { id = "heal companion", cost = 3, always = false, effects = { { "restoration", 5.375 } }, skills = false, attrs = false },
+    { id = "heal companion", cost = 3, school = "restoration" },
     -- Mother's Kiss
-    { id = "mother's kiss", cost = 4, always = false, effects = { { "restoration", 7.625 } }, skills = false, attrs = false },
+    { id = "mother's kiss", cost = 4, school = "restoration" },
     -- Restore Intelligence
-    { id = "restore intelligence", cost = 19, always = false, effects = { { "restoration", 19.4 } }, skills = false, attrs = { "intelligence" } },
+    { id = "restore intelligence", cost = 19, school = "restoration", needs = { "intelligence" } },
     -- Restore Luck
-    { id = "restore luck", cost = 19, always = false, effects = { { "restoration", 19.4 } }, skills = false, attrs = { "luck" } },
+    { id = "restore luck", cost = 19, school = "restoration", needs = { "luck" } },
     -- Restore Personality
-    { id = "restore personality", cost = 19, always = false, effects = { { "restoration", 19.4 } }, skills = false, attrs = { "personality" } },
+    { id = "restore personality", cost = 19, school = "restoration", needs = { "personality" } },
     -- Restore Speed
-    { id = "restore speed", cost = 19, always = false, effects = { { "restoration", 19.4 } }, skills = false, attrs = { "speed" } },
+    { id = "restore speed", cost = 19, school = "restoration", needs = { "speed" } },
     -- Restore Strength
-    { id = "restore strength", cost = 19, always = false, effects = { { "restoration", 19.4 } }, skills = false, attrs = { "strength" } },
+    { id = "restore strength", cost = 19, school = "restoration", needs = { "strength" } },
     -- Restore Willpower
-    { id = "restore willpower", cost = 19, always = false, effects = { { "restoration", 19.4 } }, skills = false, attrs = { "willpower" } },
+    { id = "restore willpower", cost = 19, school = "restoration", needs = { "willpower" } },
     -- Wild Fortify Acrobatics Skill
-    { id = "wild fortify acrobatics skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "acrobatics" }, attrs = false },
+    { id = "wild fortify acrobatics skill", cost = 79, school = "restoration", needs = { "acrobatics" } },
     -- Wild Fortify Alchemy Skill
-    { id = "wild fortify alchemy skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "alchemy" }, attrs = false },
+    { id = "wild fortify alchemy skill", cost = 79, school = "restoration", needs = { "alchemy" } },
     -- Wild Fortify Alteration Skill
-    { id = "wild fortify alteration skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "alteration" }, attrs = false },
+    { id = "wild fortify alteration skill", cost = 79, school = "restoration", needs = { "alteration" } },
     -- Wild Fortify Armorer Skill
-    { id = "wild fortify armorer skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "armorer" }, attrs = false },
+    { id = "wild fortify armorer skill", cost = 79, school = "restoration", needs = { "armorer" } },
     -- Wild Fortify Athletics Skill
-    { id = "wild fortify athletics skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "athletics" }, attrs = false },
+    { id = "wild fortify athletics skill", cost = 79, school = "restoration", needs = { "athletics" } },
     -- Wild Fortify Axe Skill
-    { id = "wild fortify axe skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "axe" }, attrs = false },
+    { id = "wild fortify axe skill", cost = 79, school = "restoration", needs = { "axe" } },
     -- Wild Fortify Block Skill
-    { id = "wild fortify block skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "block" }, attrs = false },
+    { id = "wild fortify block skill", cost = 79, school = "restoration", needs = { "block" } },
     -- Wild Fortify Blunt Weapon Skill
-    { id = "wild fortify blunt weapon skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "bluntweapon" }, attrs = false },
+    { id = "wild fortify blunt weapon skill", cost = 79, school = "restoration", needs = { "bluntweapon" } },
     -- Wild Fortify Conjuration Skill
-    { id = "wild fortify conjuration skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "conjuration" }, attrs = false },
+    { id = "wild fortify conjuration skill", cost = 79, school = "restoration", needs = { "conjuration" } },
     -- Wild Fortify Destruction Skill
-    { id = "wild fortify destruction skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "destruction" }, attrs = false },
+    { id = "wild fortify destruction skill", cost = 79, school = "restoration", needs = { "destruction" } },
     -- Wild Fortify Enchant Skill
-    { id = "wild fortify enchant skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "enchant" }, attrs = false },
+    { id = "wild fortify enchant skill", cost = 79, school = "restoration", needs = { "enchant" } },
     -- Wild Fortify Hand to Hand Skill
-    { id = "wild fortify hand to hand skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "handtohand" }, attrs = false },
+    { id = "wild fortify hand to hand skill", cost = 79, school = "restoration", needs = { "handtohand" } },
     -- Wild Fortify Heavy Armor Skill
-    { id = "wild fortify heavy armor skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "heavyarmor" }, attrs = false },
+    { id = "wild fortify heavy armor skill", cost = 79, school = "restoration", needs = { "heavyarmor" } },
     -- Wild Fortify Light Armor Skill
-    { id = "wild fortify light armor skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "lightarmor" }, attrs = false },
+    { id = "wild fortify light armor skill", cost = 79, school = "restoration", needs = { "lightarmor" } },
     -- Wild Fortify Long Blade Skill
-    { id = "wild fortify long blade skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "longblade" }, attrs = false },
+    { id = "wild fortify long blade skill", cost = 79, school = "restoration", needs = { "longblade" } },
     -- Wild Fortify Marksman Skill
-    { id = "wild fortify marksman skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "marksman" }, attrs = false },
+    { id = "wild fortify marksman skill", cost = 79, school = "restoration", needs = { "marksman" } },
     -- Wild Fortify Medium Armor Skill
-    { id = "wild fortify medium armor skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "mediumarmor" }, attrs = false },
+    { id = "wild fortify medium armor skill", cost = 79, school = "restoration", needs = { "mediumarmor" } },
     -- Wild Fortify Mercantile Skill
-    { id = "wild fortify mercantile skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "mercantile" }, attrs = false },
+    { id = "wild fortify mercantile skill", cost = 79, school = "restoration", needs = { "mercantile" } },
     -- Wild Fortify Mysticism Skill
-    { id = "wild fortify mysticism skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "mysticism" }, attrs = false },
+    { id = "wild fortify mysticism skill", cost = 79, school = "restoration", needs = { "mysticism" } },
     -- Wild Fortify Restoration Skill
-    { id = "wild fortify restoration skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "restoration" }, attrs = false },
+    { id = "wild fortify restoration skill", cost = 79, school = "restoration", needs = { "restoration" } },
     -- Wild Fortify Security Skill
-    { id = "wild fortify security skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "security" }, attrs = false },
+    { id = "wild fortify security skill", cost = 79, school = "restoration", needs = { "security" } },
     -- Wild Fortify Short Blade Skill
-    { id = "wild fortify short blade skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "shortblade" }, attrs = false },
+    { id = "wild fortify short blade skill", cost = 79, school = "restoration", needs = { "shortblade" } },
     -- Wild Fortify Sneak Skill
-    { id = "wild fortify sneak skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "sneak" }, attrs = false },
+    { id = "wild fortify sneak skill", cost = 79, school = "restoration", needs = { "sneak" } },
     -- Wild Fortify Spear Skill
-    { id = "wild fortify spear skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "spear" }, attrs = false },
+    { id = "wild fortify spear skill", cost = 79, school = "restoration", needs = { "spear" } },
     -- Wild Fortify Speechcraft Skill
-    { id = "wild fortify speechcraft skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "speechcraft" }, attrs = false },
+    { id = "wild fortify speechcraft skill", cost = 79, school = "restoration", needs = { "speechcraft" } },
     -- Wild Fortify Unarmored Skill
-    { id = "wild fortify unarmored skill", cost = 79, always = false, effects = { { "restoration", 79.65 } }, skills = { "unarmored" }, attrs = false },
+    { id = "wild fortify unarmored skill", cost = 79, school = "restoration", needs = { "unarmored" } },
     -- Sanil's Murdrum
-    { id = "sanil's murdrum", cost = 45, always = false, effects = { { "restoration", 15.525 }, { "illusion", 31.5 } }, skills = { "sneak" }, attrs = false },
+    { id = "sanil's murdrum", cost = 45, effects = { { "restoration", 15.525 }, { "illusion", 31.5 } }, needs = { "sneak" } },
     -- Slave Belt
-    { id = "slave belt", cost = 1, always = false, effects = { { "mysticism", 1.375 } }, skills = false, attrs = false },
+    { id = "slave belt", cost = 1, school = "mysticism" },
     -- Dispel
-    { id = "dispel", cost = 25, always = false, effects = { { "mysticism", 25.125 } }, skills = false, attrs = false },
+    { id = "dispel", cost = 25, school = "mysticism" },
     -- Slowfall
-    { id = "slowfall", cost = 45, always = false, effects = { { "alteration", 49.575 } }, skills = false, attrs = false },
+    { id = "slowfall", cost = 45, school = "alteration" },
     -- Summon Storm Atronach
-    { id = "summon storm atronach", cost = 114, always = false, effects = { { "conjuration", 116.85 } }, skills = false, attrs = false },
+    { id = "summon storm atronach", cost = 114, school = "conjuration" },
     -- Summon Flame Atronach
-    { id = "summon flame atronach", cost = 69, always = false, effects = { { "conjuration", 70.725 } }, skills = false, attrs = false },
+    { id = "summon flame atronach", cost = 69, school = "conjuration" },
     -- Summon Frost Atronach
-    { id = "summon frost atronach", cost = 81, always = false, effects = { { "conjuration", 83.025 } }, skills = false, attrs = false },
+    { id = "summon frost atronach", cost = 81, school = "conjuration" },
     -- Summon Skeletal Minion
-    { id = "summon skeletal minion", cost = 39, always = false, effects = { { "conjuration", 39.975 } }, skills = false, attrs = false },
+    { id = "summon skeletal minion", cost = 39, school = "conjuration" },
     -- Lightning Shield
-    { id = "lightning shield", cost = 45, always = false, effects = { { "alteration", 46.575 } }, skills = false, attrs = false },
+    { id = "lightning shield", cost = 45, school = "alteration" },
     -- Daedric Bite
-    { id = "daedric bite", cost = 30, always = false, effects = { { "destruction", 60.3 } }, skills = false, attrs = false },
+    { id = "daedric bite", cost = 30, school = "destruction" },
     -- Daedric Intelligence
-    { id = "daedric intelligence", cost = 90, always = false, effects = { { "restoration", 91.025 } }, skills = false, attrs = { "intelligence" } },
+    { id = "daedric intelligence", cost = 90, school = "restoration", needs = { "intelligence" } },
     -- Daedric Health
-    { id = "daedric health", cost = 75, always = false, effects = { { "restoration", 76.275 } }, skills = false, attrs = false },
+    { id = "daedric health", cost = 75, school = "restoration" },
     -- Daedric Endurance
-    { id = "daedric endurance", cost = 90, always = false, effects = { { "restoration", 91.025 } }, skills = false, attrs = { "endurance" } },
+    { id = "daedric endurance", cost = 90, school = "restoration", needs = { "endurance" } },
     -- Daedric Agility
-    { id = "daedric agility", cost = 90, always = false, effects = { { "restoration", 91.025 } }, skills = false, attrs = { "agility" } },
+    { id = "daedric agility", cost = 90, school = "restoration", needs = { "agility" } },
     -- Daedric Luck
-    { id = "daedric luck", cost = 90, always = false, effects = { { "restoration", 91.025 } }, skills = false, attrs = { "luck" } },
+    { id = "daedric luck", cost = 90, school = "restoration", needs = { "luck" } },
     -- Daedric Personality
-    { id = "daedric personality", cost = 90, always = false, effects = { { "restoration", 91.025 } }, skills = false, attrs = { "personality" } },
+    { id = "daedric personality", cost = 90, school = "restoration", needs = { "personality" } },
     -- Daedric Speed
-    { id = "daedric speed", cost = 90, always = false, effects = { { "restoration", 91.025 } }, skills = false, attrs = { "speed" } },
+    { id = "daedric speed", cost = 90, school = "restoration", needs = { "speed" } },
     -- Daedric Strength
-    { id = "daedric strength", cost = 90, always = false, effects = { { "restoration", 91.025 } }, skills = false, attrs = { "strength" } },
+    { id = "daedric strength", cost = 90, school = "restoration", needs = { "strength" } },
     -- Daedric Willpower
-    { id = "daedric willpower", cost = 90, always = false, effects = { { "restoration", 91.025 } }, skills = false, attrs = { "willpower" } },
+    { id = "daedric willpower", cost = 90, school = "restoration", needs = { "willpower" } },
     -- Daedric Fatigue
-    { id = "daedric fatigue", cost = 113, always = false, effects = { { "restoration", 113.7625 } }, skills = false, attrs = false },
+    { id = "daedric fatigue", cost = 113, school = "restoration" },
     -- God's Frost
-    { id = "god's frost", cost = 135, always = false, effects = { { "destruction", 148.3125 } }, skills = false, attrs = false },
+    { id = "god's frost", cost = 135, school = "destruction" },
     -- God's Spark
-    { id = "god's spark", cost = 147, always = false, effects = { { "destruction", 161.4375 } }, skills = false, attrs = false },
+    { id = "god's spark", cost = 147, school = "destruction" },
     -- Lustidrike Cocktail
-    { id = "lustidrike_cocktail", cost = 23, always = false, effects = { { "restoration", 11.6625 }, { "destruction", 11.6625 } }, skills = false, attrs = { "strength", "intelligence" } },
+    { id = "lustidrike_cocktail", cost = 23, effects = { { "restoration", 11.6625 }, { "destruction", 11.6625 } }, needs = { "strength", "intelligence" } },
     -- Frost Bolt
-    { id = "frost bolt", cost = 24, always = false, effects = { { "destruction", 35.625 } }, skills = false, attrs = false },
+    { id = "frost bolt", cost = 24, school = "destruction" },
     -- Frost Shield
-    { id = "frost shield", cost = 45, always = false, effects = { { "alteration", 46.575 } }, skills = false, attrs = false },
+    { id = "frost shield", cost = 45, school = "alteration" },
     -- Frost Storm
-    { id = "frost storm", cost = 23, always = false, effects = { { "destruction", 24.5625 } }, skills = false, attrs = false },
+    { id = "frost storm", cost = 23, school = "destruction" },
     -- Frostfist
-    { id = "frostfist", cost = 11, always = false, effects = { { "destruction", 13.8 }, { "destruction", 8.625 } }, skills = false, attrs = false },
+    { id = "frostfist", cost = 11, school = "destruction" },
     -- Sanguine Sublime Wisdom
-    { id = "dynamic sublime wisdom", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "alchemy" }, attrs = false },
+    { id = "dynamic sublime wisdom", cost = 15, school = "restoration", needs = { "alchemy" } },
     -- Sanguine Golden Wisdom
-    { id = "dynamic golden wisdom", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "alteration" }, attrs = false },
+    { id = "dynamic golden wisdom", cost = 15, school = "restoration", needs = { "alteration" } },
     -- Sanguine Martial Craft
-    { id = "dynamic martial craft", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "armorer" }, attrs = false },
+    { id = "dynamic martial craft", cost = 15, school = "restoration", needs = { "armorer" } },
     -- Sanguine Fleetness
-    { id = "dynamic fleetness", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "athletics" }, attrs = false },
+    { id = "dynamic fleetness", cost = 15, school = "restoration", needs = { "athletics" } },
     -- Sanguine Deep Biting
-    { id = "dynamic deep biting", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "axe" }, attrs = false },
+    { id = "dynamic deep biting", cost = 15, school = "restoration", needs = { "axe" } },
     -- Sanguine Denial
-    { id = "dynamic denial", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "block" }, attrs = false },
+    { id = "dynamic denial", cost = 15, school = "restoration", needs = { "block" } },
     -- Sanguine Smiting
-    { id = "dynamic smiting", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "bluntweapon" }, attrs = false },
+    { id = "dynamic smiting", cost = 15, school = "restoration", needs = { "bluntweapon" } },
     -- Sanguine Transcendant Wisdom
-    { id = "dynamic transcendant wisdom", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "conjuration" }, attrs = false },
+    { id = "dynamic transcendant wisdom", cost = 15, school = "restoration", needs = { "conjuration" } },
     -- Sanguine Red Wisdom
-    { id = "dynamic red wisdom", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "destruction" }, attrs = false },
+    { id = "dynamic red wisdom", cost = 15, school = "restoration", needs = { "destruction" } },
     -- Sanguine Transfiguring Wisdom
-    { id = "dynamic transfiguring wisdom", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "enchant" }, attrs = false },
+    { id = "dynamic transfiguring wisdom", cost = 15, school = "restoration", needs = { "enchant" } },
     -- Sanguine Horny Fist
-    { id = "dynamic horny fist", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "handtohand" }, attrs = false },
+    { id = "dynamic horny fist", cost = 15, school = "restoration", needs = { "handtohand" } },
     -- Sanguine Stolid Armor
-    { id = "dynamic stolid armor", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "heavyarmor" }, attrs = false },
+    { id = "dynamic stolid armor", cost = 15, school = "restoration", needs = { "heavyarmor" } },
     -- Sanguine Silver Wisdom
-    { id = "dynamic silver wisdom", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "illusion" }, attrs = false },
+    { id = "dynamic silver wisdom", cost = 15, school = "restoration", needs = { "illusion" } },
     -- Sanguine Nimble Armor
-    { id = "dynamic nimble armor", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "lightarmor" }, attrs = false },
+    { id = "dynamic nimble armor", cost = 15, school = "restoration", needs = { "lightarmor" } },
     -- Sanguine Hewing
-    { id = "dynamic hewing", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "longblade" }, attrs = false },
+    { id = "dynamic hewing", cost = 15, school = "restoration", needs = { "longblade" } },
     -- Sanguine Sureflight
-    { id = "dynamic sureflight", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "marksman" }, attrs = false },
+    { id = "dynamic sureflight", cost = 15, school = "restoration", needs = { "marksman" } },
     -- Sanguine Balanced Armor
-    { id = "dynamic balanced armor", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "mediumarmor" }, attrs = false },
+    { id = "dynamic balanced armor", cost = 15, school = "restoration", needs = { "mediumarmor" } },
     -- Sanguine Enterprise
-    { id = "dynamic enterprise", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "mercantile" }, attrs = false },
+    { id = "dynamic enterprise", cost = 15, school = "restoration", needs = { "mercantile" } },
     -- Sanguine Unseen Wisdom
-    { id = "dynamic unseen wisdom", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "mysticism" }, attrs = false },
+    { id = "dynamic unseen wisdom", cost = 15, school = "restoration", needs = { "mysticism" } },
     -- Sanguine Green Wisdom
-    { id = "dynamic green wisdom", cost = 1, always = false, effects = { { "restoration", 0.925 } }, skills = { "restoration" }, attrs = false },
+    { id = "dynamic green wisdom", cost = 1, school = "restoration", needs = { "restoration" } },
     -- Sanguine Safekeeping
-    { id = "dynamic safekeeping", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "security" }, attrs = false },
+    { id = "dynamic safekeeping", cost = 15, school = "restoration", needs = { "security" } },
     -- Sanguine Swiftblade
-    { id = "dynamic swiftblade", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "shortblade" }, attrs = false },
+    { id = "dynamic swiftblade", cost = 15, school = "restoration", needs = { "shortblade" } },
     -- Sanguine Stalking
-    { id = "dynamic stalking", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "sneak" }, attrs = false },
+    { id = "dynamic stalking", cost = 15, school = "restoration", needs = { "sneak" } },
     -- Sanguine Impaling Thrust
-    { id = "dynamic impaling thrust", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "spear" }, attrs = false },
+    { id = "dynamic impaling thrust", cost = 15, school = "restoration", needs = { "spear" } },
     -- Sanguine Glib Speech
-    { id = "dynamic glib speech", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "speechcraft" }, attrs = false },
+    { id = "dynamic glib speech", cost = 15, school = "restoration", needs = { "speechcraft" } },
     -- Sanguine Fluid Evasion
-    { id = "dynamic fluid evasion", cost = 15, always = false, effects = { { "restoration", 15.525 } }, skills = { "unarmored" }, attrs = false },
+    { id = "dynamic fluid evasion", cost = 15, school = "restoration", needs = { "unarmored" } },
     -- Sheogorath's Blessing
-    { id = "sheogorath's blessing", cost = 43200, always = false, effects = { { "restoration", 21601.5375 }, { "restoration", 21601.5375 } }, skills = false, attrs = { "agility", "speed" } },
+    { id = "sheogorath's blessing", cost = 43200, school = "restoration", needs = { "agility", "speed" } },
     -- Masterful Red Wisdom
-    { id = "masterful red wisdom", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "destruction" }, attrs = false },
+    { id = "masterful red wisdom", cost = 45, school = "restoration", needs = { "destruction" } },
     -- Masterful Stolid Armor
-    { id = "masterful stolid armor", cost = 45, always = false, effects = { { "restoration", 45.775 } }, skills = { "heavyarmor" }, attrs = false },
+    { id = "masterful stolid armor", cost = 45, school = "restoration", needs = { "heavyarmor" } },
     -- Ghost Curse
-    { id = "ghost curse", cost = 40, always = false, effects = { { "destruction", 7.775 }, { "destruction", 31.05 }, { "destruction", 4.6 } }, skills = false, attrs = { "endurance" } },
+    { id = "ghost curse", cost = 40, school = "destruction", needs = { "endurance" } },
     -- Ogrul's Staunch Again
-    { id = "ogrul's_staunch_again", cost = 1, always = false, effects = { { "restoration", 1.025 } }, skills = false, attrs = { "willpower" } },
+    { id = "ogrul's_staunch_again", cost = 1, school = "restoration", needs = { "willpower" } },
     -- Ogrul's Quick Again
-    { id = "ogrul's_quick_again", cost = 1, always = false, effects = { { "restoration", 1.025 } }, skills = false, attrs = { "speed" } },
+    { id = "ogrul's_quick_again", cost = 1, school = "restoration", needs = { "speed" } },
     -- Ogrul's Lucky Again
-    { id = "ogrul's_lucky_again", cost = 1, always = false, effects = { { "restoration", 1.025 } }, skills = false, attrs = { "luck" } },
+    { id = "ogrul's_lucky_again", cost = 1, school = "restoration", needs = { "luck" } },
     -- Detect Creature
-    { id = "detect_creature", cost = 19, always = false, effects = { { "mysticism", 22.51875 } }, skills = false, attrs = false },
+    { id = "detect_creature", cost = 19, school = "mysticism" },
     -- Swimmer's Blessing
-    { id = "swimmer's_blessing", cost = 15, always = false, effects = { { "alteration", 15.55 } }, skills = false, attrs = false },
+    { id = "swimmer's_blessing", cost = 15, school = "alteration" },
     -- Shadow Weave
-    { id = "shadow weave", cost = 20, always = false, effects = { { "illusion", 11.025 }, { "illusion", 11.025 } }, skills = false, attrs = false },
+    { id = "shadow weave", cost = 20, school = "illusion" },
     -- Summon Hunger
-    { id = "summon hunger", cost = 87, always = false, effects = { { "conjuration", 89.175 } }, skills = false, attrs = false },
+    { id = "summon hunger", cost = 87, school = "conjuration" },
     -- Detect Key
-    { id = "detect_key", cost = 13, always = false, effects = { { "mysticism", 15.025 } }, skills = false, attrs = false },
+    { id = "detect_key", cost = 13, school = "mysticism" },
     -- Zenithar's Gospel
-    { id = "zenithar_gospel", cost = 45, always = false, effects = { { "restoration", 45.525 } }, skills = false, attrs = { "personality" } },
+    { id = "zenithar_gospel", cost = 45, school = "restoration", needs = { "personality" } },
     -- Blind
-    { id = "blindself", cost = 5, always = false, effects = { { "illusion", 5.525 } }, skills = false, attrs = false },
+    { id = "blindself", cost = 5, school = "illusion" },
     -- Cure Common Disease on Other
-    { id = "cure common disease other", cost = 15, always = false, effects = { { "restoration", 37.5 } }, skills = false, attrs = false },
+    { id = "cure common disease other", cost = 15, school = "restoration" },
     -- Tap Energy
-    { id = "tap energy", cost = 180, always = false, effects = { { "mysticism", 186.15 } }, skills = false, attrs = false },
+    { id = "tap energy", cost = 180, school = "mysticism" },
     -- Cure Blight Disease
-    { id = "cure blight disease", cost = 100, always = false, effects = { { "restoration", 250.0 } }, skills = false, attrs = false },
+    { id = "cure blight disease", cost = 100, school = "restoration" },
     -- Cure Common Disease Victim
-    { id = "cure common disease victim", cost = 23, always = false, effects = { { "restoration", 56.25 } }, skills = false, attrs = false },
+    { id = "cure common disease victim", cost = 23, school = "restoration" },
     -- Troll Strength
-    { id = "troll strength", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = false, attrs = { "strength" } },
+    { id = "troll strength", cost = 30, school = "restoration", needs = { "strength" } },
     -- Ash Feast
-    { id = "ash feast", cost = 18, always = false, effects = { { "destruction", 18.7 } }, skills = false, attrs = false },
+    { id = "ash feast", cost = 18, school = "destruction" },
     -- Life Force
-    { id = "drain health_fatigue", cost = 315, always = false, effects = { { "mysticism", 217.2 }, { "mysticism", 108.6 } }, skills = false, attrs = false },
+    { id = "drain health_fatigue", cost = 315, school = "mysticism" },
     -- Toxic Cloud
-    { id = "poison_powerful", cost = 61, always = false, effects = { { "destruction", 66.4875 } }, skills = false, attrs = false },
+    { id = "poison_powerful", cost = 61, school = "destruction" },
     -- Vivec's Wrath
-    { id = "vivec's_wrath", cost = 28, always = false, effects = { { "destruction", 18.3 }, { "destruction", 11.4375 }, { "destruction", 11.4375 }, { "destruction", 16.0125 } }, skills = false, attrs = false },
+    { id = "vivec's_wrath", cost = 28, school = "destruction" },
     -- Paralysis
-    { id = "scrib_paralysis", cost = 12, always = false, effects = { { "illusion", 15.0 } }, skills = false, attrs = false },
+    { id = "scrib_paralysis", cost = 12, school = "illusion" },
     -- Cure Poison on Touch
-    { id = "cure poison touch", cost = 5, always = false, effects = { { "restoration", 12.5 } }, skills = false, attrs = false },
+    { id = "cure poison touch", cost = 5, school = "restoration" },
     -- Fire Barrier
-    { id = "fire_fathasa_unique", cost = 8, always = false, effects = { { "alteration", 9.15 } }, skills = false, attrs = false },
+    { id = "fire_fathasa_unique", cost = 8, school = "alteration" },
     -- Rilm's Grace
-    { id = "rilm's grace", cost = 720, always = false, effects = { { "restoration", 720.275 } }, skills = false, attrs = { "endurance" } },
+    { id = "rilm's grace", cost = 720, school = "restoration", needs = { "endurance" } },
     -- Vivec's Humility
-    { id = "vivec's humility", cost = 720, always = false, effects = { { "restoration", 720.275 } }, skills = false, attrs = { "personality" } },
+    { id = "vivec's humility", cost = 720, school = "restoration", needs = { "personality" } },
     -- Quicksilver
-    { id = "quicksilver", cost = 30, always = false, effects = { { "restoration", 30.525 } }, skills = false, attrs = { "speed" } },
+    { id = "quicksilver", cost = 30, school = "restoration", needs = { "speed" } },
     -- Emasculate
-    { id = "emasculate", cost = 4, always = false, effects = { { "destruction", 8.6 } }, skills = false, attrs = { "endurance" } },
+    { id = "emasculate", cost = 4, school = "destruction", needs = { "endurance" } },
     -- Enervate
-    { id = "enervate", cost = 28, always = false, effects = { { "destruction", 29.1 } }, skills = false, attrs = { "endurance" } },
+    { id = "enervate", cost = 28, school = "destruction", needs = { "endurance" } },
     -- Enervating Touch
-    { id = "enervating touch", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = false, attrs = { "endurance" } },
+    { id = "enervating touch", cost = 19, school = "destruction", needs = { "endurance" } },
     -- Greater Frostball
-    { id = "frostball_large", cost = 10, always = false, effects = { { "destruction", 17.625 } }, skills = false, attrs = false },
+    { id = "frostball_large", cost = 10, school = "destruction" },
     -- Poisonous Touch
-    { id = "poisonous touch", cost = 12, always = false, effects = { { "destruction", 24.975 } }, skills = false, attrs = false },
+    { id = "poisonous touch", cost = 12, school = "destruction" },
     -- Viperbite
-    { id = "viperbite", cost = 7, always = false, effects = { { "destruction", 14.175 } }, skills = false, attrs = false },
+    { id = "viperbite", cost = 7, school = "destruction" },
     -- Shock
-    { id = "shock", cost = 3, always = false, effects = { { "destruction", 5.775 } }, skills = false, attrs = false },
+    { id = "shock", cost = 3, school = "destruction" },
     -- Greater Fireball
-    { id = "fireball_large", cost = 10, always = false, effects = { { "destruction", 17.625 } }, skills = false, attrs = false },
+    { id = "fireball_large", cost = 10, school = "destruction" },
     -- Turn of the Wheel
-    { id = "turn of the wheel", cost = 19, always = false, effects = { { "restoration", 19.4 } }, skills = false, attrs = { "luck" } },
+    { id = "turn of the wheel", cost = 19, school = "restoration", needs = { "luck" } },
     -- Enrichment
-    { id = "enrichment", cost = 9, always = false, effects = { { "restoration", 9.7 } }, skills = false, attrs = false },
+    { id = "enrichment", cost = 9, school = "restoration" },
     -- Greater Shockball
-    { id = "shockball_large", cost = 14, always = false, effects = { { "destruction", 24.675 } }, skills = false, attrs = false },
+    { id = "shockball_large", cost = 14, school = "destruction" },
     -- Panacea
-    { id = "panacea", cost = 120, always = false, effects = { { "restoration", 12.5 }, { "restoration", 37.5 }, { "restoration", 250.0 } }, skills = false, attrs = false },
+    { id = "panacea", cost = 120, school = "restoration" },
     -- Weakness to Corprus Disease
-    { id = "weakness to corprus disease", cost = 21, always = false, effects = { { "destruction", 23.2 } }, skills = false, attrs = false },
+    { id = "weakness to corprus disease", cost = 21, school = "destruction" },
     -- Cure Blight Disease
-    { id = "cure blight_self", cost = 100, always = false, effects = { { "restoration", 250.0 } }, skills = false, attrs = false },
+    { id = "cure blight_self", cost = 100, school = "restoration" },
     -- Hand of Dagoth
-    { id = "hand of azura", cost = 30, always = true, effects = { { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 } }, skills = false, attrs = { "agility", "endurance", "speed", "strength", "willpower", "luck" } },
+    { id = "hand of azura", cost = 30, school = "restoration", needs = { "agility", "endurance", "speed", "strength", "willpower", "luck" }, always = true },
     -- Almsivi Restore Fighter
-    { id = "almsivi restore fighter", cost = 40, always = false, effects = { { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 } }, skills = { "block", "armorer", "mediumarmor", "heavyarmor", "bluntweapon", "longblade", "axe", "spear" }, attrs = false },
+    { id = "almsivi restore fighter", cost = 40, school = "restoration", needs = { "block", "armorer", "mediumarmor", "heavyarmor", "bluntweapon", "longblade", "axe", "spear" } },
     -- Almsivi Restore Mage
-    { id = "almsivi restore mage", cost = 40, always = false, effects = { { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 } }, skills = { "destruction", "alteration", "illusion", "conjuration", "mysticism", "restoration", "enchant", "alchemy" }, attrs = false },
+    { id = "almsivi restore mage", cost = 40, school = "restoration", needs = { "destruction", "alteration", "illusion", "conjuration", "mysticism", "restoration", "enchant", "alchemy" } },
     -- Almsivi Restore Stealth
-    { id = "almsivi restore stealth", cost = 40, always = false, effects = { { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 } }, skills = { "security", "sneak", "acrobatics", "lightarmor", "shortblade", "marksman", "mercantile", "speechcraft" }, attrs = false },
+    { id = "almsivi restore stealth", cost = 40, school = "restoration", needs = { "security", "sneak", "acrobatics", "lightarmor", "shortblade", "marksman", "mercantile", "speechcraft" } },
     -- Almsivi Restore Other
-    { id = "almsivi restore other", cost = 15, always = false, effects = { { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 } }, skills = { "athletics", "unarmored", "handtohand" }, attrs = false },
+    { id = "almsivi restore other", cost = 15, school = "restoration", needs = { "athletics", "unarmored", "handtohand" } },
     -- Restore Fighter
-    { id = "restore fighter", cost = 40, always = false, effects = { { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 } }, skills = { "block", "armorer", "mediumarmor", "heavyarmor", "bluntweapon", "longblade", "axe", "spear" }, attrs = false },
+    { id = "restore fighter", cost = 40, school = "restoration", needs = { "block", "armorer", "mediumarmor", "heavyarmor", "bluntweapon", "longblade", "axe", "spear" } },
     -- Restore Mage
-    { id = "restore mage", cost = 40, always = false, effects = { { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 } }, skills = { "destruction", "alteration", "illusion", "conjuration", "mysticism", "restoration", "enchant", "alchemy" }, attrs = false },
+    { id = "restore mage", cost = 40, school = "restoration", needs = { "destruction", "alteration", "illusion", "conjuration", "mysticism", "restoration", "enchant", "alchemy" } },
     -- Restore Other
-    { id = "restore other", cost = 15, always = false, effects = { { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 } }, skills = { "athletics", "unarmored", "handtohand" }, attrs = false },
+    { id = "restore other", cost = 15, school = "restoration", needs = { "athletics", "unarmored", "handtohand" } },
     -- Restore Stealth
-    { id = "restore stealth", cost = 40, always = false, effects = { { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 }, { "restoration", 10.025 } }, skills = { "security", "sneak", "acrobatics", "lightarmor", "shortblade", "marksman", "mercantile", "speechcraft" }, attrs = false },
+    { id = "restore stealth", cost = 40, school = "restoration", needs = { "security", "sneak", "acrobatics", "lightarmor", "shortblade", "marksman", "mercantile", "speechcraft" } },
     -- Blood Curse: Fatigue
-    { id = "blood curse: fatigue", cost = 23, always = false, effects = { { "destruction", 27.15 } }, skills = false, attrs = false },
+    { id = "blood curse: fatigue", cost = 23, school = "destruction" },
     -- Almalexia's Blessing
-    { id = "almalexia's blessing", cost = 60, always = false, effects = { { "restoration", 60.275 } }, skills = false, attrs = { "luck" } },
+    { id = "almalexia's blessing", cost = 60, school = "restoration", needs = { "luck" } },
     -- Dire Shockball
-    { id = "dire shockball", cost = 24, always = false, effects = { { "destruction", 47.5125 } }, skills = false, attrs = false },
+    { id = "dire shockball", cost = 24, school = "destruction" },
     -- TouchDrain Agility
-    { id = "touchdrain agility", cost = 19, always = false, effects = { { "destruction", 19.4 } }, skills = false, attrs = { "agility" } },
+    { id = "touchdrain agility", cost = 19, school = "destruction", needs = { "agility" } },
     -- Brittlewind
-    { id = "brittlewind", cost = 224, always = true, effects = { { "destruction", 43.125 }, { "destruction", 101.25 }, { "destruction", 101.25 } }, skills = false, attrs = false },
+    { id = "brittlewind", cost = 224, school = "destruction", always = true },
     -- Call Wolf
-    { id = "bm_summonwolf", cost = 68, always = true, effects = { { "conjuration", 69.75 } }, skills = false, attrs = false },
+    { id = "bm_summonwolf", cost = 68, school = "conjuration", always = true },
     -- Call Bear
-    { id = "bm_summonbear", cost = 68, always = true, effects = { { "conjuration", 69.75 } }, skills = false, attrs = false },
+    { id = "bm_summonbear", cost = 68, school = "conjuration", always = true },
 }

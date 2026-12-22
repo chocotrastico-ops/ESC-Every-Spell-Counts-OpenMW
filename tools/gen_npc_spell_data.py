@@ -2,7 +2,7 @@
 """Bake vanilla's NPC spell-distribution data into scripts/ESC/npc_spell_data.lua.
 
 OpenMW gives auto-stat NPCs only spells that carry the auto-calc flag. ESC turns
-that flag off on every spell, so scripts/ESC/npc_spells.lua re-runs OpenMW's own
+that flag off on the spells it changes, so scripts/ESC/npc_spells.lua re-runs OpenMW's own
 picking rules (apps/openmw/mwmechanics/autocalcspell.cpp, OpenMW 0.51.0) with the
 data baked here. Baking the VANILLA costs and record order means every auto-stat
 NPC gets exactly the spell IDs it gets in vanilla, whatever ESC later changes in
@@ -126,7 +126,7 @@ def main() -> int:
             continue
         total = 0.0
         effs = []
-        req_skills, req_attrs = [], []
+        needs = []
         for e in rec["effects"]:
             name = e["magic_effect"].lower()
             mgef = effects[name]
@@ -160,9 +160,9 @@ def main() -> int:
             effs.append((school, x))
 
             if flags & TARGET_SKILL:
-                req_skills.append(e["skill"].lower())
+                needs.append(e["skill"].lower())
             if flags & TARGET_ATTRIBUTE:
-                req_attrs.append(e["attribute"].lower())
+                needs.append(e["attribute"].lower())
 
         rows.append({
             "id": sid,
@@ -170,8 +170,7 @@ def main() -> int:
             "cost": c_round(total),
             "always": "ALWAYS_SUCCEEDS" in data["flags"],
             "effects": effs,
-            "skills": req_skills,
-            "attrs": req_attrs,
+            "needs": list(dict.fromkeys(needs)),
         })
 
     def lua_str(s: str) -> str:
@@ -184,21 +183,28 @@ def main() -> int:
         "-- Vanilla's auto-calc spells, in record order (the order matters to the picking rules).",
         "-- id:      spell ID",
         "-- cost:    vanilla magicka cost (the auto-calc formula, as vanilla saw it)",
-        "-- always:  the spell always succeeds",
-        "-- effects: one {school, cost term} pair per effect, used to find the spell's weakest school",
-        "-- skills / attrs: skills or attributes the spell's effects target; the NPC needs",
-        "--          iAutoSpellAttSkillMin (70) in each. false = none.",
+        "-- school:  the school of all its effects",
+        "-- effects: only if the effects have different schools: one {school, cost term} pair per",
+        "--          effect, used to find the spell's weakest school",
+        "-- needs:   attributes and skills the spell's effects target, if any; the NPC needs",
+        "--          iAutoSpellAttSkillMin (70) in each",
+        "-- always:  the spell always succeeds (left out if not)",
         "return {",
     ]
     for r in rows:
-        eff = ", ".join(f"{{ {lua_str(s)}, {round(x, 6)!r} }}" for s, x in r["effects"])
-        sk = "{ " + ", ".join(map(lua_str, r["skills"])) + " }" if r["skills"] else "false"
-        at = "{ " + ", ".join(map(lua_str, r["attrs"])) + " }" if r["attrs"] else "false"
+        fields = [f"id = {lua_str(r['id'])}", f"cost = {r['cost']}"]
+        schools = {school for school, _ in r["effects"]}
+        if len(schools) == 1:
+            fields.append(f"school = {lua_str(*schools)}")
+        else:
+            pairs = ", ".join(f"{{ {lua_str(s)}, {round(x, 6)!r} }}" for s, x in r["effects"])
+            fields.append(f"effects = {{ {pairs} }}")
+        if r["needs"]:
+            fields.append(f"needs = {{ {', '.join(map(lua_str, r['needs']))} }}")
+        if r["always"]:
+            fields.append("always = true")
         lines.append(f"    -- {r['name']}")
-        lines.append(
-            f"    {{ id = {lua_str(r['id'])}, cost = {r['cost']}, always = {str(r['always']).lower()}, "
-            f"effects = {{ {eff} }}, skills = {sk}, attrs = {at} }},"
-        )
+        lines.append(f"    {{ {', '.join(fields)} }},")
     lines.append("}")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text("\n".join(lines) + "\n", encoding="utf-8")

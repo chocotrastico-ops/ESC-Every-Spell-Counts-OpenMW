@@ -11,38 +11,42 @@
 -- Cost: the picking runs once per NPC record per session (cached), then each
 -- activation is one table lookup and one check per picked spell. No saved data:
 -- added spells are stored in the save by the engine itself.
+-- Tested by dev/engine_tests (npcs), which compares every NPC with the engine's own pick.
 
 local core = require('openmw.core')
 local types = require('openmw.types')
 
-local DATA = require('scripts.ESC.npc_spell_data')
-
-local SCHOOLS = { 'alteration', 'conjuration', 'destruction', 'illusion', 'mysticism', 'restoration' }
-local CAP_GMST = {
-    alteration = 'iAutoSpellAlterationMax',
-    conjuration = 'iAutoSpellConjurationMax',
-    destruction = 'iAutoSpellDestructionMax',
-    illusion = 'iAutoSpellIllusionMax',
-    mysticism = 'iAutoSpellMysticismMax',
-    restoration = 'iAutoSpellRestorationMax',
-}
-
-local DEBUG = false -- true: print each NPC type's picked spells to the console (~) and openmw.log
-
-local gmstLoaded = false
-local fNPCbaseMagickaMult, iTimesCanCast, iAttSkillMin, fAutoSpellChance
-local schoolLimit = {}
-
-local function loadGmst()
-    fNPCbaseMagickaMult = core.getGMST('fNPCbaseMagickaMult')
-    iTimesCanCast = core.getGMST('iAutoSpellTimesCanCast')
-    iAttSkillMin = core.getGMST('iAutoSpellAttSkillMin')
-    fAutoSpellChance = core.getGMST('fAutoSpellChance')
-    for _, school in ipairs(SCHOOLS) do
-        schoolLimit[school] = core.getGMST(CAP_GMST[school])
+-- Spells that aren't in the game can't be picked. If every one still has auto-calc on,
+-- ESC's plugin isn't loaded: the engine hands them all out itself and there is nothing to do.
+local DATA = {}
+local needed = false
+do
+    local records = core.magic.spells.records
+    for _, row in ipairs(require('scripts.ESC.npc_spell_data')) do
+        local spell = records[row.id]
+        if spell then
+            DATA[#DATA + 1] = row
+            needed = needed or not spell.isAutocalc
+        end
     end
-    gmstLoaded = true
 end
+if not needed then
+    print("[ESC] The plugin 'ESC - Every Spell Counts.ESP' is not loaded, so the NPC spell script does nothing.")
+    return {}
+end
+
+local fNPCbaseMagickaMult = core.getGMST('fNPCbaseMagickaMult')
+local iTimesCanCast = core.getGMST('iAutoSpellTimesCanCast')
+local iAttSkillMin = core.getGMST('iAutoSpellAttSkillMin')
+local fAutoSpellChance = core.getGMST('fAutoSpellChance')
+local SCHOOL_LIMITS = {
+    alteration = core.getGMST('iAutoSpellAlterationMax'),
+    conjuration = core.getGMST('iAutoSpellConjurationMax'),
+    destruction = core.getGMST('iAutoSpellDestructionMax'),
+    illusion = core.getGMST('iAutoSpellIllusionMax'),
+    mysticism = core.getGMST('iAutoSpellMysticismMax'),
+    restoration = core.getGMST('iAutoSpellRestorationMax'),
+}
 
 local ATTRIBUTES = { 'strength', 'intelligence', 'willpower', 'agility', 'speed', 'endurance', 'personality', 'luck' }
 
@@ -54,137 +58,149 @@ local function round(x)
     return low
 end
 
--- Port of autoCalculateAttributes and autoCalculateSkills (mwclass/npc.cpp).
+-- Races and classes are worked out once and kept: reading a game record from Lua is much
+-- slower than reading a table, and many NPCs share them.
+local function cached(compute)
+    local values = {}
+    return function(id)
+        local value = values[id]
+        if value == nil then
+            value = compute(id) or false
+            values[id] = value
+        end
+        return value
+    end
+end
+
+local getRace = cached(function(id)
+    local record = types.NPC.races.record(id)
+    if not record then return nil end
+    local race = { male = {}, female = {}, skills = {}, powers = {} }
+    for _, attribute in ipairs(ATTRIBUTES) do
+        local values = record.attributes[attribute]
+        race.male[attribute], race.female[attribute] = values.male, values.female
+    end
+    for skill, bonus in pairs(record.skills) do race.skills[skill] = bonus end
+    for _, spell in ipairs(record.spells) do race.powers[spell:lower()] = true end
+    return race
+end)
+
+-- What a class gives to each attribute and skill: a starting bonus and a gain per level.
+local getClass = cached(function(id)
+    local record = types.NPC.classes.record(id)
+    if not record then return nil end
+    local class = { attributeBonus = {}, attributeGain = {}, skillBonus = {}, skillGain = {} }
+    local weight, bonus = {}, {}
+    for _, skill in ipairs(record.minorSkills) do weight[skill], bonus[skill] = 0.5, 10 end
+    for _, skill in ipairs(record.majorSkills) do weight[skill], bonus[skill] = 1, (bonus[skill] or 0) + 25 end
+    for _, attribute in ipairs(ATTRIBUTES) do
+        class.attributeBonus[attribute], class.attributeGain[attribute] = 0, 0
+    end
+    for _, attribute in ipairs(record.attributes) do
+        class.attributeBonus[attribute] = class.attributeBonus[attribute] + 10
+    end
+    for _, skill in ipairs(core.stats.Skill.records) do
+        local sid, attribute = skill.id, skill.attribute
+        local special = skill.specialization == record.specialization
+        class.attributeGain[attribute] = class.attributeGain[attribute] + (weight[sid] or 0.2)
+        class.skillBonus[sid] = 5 + (bonus[sid] or 0) + (special and 5 or 0)
+        class.skillGain[sid] = (weight[sid] and 1 or 0.1) + (special and 0.5 or 0)
+    end
+    return class
+end)
+
+-- Port of autoCalculateAttributes and autoCalculateSkills (mwclass/npc.cpp). Returns one
+-- table with the NPC's attributes and skills.
 -- The stats are worked out from the NPC's record, not read from the NPC: the engine
 -- picks spells before the NPC's own script runs, and the vampires' scripts then raise
 -- their stats (vampire abilities, SetRestoration). Reading them gives the wrong spells.
-local function autoStats(actor, record)
-    local race = types.NPC.races.record(record.race)
-    local class = types.NPC.classes.record(record.class)
-    if not race or not class then return nil end
-    local levels = types.Actor.stats.level(actor).current - 1
+local function autoStats(race, class, isMale, level)
+    local stats, levels = {}, level - 1
+    for id, value in pairs(isMale and race.male or race.female) do
+        stats[id] = math.min(round(value + class.attributeBonus[id] + levels * class.attributeGain[id]), 100)
+    end
+    for id, bonus in pairs(class.skillBonus) do
+        stats[id] = math.min(round(bonus + (race.skills[id] or 0) + levels * class.skillGain[id]), 100)
+    end
+    return stats
+end
 
-    local majors, minors = class.majorSkills, class.minorSkills
-    local weight, skills = {}, {} -- attribute gain per level; skill values
-    for _, id in ipairs(minors) do weight[id] = 0.5 end
-    for _, id in ipairs(majors) do weight[id] = 1 end
-    for _, id in ipairs(minors) do skills[id] = (skills[id] or 0) + 10 end
-    for _, id in ipairs(majors) do skills[id] = (skills[id] or 0) + 25 end
+-- attrSkillCheck
+local function meetsNeeds(needs, stats)
+    for k = 1, #needs do
+        if stats[needs[k]] < iAttSkillMin then return false end
+    end
+    return true
+end
 
-    local gain = {}
-    for _, skill in ipairs(core.stats.Skill.records) do
-        local id = skill.id
-        gain[skill.attribute] = (gain[skill.attribute] or 0) + (weight[id] or 0.2)
-        local perLevel, bonus = weight[id] and 1 or 0.1, 5 + (race.skills[id] or 0)
-        if skill.specialization == class.specialization then
-            perLevel = perLevel + 0.5
-            bonus = bonus + 5
+-- calcWeakestSchool
+local function weakestSchool(effects, stats)
+    local school
+    local minChance = math.huge
+    for k = 1, #effects do
+        local effect = effects[k] -- { school, cost term }
+        local chance = 2 * stats[effect[1]] - effect[2]
+        if chance < minChance then
+            minChance = chance
+            school = effect[1]
         end
-        skills[id] = math.min(round((skills[id] or 0) + bonus + levels * perLevel), 100)
     end
-
-    local attrs = {}
-    for _, id in ipairs(ATTRIBUTES) do
-        attrs[id] = race.attributes[id][record.isMale and 'male' or 'female']
-    end
-    for _, id in ipairs(class.attributes) do attrs[id] = attrs[id] + 10 end
-    for _, id in ipairs(ATTRIBUTES) do
-        attrs[id] = math.min(round(attrs[id] + levels * (gain[id] or 0)), 100)
-    end
-    return attrs, skills
+    return school
 end
 
 -- Port of autoCalcNpcSpells. Returns the list of picked spell IDs (may be empty).
 local function pickSpells(actor, record)
-    if not gmstLoaded then loadGmst() end
+    local race, class = getRace(record.race), getClass(record.class)
+    if not race or not class then return {} end
+    local stats = autoStats(race, class, record.isMale, types.Actor.stats.level(actor).current)
 
-    local attrs, skills = autoStats(actor, record)
-    if not attrs then return {} end
-    local function skill(id) return skills[id] or 0 end
-    local function attr(id) return attrs[id] or 0 end
-
-    local baseMagicka = fNPCbaseMagickaMult * attr('intelligence')
-    local willLuck = 0.2 * attr('willpower') + 0.1 * attr('luck')
-
-    local racePowers = {}
-    local race = types.NPC.races.record(record.race)
-    if race then
-        for _, id in ipairs(race.spells) do racePowers[id:lower()] = true end
-    end
-
+    -- The dearest spell the NPC can cast often enough, and per school the dearest one it
+    -- casts well enough (calcAutoCastChance). Most spells are ruled out by these two alone.
+    local maxCost = fNPCbaseMagickaMult * stats.intelligence / iTimesCanCast
+    local bonus = 0.2 * stats.willpower + 0.1 * stats.luck
     local caps = {}
-    for _, school in ipairs(SCHOOLS) do
-        local limit = schoolLimit[school]
-        caps[school] = { count = 0, limit = limit, reached = limit <= 0, minCost = math.huge, weakest = nil }
+    for school, limit in pairs(SCHOOL_LIMITS) do
+        caps[school] = {
+            count = 0, limit = limit, reached = limit <= 0, minCost = math.huge, weakest = nil,
+            maxCost = 2 * stats[school] + bonus - fAutoSpellChance,
+        }
     end
 
-    local selected = {} -- array of DATA rows, in pick order
-
+    local selected = {} -- rows of DATA, in pick order
     for i = 1, #DATA do
         local row = DATA[i]
         local cost = row.cost
-        if baseMagicka >= iTimesCanCast * cost and not racePowers[row.id] then
-            -- attrSkillCheck
-            local ok = true
-            local req = row.skills
-            if req then
-                for k = 1, #req do
-                    if skill(req[k]) < iAttSkillMin then ok = false break end
-                end
-            end
-            req = row.attrs
-            if ok and req then
-                for k = 1, #req do
-                    if attr(req[k]) < iAttSkillMin then ok = false break end
-                end
-            end
-
-            if ok then
-                -- calcWeakestSchool
-                local effects = row.effects
-                local school, skillTerm
-                local minChance = math.huge
-                for k = 1, #effects do
-                    local effect = effects[k] -- { school, cost term }
-                    local s = 2 * skill(effect[1])
-                    if s - effect[2] < minChance then
-                        minChance = s - effect[2]
-                        school = effect[1]
-                        skillTerm = s
-                    end
-                end
-
-                local cap = caps[school]
-                if not (cap.reached and cost <= cap.minCost) then
-                    -- calcAutoCastChance (the spell type is always "Spell" here)
-                    local chance = row.always and 100 or (skillTerm - cost + willLuck)
-                    if chance >= fAutoSpellChance then
-                        selected[#selected + 1] = row
-                        if cap.reached then
-                            -- Vanilla quirk kept on purpose: the weakest spell is searched
-                            -- across ALL schools, as in OpenMW (see its comment there).
-                            for k = 1, #selected do
-                                if selected[k] == cap.weakest then
-                                    table.remove(selected, k)
-                                    break
-                                end
-                            end
-                            cap.minCost = math.huge
-                            for k = 1, #selected do
-                                local c = selected[k].cost
-                                if c < cap.minCost then
-                                    cap.minCost = c
-                                    cap.weakest = selected[k]
-                                end
-                            end
-                        else
-                            cap.count = cap.count + 1
-                            if cap.count == cap.limit then cap.reached = true end
-                            if cost < cap.minCost then
-                                cap.weakest = row
-                                cap.minCost = cost
-                            end
+        if cost <= maxCost then
+            local cap = caps[row.school or weakestSchool(row.effects, stats)]
+            if (cost <= cap.maxCost or row.always)
+                and not (cap.reached and cost <= cap.minCost)
+                and not (row.needs and not meetsNeeds(row.needs, stats))
+                and not race.powers[row.id]
+            then
+                selected[#selected + 1] = row
+                if cap.reached then
+                    -- Vanilla quirk kept on purpose: the weakest spell is searched
+                    -- across ALL schools, as in OpenMW (see its comment there).
+                    for k = 1, #selected do
+                        if selected[k] == cap.weakest then
+                            table.remove(selected, k)
+                            break
                         end
+                    end
+                    cap.minCost = math.huge
+                    for k = 1, #selected do
+                        local c = selected[k].cost
+                        if c < cap.minCost then
+                            cap.minCost = c
+                            cap.weakest = selected[k]
+                        end
+                    end
+                else
+                    cap.count = cap.count + 1
+                    if cap.count == cap.limit then cap.reached = true end
+                    if cost < cap.minCost then
+                        cap.weakest = row
+                        cap.minCost = cost
                     end
                 end
             end
@@ -196,76 +212,22 @@ local function pickSpells(actor, record)
     return ids
 end
 
-local cache = {} -- NPC record id -> picked spell IDs
-
-local function getPick(actor, record)
-    local ids = cache[record.id]
-    if not ids then
-        ids = pickSpells(actor, record)
-        cache[record.id] = ids
-        if DEBUG then
-            print(string.format('[ESC] %s (%s): %s', record.name, record.id, table.concat(ids, ', ')))
-        end
-    end
-    return ids
-end
-
--- CHECK MODE: runs when ESC's ESP is NOT loaded. The engine then hands out vanilla
--- spells itself, and the script only compares its own pick with what the engine gave,
--- printing MATCH or MISMATCH to the console (~) and openmw.log. Nothing is changed.
-local ESP_NAME = 'esc - every spell counts.esp'
-local checkMode = true
-for _, file in ipairs(core.contentFiles.list) do
-    if file:lower() == ESP_NAME then checkMode = false break end
-end
-
-local inData = {}
-for i = 1, #DATA do inData[DATA[i].id] = true end
-local checked = {}
-
-local function check(actor, record)
-    if checked[record.id] then return end
-    checked[record.id] = true
-    local ids = getPick(actor, record)
-    local want = {}
-    for k = 1, #ids do want[ids[k]] = true end
-    local got, extra, missing = {}, {}, {}
-    for _, spell in ipairs(types.Actor.spells(actor)) do
-        local id = spell.id:lower()
-        if inData[id] then
-            got[id] = true
-            if not want[id] then extra[#extra + 1] = id end
-        end
-    end
-    for k = 1, #ids do
-        if not got[ids[k]] then missing[#missing + 1] = ids[k] end
-    end
-    if #extra == 0 and #missing == 0 then
-        print(string.format('[ESC check] MATCH %s (%s): %d spells', record.name, record.id, #ids))
-    else
-        print(string.format('[ESC check] MISMATCH %s (%s): engine-only {%s}, script-only {%s}',
-            record.name, record.id, table.concat(extra, ', '), table.concat(missing, ', ')))
-    end
-end
+local cache = {} -- NPC record ID -> picked spell IDs
 
 local function onActorActive(actor)
     if actor.type ~= types.NPC then return end
-    local record = types.NPC.record(actor)
-    if not record.isAutocalc then return end
-
-    if checkMode then return check(actor, record) end
-
-    local ids = getPick(actor, record)
+    local ids = cache[actor.recordId]
+    if not ids then
+        local record = types.NPC.record(actor)
+        ids = record.isAutocalc and pickSpells(actor, record) or {}
+        cache[actor.recordId] = ids
+    end
     if #ids == 0 then return end
     local spells = types.Actor.spells(actor)
     -- Every ID is checked: the engine may have given some itself (spells ESC leaves vanilla).
     for k = 1, #ids do
         if not spells[ids[k]] then spells:add(ids[k]) end
     end
-end
-
-if checkMode then
-    print('[ESC] ESC ESP not loaded: CHECK MODE, comparing picks with the engine (nothing is changed)')
 end
 
 return {

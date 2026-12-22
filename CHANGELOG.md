@@ -2,6 +2,14 @@
 
 Notable project and release changes are recorded here.
 
+## Unreleased — Leaner NPC script (2026-12-22)
+
+No gameplay change: all 1,939 auto-stat NPCs get the same spells as before.
+
+- `npc_spells.lua` works out an NPC's spells about 3.5 times faster (100 instead of 358 microseconds per NPC type, measured in OpenMW). It keeps each race and class in memory instead of reading it again for every NPC, and rules out spells an NPC can't cast before looking at the details.
+- `npc_spell_data.lua` takes less than half the memory (147 KB instead of 342).
+- Removed the script's check mode and `DEBUG` switch. `dev/engine_tests` does that job better. The script now looks at the spells, not at the plugin's file name, to see if ESC is loaded, so it also works from a renamed or merged plugin.
+
 ## Unreleased — Public spell list (2026-12-22)
 
 - Added `docs/SPELLS.md`: every spell for sale with its effect, magicka, skill and gold, made from the plugin by `tools/make_spell_list.py`. CI checks that it is up to date.
