@@ -2,62 +2,62 @@
  "Healing": [
   {
    "id": "sc_healing",
-   "name": "[RH] Healing",
+   "name": "[RRH] Healing",
    "enchantment": "sc_healing_en"
   },
   {
    "id": "sc_vitality",
-   "name": "[RH] Vitality",
+   "name": "[RRH] Vitality",
    "enchantment": "sc_vitality_en"
   },
   {
    "id": "sc_restoration",
-   "name": "[RH] Restoration",
+   "name": "[RRHFM] Restoration",
    "enchantment": "sc_restoration_en"
   },
   {
    "id": "sc_warriorsblessing",
-   "name": "[RH] Warrior's Blessing",
+   "name": "[RRHF] Warrior's Blessing",
    "enchantment": "sc_warriorsblessing_en"
   },
   {
    "id": "sc_purityofbody",
-   "name": "[RC] Purity of Body",
+   "name": "[RCPoDB] Purity of Body",
    "enchantment": "sc_purityofbody_en"
   },
   {
    "id": "sc_argentglow",
-   "name": "[RH] Argent Glow",
+   "name": "[RRHFM] Argent Glow",
    "enchantment": "sc_argentglow_en"
   },
   {
    "id": "sc_salensvivication",
-   "name": "[RC] Salen's Vivication",
+   "name": "[RCPoD] Salen's Vivication",
    "enchantment": "sc_salensvivication_en"
   },
   {
    "id": "sc_daydenespanacea",
-   "name": "[RC] Disease Daydene's Panacea",
+   "name": "[RCD] Daydene's Panacea",
    "enchantment": "sc_daydenespanacea_en"
   },
   {
    "id": "sc_daerirsmiracle",
-   "name": "[RC] Blight Daerir's Miracle",
+   "name": "[RCB] Daerir's Miracle",
    "enchantment": "sc_daerirsmiracle_en"
   },
   {
    "id": "sc_cureblight_ranged",
-   "name": "[RCRA] Blight Daerir's Blessing",
+   "name": "[RCBRA] Daerir's Blessing",
    "enchantment": "cureblight_ranged_en"
   },
   {
    "id": "sc_vigor",
-   "name": "[RRe] Fatigue Vigor",
+   "name": "[RRF] Vigor",
    "enchantment": "sc_vigor_en"
   },
   {
    "id": "sc_bloodfire",
-   "name": "[RRe] Fatigue Bloodfire",
+   "name": "[RRF] Bloodfire",
    "enchantment": "sc_bloodfire_en"
   }
  ],
@@ -146,32 +146,32 @@
   },
   {
    "id": "sc_flameguard",
-   "name": "[RRs] Flameguard",
+   "name": "[RRsFi] Flameguard",
    "enchantment": "sc_flameguard_en"
   },
   {
    "id": "sc_frostguard",
-   "name": "[RRs] Frostguard",
+   "name": "[RRsFr] Frostguard",
    "enchantment": "sc_frostguard_en"
   },
   {
    "id": "sc_shockguard",
-   "name": "[RRs] Shockguard",
+   "name": "[RRsS] Shockguard",
    "enchantment": "sc_shockguard_en"
   },
   {
    "id": "sc_selisfieryward",
-   "name": "[ASh] Selis' Fiery Ward",
+   "name": "[AShFi] Selis' Fiery Ward",
    "enchantment": "sc_selisfieryward_en"
   },
   {
    "id": "sc_radiyasicymask",
-   "name": "[ASh] Radiya's Icy Mask",
+   "name": "[AShFr] Radiya's Icy Mask",
    "enchantment": "sc_radiyasicymask_en"
   },
   {
    "id": "sc_stormward",
-   "name": "[ASh] Stormward",
+   "name": "[AShS] Stormward",
    "enchantment": "sc_stormward_en"
   },
   {
@@ -243,37 +243,37 @@
   },
   {
    "id": "sc_drathissoulrot",
-   "name": "[DPT] Drathis' Soulrot",
+   "name": "[DPoT] Drathis' Soulrot",
    "enchantment": "sc_drathissoulrot_en"
   },
   {
    "id": "sc_blackdeath",
-   "name": "[DDaT] Health Black Death",
+   "name": "[DDaHT] Black Death",
    "enchantment": "sc_blackdeath_en"
   },
   {
    "id": "sc_greydeath",
-   "name": "[DDr] Health Grey Death",
+   "name": "[DDrH] Grey Death",
    "enchantment": "sc_greydeath_en"
   },
   {
    "id": "sc_reddeath",
-   "name": "[MAT] Health Red Death",
+   "name": "[MAHT] Red Death",
    "enchantment": "sc_reddeath_en"
   },
   {
    "id": "sc_flamebane",
-   "name": "[DW] Flamebane",
+   "name": "[DWFi] Flamebane",
    "enchantment": "sc_flamebane_en"
   },
   {
    "id": "sc_frostbane",
-   "name": "[DW] Frostbane",
+   "name": "[DWFr] Frostbane",
    "enchantment": "sc_frostbane_en"
   },
   {
    "id": "sc_shockbane",
-   "name": "[DW] Shockbane",
+   "name": "[DWS] Shockbane",
    "enchantment": "sc_shockbane_en"
   }
  ],
@@ -295,7 +295,7 @@
   },
   {
    "id": "sc_manarape",
-   "name": "[MA] Manarape",
+   "name": "[MAM] Manarape",
    "enchantment": "sc_manarape_en"
   },
   {
@@ -327,42 +327,42 @@
  "Minds": [
   {
    "id": "sc_feldramstrepidation",
-   "name": "[MDm] Feldram's Trepidation",
+   "name": "[MDmHu] Feldram's Trepidation",
    "enchantment": "sc_feldramstrepidation_en"
   },
   {
    "id": "sc_tendilstrembling",
-   "name": "[IDA] Tendil's Trembling",
+   "name": "[IDmHuCrA] Tendil's Trembling",
    "enchantment": "sc_tendilstrembling_en"
   },
   {
    "id": "sc_dedresmasterfuleye",
-   "name": "[ICaA] Dedres' Beast Eye",
+   "name": "[ICaCrA] Dedres' Masterful Eye",
    "enchantment": "sc_dedresmasterfuleye_en"
   },
   {
    "id": "sc_tevilspeace",
-   "name": "[ICa] Tevil's Peace",
+   "name": "[ICaHuCr] Tevil's Peace",
    "enchantment": "sc_tevilspeace_en"
   },
   {
    "id": "sc_mondensinstigator",
-   "name": "[IF] Monden's Instigator",
+   "name": "[IFHu] Monden's Instigator",
    "enchantment": "sc_mondensinstigator_en"
   },
   {
    "id": "sc_gonarsgoad",
-   "name": "[IF] Gonar's Beast Goad",
+   "name": "[IFCr] Gonar's Goad",
    "enchantment": "sc_gonarsgoad_en"
   },
   {
    "id": "sc_telvinscourage",
-   "name": "[IRA] Telvin's Courage",
+   "name": "[IRHuCrA] Telvin's Courage",
    "enchantment": "sc_telvinscourage_en"
   },
   {
    "id": "sc_toususabidingbeast",
-   "name": "[IRT] Tousu's Abiding Beast",
+   "name": "[IRCrT] Tousu's Abiding Beast",
    "enchantment": "sc_toususabidingbeast_en"
   },
   {
@@ -377,151 +377,151 @@
   },
   {
    "id": "sc_lesserdomination",
-   "name": "[CC1] Lesser Domination",
+   "name": "[CCHuCr1] Lesser Domination",
    "enchantment": "sc_lesserdomination_en"
   }
  ],
  "Attributes: yourself": [
   {
    "id": "sc_savagemight",
-   "name": "[RF] Strength Savage Might",
+   "name": "[RFStr] Savage Might",
    "enchantment": "sc_savagemight_en"
   },
   {
    "id": "sc_dawnsprite",
-   "name": "[RF] Agility Dawn Sprite",
+   "name": "[RFAgi] Dawn Sprite",
    "enchantment": "sc_dawnsprite_en"
   },
   {
    "id": "sc_celerity",
-   "name": "[RF] Speed Celerity",
+   "name": "[RFSpd] Celerity",
    "enchantment": "sc_celerity_en"
   },
   {
    "id": "sc_heartwise",
-   "name": "[RF] Personality Heartwise",
+   "name": "[RFPer] Heartwise",
    "enchantment": "sc_heartwise_en"
   },
   {
    "id": "sc_insight",
-   "name": "[RF] Intelligence Insight",
+   "name": "[RFInt] Insight",
    "enchantment": "sc_insight_en"
   },
   {
    "id": "sc_oathfast",
-   "name": "[RF] Willpower Oathfast",
+   "name": "[RFWil] Oathfast",
    "enchantment": "sc_oathfast_en"
   },
   {
    "id": "sc_gamblersprayer",
-   "name": "[RF] Luck Gambler's Prayer",
+   "name": "[RFLuc] Gambler's Prayer",
    "enchantment": "sc_gamblersprayer_en"
   },
   {
    "id": "sc_mageweal",
-   "name": "[RF] Magicka Mageweal",
+   "name": "[RFM] Mageweal",
    "enchantment": "sc_mageweal_en"
   }
  ],
  "Attributes: enemies": [
   {
    "id": "sc_greyweakness",
-   "name": "[DDr] Strength Grey Weakness",
+   "name": "[DDrStrF] Grey Weakness",
    "enchantment": "sc_greyweakness_en"
   },
   {
    "id": "sc_greymind",
-   "name": "[DDr] Intelligence Grey Mind",
+   "name": "[DDrIntF] Grey Mind",
    "enchantment": "sc_greymind_en"
   },
   {
    "id": "sc_greydespair",
-   "name": "[DDr] Willpower Grey Despair",
+   "name": "[DDrWilF] Grey Despair",
    "enchantment": "sc_greydespair_en"
   },
   {
    "id": "sc_greysloth",
-   "name": "[DDr] Agility Grey Sloth",
+   "name": "[DDrAgiF] Grey Sloth",
    "enchantment": "sc_greysloth_en"
   },
   {
    "id": "sc_greyscorn",
-   "name": "[DDr] Personality Grey Scorn",
+   "name": "[DDrPerF] Grey Scorn",
    "enchantment": "sc_greyscorn_en"
   },
   {
    "id": "sc_greyfate",
-   "name": "[DDr] Luck Grey Fate",
+   "name": "[DDrLucF] Grey Fate",
    "enchantment": "sc_greyfate_en"
   },
   {
    "id": "sc_redweakness",
-   "name": "[MAT] Strength Red Weakness",
+   "name": "[MAStrHT] Red Weakness",
    "enchantment": "sc_redweakness_en"
   },
   {
    "id": "sc_redmind",
-   "name": "[MAT] Intelligence Red Mind",
+   "name": "[MAIntHT] Red Mind",
    "enchantment": "sc_redmind_en"
   },
   {
    "id": "sc_reddespair",
-   "name": "[MAT] Willpower Red Despair",
+   "name": "[MAWilHT] Red Despair",
    "enchantment": "sc_reddespair_en"
   },
   {
    "id": "sc_redsloth",
-   "name": "[MAT] Agility Red Sloth",
+   "name": "[MAAgiHT] Red Sloth",
    "enchantment": "sc_redsloth_en"
   },
   {
    "id": "sc_redscorn",
-   "name": "[MAT] Personality Red Scorn",
+   "name": "[MAPerHT] Red Scorn",
    "enchantment": "sc_redscorn_en"
   },
   {
    "id": "sc_redfate",
-   "name": "[MAT] Luck Red Fate",
+   "name": "[MALucHT] Red Fate",
    "enchantment": "sc_redfate_en"
   },
   {
    "id": "sc_blackweakness",
-   "name": "[DDaT] Strength Black Weakness",
+   "name": "[DDaStrHT] Black Weakness",
    "enchantment": "sc_blackweakness_en"
   },
   {
    "id": "sc_blackmind",
-   "name": "[DDaT] Intelligence Black Mind",
+   "name": "[DDaIntHT] Black Mind",
    "enchantment": "sc_blackmind_en"
   },
   {
    "id": "sc_blackdespair",
-   "name": "[DDaT] Willpower Black Despair",
+   "name": "[DDaWilHT] Black Despair",
    "enchantment": "sc_blackdespair_en"
   },
   {
    "id": "sc_blacksloth",
-   "name": "[DDaT] Agility Black Sloth",
+   "name": "[DDaAgiHT] Black Sloth",
    "enchantment": "sc_blacksloth_en"
   },
   {
    "id": "sc_blackscorn",
-   "name": "[DDaT] Personality Black Scorn",
+   "name": "[DDaPerHT] Black Scorn",
    "enchantment": "sc_blackscorn_en"
   },
   {
    "id": "sc_blackfate",
-   "name": "[DDaT] Luck Black Fate",
+   "name": "[DDaLucHT] Black Fate",
    "enchantment": "sc_blackfate_en"
   },
   {
    "id": "sc_bloodthief",
-   "name": "[MAT] Blood Thief",
+   "name": "[MAAtrT] Blood Thief",
    "enchantment": "sc_bloodthief_en"
   },
   {
    "id": "sc_mindfeeder",
-   "name": "[MAT] Mind Feeder",
+   "name": "[MAAtrT] Mind Feeder",
    "enchantment": "sc_mindfeeder_en"
   }
  ],
@@ -543,7 +543,7 @@
   },
   {
    "id": "sc_lordmhasvengeance",
-   "name": "[CB] Lord Mhas' Vengeance",
+   "name": "[CBArWe] Lord Mhas' Vengeance",
    "enchantment": "sc_lordmhasvengeance_en"
   }
  ],
@@ -600,17 +600,17 @@
   },
   {
    "id": "sc_mageseye",
-   "name": "[MDe] Enchantment Mage's Eye",
+   "name": "[MDeE] Mage's Eye",
    "enchantment": "sc_mageseye_en"
   },
   {
    "id": "sc_reynosbeastfinder",
-   "name": "[MDe] Reynos' Beast Finder",
+   "name": "[MDeCr] Reynos' Beast Finder",
    "enchantment": "sc_reynosbeastfinder_en"
   },
   {
    "id": "sc_tevralshawkshaw",
-   "name": "[MDe] Key Tevral's Hawkshaw",
+   "name": "[MDeK] Tevral's Hawkshaw",
    "enchantment": "sc_tevralshawkshaw_en"
   },
   {
@@ -637,12 +637,12 @@
   },
   {
    "id": "sc_greaterdomination",
-   "name": "[CC2] Greater Domination",
+   "name": "[CCHuCr2] Greater Domination",
    "enchantment": "sc_greaterdomination_en"
   },
   {
    "id": "sc_supremedomination",
-   "name": "[CC3] Supreme Domination",
+   "name": "[CCHuCr3] Supreme Domination",
    "enchantment": "sc_supremedomination_en"
   }
  ],

@@ -131,7 +131,7 @@
     "type": "Spell",
     "flags": "",
     "id": "Aryon_rest",
-    "name": "[DDa4] Aryon's Rest",
+    "name": "[DDaF4] Aryon's Rest",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -164,7 +164,7 @@
     "type": "Spell",
     "flags": "",
     "id": "Cure Blight_Self",
-    "name": "[RC1] Cure Blight Disease",
+    "name": "[RCB1] Cure Blight Disease",
     "effects": [
       {
         "magic_effect": "CureBlightDisease",
@@ -187,7 +187,7 @@
     "type": "Spell",
     "flags": "",
     "id": "Dratha_Spite",
-    "name": "[DDa5] Dratha's Spite",
+    "name": "[DDaAgiH5] Dratha's Spite",
     "effects": [
       {
         "magic_effect": "DamageAttribute",
@@ -286,7 +286,7 @@
     "type": "Spell",
     "flags": "",
     "id": "Ghost Curse",
-    "name": "[DDrT1!] Ghost Curse",
+    "name": "[DDrEndFT1!] Ghost Curse",
     "effects": [
       {
         "magic_effect": "DrainAttribute",
@@ -412,7 +412,7 @@
     "type": "Spell",
     "flags": "",
     "id": "Quicksilver",
-    "name": "[RF1] Speed Quicksilver",
+    "name": "[RFSpd1] Quicksilver",
     "effects": [
       {
         "magic_effect": "FortifyAttribute",
@@ -468,7 +468,7 @@
     "type": "Spell",
     "flags": "",
     "id": "Troll Strength",
-    "name": "[RF1] Troll Strength",
+    "name": "[RFStr1] Troll Strength",
     "effects": [
       {
         "magic_effect": "FortifyAttribute",
@@ -491,7 +491,7 @@
     "type": "Spell",
     "flags": "",
     "id": "Zenithar_gospel",
-    "name": "[RF2] Personality of Zenithar",
+    "name": "[RFPer2] Zenithar's Gospel",
     "effects": [
       {
         "magic_effect": "FortifyAttribute",
@@ -514,7 +514,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb agility",
-    "name": "[MAT] Absorb Agility",
+    "name": "[MAAgiT] Absorb Agility",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -537,7 +537,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb endurance",
-    "name": "[MAT] Absorb Endurance",
+    "name": "[MAEndT] Absorb Endurance",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -560,7 +560,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb fatigue",
-    "name": "[MAT] Absorb Fatigue",
+    "name": "[MAFT] Absorb Fatigue",
     "effects": [
       {
         "magic_effect": "AbsorbFatigue",
@@ -583,7 +583,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb fatigue [ranged]",
-    "name": "[MA] Absorb Fatigue",
+    "name": "[MAF] Absorb Fatigue",
     "effects": [
       {
         "magic_effect": "AbsorbFatigue",
@@ -606,7 +606,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb health",
-    "name": "[MAT2] Absorb Health",
+    "name": "[MAHT2] Absorb Health",
     "effects": [
       {
         "magic_effect": "AbsorbHealth",
@@ -629,7 +629,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb health [ranged]",
-    "name": "[MA2] Absorb Health",
+    "name": "[MAH2] Absorb Health",
     "effects": [
       {
         "magic_effect": "AbsorbHealth",
@@ -652,7 +652,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb intelligence",
-    "name": "[MAT] Absorb Intelligence",
+    "name": "[MAIntT] Absorb Intelligence",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -675,7 +675,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb luck",
-    "name": "[MAT] Absorb Luck",
+    "name": "[MALucT] Absorb Luck",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -698,7 +698,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb personality",
-    "name": "[MAT] Absorb Personality",
+    "name": "[MAPerT] Absorb Personality",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -721,7 +721,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb personality [ranged]",
-    "name": "[MA] Absorb Personality",
+    "name": "[MAPer] Absorb Personality",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -744,7 +744,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb speed",
-    "name": "[MAT] Absorb Speed",
+    "name": "[MASpdT] Absorb Speed",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -767,7 +767,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb speed [ranged]",
-    "name": "[MA] Absorb Speed",
+    "name": "[MASpd] Absorb Speed",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -790,7 +790,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb spell points",
-    "name": "[MAT1] Absorb Magicka",
+    "name": "[MAMT1] Absorb Magicka",
     "effects": [
       {
         "magic_effect": "AbsorbMagicka",
@@ -813,7 +813,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb spell points [ranged]",
-    "name": "[MA2] Absorb Magicka",
+    "name": "[MAM2] Absorb Magicka",
     "effects": [
       {
         "magic_effect": "AbsorbMagicka",
@@ -836,7 +836,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb strength",
-    "name": "[MAT] Absorb Strength",
+    "name": "[MAStrT] Absorb Strength",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -859,7 +859,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb strength [ranged]",
-    "name": "[MA] Absorb Strength",
+    "name": "[MAStr] Absorb Strength",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -882,7 +882,7 @@
     "type": "Spell",
     "flags": "",
     "id": "absorb willpower",
-    "name": "[MAT] Absorb Willpower",
+    "name": "[MAWilT] Absorb Willpower",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -928,7 +928,7 @@
     "type": "Spell",
     "flags": "",
     "id": "alit bite",
-    "name": "[DPT1] Alit Bite",
+    "name": "[DPoT1] Alit Bite",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -1050,7 +1050,7 @@
     "type": "Spell",
     "flags": "",
     "id": "armor eater",
-    "name": "[DDiT] Armor Eater",
+    "name": "[DDiArT] Armor Eater",
     "effects": [
       {
         "magic_effect": "DisintegrateArmor",
@@ -1073,7 +1073,7 @@
     "type": "Spell",
     "flags": "",
     "id": "ash curse: fatigue",
-    "name": "[DDaT5!] Ash Curse: Fatigue",
+    "name": "[DDaFT5!] Ash Curse: Fatigue",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -1106,7 +1106,7 @@
     "type": "Spell",
     "flags": "",
     "id": "ash curse: health",
-    "name": "[DDaT6!] Ash Curse: Health",
+    "name": "[DDaHT6!] Ash Curse: Health",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -1139,7 +1139,7 @@
     "type": "Spell",
     "flags": "",
     "id": "ash curse: spell points",
-    "name": "[DDaT4!] Ash Curse: Magicka",
+    "name": "[DDaMT4!] Ash Curse: Magicka",
     "effects": [
       {
         "magic_effect": "DamageMagicka",
@@ -1172,7 +1172,7 @@
     "type": "Spell",
     "flags": "",
     "id": "ash feast",
-    "name": "[DDrT4] Health Ash Feast",
+    "name": "[DDrHT4] Ash Feast",
     "effects": [
       {
         "magic_effect": "DrainHealth",
@@ -1195,7 +1195,7 @@
     "type": "Spell",
     "flags": "",
     "id": "assured unseen wisdom",
-    "name": "[RF~] Mysticism Assured Unseen",
+    "name": "[RFMys~] Assured Unseen Wisdom",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -1218,7 +1218,7 @@
     "type": "Spell",
     "flags": "",
     "id": "balyna's antidote",
-    "name": "[RC2] Balyna's Antidote",
+    "name": "[RCPo2] Balyna's Antidote",
     "effects": [
       {
         "magic_effect": "CurePoison",
@@ -1251,7 +1251,7 @@
     "type": "Spell",
     "flags": "",
     "id": "balyna's efficacious balm",
-    "name": "[RH1] Balyna's Efficacious Balm",
+    "name": "[RRH1] Balyna's Effective Balm",
     "effects": [
       {
         "magic_effect": "RestoreHealth",
@@ -1274,7 +1274,7 @@
     "type": "Spell",
     "flags": "",
     "id": "balyna's perfect balm",
-    "name": "[RH1] Balyna's Perfect Balm",
+    "name": "[RRH1] Balyna's Perfect Balm",
     "effects": [
       {
         "magic_effect": "RestoreHealth",
@@ -1297,7 +1297,7 @@
     "type": "Spell",
     "flags": "",
     "id": "balyna's soothing balm",
-    "name": "[RH1] Balyna's Soothing Balm",
+    "name": "[RRH1] Balyna's Soothing Balm",
     "effects": [
       {
         "magic_effect": "RestoreHealth",
@@ -1320,7 +1320,7 @@
     "type": "Spell",
     "flags": "",
     "id": "black hand",
-    "name": "[DDaT2] Health Black Hand",
+    "name": "[DDaHT2] Black Hand",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -1399,7 +1399,7 @@
     "type": "Spell",
     "flags": "",
     "id": "blood curse: fatigue",
-    "name": "[DDa2!] Blood Curse: Fatigue",
+    "name": "[DDaF2!] Blood Curse: Fatigue",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -1422,7 +1422,7 @@
     "type": "Spell",
     "flags": "",
     "id": "blood despair",
-    "name": "[DDr2] Willpower Blood Despair",
+    "name": "[DDrWil2] Blood Despair",
     "effects": [
       {
         "magic_effect": "DrainAttribute",
@@ -1445,7 +1445,7 @@
     "type": "Spell",
     "flags": "",
     "id": "blood gift",
-    "name": "[RF2] Health Blood Gift",
+    "name": "[RFH2] Blood Gift",
     "effects": [
       {
         "magic_effect": "FortifyHealth",
@@ -1468,7 +1468,7 @@
     "type": "Spell",
     "flags": "",
     "id": "blood sacrifice",
-    "name": "[DDaT2] Health Blood Sacrifice",
+    "name": "[DDaHT2] Blood Sacrifice",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -1491,7 +1491,7 @@
     "type": "Spell",
     "flags": "",
     "id": "bound battle-axe",
-    "name": "[CB] Bound Battle-Axe",
+    "name": "[CBWe] Bound Battle-Axe",
     "effects": [
       {
         "magic_effect": "BoundBattleAxe",
@@ -1514,7 +1514,7 @@
     "type": "Spell",
     "flags": "",
     "id": "bound boots",
-    "name": "[CB] Bound Boots",
+    "name": "[CBAr] Bound Boots",
     "effects": [
       {
         "magic_effect": "BoundBoots",
@@ -1537,7 +1537,7 @@
     "type": "Spell",
     "flags": "",
     "id": "bound cuirass",
-    "name": "[CB] Bound Cuirass",
+    "name": "[CBAr] Bound Cuirass",
     "effects": [
       {
         "magic_effect": "BoundCuirass",
@@ -1560,7 +1560,7 @@
     "type": "Spell",
     "flags": "",
     "id": "bound dagger",
-    "name": "[CB] Bound Dagger",
+    "name": "[CBWe] Bound Dagger",
     "effects": [
       {
         "magic_effect": "BoundDagger",
@@ -1583,7 +1583,7 @@
     "type": "Spell",
     "flags": "",
     "id": "bound gauntlets",
-    "name": "[CB] Bound Gauntlets",
+    "name": "[CBAr] Bound Gauntlets",
     "effects": [
       {
         "magic_effect": "BoundGloves",
@@ -1606,7 +1606,7 @@
     "type": "Spell",
     "flags": "",
     "id": "bound helm",
-    "name": "[CB] Bound Helm",
+    "name": "[CBAr] Bound Helm",
     "effects": [
       {
         "magic_effect": "BoundHelm",
@@ -1629,7 +1629,7 @@
     "type": "Spell",
     "flags": "",
     "id": "bound longbow",
-    "name": "[CB] Bound Longbow",
+    "name": "[CBWe] Bound Longbow",
     "effects": [
       {
         "magic_effect": "BoundLongbow",
@@ -1652,7 +1652,7 @@
     "type": "Spell",
     "flags": "",
     "id": "bound longsword",
-    "name": "[CB] Bound Longsword",
+    "name": "[CBWe] Bound Longsword",
     "effects": [
       {
         "magic_effect": "BoundLongsword",
@@ -1675,7 +1675,7 @@
     "type": "Spell",
     "flags": "",
     "id": "bound mace",
-    "name": "[CB] Bound Mace",
+    "name": "[CBWe] Bound Mace",
     "effects": [
       {
         "magic_effect": "BoundMace",
@@ -1698,7 +1698,7 @@
     "type": "Spell",
     "flags": "",
     "id": "bound shield",
-    "name": "[CB] Bound Shield",
+    "name": "[CBAr] Bound Shield",
     "effects": [
       {
         "magic_effect": "BoundShield",
@@ -1721,7 +1721,7 @@
     "type": "Spell",
     "flags": "",
     "id": "bound spear",
-    "name": "[CB] Bound Spear",
+    "name": "[CBWe] Bound Spear",
     "effects": [
       {
         "magic_effect": "BoundSpear",
@@ -1945,7 +1945,7 @@
     "type": "Spell",
     "flags": "",
     "id": "calm creature",
-    "name": "[ICa] Calm Creature",
+    "name": "[ICaCr] Calm Creature",
     "effects": [
       {
         "magic_effect": "CalmCreature",
@@ -1968,7 +1968,7 @@
     "type": "Spell",
     "flags": "",
     "id": "calm humanoid",
-    "name": "[ICa] Calm Humanoid",
+    "name": "[ICaHu] Calm Humanoid",
     "effects": [
       {
         "magic_effect": "CalmHumanoid",
@@ -1991,7 +1991,7 @@
     "type": "Spell",
     "flags": "",
     "id": "calming touch",
-    "name": "[ICaT] Calming Touch",
+    "name": "[ICaHuT] Calming Touch",
     "effects": [
       {
         "magic_effect": "CalmHumanoid",
@@ -2037,7 +2037,7 @@
     "type": "Spell",
     "flags": "",
     "id": "charisma",
-    "name": "[RF1] Personality Charisma",
+    "name": "[RFPer1] Charisma",
     "effects": [
       {
         "magic_effect": "FortifyAttribute",
@@ -2106,7 +2106,7 @@
     "type": "Spell",
     "flags": "",
     "id": "clench",
-    "name": "[DDaT] Speed Clench",
+    "name": "[DDaSpdT] Clench",
     "effects": [
       {
         "magic_effect": "DamageAttribute",
@@ -2129,7 +2129,7 @@
     "type": "Spell",
     "flags": "",
     "id": "clumsy touch",
-    "name": "[DDrT] Agility Clumsy Touch",
+    "name": "[DDrAgiT] Clumsy Touch",
     "effects": [
       {
         "magic_effect": "DrainAttribute",
@@ -2152,7 +2152,7 @@
     "type": "Spell",
     "flags": "",
     "id": "command creature",
-    "name": "[CC] Command Creature",
+    "name": "[CCCr] Command Creature",
     "effects": [
       {
         "magic_effect": "CommandCreature",
@@ -2175,7 +2175,7 @@
     "type": "Spell",
     "flags": "",
     "id": "command humanoid",
-    "name": "[CC] Command Humanoid",
+    "name": "[CCHu] Command Humanoid",
     "effects": [
       {
         "magic_effect": "CommandHumanoid",
@@ -2198,7 +2198,7 @@
     "type": "Spell",
     "flags": "",
     "id": "commanding touch",
-    "name": "[CCT] Commanding Touch",
+    "name": "[CCHuT] Commanding Touch",
     "effects": [
       {
         "magic_effect": "CommandHumanoid",
@@ -2244,7 +2244,7 @@
     "type": "Spell",
     "flags": "",
     "id": "crimson despair",
-    "name": "[MA] Willpower Crimson Despair",
+    "name": "[MAWil] Crimson Despair",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -2491,7 +2491,7 @@
     "type": "Spell",
     "flags": "",
     "id": "cure common disease",
-    "name": "[RC1] Cure Common Disease",
+    "name": "[RCD1] Cure Common Disease",
     "effects": [
       {
         "magic_effect": "CureCommonDisease",
@@ -2514,7 +2514,7 @@
     "type": "Spell",
     "flags": "",
     "id": "cure common disease other",
-    "name": "[RCT1] Cure Disease on Other",
+    "name": "[RCDT1] Cure Disease on Other",
     "effects": [
       {
         "magic_effect": "CureCommonDisease",
@@ -2537,7 +2537,7 @@
     "type": "Spell",
     "flags": "",
     "id": "cure common disease victim",
-    "name": "[RCR2] Cure Disease Victim",
+    "name": "[RCDR2] Cure Disease Victim",
     "effects": [
       {
         "magic_effect": "CureCommonDisease",
@@ -2560,7 +2560,7 @@
     "type": "Spell",
     "flags": "",
     "id": "cure poison",
-    "name": "[RC1] Cure Poison",
+    "name": "[RCPo1] Cure Poison",
     "effects": [
       {
         "magic_effect": "CurePoison",
@@ -2583,7 +2583,7 @@
     "type": "Spell",
     "flags": "",
     "id": "curse fatigue",
-    "name": "[DDaT1!] Curse Fatigue",
+    "name": "[DDaFT1!] Curse Fatigue",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -2606,7 +2606,7 @@
     "type": "Spell",
     "flags": "",
     "id": "curse health",
-    "name": "[DDrT2!] Curse Health",
+    "name": "[DDrHT2!] Curse Health",
     "effects": [
       {
         "magic_effect": "DrainHealth",
@@ -2629,7 +2629,7 @@
     "type": "Spell",
     "flags": "",
     "id": "curse spell points",
-    "name": "[DDaT2!] Curse Magicka",
+    "name": "[DDaMT2!] Curse Magicka",
     "effects": [
       {
         "magic_effect": "DamageMagicka",
@@ -2652,7 +2652,7 @@
     "type": "Spell",
     "flags": "",
     "id": "daedric bite",
-    "name": "[DDa3] Health Daedric Bite",
+    "name": "[DDaH3] Daedric Bite",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -2675,7 +2675,7 @@
     "type": "Spell",
     "flags": "",
     "id": "daedric fatigue",
-    "name": "[RF3] Daedric Fatigue",
+    "name": "[RFF3] Daedric Fatigue",
     "effects": [
       {
         "magic_effect": "FortifyFatigue",
@@ -2698,7 +2698,7 @@
     "type": "Spell",
     "flags": "",
     "id": "daedric health",
-    "name": "[RF3] Daedric Health",
+    "name": "[RFH3] Daedric Health",
     "effects": [
       {
         "magic_effect": "FortifyHealth",
@@ -2721,7 +2721,7 @@
     "type": "Spell",
     "flags": "",
     "id": "daedric willpower",
-    "name": "[RF3] Daedric Willpower",
+    "name": "[RFWil3] Daedric Willpower",
     "effects": [
       {
         "magic_effect": "FortifyAttribute",
@@ -2744,7 +2744,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dagoth's bosom",
-    "name": "[DDr4] Fatigue Dagoth's Bosom",
+    "name": "[DDrF4] Dagoth's Bosom",
     "effects": [
       {
         "magic_effect": "DrainFatigue",
@@ -2767,7 +2767,7 @@
     "type": "Spell",
     "flags": "",
     "id": "deadly poison",
-    "name": "[DPT3] Deadly Poison",
+    "name": "[DPoT3] Deadly Poison",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -2790,7 +2790,7 @@
     "type": "Spell",
     "flags": "",
     "id": "deadly poison [ranged]",
-    "name": "[DP3] Deadly Poison",
+    "name": "[DPo3] Deadly Poison",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -2813,7 +2813,7 @@
     "type": "Spell",
     "flags": "",
     "id": "demoralize beast",
-    "name": "[IDA~] Demoralize Beast",
+    "name": "[IDmCrA~] Demoralize Beast",
     "effects": [
       {
         "magic_effect": "DemoralizeCreature",
@@ -2836,7 +2836,7 @@
     "type": "Spell",
     "flags": "",
     "id": "demoralize creature",
-    "name": "[ID] Demoralize Creature",
+    "name": "[IDmCr] Demoralize Creature",
     "effects": [
       {
         "magic_effect": "DemoralizeCreature",
@@ -2859,7 +2859,7 @@
     "type": "Spell",
     "flags": "",
     "id": "demoralize humanoid",
-    "name": "[MDm] Demoralize Humanoid",
+    "name": "[MDmHu] Demoralize Humanoid",
     "effects": [
       {
         "magic_effect": "DemoralizeHumanoid",
@@ -2882,7 +2882,7 @@
     "type": "Spell",
     "flags": "",
     "id": "demoralizing touch",
-    "name": "[MDmT] Demoralizing Touch",
+    "name": "[MDmHuT] Demoralizing Touch",
     "effects": [
       {
         "magic_effect": "DemoralizeHumanoid",
@@ -2905,7 +2905,7 @@
     "type": "Spell",
     "flags": "",
     "id": "detect enchantment",
-    "name": "[MDe] Detect Enchantment",
+    "name": "[MDeE] Detect Enchantment",
     "effects": [
       {
         "magic_effect": "DetectEnchantment",
@@ -2928,7 +2928,7 @@
     "type": "Spell",
     "flags": "",
     "id": "detect_creature",
-    "name": "[MDe] Detect Creature",
+    "name": "[MDeCr] Detect Creature",
     "effects": [
       {
         "magic_effect": "DetectAnimal",
@@ -2951,7 +2951,7 @@
     "type": "Spell",
     "flags": "",
     "id": "detect_key",
-    "name": "[MDe2] Detect Key",
+    "name": "[MDeK2] Detect Key",
     "effects": [
       {
         "magic_effect": "DetectKey",
@@ -3063,7 +3063,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dire weakness to fire",
-    "name": "[DW2] Dire Weakness to Fire",
+    "name": "[DWFi2] Dire Weakness to Fire",
     "effects": [
       {
         "magic_effect": "WeaknessToFire",
@@ -3086,7 +3086,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dire weakness to frost",
-    "name": "[DW] Dire Weakness to Frost",
+    "name": "[DWFr] Dire Weakness to Frost",
     "effects": [
       {
         "magic_effect": "WeaknessToFrost",
@@ -3109,7 +3109,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dire weakness to magicka",
-    "name": "[DW] Dire Weakness to Magicka",
+    "name": "[DWM] Dire Weakness to Magicka",
     "effects": [
       {
         "magic_effect": "WeaknessToMagicka",
@@ -3132,7 +3132,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dire weakness to poison",
-    "name": "[DW] Dire Weakness to Poison",
+    "name": "[DWPo] Dire Weakness to Poison",
     "effects": [
       {
         "magic_effect": "WeaknessToPoison",
@@ -3155,7 +3155,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dire weakness to shock",
-    "name": "[DW] Dire Weakness to Shock",
+    "name": "[DWS] Dire Weakness to Shock",
     "effects": [
       {
         "magic_effect": "WeaknessToShock",
@@ -3211,7 +3211,7 @@
     "type": "Spell",
     "flags": "",
     "id": "disintegrate armor",
-    "name": "[DDi1] Disintegrate Armor",
+    "name": "[DDiAr1] Disintegrate Armor",
     "effects": [
       {
         "magic_effect": "DisintegrateArmor",
@@ -3234,7 +3234,7 @@
     "type": "Spell",
     "flags": "",
     "id": "disintegrate weapon",
-    "name": "[DDi1] Disintegrate Weapon",
+    "name": "[DDiWe1] Disintegrate Weapon",
     "effects": [
       {
         "magic_effect": "DisintegrateWeapon",
@@ -3280,7 +3280,7 @@
     "type": "Spell",
     "flags": "",
     "id": "distracting touch",
-    "name": "[DDrT] Intelligence Distracting",
+    "name": "[DDrIntT] Distracting Touch",
     "effects": [
       {
         "magic_effect": "DrainAttribute",
@@ -3303,7 +3303,7 @@
     "type": "Spell",
     "flags": "",
     "id": "distraction",
-    "name": "[DDr] Intelligence Distraction",
+    "name": "[DDrInt] Distraction",
     "effects": [
       {
         "magic_effect": "DrainAttribute",
@@ -3326,7 +3326,7 @@
     "type": "Spell",
     "flags": "",
     "id": "divine aid",
-    "name": "[RF1] Divine Aid",
+    "name": "[RFWilLuc1] Divine Aid",
     "effects": [
       {
         "magic_effect": "FortifyAttribute",
@@ -3382,7 +3382,7 @@
     "type": "Spell",
     "flags": "",
     "id": "doze",
-    "name": "[DDaT2] Fatigue Doze",
+    "name": "[DDaFT2] Doze",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -3405,7 +3405,7 @@
     "type": "Spell",
     "flags": "",
     "id": "drain alchemy",
-    "name": "[DDr] Drain Alchemy",
+    "name": "[DDrAlc] Drain Alchemy",
     "effects": [
       {
         "magic_effect": "DrainSkill",
@@ -3428,7 +3428,7 @@
     "type": "Spell",
     "flags": "",
     "id": "drain alteration",
-    "name": "[DDr] Drain Alteration",
+    "name": "[DDrAlt] Drain Alteration",
     "effects": [
       {
         "magic_effect": "DrainSkill",
@@ -3451,7 +3451,7 @@
     "type": "Spell",
     "flags": "",
     "id": "drain athletics",
-    "name": "[DDr] Drain Athletics",
+    "name": "[DDrAth] Drain Athletics",
     "effects": [
       {
         "magic_effect": "DrainSkill",
@@ -3474,7 +3474,7 @@
     "type": "Spell",
     "flags": "",
     "id": "drain block",
-    "name": "[DDr] Drain Block",
+    "name": "[DDrBlo] Drain Block",
     "effects": [
       {
         "magic_effect": "DrainSkill",
@@ -3497,7 +3497,7 @@
     "type": "Spell",
     "flags": "",
     "id": "drain blood",
-    "name": "[DDrT] Drain Blood",
+    "name": "[DDrHMT] Drain Blood",
     "effects": [
       {
         "magic_effect": "DrainHealth",
@@ -3530,7 +3530,7 @@
     "type": "Spell",
     "flags": "",
     "id": "drain conjuration",
-    "name": "[DDr] Drain Conjuration",
+    "name": "[DDrCon] Drain Conjuration",
     "effects": [
       {
         "magic_effect": "DrainSkill",
@@ -3553,7 +3553,7 @@
     "type": "Spell",
     "flags": "",
     "id": "drain destruction",
-    "name": "[DDr] Drain Destruction",
+    "name": "[DDrDes] Drain Destruction",
     "effects": [
       {
         "magic_effect": "DrainSkill",
@@ -3576,7 +3576,7 @@
     "type": "Spell",
     "flags": "",
     "id": "drain health_fatigue",
-    "name": "[MAT] Life Force",
+    "name": "[MAHFT] Life Force",
     "effects": [
       {
         "magic_effect": "AbsorbHealth",
@@ -3609,7 +3609,7 @@
     "type": "Spell",
     "flags": "",
     "id": "drain mysticism",
-    "name": "[DDr] Drain Mysticism",
+    "name": "[DDrMys] Drain Mysticism",
     "effects": [
       {
         "magic_effect": "DrainSkill",
@@ -3632,7 +3632,7 @@
     "type": "Spell",
     "flags": "",
     "id": "drain restoration",
-    "name": "[DDr] Drain Restoration",
+    "name": "[DDrRes] Drain Restoration",
     "effects": [
       {
         "magic_effect": "DrainSkill",
@@ -3655,7 +3655,7 @@
     "type": "Spell",
     "flags": "",
     "id": "drain unarmored",
-    "name": "[DDr] Drain Unarmored",
+    "name": "[DDrUna] Drain Unarmored",
     "effects": [
       {
         "magic_effect": "DrainSkill",
@@ -3678,7 +3678,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dread curse: fatigue",
-    "name": "[DDaT1!] Dread Curse: Fatigue",
+    "name": "[DDaFT1!] Dread Curse: Fatigue",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -3701,7 +3701,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dread curse: health",
-    "name": "[DDaT1!] Dread Curse: Health",
+    "name": "[DDaHT1!] Dread Curse: Health",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -3724,7 +3724,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dread curse: spell points",
-    "name": "[DDaT1!] Dread Curse: Magicka",
+    "name": "[DDaMT1!] Dread Curse: Magicka",
     "effects": [
       {
         "magic_effect": "DamageMagicka",
@@ -3780,7 +3780,7 @@
     "type": "Spell",
     "flags": "",
     "id": "emasculate",
-    "name": "[DDaT] Endurance Emasculate",
+    "name": "[DDaEndT] Emasculate",
     "effects": [
       {
         "magic_effect": "DamageAttribute",
@@ -3803,7 +3803,7 @@
     "type": "Spell",
     "flags": "",
     "id": "energy leech",
-    "name": "[MAT~] Energy Leech",
+    "name": "[MAFMT~] Energy Leech",
     "effects": [
       {
         "magic_effect": "AbsorbFatigue",
@@ -3836,7 +3836,7 @@
     "type": "Spell",
     "flags": "",
     "id": "enervate",
-    "name": "[DDr] Endurance Enervate",
+    "name": "[DDrEnd] Enervate",
     "effects": [
       {
         "magic_effect": "DrainAttribute",
@@ -3859,7 +3859,7 @@
     "type": "Spell",
     "flags": "",
     "id": "enrichment",
-    "name": "[RF2] Fatigue Enrichment",
+    "name": "[RFF2] Enrichment",
     "effects": [
       {
         "magic_effect": "FortifyFatigue",
@@ -3905,7 +3905,7 @@
     "type": "Spell",
     "flags": "",
     "id": "evil eye",
-    "name": "[DDaT] Personality Evil Eye",
+    "name": "[DDaPerT] Evil Eye",
     "effects": [
       {
         "magic_effect": "DamageAttribute",
@@ -3928,7 +3928,7 @@
     "type": "Spell",
     "flags": "",
     "id": "exhausting touch",
-    "name": "[DDrT2] Fatigue Exhausting",
+    "name": "[DDrFT2] Exhausting Touch",
     "effects": [
       {
         "magic_effect": "DrainFatigue",
@@ -3951,7 +3951,7 @@
     "type": "Spell",
     "flags": "",
     "id": "exhaustion",
-    "name": "[DDr5] Fatigue Exhaustion",
+    "name": "[DDrF5] Exhaustion",
     "effects": [
       {
         "magic_effect": "DrainFatigue",
@@ -4043,7 +4043,7 @@
     "type": "Spell",
     "flags": "",
     "id": "feet of notorgo",
-    "name": "[RF2] Speed Feet of Notorgo",
+    "name": "[RFSpd2] Feet of Notorgo",
     "effects": [
       {
         "magic_effect": "FortifyAttribute",
@@ -4112,7 +4112,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fire barrier",
-    "name": "[ASh1] Fire Barrier",
+    "name": "[AShFi1] Fire Barrier",
     "effects": [
       {
         "magic_effect": "FireShield",
@@ -4168,7 +4168,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fire shield",
-    "name": "[ASh2] Fire Shield",
+    "name": "[AShFi2] Fire Shield",
     "effects": [
       {
         "magic_effect": "FireShield",
@@ -4389,7 +4389,7 @@
     "type": "Spell",
     "flags": "",
     "id": "five fingers of pain",
-    "name": "[DDaT1] Five Fingers of Pain",
+    "name": "[DDaHT1] Five Fingers of Pain",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -4538,7 +4538,7 @@
     "type": "Spell",
     "flags": "",
     "id": "flameguard",
-    "name": "[RRs~] Flameguard",
+    "name": "[RRsFi~] Flameguard",
     "effects": [
       {
         "magic_effect": "ResistFire",
@@ -4561,7 +4561,7 @@
     "type": "Spell",
     "flags": "",
     "id": "flay spirit",
-    "name": "[DDrT2] Magicka Flay Spirit",
+    "name": "[DDrMT2] Flay Spirit",
     "effects": [
       {
         "magic_effect": "DrainMagicka",
@@ -4584,7 +4584,7 @@
     "type": "Spell",
     "flags": "",
     "id": "flay spirit [ranged]",
-    "name": "[DDr2] Magicka Flay Spirit",
+    "name": "[DDrM2] Flay Spirit",
     "effects": [
       {
         "magic_effect": "DrainMagicka",
@@ -4607,7 +4607,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fleabite",
-    "name": "[DDaT1] Fatigue Fleabite",
+    "name": "[DDaFT1] Fleabite",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -4630,7 +4630,7 @@
     "type": "Spell",
     "flags": "",
     "id": "force bolt",
-    "name": "[DDr7] Force Bolt",
+    "name": "[DDrH7] Force Bolt",
     "effects": [
       {
         "magic_effect": "DrainHealth",
@@ -4663,7 +4663,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify alchemy skill",
-    "name": "[RF1] Fortify Alchemy Skill",
+    "name": "[RFAlc1] Fortify Alchemy",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -4686,7 +4686,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify alteration skill",
-    "name": "[RF1] Fortify Alteration Skill",
+    "name": "[RFAlt1] Fortify Alteration",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -4709,7 +4709,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify illusion skill",
-    "name": "[RF1] Fortify Illusion Skill",
+    "name": "[RFIll1] Fortify Illusion",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -4732,7 +4732,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify mysticism skill",
-    "name": "[RF1] Fortify Mysticism Skill",
+    "name": "[RFMys1] Fortify Mysticism",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -4755,7 +4755,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify restoration skill",
-    "name": "[RF1] Fortify Restoration Skill",
+    "name": "[RFRes1] Fortify Restoration",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -4778,7 +4778,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortify unarmored skill",
-    "name": "[RF1] Fortify Unarmored Skill",
+    "name": "[RFUna1] Fortify Unarmored",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -4801,7 +4801,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fortitude",
-    "name": "[RF] Endurance Fortitude",
+    "name": "[RFEnd] Fortitude",
     "effects": [
       {
         "magic_effect": "FortifyAttribute",
@@ -4847,7 +4847,7 @@
     "type": "Spell",
     "flags": "",
     "id": "free action",
-    "name": "[RRs1] Paralysis Free Action",
+    "name": "[RRsPa1] Free Action",
     "effects": [
       {
         "magic_effect": "ResistParalysis",
@@ -4903,7 +4903,7 @@
     "type": "Spell",
     "flags": "",
     "id": "frenzy beast",
-    "name": "[IFT] Frenzy Beast",
+    "name": "[IFCrT] Frenzy Beast",
     "effects": [
       {
         "magic_effect": "FrenzyCreature",
@@ -4926,7 +4926,7 @@
     "type": "Spell",
     "flags": "",
     "id": "frenzy creature",
-    "name": "[IF] Frenzy Creature",
+    "name": "[IFCr] Frenzy Creature",
     "effects": [
       {
         "magic_effect": "FrenzyCreature",
@@ -4949,7 +4949,7 @@
     "type": "Spell",
     "flags": "",
     "id": "frenzying touch",
-    "name": "[IFT] Frenzying Touch",
+    "name": "[IFHuT] Frenzying Touch",
     "effects": [
       {
         "magic_effect": "FrenzyHumanoid",
@@ -4972,7 +4972,7 @@
     "type": "Spell",
     "flags": "",
     "id": "frost barrier",
-    "name": "[ASh1] Frost Barrier",
+    "name": "[AShFr1] Frost Barrier",
     "effects": [
       {
         "magic_effect": "FrostShield",
@@ -5028,7 +5028,7 @@
     "type": "Spell",
     "flags": "",
     "id": "frost shield",
-    "name": "[ASh2] Frost Shield",
+    "name": "[AShFr2] Frost Shield",
     "effects": [
       {
         "magic_effect": "FrostShield",
@@ -5084,7 +5084,7 @@
     "type": "Spell",
     "flags": "",
     "id": "frost_shield",
-    "name": "[ASh~] Cold Aura",
+    "name": "[AShFr~] Cold Aura",
     "effects": [
       {
         "magic_effect": "FrostShield",
@@ -5249,7 +5249,7 @@
     "type": "Spell",
     "flags": "",
     "id": "frostguard",
-    "name": "[RRs~] Frostguard",
+    "name": "[RRsFr~] Frostguard",
     "effects": [
       {
         "magic_effect": "ResistFrost",
@@ -5272,7 +5272,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fuddle",
-    "name": "[DDaT] Intelligence Fuddle",
+    "name": "[DDaIntT] Fuddle",
     "effects": [
       {
         "magic_effect": "DamageAttribute",
@@ -5295,7 +5295,7 @@
     "type": "Spell",
     "flags": "",
     "id": "gash spirit",
-    "name": "[DDrT1] Magicka Gash Spirit",
+    "name": "[DDrMT1] Gash Spirit",
     "effects": [
       {
         "magic_effect": "DrainMagicka",
@@ -5318,7 +5318,7 @@
     "type": "Spell",
     "flags": "",
     "id": "gash spirit [ranged]",
-    "name": "[DDr1] Magicka Gash Spirit",
+    "name": "[DDrM1] Gash Spirit",
     "effects": [
       {
         "magic_effect": "DrainMagicka",
@@ -5506,7 +5506,7 @@
     "type": "Spell",
     "flags": "",
     "id": "grave curse: fatigue",
-    "name": "[DDa1!] Grave Curse: Fatigue",
+    "name": "[DDaF1!] Grave Curse: Fatigue",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -5529,7 +5529,7 @@
     "type": "Spell",
     "flags": "",
     "id": "grave curse: health",
-    "name": "[DDa2!] Grave Curse: Health",
+    "name": "[DDaH2!] Grave Curse: Health",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -5552,7 +5552,7 @@
     "type": "Spell",
     "flags": "",
     "id": "grave curse: spell points",
-    "name": "[DDa3!] Grave Curse: Magicka",
+    "name": "[DDaM3!] Grave Curse: Magicka",
     "effects": [
       {
         "magic_effect": "DamageMagicka",
@@ -5644,7 +5644,7 @@
     "type": "Spell",
     "flags": "",
     "id": "great resist common disease",
-    "name": "[RRs3] Great Resist Disease",
+    "name": "[RRsD3] Great Resist Disease",
     "effects": [
       {
         "magic_effect": "ResistCommonDisease",
@@ -5667,7 +5667,7 @@
     "type": "Spell",
     "flags": "",
     "id": "great resist corprus disease",
-    "name": "[RRs2] Great Resist Corprus",
+    "name": "[RRsC2] Great Resist Corprus",
     "effects": [
       {
         "magic_effect": "ResistCorprus",
@@ -5690,7 +5690,7 @@
     "type": "Spell",
     "flags": "",
     "id": "great resist fire",
-    "name": "[RRs3] Great Resist Fire",
+    "name": "[RRsFi3] Great Resist Fire",
     "effects": [
       {
         "magic_effect": "ResistFire",
@@ -5713,7 +5713,7 @@
     "type": "Spell",
     "flags": "",
     "id": "great resist frost",
-    "name": "[RRs3] Great Resist Frost",
+    "name": "[RRsFr3] Great Resist Frost",
     "effects": [
       {
         "magic_effect": "ResistFrost",
@@ -5736,7 +5736,7 @@
     "type": "Spell",
     "flags": "",
     "id": "great resist magicka",
-    "name": "[RRs3] Great Resist Magicka",
+    "name": "[RRsM3] Great Resist Magicka",
     "effects": [
       {
         "magic_effect": "ResistMagicka",
@@ -5759,7 +5759,7 @@
     "type": "Spell",
     "flags": "",
     "id": "great resist shock",
-    "name": "[RRs3] Great Resist Shock",
+    "name": "[RRsS3] Great Resist Shock",
     "effects": [
       {
         "magic_effect": "ResistShock",
@@ -5782,7 +5782,7 @@
     "type": "Spell",
     "flags": "",
     "id": "greater resist poison",
-    "name": "[RRs3] Greater Resist Poison",
+    "name": "[RRsPo3] Greater Resist Poison",
     "effects": [
       {
         "magic_effect": "ResistPoison",
@@ -5805,7 +5805,7 @@
     "type": "Spell",
     "flags": "",
     "id": "hand of araynys",
-    "name": "[DDaT] Hand of Araynys",
+    "name": "[DDaAtrHFT] Hand of Araynys",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -5858,7 +5858,7 @@
     "type": "Spell",
     "flags": "",
     "id": "hand of decay",
-    "name": "[DDrT5] Health Hand of Decay",
+    "name": "[DDrHT5] Hand of Decay",
     "effects": [
       {
         "magic_effect": "DrainHealth",
@@ -5881,7 +5881,7 @@
     "type": "Spell",
     "flags": "",
     "id": "hand of gilvoth",
-    "name": "[DDaT] Hand of Gilvoth",
+    "name": "[DDaAtrHFT] Hand of Gilvoth",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -5934,7 +5934,7 @@
     "type": "Spell",
     "flags": "",
     "id": "hand of odros",
-    "name": "[DDaT] Hand of Odros",
+    "name": "[DDaFT] Hand of Odros",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -5977,7 +5977,7 @@
     "type": "Spell",
     "flags": "",
     "id": "hand of sleep",
-    "name": "[DDrT3] Fatigue Hand of Sleep",
+    "name": "[DDrFT3] Hand of Sleep",
     "effects": [
       {
         "magic_effect": "DrainFatigue",
@@ -6000,7 +6000,7 @@
     "type": "Spell",
     "flags": "",
     "id": "hand of tureynul",
-    "name": "[DDaT] Hand of Tureynul",
+    "name": "[DDaAtrFT] Hand of Tureynul",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -6043,7 +6043,7 @@
     "type": "Spell",
     "flags": "",
     "id": "hand of uthol",
-    "name": "[DDaT] Hand of Uthol",
+    "name": "[DDaFT] Hand of Uthol",
     "effects": [
       {
         "magic_effect": "AbsorbAttribute",
@@ -6076,7 +6076,7 @@
     "type": "Spell",
     "flags": "",
     "id": "hand of vemyn",
-    "name": "[DDaT] Hand of Vemyn",
+    "name": "[DDaHFT] Hand of Vemyn",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -6119,7 +6119,7 @@
     "type": "Spell",
     "flags": "",
     "id": "hand of vivec",
-    "name": "[DDaT] Hand of Vivec",
+    "name": "[DDaHT] Hand of Vivec",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -6192,7 +6192,7 @@
     "type": "Spell",
     "flags": "",
     "id": "heal companion",
-    "name": "[RHT1] Heal Companion",
+    "name": "[RRHT1] Heal Companion",
     "effects": [
       {
         "magic_effect": "RestoreHealth",
@@ -6215,7 +6215,7 @@
     "type": "Spell",
     "flags": "",
     "id": "heartbite",
-    "name": "[DDaT2] Health Heartbite",
+    "name": "[DDaHT2] Heartbite",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -6238,7 +6238,7 @@
     "type": "Spell",
     "flags": "",
     "id": "hearth heal",
-    "name": "[RH2] Hearth Heal",
+    "name": "[RRH2] Hearth Heal",
     "effects": [
       {
         "magic_effect": "RestoreHealth",
@@ -6307,7 +6307,7 @@
     "type": "Spell",
     "flags": "",
     "id": "hex",
-    "name": "[DDaT] Luck Hex",
+    "name": "[DDaLucT] Hex",
     "effects": [
       {
         "magic_effect": "DamageAttribute",
@@ -6409,7 +6409,7 @@
     "type": "Spell",
     "flags": "",
     "id": "hornhand",
-    "name": "[DDaT3] Fatigue Hornhand",
+    "name": "[DDaFT3] Hornhand",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -6455,7 +6455,7 @@
     "type": "Spell",
     "flags": "",
     "id": "iron will",
-    "name": "[RF2] Willpower Iron Will",
+    "name": "[RFWil2] Iron Will",
     "effects": [
       {
         "magic_effect": "FortifyAttribute",
@@ -6478,7 +6478,7 @@
     "type": "Spell",
     "flags": "",
     "id": "jack of trades",
-    "name": "[RF2] Luck Jack of Trades",
+    "name": "[RFLuc2] Jack of Trades",
     "effects": [
       {
         "magic_effect": "FortifyAttribute",
@@ -6501,7 +6501,7 @@
     "type": "Spell",
     "flags": "",
     "id": "knuckle luck",
-    "name": "[DDaT1] Fatigue Knuckle Luck",
+    "name": "[DDaFT1] Knuckle Luck",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -6524,7 +6524,7 @@
     "type": "Spell",
     "flags": "",
     "id": "kwama_poison",
-    "name": "[DPT] Kwama Poison",
+    "name": "[DPoT] Kwama Poison",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -6616,7 +6616,7 @@
     "type": "Spell",
     "flags": "",
     "id": "lightning shield",
-    "name": "[ASh2] Lightning Shield",
+    "name": "[AShS2] Lightning Shield",
     "effects": [
       {
         "magic_effect": "LightningShield",
@@ -6685,7 +6685,7 @@
     "type": "Spell",
     "flags": "",
     "id": "magicka leech",
-    "name": "[DDrT3] Magicka Leech",
+    "name": "[DDrMT3] Magicka Leech",
     "effects": [
       {
         "magic_effect": "DrainMagicka",
@@ -6708,7 +6708,7 @@
     "type": "Spell",
     "flags": "",
     "id": "magickguard",
-    "name": "[RRs4] Magickguard",
+    "name": "[RRsM4] Magickguard",
     "effects": [
       {
         "magic_effect": "ResistMagicka",
@@ -6754,7 +6754,7 @@
     "type": "Spell",
     "flags": "",
     "id": "masteful red wisdom",
-    "name": "[RF~] Destruction Assured Red",
+    "name": "[RFDes~] Assured Red Wisdom",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -6777,7 +6777,7 @@
     "type": "Spell",
     "flags": "",
     "id": "masterful fluid evasion",
-    "name": "[RF3] Unarmored Fluid Evasion",
+    "name": "[RFUna3] Fluid Evasion",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -6800,7 +6800,7 @@
     "type": "Spell",
     "flags": "",
     "id": "masterful golden wisdom",
-    "name": "[RF3] Alteration Golden Wisdom",
+    "name": "[RFAlt3] Golden Wisdom",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -6823,7 +6823,7 @@
     "type": "Spell",
     "flags": "",
     "id": "masterful green wisdom",
-    "name": "[RF3] Restoration Green Wisdom",
+    "name": "[RFRes3] Green Wisdom",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -6846,7 +6846,7 @@
     "type": "Spell",
     "flags": "",
     "id": "masterful red wisdom",
-    "name": "[RF] Destruction Red Wisdom",
+    "name": "[RFDes] Red Wisdom",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -6869,7 +6869,7 @@
     "type": "Spell",
     "flags": "",
     "id": "masterful silver wisdom",
-    "name": "[RF3] Illusion Silver Wisdom",
+    "name": "[RFIll3] Silver Wisdom",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -6892,7 +6892,7 @@
     "type": "Spell",
     "flags": "",
     "id": "masterful sublime wisdom",
-    "name": "[RF3] Alchemy Sublime Wisdom",
+    "name": "[RFAlc3] Sublime Wisdom",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -6915,7 +6915,7 @@
     "type": "Spell",
     "flags": "",
     "id": "masterful transcendant wisdom",
-    "name": "[RF] Conjuration Transcendant",
+    "name": "[RFCon] Transcendant Wisdom",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -6938,7 +6938,7 @@
     "type": "Spell",
     "flags": "",
     "id": "masterful unseen wisdom",
-    "name": "[RF3] Mysticism Unseen Wisdom",
+    "name": "[RFMys3] Unseen Wisdom",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -6984,7 +6984,7 @@
     "type": "Spell",
     "flags": "",
     "id": "mother's kiss",
-    "name": "[RH1] Mother's Kiss",
+    "name": "[RRH1] Mother's Kiss",
     "effects": [
       {
         "magic_effect": "RestoreHealth",
@@ -7030,7 +7030,7 @@
     "type": "Spell",
     "flags": "",
     "id": "nimbleness",
-    "name": "[RF] Agility Nimbleness",
+    "name": "[RFAgi] Nimbleness",
     "effects": [
       {
         "magic_effect": "FortifyAttribute",
@@ -7109,7 +7109,7 @@
     "type": "Spell",
     "flags": "",
     "id": "orc's strength",
-    "name": "[RF2] Orc Strength",
+    "name": "[RFStr2] Orc Strength",
     "effects": [
       {
         "magic_effect": "FortifyAttribute",
@@ -7132,7 +7132,7 @@
     "type": "Spell",
     "flags": "",
     "id": "ordeal of st. olms",
-    "name": "[DDrT3] Fatigue St. Olms Ordeal",
+    "name": "[DDrFT3] Ordeal of St. Olms",
     "effects": [
       {
         "magic_effect": "DrainFatigue",
@@ -7155,7 +7155,7 @@
     "type": "Spell",
     "flags": "",
     "id": "panacea",
-    "name": "[RC3] Panacea",
+    "name": "[RCPoDB3] Panacea",
     "effects": [
       {
         "magic_effect": "CurePoison",
@@ -7221,7 +7221,7 @@
     "type": "Spell",
     "flags": "",
     "id": "poet's whim",
-    "name": "[RRs~] Blight Poet's Whim",
+    "name": "[RRsB~] Poet's Whim",
     "effects": [
       {
         "magic_effect": "ResistBlightDisease",
@@ -7244,7 +7244,7 @@
     "type": "Spell",
     "flags": "",
     "id": "poison",
-    "name": "[DPA1] Poison",
+    "name": "[DPoA1] Poison",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -7267,7 +7267,7 @@
     "type": "Spell",
     "flags": "",
     "id": "poison_powerful",
-    "name": "[DPA4] Toxic Cloud",
+    "name": "[DPoA4] Toxic Cloud",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -7290,7 +7290,7 @@
     "type": "Spell",
     "flags": "",
     "id": "poisonbloom",
-    "name": "[DPA2] Poisonbloom",
+    "name": "[DPoA2] Poisonbloom",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -7313,7 +7313,7 @@
     "type": "Spell",
     "flags": "",
     "id": "poisonguard",
-    "name": "[RRs4] Poisonguard",
+    "name": "[RRsPo4] Poisonguard",
     "effects": [
       {
         "magic_effect": "ResistPoison",
@@ -7336,7 +7336,7 @@
     "type": "Spell",
     "flags": "",
     "id": "poisonous touch",
-    "name": "[DPT1] Poisonous Touch",
+    "name": "[DPoT1] Poisonous Touch",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -7359,7 +7359,7 @@
     "type": "Spell",
     "flags": "",
     "id": "potent poison",
-    "name": "[DPT5] Potent Poison",
+    "name": "[DPoT5] Potent Poison",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -7382,7 +7382,7 @@
     "type": "Spell",
     "flags": "",
     "id": "potent poison [ranged]",
-    "name": "[DP5] Potent Poison",
+    "name": "[DPo5] Potent Poison",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -7405,7 +7405,7 @@
     "type": "Spell",
     "flags": "",
     "id": "powerwell",
-    "name": "[RF] Magicka Powerwell",
+    "name": "[RFM] Powerwell",
     "effects": [
       {
         "magic_effect": "FortifyMagicka",
@@ -7451,7 +7451,7 @@
     "type": "Spell",
     "flags": "",
     "id": "rally beast",
-    "name": "[IRA~] Rally Beast",
+    "name": "[IRCrA~] Rally Beast",
     "effects": [
       {
         "magic_effect": "RallyCreature",
@@ -7484,7 +7484,7 @@
     "type": "Spell",
     "flags": "",
     "id": "rally creature",
-    "name": "[IR] Rally Creature",
+    "name": "[IRCr] Rally Creature",
     "effects": [
       {
         "magic_effect": "RallyCreature",
@@ -7517,7 +7517,7 @@
     "type": "Spell",
     "flags": "",
     "id": "rally humanoid",
-    "name": "[IR] Rally Humanoid",
+    "name": "[IRHu] Rally Humanoid",
     "effects": [
       {
         "magic_effect": "RallyHumanoid",
@@ -7550,7 +7550,7 @@
     "type": "Spell",
     "flags": "",
     "id": "rallying touch",
-    "name": "[IRT] Rallying Touch",
+    "name": "[IRHuT] Rallying Touch",
     "effects": [
       {
         "magic_effect": "RallyHumanoid",
@@ -7583,7 +7583,7 @@
     "type": "Spell",
     "flags": "",
     "id": "rapid regenerate",
-    "name": "[RH2] Rapid Regenerate",
+    "name": "[RRH2] Rapid Regenerate",
     "effects": [
       {
         "magic_effect": "RestoreHealth",
@@ -7652,7 +7652,7 @@
     "type": "Spell",
     "flags": "",
     "id": "regenerate",
-    "name": "[RH1] Regenerate",
+    "name": "[RRH1] Regenerate",
     "effects": [
       {
         "magic_effect": "RestoreHealth",
@@ -7738,7 +7738,7 @@
     "type": "Spell",
     "flags": "",
     "id": "resist common disease",
-    "name": "[RRs1] Resist Common Disease",
+    "name": "[RRsD1] Resist Common Disease",
     "effects": [
       {
         "magic_effect": "ResistCommonDisease",
@@ -7761,7 +7761,7 @@
     "type": "Spell",
     "flags": "",
     "id": "resist fire",
-    "name": "[RRs1] Resist Fire",
+    "name": "[RRsFi1] Resist Fire",
     "effects": [
       {
         "magic_effect": "ResistFire",
@@ -7784,7 +7784,7 @@
     "type": "Spell",
     "flags": "",
     "id": "resist frost",
-    "name": "[RRs1] Resist Frost",
+    "name": "[RRsFr1] Resist Frost",
     "effects": [
       {
         "magic_effect": "ResistFrost",
@@ -7807,7 +7807,7 @@
     "type": "Spell",
     "flags": "",
     "id": "resist magicka",
-    "name": "[RRs1] Resist Magicka",
+    "name": "[RRsM1] Resist Magicka",
     "effects": [
       {
         "magic_effect": "ResistMagicka",
@@ -7830,7 +7830,7 @@
     "type": "Spell",
     "flags": "",
     "id": "resist paralysis",
-    "name": "[RRs2] Resist Paralysis",
+    "name": "[RRsPa2] Resist Paralysis",
     "effects": [
       {
         "magic_effect": "ResistParalysis",
@@ -7853,7 +7853,7 @@
     "type": "Spell",
     "flags": "",
     "id": "resist poison",
-    "name": "[RRs1] Resist Poison",
+    "name": "[RRsPo1] Resist Poison",
     "effects": [
       {
         "magic_effect": "ResistPoison",
@@ -7876,7 +7876,7 @@
     "type": "Spell",
     "flags": "",
     "id": "resist shock",
-    "name": "[RRs1] Resist Shock",
+    "name": "[RRsS1] Resist Shock",
     "effects": [
       {
         "magic_effect": "ResistShock",
@@ -7899,7 +7899,7 @@
     "type": "Spell",
     "flags": "",
     "id": "rest of st. merris",
-    "name": "[RRe1] Fatigue St. Merris' Rest",
+    "name": "[RRF1] Rest of St. Merris",
     "effects": [
       {
         "magic_effect": "RestoreFatigue",
@@ -7922,7 +7922,7 @@
     "type": "Spell",
     "flags": "",
     "id": "restore agility",
-    "name": "[RRe] Restore Agility",
+    "name": "[RRAtr] Restore Agility",
     "effects": [
       {
         "magic_effect": "RestoreAttribute",
@@ -7945,7 +7945,7 @@
     "type": "Spell",
     "flags": "",
     "id": "restore endurance",
-    "name": "[RRe] Restore Endurance",
+    "name": "[RRAtr] Restore Endurance",
     "effects": [
       {
         "magic_effect": "RestoreAttribute",
@@ -7968,7 +7968,7 @@
     "type": "Spell",
     "flags": "",
     "id": "restore intelligence",
-    "name": "[RRe] Restore Intelligence",
+    "name": "[RRAtr] Restore Intelligence",
     "effects": [
       {
         "magic_effect": "RestoreAttribute",
@@ -7991,7 +7991,7 @@
     "type": "Spell",
     "flags": "",
     "id": "restore luck",
-    "name": "[RRe] Restore Luck",
+    "name": "[RRAtr] Restore Luck",
     "effects": [
       {
         "magic_effect": "RestoreAttribute",
@@ -8014,7 +8014,7 @@
     "type": "Spell",
     "flags": "",
     "id": "restore personality",
-    "name": "[RRe] Restore Personality",
+    "name": "[RRAtr] Restore Personality",
     "effects": [
       {
         "magic_effect": "RestoreAttribute",
@@ -8037,7 +8037,7 @@
     "type": "Spell",
     "flags": "",
     "id": "restore speed",
-    "name": "[RRe] Restore Speed",
+    "name": "[RRAtr] Restore Speed",
     "effects": [
       {
         "magic_effect": "RestoreAttribute",
@@ -8060,7 +8060,7 @@
     "type": "Spell",
     "flags": "",
     "id": "restore strength",
-    "name": "[RRe] Restore Strength",
+    "name": "[RRAtr] Restore Strength",
     "effects": [
       {
         "magic_effect": "RestoreAttribute",
@@ -8083,7 +8083,7 @@
     "type": "Spell",
     "flags": "",
     "id": "restore willpower",
-    "name": "[RRe] Restore Willpower",
+    "name": "[RRAtr] Restore Willpower",
     "effects": [
       {
         "magic_effect": "RestoreAttribute",
@@ -8106,7 +8106,7 @@
     "type": "Spell",
     "flags": "",
     "id": "righteousness",
-    "name": "[MAT1] Health Righteousness",
+    "name": "[MAHT1] Righteousness",
     "effects": [
       {
         "magic_effect": "AbsorbHealth",
@@ -8129,7 +8129,7 @@
     "type": "Spell",
     "flags": "",
     "id": "rilm's cure",
-    "name": "[RC2] Disease Rilm's Cure",
+    "name": "[RCD2] Rilm's Cure",
     "effects": [
       {
         "magic_effect": "CureCommonDisease",
@@ -8162,7 +8162,7 @@
     "type": "Spell",
     "flags": "",
     "id": "rilm's gift",
-    "name": "[RCT3] Rilm's Gift",
+    "name": "[RCDBT3] Rilm's Gift",
     "effects": [
       {
         "magic_effect": "CureCommonDisease",
@@ -8264,7 +8264,7 @@
     "type": "Spell",
     "flags": "",
     "id": "scourge blade",
-    "name": "[DDr] Scourge Blade",
+    "name": "[DDrLonSho] Scourge Blade",
     "effects": [
       {
         "magic_effect": "DrainSkill",
@@ -8343,7 +8343,7 @@
     "type": "Spell",
     "flags": "",
     "id": "seryn's blessing",
-    "name": "[RRs2] Disease Seryn's Blessing",
+    "name": "[RRsD2] Seryn's Blessing",
     "effects": [
       {
         "magic_effect": "ResistCommonDisease",
@@ -8366,7 +8366,7 @@
     "type": "Spell",
     "flags": "",
     "id": "seryn's gift",
-    "name": "[RCT1] Poison Seryn's Gift",
+    "name": "[RCPoT1] Seryn's Gift",
     "effects": [
       {
         "magic_effect": "CurePoison",
@@ -8547,7 +8547,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shield of the armiger",
-    "name": "[RRs2] Blight Armiger's Shield",
+    "name": "[RRsB2] Shield of the Armiger",
     "effects": [
       {
         "magic_effect": "ResistBlightDisease",
@@ -8593,7 +8593,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shock barrier",
-    "name": "[ASh1] Shock Barrier",
+    "name": "[AShS1] Shock Barrier",
     "effects": [
       {
         "magic_effect": "LightningShield",
@@ -8708,7 +8708,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shockguard",
-    "name": "[RRs~] Shockguard",
+    "name": "[RRsS~] Shockguard",
     "effects": [
       {
         "magic_effect": "ResistShock",
@@ -8833,7 +8833,7 @@
     "type": "Spell",
     "flags": "",
     "id": "sleep",
-    "name": "[DDr1] Fatigue Sleep",
+    "name": "[DDrF1] Sleep",
     "effects": [
       {
         "magic_effect": "DrainFatigue",
@@ -8971,7 +8971,7 @@
     "type": "Spell",
     "flags": "",
     "id": "soulpinch",
-    "name": "[DDaT] Magicka Soulpinch",
+    "name": "[DDaMT] Soulpinch",
     "effects": [
       {
         "magic_effect": "DamageMagicka",
@@ -9040,7 +9040,7 @@
     "type": "Spell",
     "flags": "",
     "id": "sphere of negation",
-    "name": "[DDrA3] Health Negation Sphere",
+    "name": "[DDrHA3] Sphere of Negation",
     "effects": [
       {
         "magic_effect": "DrainHealth",
@@ -9086,7 +9086,7 @@
     "type": "Spell",
     "flags": "",
     "id": "spirit knife",
-    "name": "[DDaT1] Health Spirit Knife",
+    "name": "[DDaHT1] Spirit Knife",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -9109,7 +9109,7 @@
     "type": "Spell",
     "flags": "",
     "id": "spite",
-    "name": "[DDr] Personality Spite",
+    "name": "[DDrPer] Spite",
     "effects": [
       {
         "magic_effect": "DrainAttribute",
@@ -9132,7 +9132,7 @@
     "type": "Spell",
     "flags": "",
     "id": "stamina",
-    "name": "[RRe2] Fatigue Stamina",
+    "name": "[RRF2] Stamina",
     "effects": [
       {
         "magic_effect": "RestoreFatigue",
@@ -9155,7 +9155,7 @@
     "type": "Spell",
     "flags": "",
     "id": "sting",
-    "name": "[DPT1] Sting",
+    "name": "[DPoT1] Sting",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -9211,7 +9211,7 @@
     "type": "Spell",
     "flags": "",
     "id": "strength leech",
-    "name": "[DDrT] Strength Leech",
+    "name": "[DDrStrT] Strength Leech",
     "effects": [
       {
         "magic_effect": "DrainAttribute",
@@ -9257,7 +9257,7 @@
     "type": "Spell",
     "flags": "",
     "id": "strong fire shield",
-    "name": "[ASh3] Strong Fire Shield",
+    "name": "[AShFi3] Strong Fire Shield",
     "effects": [
       {
         "magic_effect": "FireShield",
@@ -9280,7 +9280,7 @@
     "type": "Spell",
     "flags": "",
     "id": "strong frost shield",
-    "name": "[ASh3] Strong Frost Shield",
+    "name": "[AShFr3] Strong Frost Shield",
     "effects": [
       {
         "magic_effect": "FrostShield",
@@ -9372,7 +9372,7 @@
     "type": "Spell",
     "flags": "",
     "id": "strong resist corprus disease",
-    "name": "[RRs1] Strong Resist Corprus",
+    "name": "[RRsC1] Strong Resist Corprus",
     "effects": [
       {
         "magic_effect": "ResistCorprus",
@@ -9395,7 +9395,7 @@
     "type": "Spell",
     "flags": "",
     "id": "strong resist fire",
-    "name": "[RRs2] Strong Resist Fire",
+    "name": "[RRsFi2] Strong Resist Fire",
     "effects": [
       {
         "magic_effect": "ResistFire",
@@ -9418,7 +9418,7 @@
     "type": "Spell",
     "flags": "",
     "id": "strong resist frost",
-    "name": "[RRs2] Strong Resist Frost",
+    "name": "[RRsFr2] Strong Resist Frost",
     "effects": [
       {
         "magic_effect": "ResistFrost",
@@ -9441,7 +9441,7 @@
     "type": "Spell",
     "flags": "",
     "id": "strong resist magicka",
-    "name": "[RRs2] Strong Resist Magicka",
+    "name": "[RRsM2] Strong Resist Magicka",
     "effects": [
       {
         "magic_effect": "ResistMagicka",
@@ -9464,7 +9464,7 @@
     "type": "Spell",
     "flags": "",
     "id": "strong resist poison",
-    "name": "[RRs2] Strong Resist Poison",
+    "name": "[RRsPo2] Strong Resist Poison",
     "effects": [
       {
         "magic_effect": "ResistPoison",
@@ -9487,7 +9487,7 @@
     "type": "Spell",
     "flags": "",
     "id": "strong resist shock",
-    "name": "[RRs2] Strong Resist Shock",
+    "name": "[RRsS2] Strong Resist Shock",
     "effects": [
       {
         "magic_effect": "ResistShock",
@@ -9510,7 +9510,7 @@
     "type": "Spell",
     "flags": "",
     "id": "strong shock shield",
-    "name": "[ASh3] Strong Shock Shield",
+    "name": "[AShS3] Strong Shock Shield",
     "effects": [
       {
         "magic_effect": "LightningShield",
@@ -9556,7 +9556,7 @@
     "type": "Spell",
     "flags": "",
     "id": "stumble",
-    "name": "[DDaT] Agility Stumble",
+    "name": "[DDaAgiT] Stumble",
     "effects": [
       {
         "magic_effect": "DamageAttribute",
@@ -9924,7 +9924,7 @@
     "type": "Spell",
     "flags": "",
     "id": "surpassing fluid evasion",
-    "name": "[RF2] Unarmored Fluid Evasion",
+    "name": "[RFUna2] Fluid Evasion",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -9947,7 +9947,7 @@
     "type": "Spell",
     "flags": "",
     "id": "surpassing golden wisdom",
-    "name": "[RF2] Alteration Golden Wisdom",
+    "name": "[RFAlt2] Golden Wisdom",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -9970,7 +9970,7 @@
     "type": "Spell",
     "flags": "",
     "id": "surpassing green wisdom",
-    "name": "[RF2] Restoration Green Wisdom",
+    "name": "[RFRes2] Green Wisdom",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -9993,7 +9993,7 @@
     "type": "Spell",
     "flags": "",
     "id": "surpassing silver wisdom",
-    "name": "[RF2] Illusion Silver Wisdom",
+    "name": "[RFIll2] Silver Wisdom",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -10016,7 +10016,7 @@
     "type": "Spell",
     "flags": "",
     "id": "surpassing sublime wisdom",
-    "name": "[RF2] Alchemy Sublime Wisdom",
+    "name": "[RFAlc2] Sublime Wisdom",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -10039,7 +10039,7 @@
     "type": "Spell",
     "flags": "",
     "id": "surpassing unseen wisdom",
-    "name": "[RF2] Mysticism Unseen Wisdom",
+    "name": "[RFMys2] Unseen Wisdom",
     "effects": [
       {
         "magic_effect": "FortifySkill",
@@ -10085,7 +10085,7 @@
     "type": "Spell",
     "flags": "",
     "id": "temptation",
-    "name": "[DDr1] Willpower Temptation",
+    "name": "[DDrWil1] Temptation",
     "effects": [
       {
         "magic_effect": "DrainAttribute",
@@ -10108,7 +10108,7 @@
     "type": "Spell",
     "flags": "",
     "id": "test_spell",
-    "name": "[DDa2] Health Test Spell",
+    "name": "[DDaH2] Test Spell",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -10131,7 +10131,7 @@
     "type": "Spell",
     "flags": "",
     "id": "tevral's hawkshaw",
-    "name": "[MDe1] Key Tevral's Hawkshaw",
+    "name": "[MDeK1] Tevral's Hawkshaw",
     "effects": [
       {
         "magic_effect": "DetectKey",
@@ -10200,7 +10200,7 @@
     "type": "Spell",
     "flags": "",
     "id": "torpor",
-    "name": "[DDr] Speed Torpor",
+    "name": "[DDrSpd] Torpor",
     "effects": [
       {
         "magic_effect": "DrainAttribute",
@@ -10246,7 +10246,7 @@
     "type": "Spell",
     "flags": "",
     "id": "trap_poison00",
-    "name": "[DPTA1] Poison Trap",
+    "name": "[DPoTA1] Poison Trap",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -10269,7 +10269,7 @@
     "type": "Spell",
     "flags": "",
     "id": "turn of the wheel",
-    "name": "[RF1] Luck Turn of the Wheel",
+    "name": "[RFLuc1] Turn of the Wheel",
     "effects": [
       {
         "magic_effect": "FortifyAttribute",
@@ -10348,7 +10348,7 @@
     "type": "Spell",
     "flags": "",
     "id": "variable resist common disease",
-    "name": "[RRs~] Variable Resist Disease",
+    "name": "[RRsD~] Variable Resist Disease",
     "effects": [
       {
         "magic_effect": "ResistCommonDisease",
@@ -10371,7 +10371,7 @@
     "type": "Spell",
     "flags": "",
     "id": "variable resist corpus disease",
-    "name": "[RRs~] Variable Resist Corprus",
+    "name": "[RRsC~] Variable Resist Corprus",
     "effects": [
       {
         "magic_effect": "ResistCorprus",
@@ -10394,7 +10394,7 @@
     "type": "Spell",
     "flags": "",
     "id": "variable resist fire",
-    "name": "[RRs~] Variable Resist Fire",
+    "name": "[RRsFi~] Variable Resist Fire",
     "effects": [
       {
         "magic_effect": "ResistFire",
@@ -10417,7 +10417,7 @@
     "type": "Spell",
     "flags": "",
     "id": "variable resist frost",
-    "name": "[RRs~] Variable Resist Frost",
+    "name": "[RRsFr~] Variable Resist Frost",
     "effects": [
       {
         "magic_effect": "ResistFrost",
@@ -10440,7 +10440,7 @@
     "type": "Spell",
     "flags": "",
     "id": "variable resist magicka",
-    "name": "[RRs~] Variable Resist Magicka",
+    "name": "[RRsM~] Variable Resist Magicka",
     "effects": [
       {
         "magic_effect": "ResistMagicka",
@@ -10463,7 +10463,7 @@
     "type": "Spell",
     "flags": "",
     "id": "variable resist poison",
-    "name": "[RRs~] Variable Resist Poison",
+    "name": "[RRsPo~] Variable Resist Poison",
     "effects": [
       {
         "magic_effect": "ResistPoison",
@@ -10486,7 +10486,7 @@
     "type": "Spell",
     "flags": "",
     "id": "variable resist shock",
-    "name": "[RRs~] Variable Resist Shock",
+    "name": "[RRsS~] Variable Resist Shock",
     "effects": [
       {
         "magic_effect": "ResistShock",
@@ -10509,7 +10509,7 @@
     "type": "Spell",
     "flags": "",
     "id": "veloth's benison",
-    "name": "[RH1] Veloth's Benison",
+    "name": "[RRH1] Veloth's Benison",
     "effects": [
       {
         "magic_effect": "RestoreHealth",
@@ -10532,7 +10532,7 @@
     "type": "Spell",
     "flags": "",
     "id": "veloth's grace",
-    "name": "[RH1] Veloth's Grace",
+    "name": "[RRH1] Veloth's Grace",
     "effects": [
       {
         "magic_effect": "RestoreHealth",
@@ -10555,7 +10555,7 @@
     "type": "Spell",
     "flags": "",
     "id": "vigor",
-    "name": "[RF1] Fatigue Vigor",
+    "name": "[RFF1] Vigor",
     "effects": [
       {
         "magic_effect": "FortifyFatigue",
@@ -10578,7 +10578,7 @@
     "type": "Spell",
     "flags": "",
     "id": "viper",
-    "name": "[DPT1] Viper",
+    "name": "[DPoT1] Viper",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -10601,7 +10601,7 @@
     "type": "Spell",
     "flags": "",
     "id": "viperbite",
-    "name": "[DPT1] Viperbite",
+    "name": "[DPoT1] Viperbite",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -10624,7 +10624,7 @@
     "type": "Spell",
     "flags": "",
     "id": "viperbolt",
-    "name": "[DPA3] Viperbolt",
+    "name": "[DPoA3] Viperbolt",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -10647,7 +10647,7 @@
     "type": "Spell",
     "flags": "",
     "id": "vitality",
-    "name": "[RF1] Health Vitality",
+    "name": "[RFH1] Vitality",
     "effects": [
       {
         "magic_effect": "FortifyHealth",
@@ -10716,7 +10716,7 @@
     "type": "Spell",
     "flags": "",
     "id": "vivec's mercy",
-    "name": "[RRs1] Blight Vivec's Mercy",
+    "name": "[RRsB1] Vivec's Mercy",
     "effects": [
       {
         "magic_effect": "ResistBlightDisease",
@@ -10739,7 +10739,7 @@
     "type": "Spell",
     "flags": "",
     "id": "vivec's tears",
-    "name": "[RC2] Blight Vivec's Tears",
+    "name": "[RCB2] Vivec's Tears",
     "effects": [
       {
         "magic_effect": "CureBlightDisease",
@@ -10772,7 +10772,7 @@
     "type": "Spell",
     "flags": "",
     "id": "vivec's_wrath",
-    "name": "[DDa2] Vivec's Wrath",
+    "name": "[DDaH2] Vivec's Wrath",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -10914,7 +10914,7 @@
     "type": "Spell",
     "flags": "",
     "id": "weakness to common disease",
-    "name": "[DW] Weakness to Common Disease",
+    "name": "[DWPoD] Weakness to Disease",
     "effects": [
       {
         "magic_effect": "WeaknessToCommonDisease",
@@ -10947,7 +10947,7 @@
     "type": "Spell",
     "flags": "",
     "id": "weakness to fire",
-    "name": "[DW1] Weakness to Fire",
+    "name": "[DWFi1] Weakness to Fire",
     "effects": [
       {
         "magic_effect": "WeaknessToFire",
@@ -10970,7 +10970,7 @@
     "type": "Spell",
     "flags": "",
     "id": "weakness to frost",
-    "name": "[DW1] Weakness to Frost",
+    "name": "[DWFr1] Weakness to Frost",
     "effects": [
       {
         "magic_effect": "WeaknessToFrost",
@@ -10993,7 +10993,7 @@
     "type": "Spell",
     "flags": "",
     "id": "weakness to magicka",
-    "name": "[DW1] Weakness to Magicka",
+    "name": "[DWM1] Weakness to Magicka",
     "effects": [
       {
         "magic_effect": "WeaknessToMagicka",
@@ -11016,7 +11016,7 @@
     "type": "Spell",
     "flags": "",
     "id": "weakness to poison",
-    "name": "[DW1] Weakness to Poison",
+    "name": "[DWPo1] Weakness to Poison",
     "effects": [
       {
         "magic_effect": "WeaknessToPoison",
@@ -11039,7 +11039,7 @@
     "type": "Spell",
     "flags": "",
     "id": "weakness to shock",
-    "name": "[DW1] Weakness to Shock",
+    "name": "[DWS1] Weakness to Shock",
     "effects": [
       {
         "magic_effect": "WeaknessToShock",
@@ -11062,7 +11062,7 @@
     "type": "Spell",
     "flags": "",
     "id": "weapon eater",
-    "name": "[DDiT] Weapon Eater",
+    "name": "[DDiWeT] Weapon Eater",
     "effects": [
       {
         "magic_effect": "DisintegrateWeapon",
@@ -11085,7 +11085,7 @@
     "type": "Spell",
     "flags": "",
     "id": "weariness",
-    "name": "[DDr1] Fatigue Weariness",
+    "name": "[DDrF1] Weariness",
     "effects": [
       {
         "magic_effect": "DrainFatigue",
@@ -11141,7 +11141,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wearying touch",
-    "name": "[DDrT1] Fatigue Wearying Touch",
+    "name": "[DDrFT1] Wearying Touch",
     "effects": [
       {
         "magic_effect": "DrainFatigue",
@@ -11164,7 +11164,7 @@
     "type": "Spell",
     "flags": "",
     "id": "weeping wound",
-    "name": "[DDr3] Health Weeping Wound",
+    "name": "[DDrH3] Weeping Wound",
     "effects": [
       {
         "magic_effect": "DrainHealth",
@@ -11187,7 +11187,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild distraction",
-    "name": "[DDr~] Intelligence Wild Daze",
+    "name": "[DDrInt~] Wild Distraction",
     "effects": [
       {
         "magic_effect": "DrainAttribute",
@@ -11243,7 +11243,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild exhaustion",
-    "name": "[DDr~] Fatigue Wild Exhaustion",
+    "name": "[DDrF~] Wild Exhaustion",
     "effects": [
       {
         "magic_effect": "DrainFatigue",
@@ -11266,7 +11266,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild flay spirit",
-    "name": "[DDr~] Magicka Wild Flay Spirit",
+    "name": "[DDrM~] Wild Flay Spirit",
     "effects": [
       {
         "magic_effect": "DrainMagicka",
@@ -11404,7 +11404,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wild weeping wound",
-    "name": "[DDr~] Health Wild Weeping",
+    "name": "[DDrH~] Wild Weeping Wound",
     "effects": [
       {
         "magic_effect": "DrainHealth",
@@ -11427,7 +11427,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wisdom",
-    "name": "[RF] Intelligence Wisdom",
+    "name": "[RFInt] Wisdom",
     "effects": [
       {
         "magic_effect": "FortifyAttribute",
@@ -11450,7 +11450,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wizard rend",
-    "name": "[DDr1] Wizard Rend",
+    "name": "[DDrM1] Wizard Rend",
     "effects": [
       {
         "magic_effect": "DrainMagicka",
@@ -11483,7 +11483,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wizard's fire",
-    "name": "[DDr3] Health Wizard's Fire",
+    "name": "[DDrH3] Wizard's Fire",
     "effects": [
       {
         "magic_effect": "DrainHealth",
@@ -11506,7 +11506,7 @@
     "type": "Spell",
     "flags": "",
     "id": "woe",
-    "name": "[DDaT] Willpower Woe",
+    "name": "[DDaWilT] Woe",
     "effects": [
       {
         "magic_effect": "DamageAttribute",
@@ -11529,7 +11529,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wound",
-    "name": "[DDr1] Health Wound",
+    "name": "[DDrH1] Wound",
     "effects": [
       {
         "magic_effect": "DrainHealth",
@@ -11552,7 +11552,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wounding touch",
-    "name": "[DDrT2] Health Wounding Touch",
+    "name": "[DDrHT2] Wounding Touch",
     "effects": [
       {
         "magic_effect": "DrainHealth",
@@ -11575,7 +11575,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wrath of araynys",
-    "name": "[DDa] Wrath of Araynys",
+    "name": "[DDaAtrHF] Wrath of Araynys",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -11628,7 +11628,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wrath of dagoth",
-    "name": "[DDa] Wrath of Dagoth",
+    "name": "[DDaAtrH] Wrath of Dagoth",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -11711,7 +11711,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wrath of gilvoth",
-    "name": "[DDa] Wrath of Gilvoth",
+    "name": "[DDaAtrHF] Wrath of Gilvoth",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -11764,7 +11764,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wrath of odros",
-    "name": "[DDa] Wrath of Odros",
+    "name": "[DDaF] Wrath of Odros",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -11807,7 +11807,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wrath of tureynul",
-    "name": "[DDa] Wrath of Tureynul",
+    "name": "[DDaAtrF] Wrath of Tureynul",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -11850,7 +11850,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wrath of uthol",
-    "name": "[DDa4] Wrath of Uthol",
+    "name": "[DDaHFM4] Wrath of Uthol",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -11903,7 +11903,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wrath of vemyn",
-    "name": "[DDa] Wrath of Vemyn",
+    "name": "[DDaHF] Wrath of Vemyn",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -11946,7 +11946,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wrath of vivec",
-    "name": "[DDa] Wrath of Vivec",
+    "name": "[DDaH] Wrath of Vivec",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -15102,7 +15102,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_argentglow",
-    "name": "[RH] Argent Glow",
+    "name": "[RRHFM] Argent Glow",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15138,7 +15138,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_blackdeath",
-    "name": "[DDaT] Health Black Death",
+    "name": "[DDaHT] Black Death",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15156,7 +15156,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_blackdespair",
-    "name": "[DDaT] Willpower Black Despair",
+    "name": "[DDaWilHT] Black Despair",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15174,7 +15174,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_blackfate",
-    "name": "[DDaT] Luck Black Fate",
+    "name": "[DDaLucHT] Black Fate",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15192,7 +15192,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_blackmind",
-    "name": "[DDaT] Intelligence Black Mind",
+    "name": "[DDaIntHT] Black Mind",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15210,7 +15210,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_blackscorn",
-    "name": "[DDaT] Personality Black Scorn",
+    "name": "[DDaPerHT] Black Scorn",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15228,7 +15228,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_blacksloth",
-    "name": "[DDaT] Agility Black Sloth",
+    "name": "[DDaAgiHT] Black Sloth",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15264,7 +15264,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_blackweakness",
-    "name": "[DDaT] Strength Black Weakness",
+    "name": "[DDaStrHT] Black Weakness",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15282,7 +15282,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_bloodfire",
-    "name": "[RRe] Fatigue Bloodfire",
+    "name": "[RRF] Bloodfire",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15300,7 +15300,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_bloodthief",
-    "name": "[MAT] Blood Thief",
+    "name": "[MAAtrT] Blood Thief",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15336,7 +15336,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_celerity",
-    "name": "[RF] Speed Celerity",
+    "name": "[RFSpd] Celerity",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15372,7 +15372,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_cureblight_ranged",
-    "name": "[RCRA] Blight Daerir's Blessing",
+    "name": "[RCBRA] Daerir's Blessing",
     "script": "",
     "mesh": "m\\Text_Scroll_01.nif",
     "icon": "m\\Tx_scroll_open_01.tga",
@@ -15390,7 +15390,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_daerirsmiracle",
-    "name": "[RC] Blight Daerir's Miracle",
+    "name": "[RCB] Daerir's Miracle",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15408,7 +15408,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_dawnsprite",
-    "name": "[RF] Agility Dawn Sprite",
+    "name": "[RFAgi] Dawn Sprite",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15426,7 +15426,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_daydenespanacea",
-    "name": "[RC] Disease Daydene's Panacea",
+    "name": "[RCD] Daydene's Panacea",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15462,7 +15462,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_dedresmasterfuleye",
-    "name": "[ICaA] Dedres' Beast Eye",
+    "name": "[ICaCrA] Dedres' Masterful Eye",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15516,7 +15516,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_drathissoulrot",
-    "name": "[DPT] Drathis' Soulrot",
+    "name": "[DPoT] Drathis' Soulrot",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15660,7 +15660,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_feldramstrepidation",
-    "name": "[MDm] Feldram's Trepidation",
+    "name": "[MDmHu] Feldram's Trepidation",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15714,7 +15714,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_flamebane",
-    "name": "[DW] Flamebane",
+    "name": "[DWFi] Flamebane",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15732,7 +15732,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_flameguard",
-    "name": "[RRs] Flameguard",
+    "name": "[RRsFi] Flameguard",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15786,7 +15786,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_frostbane",
-    "name": "[DW] Frostbane",
+    "name": "[DWFr] Frostbane",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15804,7 +15804,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_frostguard",
-    "name": "[RRs] Frostguard",
+    "name": "[RRsFr] Frostguard",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15840,7 +15840,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_gamblersprayer",
-    "name": "[RF] Luck Gambler's Prayer",
+    "name": "[RFLuc] Gambler's Prayer",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15876,7 +15876,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_gonarsgoad",
-    "name": "[IF] Gonar's Beast Goad",
+    "name": "[IFCr] Gonar's Goad",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15894,7 +15894,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_greaterdomination",
-    "name": "[CC2] Greater Domination",
+    "name": "[CCHuCr2] Greater Domination",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15912,7 +15912,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_greydeath",
-    "name": "[DDr] Health Grey Death",
+    "name": "[DDrH] Grey Death",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15930,7 +15930,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_greydespair",
-    "name": "[DDr] Willpower Grey Despair",
+    "name": "[DDrWilF] Grey Despair",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15948,7 +15948,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_greyfate",
-    "name": "[DDr] Luck Grey Fate",
+    "name": "[DDrLucF] Grey Fate",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15966,7 +15966,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_greymind",
-    "name": "[DDr] Intelligence Grey Mind",
+    "name": "[DDrIntF] Grey Mind",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -15984,7 +15984,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_greyscorn",
-    "name": "[DDr] Personality Grey Scorn",
+    "name": "[DDrPerF] Grey Scorn",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16002,7 +16002,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_greysloth",
-    "name": "[DDr] Agility Grey Sloth",
+    "name": "[DDrAgiF] Grey Sloth",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16020,7 +16020,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_greyweakness",
-    "name": "[DDr] Strength Grey Weakness",
+    "name": "[DDrStrF] Grey Weakness",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16038,7 +16038,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_healing",
-    "name": "[RH] Healing",
+    "name": "[RRH] Healing",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16056,7 +16056,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_heartwise",
-    "name": "[RF] Personality Heartwise",
+    "name": "[RFPer] Heartwise",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16146,7 +16146,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_insight",
-    "name": "[RF] Intelligence Insight",
+    "name": "[RFInt] Insight",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16200,7 +16200,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_lesserdomination",
-    "name": "[CC1] Lesser Domination",
+    "name": "[CCHuCr1] Lesser Domination",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16236,7 +16236,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_lordmhasvengeance",
-    "name": "[CB] Lord Mhas' Vengeance",
+    "name": "[CBArWe] Lord Mhas' Vengeance",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16254,7 +16254,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_mageseye",
-    "name": "[MDe] Enchantment Mage's Eye",
+    "name": "[MDeE] Mage's Eye",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16272,7 +16272,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_mageweal",
-    "name": "[RF] Magicka Mageweal",
+    "name": "[RFM] Mageweal",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16290,7 +16290,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_manarape",
-    "name": "[MA] Manarape",
+    "name": "[MAM] Manarape",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16326,7 +16326,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_mindfeeder",
-    "name": "[MAT] Mind Feeder",
+    "name": "[MAAtrT] Mind Feeder",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16344,7 +16344,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_mondensinstigator",
-    "name": "[IF] Monden's Instigator",
+    "name": "[IFHu] Monden's Instigator",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16398,7 +16398,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_oathfast",
-    "name": "[RF] Willpower Oathfast",
+    "name": "[RFWil] Oathfast",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16470,7 +16470,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_purityofbody",
-    "name": "[RC] Purity of Body",
+    "name": "[RCPoDB] Purity of Body",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16488,7 +16488,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_radiyasicymask",
-    "name": "[ASh] Radiya's Icy Mask",
+    "name": "[AShFr] Radiya's Icy Mask",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16524,7 +16524,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_reddeath",
-    "name": "[MAT] Health Red Death",
+    "name": "[MAHT] Red Death",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16542,7 +16542,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_reddespair",
-    "name": "[MAT] Willpower Red Despair",
+    "name": "[MAWilHT] Red Despair",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16560,7 +16560,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_redfate",
-    "name": "[MAT] Luck Red Fate",
+    "name": "[MALucHT] Red Fate",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16578,7 +16578,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_redmind",
-    "name": "[MAT] Intelligence Red Mind",
+    "name": "[MAIntHT] Red Mind",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16596,7 +16596,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_redscorn",
-    "name": "[MAT] Personality Red Scorn",
+    "name": "[MAPerHT] Red Scorn",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16614,7 +16614,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_redsloth",
-    "name": "[MAT] Agility Red Sloth",
+    "name": "[MAAgiHT] Red Sloth",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16632,7 +16632,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_redweakness",
-    "name": "[MAT] Strength Red Weakness",
+    "name": "[MAStrHT] Red Weakness",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16650,7 +16650,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_restoration",
-    "name": "[RH] Restoration",
+    "name": "[RRHFM] Restoration",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16668,7 +16668,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_reynosbeastfinder",
-    "name": "[MDe] Reynos' Beast Finder",
+    "name": "[MDeCr] Reynos' Beast Finder",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16704,7 +16704,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_salensvivication",
-    "name": "[RC] Salen's Vivication",
+    "name": "[RCPoD] Salen's Vivication",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16722,7 +16722,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_savagemight",
-    "name": "[RF] Strength Savage Might",
+    "name": "[RFStr] Savage Might",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16758,7 +16758,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_selisfieryward",
-    "name": "[ASh] Selis' Fiery Ward",
+    "name": "[AShFi] Selis' Fiery Ward",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16812,7 +16812,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_shockbane",
-    "name": "[DW] Shockbane",
+    "name": "[DWS] Shockbane",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16830,7 +16830,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_shockguard",
-    "name": "[RRs] Shockguard",
+    "name": "[RRsS] Shockguard",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16866,7 +16866,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_stormward",
-    "name": "[ASh] Stormward",
+    "name": "[AShS] Stormward",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16956,7 +16956,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_supremedomination",
-    "name": "[CC3] Supreme Domination",
+    "name": "[CCHuCr3] Supreme Domination",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -16992,7 +16992,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_telvinscourage",
-    "name": "[IRA] Telvin's Courage",
+    "name": "[IRHuCrA] Telvin's Courage",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -17010,7 +17010,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_tendilstrembling",
-    "name": "[IDA] Tendil's Trembling",
+    "name": "[IDmHuCrA] Tendil's Trembling",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -17028,7 +17028,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_tevilspeace",
-    "name": "[ICa] Tevil's Peace",
+    "name": "[ICaHuCr] Tevil's Peace",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -17046,7 +17046,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_tevralshawkshaw",
-    "name": "[MDe] Key Tevral's Hawkshaw",
+    "name": "[MDeK] Tevral's Hawkshaw",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -17100,7 +17100,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_toususabidingbeast",
-    "name": "[IRT] Tousu's Abiding Beast",
+    "name": "[IRCrT] Tousu's Abiding Beast",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -17226,7 +17226,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_vigor",
-    "name": "[RRe] Fatigue Vigor",
+    "name": "[RRF] Vigor",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -17244,7 +17244,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_vitality",
-    "name": "[RH] Vitality",
+    "name": "[RRH] Vitality",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -17262,7 +17262,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_warriorsblessing",
-    "name": "[RH] Warrior's Blessing",
+    "name": "[RRHF] Warrior's Blessing",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",

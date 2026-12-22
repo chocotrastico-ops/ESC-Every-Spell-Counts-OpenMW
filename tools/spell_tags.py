@@ -1,12 +1,13 @@
 """The tag in front of every name, like [DFiA1] (docs/DESIGN.md §8), and the check that it is true.
 
-A tag is school + function + reach + tier:
+A tag is school + function + target + reach + tier, and every part starts with a capital:
 - school: one letter; function: one letter, or two if another function of the school starts with the same
-  one (Fi and Fr; Da, Di and Dr) or if it is a T, which means touch (Tu, Te). So the game's alphabetical
-  list never puts one function in the middle of another;
+  one (Fi and Fr; Da, Di and Dr) or if it is a T, which means touch (Tu, Te);
+- target: what the function works on, if it can work on several things: [RRH] restores Health, [RRF] Fatigue;
 - reach: T is touch, A is an area. No T means not touch: ranged, or on yourself. R is only written
   for an effect that you would expect on yourself (a cure, Dispel) and that is ranged;
 - tier: a digit, ~ for a variant, nothing if there is only one. ! marks a curse that only enemies cast.
+The whole tag except the tier follows from the effects, so the build can check it.
 """
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ FUNCTIONS: dict[tuple[str, str], tuple[str, tuple[str, ...]]] = {
     ("A", "Le"): ("Levitate", ("Levitate",)),
     ("A", "Lo"): ("Lock", ("Lock",)),
     ("A", "O"): ("Open", ("Open",)),
-    ("A", "Sh"): ("Shield, plain or of an element", ("Shield", "FireShield", "FrostShield", "LightningShield")),
+    ("A", "Sh"): ("Shield", ("Shield", "FireShield", "FrostShield", "LightningShield")),
     ("A", "Sl"): ("Slowfall", ("SlowFall",)),
     ("A", "Sw"): ("Swift Swim", ("SwiftSwim",)),
     ("A", "Wb"): ("Water Breathing", ("WaterBreathing",)),
@@ -39,14 +40,14 @@ FUNCTIONS: dict[tuple[str, str], tuple[str, tuple[str, ...]]] = {
     ("D", "Dr"): ("Drain: comes back by itself", ("Drain",)),
     ("D", "Fi"): ("Fire", ("FireDamage",)),
     ("D", "Fr"): ("Frost", ("FrostDamage",)),
-    ("D", "P"): ("Poison", ("Poison",)),
+    ("D", "Po"): ("Poison", ("Poison",)),
     ("D", "S"): ("Shock", ("ShockDamage",)),
     ("D", "W"): ("Weakness", ("Weakness",)),
     ("I", "B"): ("Blind", ("Blind",)),
     ("I", "Ca"): ("Calm", ("Calm",)),
     ("I", "Ch"): ("Chameleon", ("Chameleon",)),
     ("I", "Cm"): ("Charm", ("Charm",)),
-    ("I", "D"): ("Demoralize a creature", ("DemoralizeCreature",)),
+    ("I", "Dm"): ("Demoralize", ("DemoralizeCreature", "DemoralizeHumanoid")),
     ("I", "F"): ("Frenzy", ("Frenzy",)),
     ("I", "I"): ("Invisibility", ("Invisibility",)),
     ("I", "L"): ("Light", ("Light",)),
@@ -59,7 +60,7 @@ FUNCTIONS: dict[tuple[str, str], tuple[str, tuple[str, ...]]] = {
     ("M", "A"): ("Absorb", ("AbsorbHealth", "AbsorbFatigue", "AbsorbMagicka", "AbsorbAttribute")),
     ("M", "De"): ("Detect", ("Detect",)),
     ("M", "Di"): ("Dispel", ("Dispel",)),
-    ("M", "Dm"): ("Demoralize a person", ("DemoralizeHumanoid",)),
+    ("M", "Dm"): ("Demoralize", ("DemoralizeHumanoid", "DemoralizeCreature")),
     ("M", "I"): ("Intervention", ("DivineIntervention", "AlmsiviIntervention")),
     ("M", "M"): ("Mark", ("Mark",)),
     ("M", "Rf"): ("Reflect", ("Reflect",)),
@@ -69,35 +70,61 @@ FUNCTIONS: dict[tuple[str, str], tuple[str, tuple[str, ...]]] = {
     ("M", "Te"): ("Telekinesis", ("Telekinesis",)),
     ("R", "C"): ("Cure", ("Cure",)),
     ("R", "F"): ("Fortify", ("Fortify",)),
-    ("R", "H"): ("Heal: restore health", ("RestoreHealth",)),
-    ("R", "Re"): ("Restore fatigue or an attribute", ("RestoreFatigue", "RestoreMagicka", "RestoreAttribute")),
+    ("R", "R"): ("Restore", ("RestoreHealth", "RestoreFatigue", "RestoreMagicka", "RestoreAttribute")),
     ("R", "Rs"): ("Resist", ("Resist",)),
 }
+# What a function works on: target letters -> meaning, in the order they are written.
+ATTRIBUTES = {"Strength": "Str", "Intelligence": "Int", "Willpower": "Wil", "Agility": "Agi", "Speed": "Spd",
+              "Endurance": "End", "Personality": "Per", "Luck": "Luc"}
+TARGETS = {
+    "H": "Health", "F": "Fatigue", "M": "Magicka", "Fi": "Fire", "Fr": "Frost", "S": "Shock", "Po": "Poison",
+    "Pa": "Paralysis", "D": "Common Disease", "B": "Blight", "C": "Corprus", "Ar": "Armor", "We": "Weapon",
+    "Hu": "Humanoid", "Cr": "Creature", "K": "Key", "E": "Enchantment",
+}
+MANY = "Atr"  # several attributes; also Restore, where the name says which one
+# Effects whose target isn't simply the end of their ID.
+TARGET_OF = {
+    "Shield": "", "LightningShield": "S", "FireShield": "Fi", "FrostShield": "Fr", "DetectAnimal": "Cr",
+    "CureParalyzation": "Pa", "FortifyAttackBonus": "",
+    **{f"Bound{x}": "Ar" for x in ("Boots", "Cuirass", "Gloves", "Helm", "Shield")},
+    **{f"Bound{x}": "We" for x in ("BattleAxe", "Dagger", "Longbow", "Longsword", "Mace", "Spear")},
+}
+# The functions that work on one thing only, or on something the name always says (a summon, an Intervention).
+WITH_TARGET = {("A", "Sh"), ("C", "B"), ("C", "C"), ("D", "Da"), ("D", "Di"), ("D", "Dr"), ("D", "W"),
+               ("I", "Ca"), ("I", "Dm"), ("I", "F"), ("I", "R"), ("M", "A"), ("M", "De"), ("M", "Dm"),
+               ("R", "C"), ("R", "F"), ("R", "R"), ("R", "Rs")}
 # Effects you expect on yourself: a ranged one gets an R.
 USUALLY_SELF = ("Cure", "Restore", "Fortify", "Resist", "Dispel")
-# One function letter covers several targets here, so the tag or the name must say which one.
-NAME_WORDS = {
-    "Health": ("Health",), "Fatigue": ("Fatigue",), "Magicka": ("Magicka", "Magick", "Mana"),
-    "CureBlightDisease": ("Blight",), "CureCommonDisease": ("Disease",), "CurePoison": ("Poison", "Antidote"),
-    "ResistBlightDisease": ("Blight",), "ResistCommonDisease": ("Disease",), "ResistCorprus": ("Corprus",),
-    "ResistParalysis": ("Paralysis",), "ResistPoison": ("Poison",), "ResistMagicka": ("Magicka", "Magick"),
-    "ResistFire": ("Fire", "Flame"), "ResistFrost": ("Frost",), "ResistShock": ("Shock",),
-    "WeaknessToFire": ("Fire", "Flame"), "WeaknessToFrost": ("Frost",), "WeaknessToShock": ("Shock",),
-    "WeaknessToMagicka": ("Magicka",), "WeaknessToPoison": ("Poison",), "WeaknessToCommonDisease": ("Disease",),
-    "DetectKey": ("Key",), "DetectEnchantment": ("Enchantment",), "DetectAnimal": ("Creature", "Beast"),
-    "CalmCreature": ("Creature", "Beast"), "FrenzyCreature": ("Creature", "Beast"),
-    "RallyCreature": ("Creature", "Beast"), "CommandCreature": ("Creature", "Beast"),
-    "DisintegrateArmor": ("Armor",), "DisintegrateWeapon": ("Weapon",),
-    "FireShield": ("Fire", "Fiery"), "FrostShield": ("Frost", "Cold", "Icy"), "LightningShield": ("Lightning", "Shock", "Storm"),
-}
-POOLS = ("Damage", "Drain", "Absorb", "Fortify", "RestoreFatigue")
 
-TAG = re.compile(r"\[([ACDIMR])([A-Z][a-z]?)(R?)(T?)(A?)([1-9~]?)(!?)\] (\S.*)")
+TAG = re.compile(r"\[([ACDIMR])([A-Z][A-Za-z]*)([1-9~]?)(!?)\] (\S.*)")
 
 
 def covers(code: tuple[str, str], effect: dict) -> bool:
     kind = effect["magic_effect"]
     return any(kind == e or (e in FAMILIES and kind.startswith(e)) for e in FUNCTIONS[code][1])
+
+
+def target(effect: dict) -> str:
+    """The target letters of one effect."""
+    kind = effect["magic_effect"]
+    if kind in TARGET_OF:
+        return TARGET_OF[kind]
+    if kind == "RestoreAttribute":
+        return MANY
+    if kind.endswith("Attribute"):
+        return ATTRIBUTES[effect["attribute"]]
+    if kind.endswith("Skill"):
+        return effect["skill"][:3]
+    return next(letters for letters, word in TARGETS.items() if word.replace(" ", "") in kind)
+
+
+def targets(effects: list[dict]) -> str:
+    """The target letters of several effects: attributes and skills first, then the order of TARGETS."""
+    found = list(dict.fromkeys(target(e) for e in effects))
+    named = [t for t in found if t and t not in TARGETS]
+    if len(named) > 1 and len(found) > 2:
+        named = [MANY]
+    return "".join(named + [t for t in TARGETS if t in found])
 
 
 def reach(effect: dict) -> str:
@@ -106,44 +133,32 @@ def reach(effect: dict) -> str:
     return ("R" if ranged else "") + ("T" if effect["range"] == "OnTouch" else "") + ("A" if effect["area"] else "")
 
 
+def letters_for(code: tuple[str, str], effects: list[dict]) -> str:
+    """The tag without its tier: (("R", "R"), a spell that restores Health) -> "RRH"."""
+    mine = [e for e in effects if covers(code, e)]
+    # Demoralize Creature is Illusion and Demoralize Humanoid is Mysticism; the first one listed decides.
+    if not mine or (code[1] == "Dm" and all(e["magic_effect"] != FUNCTIONS[code][1][0] for e in mine)):
+        raise ValueError(f"no effect of this spell is {FUNCTIONS[code][0]} ({SCHOOLS[code[0]]})")
+    return "".join(code) + (targets(mine) if code in WITH_TARGET else "") + reach(mine[0])
+
+
 def split(name: str) -> tuple[tuple[str, str], str, str, str]:
-    """[DFiTA1] Name -> (("D", "Fi"), "TA", "1", "Name"). Raises ValueError if there is no good tag."""
+    """[DFiTA1] Name -> (("D", "Fi"), "DFiTA", "1", "Name"). Raises ValueError if there is no good tag."""
     m = TAG.fullmatch(name)
-    if not m or (m[1], m[2]) not in FUNCTIONS:
+    code = m and next(((m[1], m[2][:n]) for n in (2, 1) if (m[1], m[2][:n]) in FUNCTIONS), None)
+    if not code:
         raise ValueError(f"{name!r} does not start with a known tag (docs/DESIGN.md §8)")
-    return (m[1], m[2]), m[3] + m[4] + m[5], m[6] + m[7], m[8]
-
-
-def words_for(effect: dict) -> tuple[str, ...]:
-    """What the name must say about this effect, because its letter covers more than one target."""
-    kind = effect["magic_effect"]
-    if kind in NAME_WORDS:
-        return NAME_WORDS[kind]
-    if kind.endswith("Attribute"):
-        return (effect["attribute"],)
-    if kind.endswith("Skill"):
-        return (re.sub(r"(?<=[a-z])(?=[A-Z])", " ", effect["skill"]),)
-    if kind.startswith(POOLS):
-        return next((words for pool, words in NAME_WORDS.items() if kind.endswith(pool)), ())
-    return ()
+    return code, m[1] + m[2], m[3] + m[4], m[5]
 
 
 def check_name(name: str, effects: list[dict]) -> list[str]:
     """Is the tag true for these effects? Returns the problems."""
     try:
-        code, letters, _, rest = split(name)
+        code, letters, _, _ = split(name)
+        right = letters_for(code, effects)
     except ValueError as exc:
-        return [str(exc)]
-    mine = [e for e in effects if covers(code, e)]
-    if not mine:
-        return [f"{name!r}: no effect of this spell is {FUNCTIONS[code][0]} ({SCHOOLS[code[0]]})"]
-    if letters != reach(mine[0]):
-        return [f"{name!r}: the reach letters should be {reach(mine[0])!r}"]
-    # A name need not list several targets (Blood Thief: four attributes) or several functions (Hand of Vivec).
-    wanted = {words_for(e) for e in mine} if len(mine) == len(effects) else set()
-    if len(wanted) == 1 and (words := wanted.pop()) and not any(w.lower() in rest.lower() for w in words):
-        return [f"{name!r}: the name should say {' or '.join(words)}"]
-    return []
+        return [str(exc) if repr(name) in str(exc) else f"{name!r}: {exc}"]
+    return [] if letters == right else [f"{name!r}: the letters should be {right}"]
 
 
 def check_groups(names: list[str]) -> list[str]:

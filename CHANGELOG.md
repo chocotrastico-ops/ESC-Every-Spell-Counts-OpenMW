@@ -4,9 +4,9 @@ Notable project and release changes are recorded here.
 
 ## Unreleased — Name tags (2026-12-22)
 
-All 456 spells and 125 scrolls in the plugin start with a tag: `[DFiA1] Fireball` is Destruction, Fire, Area, tier 1 (decision 13). `docs/SPELLS.md` explains the letters. No effect, cost or price changes.
+All 456 spells and 125 scrolls in the plugin start with a tag: `[DFiA1] Fireball` is Destruction, Fire, Area, tier 1, and `[RRF2] Stamina` is Restoration, Restore, Fatigue, tier 2 (decision 13). `docs/SPELLS.md` explains the letters. No effect, cost or price changes.
 
-- **The vanilla names are back** after the tag. Some are shorter to fit 31 characters, and some say what they work on: "[DDaT] Luck Hex".
+- **The vanilla names are back** after the tag. A few are shorter to fit 31 characters.
 - **Creature spells** have a tag too.
 - **Scrolls** drop "Scroll of". Prince Ov's Brightball and Radrene's Spellbreaker are spelled right now. Nine special scrolls (quest items and unique finds) keep their vanilla name.
 - **Build:** `spell_tags.py` stops the build if a tag doesn't fit the spell's effects, and no two spells may share a name.

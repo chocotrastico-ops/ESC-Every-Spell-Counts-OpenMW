@@ -146,7 +146,7 @@ def parse_effect(text: str, index: dict, default_duration: dict[str, int]) -> di
 
 
 def derived_columns(cost: int) -> dict[str, str]:
-    """The school tables' columns that follow from the cost (docs/DESIGN.md §2.6, §4.8, §8.8)."""
+    """The school tables' columns that follow from the cost (docs/DESIGN.md §2.6, §4.8, §8.9)."""
     band = next((name for top, name in BANDS if cost <= top), "Master")
     return {
         "Skill band": band,

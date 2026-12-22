@@ -137,25 +137,29 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 
 ## 8. Names and tables
 
-1. **Pattern:** a tag, then the vanilla name: `[DFiA1] Fireball`. The tag is school, function, reach, tier, always in that order, so the game's alphabetical list groups the spells by school, then by function (Remmy, 2026-12-22; decision 13). The letters are listed in [SPELLS.md](SPELLS.md#how-to-read-a-name) and defined in `tools/spell_tags.py`.
+1. **Pattern:** a tag, then the vanilla name: `[DFiA1] Fireball`. The tag is school, function, target, reach, tier, always in that order, so the game's alphabetical list groups the spells by school, then by function (Remmy, 2026-12-22; decision 13). The letters are listed in [SPELLS.md](SPELLS.md#how-to-read-a-name) and defined in `tools/spell_tags.py`.
 2. **Every spell and scroll in the plugin has a tag**, creature and NPC spells included. The build stops if a tag doesn't fit the effects, if a name is used twice, if a function would be split up in the game's list, or if a name has more than 31 characters or one outside Windows-1252.
 3. **School and function:** one letter each. If two functions of a school start with the same letter, both get a second, small one: Da Damage, Dr Drain, Di Disintegrate; Fi Fire, Fr Frost (Remmy: "use an extra character or two"). It also keeps the game's list tidy: with a plain F, Frost would land between Fireball and Fire Bite. Tu (Turn Undead) and Te (Telekinesis) have one too, because T means touch. All letters come from the word itself. When a spell has several functions, the tag names the main one.
-4. **Reach:** T is touch, A is an area. **No T means not touch:** ranged for a spell on others, yourself for a spell that helps you (Remmy's idea, applied to every school). R is only written where you would expect yourself: a ranged cure or Dispel.
-5. **Tiers are cost levels.** Spells of the same cost share a tier (1, 2, 3…), ordered by magicka. A Touch or Ranged copy shares the tier of the spell it copies. The instant heals are tiered by hand. No number means there is no ladder. A **scroll** only has a number if there is a weaker or stronger version of it; the Barriers use the numbers of the spells.
-6. **~ marks a variant**, not a step. **! marks a curse** that only enemies cast (the vanilla name contains "Curse"). OpenMW sorts names alphabetically, ignoring case, and "~" sorts after every letter and digit, so variants come after the ladder.
-7. **The name after the tag** is the vanilla name.
-   - If one letter covers several targets and the name doesn't say which, the target comes first: "[DDaT] Luck Hex", "[RC2] Blight Vivec's Tears". A spell with several targets or functions doesn't need it.
-   - If it is too long, it gets a shorter word with the same meaning ("Great Resist Disease"), and the tier replaces "Surpassing" and "Masterful". Proper nouns stay (Veloth, Balyna, Vivec, St. Olms…).
+4. **Target:** if a function can work on several things, the tag says which one: [RRH] restores Health, [RRF] restores Fatigue (Remmy). The tag must be clear by itself; it is never cut short to save a letter (Remmy, 2026-12-22).
+   - Attributes and skills have three letters (Str, Alc). An element, a disease or a pool has the same letters in every school.
+   - A spell with several targets lists them all: [RCDBT3] Rilm's Gift. Two or more attributes next to other targets, or three or more, become **Atr**.
+   - The eight Restore attribute spells also have Atr, and their name says the attribute. With [RRSpd] and [RRStr], the game's list would put those two in the middle of the Resist spells (Rs).
+   - A summon and an Intervention have no target letters: the name always says it.
+5. **Reach:** T is touch, A is an area. **No T means not touch:** ranged for a spell on others, yourself for a spell that helps you (Remmy's idea, applied to every school). R is only written where you would expect yourself: a ranged cure or Dispel.
+6. **Tiers are cost levels.** Spells of the same cost share a tier (1, 2, 3…), ordered by magicka. A Touch or Ranged copy shares the tier of the spell it copies. The instant heals are tiered by hand. No number means there is no ladder. A **scroll** only has a number if there is a weaker or stronger version of it; the Barriers use the numbers of the spells.
+7. **~ marks a variant**, not a step. **! marks a curse** that only enemies cast (the vanilla name contains "Curse"). OpenMW sorts names alphabetically, ignoring case, and "~" sorts after every letter and digit, so variants come after the ladder.
+8. **The name after the tag** is the vanilla name.
+   - If it is too long, it gets shorter with the same meaning ("Great Resist Disease", "Fortify Alchemy"), and the tier replaces "Surpassing" and "Masterful". Proper nouns stay (Veloth, Balyna, Vivec, St. Olms…).
    - "Spell Points" is Magicka.
    - Scrolls drop "Scroll of": in the inventory, everything with a tag is a scroll. Two names that vanilla cut short or misspelled are repaired: Prince Ov's Brightball and Radrene's Spellbreaker.
-8. **Table columns:**
+9. **Table columns:**
    - *New name*, *Vanilla name*, *ID* (the spell's record ID; the build matches rows to records by it), *Skill band*.
    - *Vanilla (magicka)*: the vanilla effects, with the vanilla cost in brackets. The build checks this column against the master files. *ESC*: the new effects, which go into the plugin. *Magicka*: the hand-set cost, which goes into the plugin.
    - *80% at skill*, *Casts (35 / 150)*: casts per full pool at both ends of the reference range. *Gold*, *Role*. Skill band, 80% at skill, Casts and Gold follow from the cost; the build warns when they are out of date.
    - The creature table: *New name*, *Vanilla name*, *ID*, *Vanilla (magicka)*, *ESC*, *Magicka*, *Why*. The NPC table has the same columns as the school files.
    - **Effect text** in the ESC and Vanilla columns: `Name magnitude[-max] [duration s] [area N] Self|Touch|Target`, several effects joined by `<br>`. No duration means instant; effects without a magnitude in game (summons, Mark, cures) may show none or 1.
    - The word "tier" means only the number in a tag.
-9. **Table order:** grouped by effect. Each ladder comes first, cheapest first within a tier, then its variants. Tables without a ladder are sorted by cost.
+10. **Table order:** grouped by effect. Each ladder comes first, cheapest first within a tier, then its variants. Tables without a ladder are sorted by cost.
 
 ## 9. NPCs and creatures
 
