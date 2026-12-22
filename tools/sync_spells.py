@@ -6,12 +6,13 @@ NPC-only and creature spell files); see docs/DESIGN.md. Each table row carries t
 spell ID, the new name, the ESC effects and the hand-set magicka cost. This tool
 turns those rows into Spell records:
 
-- Every spell in the tables gets its ESC name (school files only; NPC and creature
-  spells keep their vanilla name), effects and cost, with auto-calc turned off.
-- Every other vanilla spell of type "Spell" that had auto-calc on keeps its vanilla
-  effects and gets its vanilla auto-calc cost as a fixed cost, with auto-calc off
-  (decision 6: auto-calc is off on every spell).
-- Everything else (abilities, powers, diseases, spells without auto-calc) is left out.
+- Every spell in the tables gets its ESC name (creature spells keep their vanilla
+  name), effects and cost, with auto-calc turned off.
+- Every other vanilla spell is left out of the plugin, so it stays pure vanilla
+  (decision 8).
+
+economy.md in the same folder adds the game settings and the effect base costs whose
+ESC value differs from vanilla (decision 9).
 
 Before writing, every table row's "Vanilla" column is re-created from the masters and
 compared, so a table that no longer matches the game data is caught.
@@ -35,7 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gen_npc_spell_data import (  # noqa: E402  (shared helpers and engine data)
-    APPLIED_ONCE, HARDCODED_FLAGS, NO_DURATION, NO_MAGNITUDE, TES3CONV_ALIASES, c_round, to_json,
+    HARDCODED_FLAGS, NO_DURATION, NO_MAGNITUDE, TES3CONV_ALIASES, to_json,
 )
 
 OUTPUT = ROOT / "ESC.json"
@@ -46,6 +47,7 @@ DESCRIPTION = (
     "OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too."
 )
 
+SPELL_VALUE_MULT = 20  # fSpellValueMult in economy.md; main() checks that they agree
 BANDS = [(10, "Novice"), (46, "Apprentice"), (96, "Journeyman"), (146, "Expert")]
 RANGES = {"Self": "OnSelf", "Touch": "OnTouch", "Target": "OnTarget"}
 RANGE_NAMES = {v: k for k, v in RANGES.items()}
@@ -135,13 +137,13 @@ def parse_effect(text: str, index: dict, default_duration: dict[str, int]) -> di
 
 
 def derived_columns(cost: int) -> dict[str, str]:
-    """The school tables' columns that follow from the cost (docs/DESIGN.md §2.6, §4.8, §8.7)."""
+    """The school tables' columns that follow from the cost (docs/DESIGN.md §2.6, §4.8, §8.8)."""
     band = next((name for top, name in BANDS if cost <= top), "Master")
     return {
         "Skill band": band,
         "80% at skill": str(math.ceil((cost + 52) / 2)),
         "Casts (35 / 150)": f"{35 // cost} / {150 // cost}" if cost else "",
-        "Gold": str(cost * 10),
+        "Gold": str(cost * SPELL_VALUE_MULT),
     }
 
 
@@ -191,6 +193,29 @@ def read_tables(folder: Path) -> list[dict]:
     return rows
 
 
+def read_economy(folder: Path) -> tuple[dict[str, tuple[float, float]], dict[str, tuple[float, float]]]:
+    """economy.md's two tables, name -> (vanilla, ESC): game settings and effect base costs."""
+    settings: dict[str, tuple[float, float]] = {}
+    base_costs: dict[str, tuple[float, float]] = {}
+    current = None
+    for line in (folder / "economy.md").read_text(encoding="utf-8").splitlines():
+        if line.startswith("| Setting | Vanilla | ESC |"):
+            current = settings
+        elif line.startswith("| Effect | Vanilla base cost | ESC |"):
+            current = base_costs
+        elif not line.startswith("|"):
+            current = None
+        elif current is not None and not line.startswith("|---"):
+            name, vanilla, esc = [c.strip() for c in line.strip().strip("|").split("|")][:3]
+            m = re.match(r"\**(\d+(?:\.\d+)?)\**(?: |$)", esc)
+            if m is None or name in current:
+                raise ValueError(f"economy.md: cannot read row {line[:80]!r}")
+            current[name] = (float(vanilla), float(m[1]))
+    if not settings or not base_costs:
+        raise ValueError("economy.md: the game settings or base cost table is missing")
+    return settings, base_costs
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("masters", nargs=3, type=Path, help="Morrowind.esm Tribunal.esm Bloodmoon.esm")
@@ -202,7 +227,7 @@ def main() -> int:
 
     spells: dict[str, dict] = {}
     mgef: dict[str, dict] = {}
-    gmst: dict[str, float] = {}
+    gmst: dict[str, dict] = {}
     with tempfile.TemporaryDirectory() as tmp:
         for esm in args.masters:
             for rec in to_json(converter, esm, Path(tmp)):
@@ -211,7 +236,7 @@ def main() -> int:
                 elif rec["type"] == "MagicEffect":
                     mgef[rec["effect_id"]] = rec
                 elif rec["type"] == "GameSetting":
-                    gmst[rec["id"]] = rec["value"]["data"]
+                    gmst[rec["id"]] = rec
     effect_ids = list(mgef)
     index = build_name_index(effect_ids)
 
@@ -268,26 +293,8 @@ def main() -> int:
             continue
         design[sid] = new
 
-    # Vanilla auto-calc cost of an untouched spell, as the engine computes it
-    # (spellutil.cpp calcEffectCost; the same formula as tools/gen_npc_spell_data.py).
-    cost_mult = float(gmst["fEffectCostMult"])
-
-    def vanilla_cost(rec: dict) -> int:
-        total = 0.0
-        for e in rec["effects"]:
-            flags = flags_of(e["magic_effect"])
-            base = float(mgef[e["magic_effect"]]["data"]["base_cost"])
-            mn = max(1, e["min_magnitude"]) if not flags & NO_MAGNITUDE else 1
-            mx = max(1, e["max_magnitude"]) if not flags & NO_MAGNITUDE else 1
-            dur = e["duration"] if not flags & NO_DURATION else 1
-            if not flags & APPLIED_ONCE:
-                dur = max(1, dur)
-            c = max(0.0, (0.5 * (mn + mx) * 0.1 * base * dur + 0.05 * max(0, e["area"]) * base) * cost_mult)
-            total += c * 1.5 if e["range"] == "OnTarget" else c
-        return c_round(total)
-
     records = []
-    changed = kept = 0
+    changed = 0
     for sid, rec in spells.items():
         data = rec["data"]
         if data["spell_type"] != "Spell":
@@ -296,19 +303,33 @@ def main() -> int:
             continue
         flags = [f.strip() for f in data["flags"].split("|") if f.strip()]
         new_flags = " | ".join(f for f in flags if f != "AUTO_CALCULATE")
-        if sid in design:
-            d = design[sid]
-            out = dict(rec, name=d["name"] or rec["name"], effects=d["effects"],
-                       data=dict(data, cost=d["cost"], flags=new_flags))
-            changed += 1
-        elif "AUTO_CALCULATE" in flags:
-            out = dict(rec, data=dict(data, cost=vanilla_cost(rec), flags=new_flags))
-            kept += 1
-        else:
-            continue
-        records.append(out)
+        if sid not in design:
+            continue  # stays pure vanilla
+        d = design[sid]
+        records.append(dict(rec, name=d["name"] or rec["name"], effects=d["effects"],
+                            data=dict(data, cost=d["cost"], flags=new_flags)))
+        changed += 1
 
     records.sort(key=lambda r: r["id"])  # tes3conv's own order, so the build round-trip matches
+
+    # Game settings and effect base costs: the master's whole record with one number changed.
+    settings, base_costs = read_economy(args.design)
+    if settings.get("fSpellValueMult", (0, 0))[1] != SPELL_VALUE_MULT:
+        errors.append(f"economy.md: fSpellValueMult is not {SPELL_VALUE_MULT}; update SPELL_VALUE_MULT too")
+    new_settings, new_effects = [], []
+    for name, (vanilla, esc) in settings.items():
+        rec = gmst.get(name)
+        if rec is None or float(rec["value"]["data"]) != vanilla:
+            errors.append(f"economy.md: {name} is not {vanilla:g} in the masters")
+        elif esc != vanilla:
+            number = type(rec["value"]["data"])(esc)
+            new_settings.append(dict(rec, value=dict(rec["value"], data=number)))
+    for name, (vanilla, esc) in base_costs.items():
+        rec = mgef.get(name.replace(" ", ""))
+        if rec is None or float(rec["data"]["base_cost"]) != vanilla:
+            errors.append(f"economy.md: base cost of {name} is not {vanilla:g} in the masters")
+        elif esc != vanilla:
+            new_effects.append(dict(rec, data=dict(rec["data"], base_cost=esc)))
     missing = set(design) - {r["id"].lower() for r in records}
     errors += [f"designed spell {m!r} was not written" for m in sorted(missing)]
     for w in warnings:
@@ -319,6 +340,10 @@ def main() -> int:
         print(f"{len(errors)} error(s); {args.output} not written.")
         return 1
 
+    new_settings.sort(key=lambda r: r["id"])
+    new_effects.sort(key=lambda r: effect_ids.index(r["effect_id"]))
+    records = new_settings + new_effects + records
+
     header = {
         "type": "Header", "flags": "", "version": 1.3, "file_type": "Esp",
         "author": "chocotrastico-ops", "description": DESCRIPTION, "num_objects": len(records),
@@ -326,8 +351,8 @@ def main() -> int:
             ["Morrowind.esm", "Tribunal.esm", "Bloodmoon.esm"], args.masters)],
     }
     args.output.write_text(json.dumps([header] + records, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"{args.output.name}: {changed} designed spells, {kept} other spells with auto-calc turned off "
-          f"(vanilla cost kept), {len(records)} records.")
+    print(f"{args.output.name}: {changed} designed spells, {len(new_settings)} game settings, "
+          f"{len(new_effects)} effect base costs, {len(records)} records.")
     return 0
 
 

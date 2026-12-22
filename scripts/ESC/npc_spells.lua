@@ -1,13 +1,15 @@
 -- ESC - Every Spell Counts: gives auto-stat NPCs the spells vanilla would give them.
 --
 -- OpenMW only gives auto-stat NPCs spells that carry the auto-calc flag, and ESC
--- turns that flag off on every spell so it can set its own costs. This global
--- script re-runs OpenMW 0.51.0's picking rules (mwmechanics/autocalcspell.cpp,
+-- turns that flag off on the spells it changes so it can set its own costs. This
+-- global script re-runs OpenMW 0.51.0's picking rules (mwmechanics/autocalcspell.cpp,
 -- autoCalcNpcSpells) with vanilla's baked costs and record order, so each NPC gets
--- exactly the spell IDs it gets in vanilla. Those IDs carry ESC's effects.
+-- every spell ID it gets in vanilla. Those IDs carry ESC's effects.
+-- The engine still hands out the spells ESC leaves vanilla (auto-calc on), so some
+-- NPCs know a few more spells than in vanilla (docs/DECISIONS.md, decision 8).
 --
 -- Cost: the picking runs once per NPC record per session (cached), then each
--- activation is one table lookup and, at most, one spell check. No saved data:
+-- activation is one table lookup and one check per picked spell. No saved data:
 -- added spells are stored in the save by the engine itself.
 
 local core = require('openmw.core')
@@ -226,8 +228,10 @@ local function onActorActive(actor)
     local ids = getPick(actor, record)
     if #ids == 0 then return end
     local spells = types.Actor.spells(actor)
-    if spells[ids[1]] then return end -- already given (or known from an older save)
-    for k = 1, #ids do spells:add(ids[k]) end
+    -- Every ID is checked: the engine may have given some itself (spells ESC leaves vanilla).
+    for k = 1, #ids do
+        if not spells[ids[k]] then spells:add(ids[k]) end
+    end
 end
 
 if checkMode then

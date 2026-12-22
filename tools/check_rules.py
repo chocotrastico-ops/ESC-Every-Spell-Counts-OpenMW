@@ -2,7 +2,8 @@
 """Check the rules of the canonical ESC.json source.
 
 Structure: one Header record first, the declared object count, record IDs, and the
-three masters in load order. Spell records: no auto-calc (docs/DECISIONS.md, decision 6),
+three masters in load order; only game settings, magic effects (whole records, positive
+values) and spells. Spell records: no auto-calc (docs/DECISIONS.md, decision 4),
 1 to 8 effects, whole non-negative costs, names the game can show (at most 31
 characters, Windows-1252), valid effect fields. Balance itself is not checked here:
 it lives in the spell tables (docs/DESIGN.md) that tools/sync_spells.py reads.
@@ -94,7 +95,7 @@ def check(records: Any) -> tuple[list[str], Counter[str]]:
             continue
 
         record_type = record.get("type")
-        record_id = record.get("id")
+        record_id = record.get("effect_id" if record_type == "MagicEffect" else "id")
         if not isinstance(record_type, str) or not record_type:
             errors.append(f"Record at JSON index {index} has no non-empty type.")
             continue
@@ -117,6 +118,19 @@ def check(records: Any) -> tuple[list[str], Counter[str]]:
 
         if record_type == "Spell":
             errors += check_spell(record)
+        elif record_type == "GameSetting":
+            value = record.get("value", {}).get("data")
+            if not isinstance(value, (int, float)) or isinstance(value, bool) or value <= 0:
+                errors.append(f"GameSetting {record_id!r}: value must be a number above 0; found {value!r}.")
+        elif record_type == "MagicEffect":
+            value = record.get("data", {}).get("base_cost")
+            if not isinstance(value, (int, float)) or isinstance(value, bool) or value <= 0:
+                errors.append(f"MagicEffect {record_id!r}: base_cost must be a number above 0; found {value!r}.")
+            for field in ("icon", "texture", "description"):
+                if not record.get(field):
+                    errors.append(f"MagicEffect {record_id!r}: {field} is empty; the plugin replaces the whole record.")
+        else:
+            errors.append(f"Unexpected record type {record_type!r} ({record_id!r}).")
 
     return errors, counts
 
@@ -137,7 +151,7 @@ def check_spell(record: dict[str, Any]) -> list[str]:
     data = record.get("data", {})
     flags = str(data.get("flags", ""))
     if data.get("spell_type") == "Spell" and "AUTO_CALCULATE" in flags:
-        errors.append(f"{where}: auto-calc is on; ESC sets every spell's cost by hand (decision 6).")
+        errors.append(f"{where}: auto-calc is on; ESC sets every spell's cost by hand (decision 4).")
     cost = data.get("cost")
     if not isinstance(cost, int) or isinstance(cost, bool) or cost < 0:
         errors.append(f"{where}: cost must be a whole number of at least 0; found {cost!r}.")

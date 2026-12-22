@@ -5,7 +5,9 @@ autoCalcNpcSpells), with float32 arithmetic like the C++.
 
 For every auto-stat NPC in the masters it computes the NPC's stats, runs the Python
 picker and the real Lua script (LuaJIT via lupa, with mocked openmw modules), and
-compares the picked spell lists.
+compares the picked spell lists. Then it repeats each NPC with the spells the engine
+itself still hands out (the auto-calc spells that are not in ESC.json) already known,
+checks that no vanilla spell is missing afterwards, and counts the extra ones.
 
 Usage: python3 dev/check_npc_spells.py mw.json tr.json bm.json   (tes3conv JSON of the masters)
 Needs: pip install lupa numpy
@@ -189,7 +191,7 @@ def main():
                   record = function(actor) return actor.rec end }
     local Actor = { stats = { attributes = statTable('attrs', attrNames) },
                     spells = function(actor) return setmetatable({ add = function(self, id) table.insert(ADDED, id) end },
-                                                     { __index = function() return nil end }) end }
+                                                     { __index = function(_, id) return KNOWN[id] end }) end }
     package.preload['openmw.types'] = function() return { NPC = NPC, Actor = Actor } end
     package.preload['openmw.core'] = function() return {
         getGMST = function(k) return py_gmst[k] end,
@@ -199,6 +201,9 @@ def main():
     on_active = script.engineHandlers.onActorActive
     npc_type = lua.eval("require('openmw.types').NPC")
 
+    esc = {r["id"].lower() for r in json.load(open(ROOT / "ESC.json", encoding="utf-8")) if r["type"] == "Spell"}
+    engine_data = [r for r in data if r[0] not in esc]
+    complete = with_extra = extra_total = 0
     total = same = 0
     nonempty = 0
     diffs = []
@@ -212,7 +217,7 @@ def main():
         state["attrs"] = lua.table_from(attrs)
         state["skills"] = lua.table_from(skills)
         state["race"] = lua.table_from(race_spells)
-        lua.execute("ADDED = {}")
+        lua.execute("ADDED = {}; KNOWN = {}")
         actor = lua.table_from({"type": npc_type,
                                 "rec": lua.table_from({"id": key, "name": npc["name"], "race": npc["race"], "isAutocalc": True})})
         on_active(actor)
@@ -223,12 +228,23 @@ def main():
             same += 1
         else:
             diffs.append((npc["name"], want, got))
+        engine = py_pick(attrs, skills, set(race_spells), engine_data, gmst)
+        lua.execute("ADDED = {}")
+        lua.globals().KNOWN = lua.table_from({s: True for s in engine})
+        on_active(actor)
+        added = list(lua.globals().ADDED.values())
+        complete += set(want) <= set(engine) | set(added) and not set(engine) & set(added)
+        extra = set(engine) - set(want)
+        with_extra += bool(extra)
+        extra_total += len(extra)
         if key in ("albecius colollius", "hrordis", "samia", "meanen"):
             print(f"{npc['name']}: INT {attrs['intelligence']:.0f}, Destr {skills['destruction']:.0f} -> {want}")
     print(f"auto-stat NPCs checked: {total}; NPCs with at least one spell: {nonempty}; Lua == Python: {same}")
+    print(f"with the engine's own picks: {complete} NPCs have every vanilla spell; "
+          f"{with_extra} know extra spells ({extra_total} in all)")
     for d in diffs[:10]:
         print("DIFF", d)
-    return 0 if same == total else 1
+    return 0 if same == total == complete else 1
 
 
 if __name__ == "__main__":

@@ -24,7 +24,7 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 ## 4. Auto-calc off on every spell, plus an NPC spell script (2026-12-17)
 
-Every spell has auto-calc turned off and uses a cost set by hand. Spellmaking is not changed.
+Every spell ESC changes has auto-calc turned off and uses a cost set by hand. (Until 2026-12-21 this covered every spell; see decision 8. Spellmaking prices changed in decision 9.)
 
 *Why (Remmy):* "All spells will have 'automatic calculation' disabled; this means they will use the cost we set, rather than the cost derived from the formula (which simplifies everything). The spellmaking system remains as is for those who want to create overpowered spells, but the base spells will all now be useful."
 
@@ -43,7 +43,7 @@ The table stays one file in record order (the picking rules depend on that order
 
 **Correction (2026-12-19):** "record order" must be the engine's load order: OpenMW keeps spells in the order the master files store them (`mwworld/store.cpp`). PR 1 took the order from tes3conv's JSON, which sorts records by ID, so 441 of 1,939 auto-stat NPCs would have got a different spell list from vanilla. The generator now reads the order from the ESM files themselves.
 
-**Spells nobody designed by hand:** the other 325 vanilla spells that had auto-calc on (NPC-only spells without damage, quest spells) also get auto-calc off, with their cost fixed at the value the vanilla formula gave them, and nothing else changed. *Why:* decision 4 is "auto-calc off on every spell", and the NPC script only works if the engine hands out no auto-calc spells itself; fixing the cost at the vanilla value keeps them exactly as they played. This is the same cost the NPC script bakes in, and the build checks both agree.
+**Spells nobody designed by hand (replaced by decision 8):** the other 325 vanilla spells that had auto-calc on (NPC-only spells without damage, quest spells) also get auto-calc off, with their cost fixed at the value the vanilla formula gave them, and nothing else changed. *Why:* decision 4 is "auto-calc off on every spell", and the NPC script only works if the engine hands out no auto-calc spells itself; fixing the cost at the vanilla value keeps them exactly as they played. This is the same cost the NPC script bakes in, and the build checks both agree.
 
 **Platform:** OpenMW is the official target; MWSE is secondary. Remmy: "if it doesn't work in OpenMW, the project is cancelled." An MWSE version of the script isn't written yet ("We'll leave the scrolls and MWSE for later").
 
@@ -73,7 +73,33 @@ Everything is edited through this repository, by branch and pull request; ESP fi
 
 *Why (Remmy):* "from now on, we only edit via the Git repository. Please stop providing .esp files here; I will download them manually from the Git repository. Also, do not create any .esp files until I instruct you to do so. The .md files containing the spells are exempt from this rule."
 
+## 8. Unchanged spells go back to pure vanilla (2026-12-20)
+
+The plugin holds only the spells in the tables. The other vanilla auto-calc spells (297 now) are no longer in it, so they keep auto-calc on.
+
+*Why (Remmy):* "I plan to do it anyway because I'm concerned about compatibility with other mods". Carrying records that changed nothing visible only created conflicts. There is no measurable performance difference either way.
+
+**Consequence:** the engine hands these spells to auto-stat NPCs itself, and with ESC's spells out of its list it has room for more. 504 of 1,939 auto-stat NPCs know extra spells, about 12 each. *Remmy:* "If the problem is simply that the NPCs have more spells, I don't see that as a bad thing." The 3 auto-calc vendors may sell a few extra spells too.
+
+**Script change it needed:** the NPC script stopped as soon as an NPC already knew the first spell on its list. With the engine giving spells too, 153 NPCs would have lost the rest, so it now checks every spell. `dev/check_npc_spells.py` tests this.
+
+**Rejected:** *removing the extra spells by script* (more work per NPC, for something Remmy doesn't mind).
+
+## 9. Economy by game settings and base costs, no scripts (2026-12-21)
+
+Shop prices double (`fSpellValueMult` 20), spellmaking gold goes up (`fSpellMakingValueMult` 10), and Paralyze, Absorb Health and Invisibility get higher base costs. Details in DESIGN.md §15.
+
+*Why (Remmy):* "A large part of the balance is progression. We will indirectly nerf powerful spells". And: "It's not that they're overpowered—it's just that they're actually worth buying now."
+
+**Rejected:**
+- *A gold price per spell* (Remmy's first idea: keep damage spells cheap, make Paralyze and Silence cost thousands). A spell record has no gold field. It needs a replaced shop window in OpenMW or MWSE's `calcSpellPrice` event, and Remmy wanted no scripts for now.
+- *Taking low-level spells off merchants:* edits vendor NPC records, which conflicts with any mod touching them (same reason as in decision 4).
+- *Concealment at a doubled 180:* almost uncastable even at Illusion 100, so it is 120.
+- *A stronger, dearer Sanctuary:* Remmy asked not to nerf it too hard, so only its costs went up a little.
+
 ## Parked
+
+- **Enchanting service, training, travel and merchant gold:** not part of the spell economy yet.
 
 - **Scrolls and an MWSE version:** later (Remmy, 2026-12-19).
 - **Open design questions** are listed in [DESIGN.md](DESIGN.md) §10.
@@ -84,3 +110,4 @@ Everything is edited through this repository, by branch and pull request; ESP fi
 | --- | --- |
 | 2026-12-17 | Project started as VSRI; auto-calc decision and NPC spell script (PR 1). |
 | 2026-12-19 | Renamed to ESC. The pre-design framework (old DESIGN.md and its 28 open questions) was replaced by the finished design; the questions are answered there. Decisions 5–7 added, decision 4 corrected (load order). |
+| 2026-12-21 | Decisions 8 and 9 added; decision 4 narrowed to the spells ESC changes. |

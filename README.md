@@ -10,13 +10,14 @@ In vanilla Morrowind most spells for sale are too weak or too short to matter (t
 - **Spells have a personality.** Fire burns on after the hit, frost lingers, shock is cheaper, poison is weak but long. Vanilla's identical twins became creative variants.
 - **Magicka stays scarce, and spells can fail.** Costs are set by hand (auto-calc is off), mostly near vanilla. Cost is still the skill gate.
 - **Names you can read at a glance.** "Fire II (RA) Greater Fireball": effect, step, range tag, lore name, sorted so each ladder reads in order.
+- **Strong spells are earned.** Spells cost twice as much gold, and Paralyze, Absorb Health and Invisibility cost more magicka to put in your own spells.
 - **NPCs and creatures keep their spells** and cast the new versions; their damage spells are never weaker than the ones you can buy.
 
-Spellmaking is untouched. ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.com/chocotrastico-ops/VARI-Vanilla-Alchemy-Re-Implemented-Morrowind), its foundation.
+ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.com/chocotrastico-ops/VARI-Vanilla-Alchemy-Re-Implemented-Morrowind), its foundation.
 
 ## Status
 
-**Testing phase.** The first full plugin is built: 423 spells redesigned, and 325 more vanilla spells carried over with auto-calc off. It has not been tested in game yet. Scrolls and an MWSE version come later.
+**Testing phase.** The plugin holds 456 spells, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells it doesn't change are left alone. This version has not been tested in game yet. Scrolls and an MWSE version come later.
 
 ## Installation (OpenMW 0.51 or newer)
 
@@ -44,7 +45,7 @@ The spell-by-spell tables (every spell's vanilla and ESC values) are kept privat
 | `ESC - Every Spell Counts.ESP` | The plugin. Built from `ESC.json`; don't edit it by hand. |
 | `ESC.json` | The plugin's source (tes3conv JSON), generated from the spell tables by `tools/sync_spells.py`. |
 | `ESC - Every Spell Counts.omwscripts`, `scripts/ESC/` | OpenMW Lua: gives auto-stat NPCs their spells. |
-| `tools/sync_spells.py` | Spell tables + master files → `ESC.json`, with consistency checks. |
+| `tools/sync_spells.py` | Spell tables, `economy.md` and master files → `ESC.json`, with consistency checks. |
 | `tools/check_rules.py` | Checks `ESC.json`: structure, masters, and spell rules (no auto-calc, 1–8 effects, names of at most 31 characters, valid effect fields). |
 | `tools/build_esc.py` | `ESC.json` → ESP, with a JSON → ESP → JSON round-trip check; `--check` verifies the committed ESP is up to date. |
 | `tools/gen_npc_spell_data.py` | Generates `scripts/ESC/npc_spell_data.lua` from the three master files. |
@@ -69,11 +70,11 @@ python3 tools/build_esc.py
 
 ## NPC spell script (OpenMW)
 
-ESC turns auto-calc off on every spell so it can set its own costs. OpenMW only gives NPCs with auto-calculated stats ("auto-stat" NPCs) spells that keep the auto-calc flag, so without help the 523 vanilla NPCs that get spells this way (of 1,939 auto-stat NPCs) would lose them. NPCs with hand-made spell lists, creatures and spell vendors are not affected.
+ESC turns auto-calc off on the spells it changes so it can set its own costs. OpenMW only gives NPCs with auto-calculated stats ("auto-stat" NPCs) spells that keep the auto-calc flag, so without help the 523 vanilla NPCs that get spells this way (of 1,939 auto-stat NPCs) would lose them. NPCs with hand-made spell lists, creatures and spell vendors are not affected.
 
-`scripts/ESC/npc_spells.lua` fixes this. When an auto-stat NPC loads, it runs OpenMW 0.51's own spell-picking rules with vanilla's spell costs and load order (baked into `npc_spell_data.lua`), so every auto-stat NPC gets exactly the spell IDs it gets in vanilla. Those spells carry ESC's effects.
+`scripts/ESC/npc_spells.lua` fixes this. When an auto-stat NPC loads, it runs OpenMW 0.51's own spell-picking rules with vanilla's spell costs and load order (baked into `npc_spell_data.lua`), so every auto-stat NPC gets every spell ID it gets in vanilla. Those spells carry ESC's effects. The engine still hands out the spells ESC leaves vanilla, so about 500 NPCs know some extra ones.
 
-- Runs once per NPC type per session; after that, each NPC load is one table lookup. Stores nothing in the save.
+- Runs once per NPC type per session; after that, each NPC load is one table lookup and one check per picked spell. Stores nothing in the save.
 - **Check mode:** if `ESC - Every Spell Counts.ESP` is not loaded, the script changes nothing and prints `[ESC check] MATCH` or `MISMATCH` for each auto-stat NPC, comparing its pick with the engine's.
 - Set `DEBUG = true` in `npc_spells.lua` to print every NPC type's picked spells.
 - Known difference: OpenMW gives auto-calc spells only to the first copy of an auto-stat NPC loaded at the same time; the script gives every copy its spells.
