@@ -152,7 +152,7 @@ Every spell and scroll in the plugin starts with a tag like `[DFiA1]`: **D**estr
 - **No R for ranged.** *Remmy's idea:* mark only touch. He worried that it would be inconsistent if only damage spells did it, so every school does. R stays for the few ranged spells that you would expect on yourself.
 - **A second letter where two functions of a school start with the same one**: Da Damage and Dr Drain (Remmy), and by the same rule Fi Fire and Fr Frost. Claude added the reason that with a plain F the game's list would put Frost between Fireball and Fire Bite.
 - **Shorter names where needed** (Remmy): "provided they retain the same or a similar meaning within the context of vanilla lore".
-- **All scrolls except nine** get a tag, so 12 scrolls that stay vanilla otherwise are now in the plugin too. A list with half its scrolls tagged would be hard to read. The cost: another mod that edits one of those 12 now conflicts with ESC.
+- **All scrolls except nine** get a tag, so 12 scrolls that stay vanilla otherwise are now in the plugin too. A list with half its scrolls tagged would be hard to read. The cost is 23 more item records in the plugin (those 12, plus 11 scrolls that only had a new effect), so ESC conflicts with more mods that edit scrolls.
 
 **Rejected:** *"Fire II (RA) Greater Fireball"*, the old names (no school, and the effect written in full); *`[D-Fire RA I]`* (too long); *letters that aren't in the word*, like C for Frost and L for Drain (hard to learn).
 
