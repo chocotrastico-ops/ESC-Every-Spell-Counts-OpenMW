@@ -2,7 +2,7 @@
 
 **Sibling document:** [INTENT.md](INTENT.md) holds Remmy's intent: what he wants and why, in his own words. This document holds the *how*: every rule, number and naming convention that turns that intent into spells. **Authority:** the intent document carries slightly more authority than this one: "the rules serve the cause, not the other way around" (Remmy, 2026-12-19). If the two disagree, lean toward the intent, and raise the conflict with Remmy instead of settling it silently.
 
-This is the single source of truth for ESC's design (updated 2026-12-22: the 1.0 plan, decision 11). It holds rules, not copies of the values: those are in [SPELLS.md](SPELLS.md), made from the plugin, and in the spell tables (§12). Project decisions and their whys are in [DECISIONS.md](DECISIONS.md). Where a point is Claude's reading rather than Remmy's decision, it says so.
+This is the single source of truth for ESC's design (updated 2026-12-22: scrolls, decision 12). It holds rules, not copies of the values: those are in [SPELLS.md](SPELLS.md) and [SCROLLS.md](SCROLLS.md), made from the plugin, and in the spell tables (§12). Project decisions and their whys are in [DECISIONS.md](DECISIONS.md). Where a point is Claude's reading rather than Remmy's decision, it says so.
 
 ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is usable, useful and has a personality of its own, and so that a base spell is a real alternative to spellmaking. VARI (Vanilla Alchemy Re-Implemented) is its foundation.
 
@@ -11,8 +11,8 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
 ## 1. Scope
 
 1. **In scope:** every Spell record of type "spell" in Morrowind, Tribunal and Bloodmoon. That covers the 359 spells for sale (including what the 3 auto-calc vendors pick at runtime) and the NPC-only and creature-only spells, but for those only part of them (§9).
-   Also three effect base costs and two game settings (§15).
-2. **Out of scope for now** (Remmy: "We'll leave the scrolls and MWSE for later"): scrolls, enchanted items, potions, powers, abilities, diseases, and an MWSE version.
+   Also three effect base costs and two game settings (§15), and the 134 scrolls (§16).
+2. **Out of scope for now:** enchanted items other than scrolls, potions, powers, abilities, diseases, and an MWSE version.
 3. **Platform:** OpenMW 0.51+ is the official target. MWSE is secondary. If it doesn't work in OpenMW, the project is cancelled.
 4. **Auto-calc is off** on every spell ESC changes, so costs are set by hand. Spells ESC doesn't change aren't in the plugin and stay pure vanilla (decision 8). Spellmaking works as in vanilla, but costs more gold, and three effects cost more magicka (§15).
 5. **NPC spell script** (merged in PR 1): turning auto-calc off strips auto-calc NPCs of their spells (engine C++). A global Lua script re-runs vanilla's picking rules with the vanilla costs and the engine's load order baked in, so NPCs know every spell they know in vanilla and cast the ESC versions. The engine still hands out the unchanged spells itself, so 504 auto-stat NPCs also know extra ones (about 12 each, mostly buffs, Dispel, Weakness to diseases and attribute drains). Remmy accepted that. It also covers the 3 auto-calc spell vendors (Crito Olcinius, Laurina Maria, Bronrod the Roarer).
@@ -191,6 +191,7 @@ What each file of this repository is for is in the [README](../README.md#reposit
 |---|---|
 | `spells/design-<school>.md` | The six schools: every sold spell, vanilla vs ESC. **The source of every sold spell's name, effects and cost** |
 | `spells/design-npc-spells.md`, `spells/design-creature-spells.md` | Unsold NPC combat spells, and creature spells (damage only) |
+| `spells/design-scrolls.md` | All 134 scrolls, vanilla vs ESC, with the reason for each. **The source of every scroll's effects and price** (§16) |
 | `spells/economy.md` | Game settings and effect base costs (§15), with the reasons. The build reads its two tables |
 | `reference/` | Vanilla tables: all 924 vanilla spells with sellers and casters, and the inputs for the NPC and creature files |
 | `tools/` | The generators that drafted the tables, with a spells-only extract of the three ESMs |
@@ -206,7 +207,9 @@ python3 tools/make_spell_list.py
 
 `sync_spells.py` stops with an error if a row's ID is unknown, an effect can't be read, or the Vanilla column (or a vanilla value in `economy.md`) no longer matches the master files, or a spell for sale breaks a rule of §3.3 or §3.4, and warns when the derived columns are out of date. The old generators (`tools/design_<school>.py`, `rebuild.sh` in the project folder) rewrite the tables from scratch, so **running them would erase hand edits**; they are kept for reference only.
 
-**What the plugin holds:** every spell in the tables, with its ESC name, effects and cost, auto-calc off; two game settings; and three magic effects (whole vanilla records with a new base cost). Spells not in the tables are not in the plugin (decision 8 in DECISIONS.md). Abilities, powers, diseases and blights are not in the plugin.
+**How to change a scroll:** edit its ESC cell ("unchanged" keeps the vanilla effect) or its Gold cell in `design-scrolls.md`, then run the same four commands.
+
+**What the plugin holds:** every spell in the tables, with its ESC name, effects and cost, auto-calc off; the scrolls that change (§16.6); two game settings; and three magic effects (whole vanilla records with a new base cost). Spells not in the tables are not in the plugin (decision 8 in DECISIONS.md). Abilities, powers, diseases and blights are not in the plugin.
 
 ## 13. Repository
 
@@ -233,3 +236,30 @@ The goal is progression (INTENT §12): strong spells stay strong, but the player
    | Invisibility | 20 | 40 | Doubles together with the sold spells |
 
 6. **Side effects of a base cost:** new enchantments with these effects cost more. About 30 existing vanilla items with auto-calculated enchantments keep their number of uses but take 2-3 times longer to recharge. "Life Force" (14 Dagoth creatures) is in the plugin only to pin its vanilla cost of 315, so they can still cast it with their 340 magicka. A magic effect record is replaced whole, so another mod that edits the same three effects conflicts, and the last one loaded wins.
+
+## 16. Scrolls (2026-12-22)
+
+The goal: players buy scrolls to use them, not only to sell them (INTENT §15). Every value is in [SCROLLS.md](SCROLLS.md).
+
+1. **How scrolls work in OpenMW** (0.51; "tested" means seen in the running game, the rest is read in the source):
+   - The price is a fixed number on the scroll. The settings of §15 don't touch it. With equal haggling you buy at 100% and sell at 50%.
+   - A scroll needs no skill or magicka and never fails. It works while silenced (tested) and casts almost at once (tested). You can't use one while paralyzed.
+   - Enemies can still resist: with vanilla's Paralyze and Silence scrolls, about 6 in 10 people were affected (tested).
+   - The same scroll twice replaces itself; different scrolls add up (tested). For the Barriers that matters little, because armor never removes more than 75% of a hit.
+   - Dispel removes spells but not scroll effects (tested).
+   - Clicking a scroll in the inventory only opens its text. It is cast from the magic menu or a quick key.
+2. **A price fits a job, not a formula.** Small helpers cost 40-60 gold, emergency tools 80-120, strong ones about 150, and exceptional ones 500 and up. The median went from 112 to 85.
+3. **A scroll must do its job when you read it.** No rolls that start near zero, unless the gamble is the point (The Gambler's Prayer), and nothing below the point where the engine ignores it (§2.10).
+4. **A nerfed spell doesn't mean a nerfed scroll** (Remmy). You pay for every use and get one try, so a scroll is judged by itself: 15 s of Paralyze, 30 s of Silence and 60 s of Invisibility stay.
+5. **Scrolls and potions:** for an emergency (healing, escaping) a scroll may beat a VARI potion of the same price. For something long, the potion is the better buy. So the Fortify attribute scrolls are strong and last 30 s.
+6. **What already works stays vanilla:** 27 scrolls are not in the plugin at all, and 25 only get a new price. Names, texts, weights, shops and loot lists are not touched.
+7. **No two scrolls do the same thing,** and none is a worse copy of another (the build checks the second part). The three vanilla pairs were split: Breva's Averted Eyes is the thief's Invisibility, Spelltwist is half Reflect and half Spell Absorption, and Windform is a 10 s dash.
+8. **Three color families for attributes:** Grey drains 30 from a distance (plus 100 Fatigue), Red absorbs 30 by touch (plus 25 Health), Black damages 50 for good by touch (plus 50 Health). The second effect gives even Luck and Personality a use.
+9. **Exceptional scrolls** keep their vanilla price: Windwalker, Summon Golden Saint, The Ninth Barrier, Greater and Supreme Domination. The last three were expensive without being powerful, so they got stronger.
+10. **Slow Fall 1** only removes fall damage. Higher values also brake you in the air on every physics step, which is why vanilla's Hoptoad (Slow Fall 80) hardly jumped forward. This is the exception to §6.2.
+11. **Loot is worth less:** the 240 scrolls lying around the world lose 22% of their total value (42,179 to 32,760 gold).
+12. **Compatibility:** a Book or Enchanting record is replaced whole, so another mod that edits the same scroll conflicts, and the last one loaded wins.
+
+**Open**
+- Some names are cut short or missing a space in vanilla ("Radrene'sSpellBreaker", "Prince Ov's Brightbal"). The full names would be 32 characters, one over the limit of 31, so they stay.
+- Creatures can't be tested in the engine, so the scrolls that calm, scare or command them are only tested on people.

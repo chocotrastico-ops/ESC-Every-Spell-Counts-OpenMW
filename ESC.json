@@ -5,8 +5,8 @@
     "version": 1.3,
     "file_type": "Esp",
     "author": "chocotrastico-ops",
-    "description": "ESC - Every Spell Counts: every vanilla spell reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too.",
-    "num_objects": 461,
+    "description": "ESC - Every Spell Counts: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too.",
+    "num_objects": 646,
     "masters": [
       [
         "Morrowind.esm",
@@ -12013,6 +12013,4316 @@
       "spell_type": "Spell",
       "cost": 95,
       "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_alvusiaswarping_en",
+    "effects": [
+      {
+        "magic_effect": "Dispel",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 38,
+      "max_charge": 38,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_balefulsuffering_en",
+    "effects": [
+      {
+        "magic_effect": "Blind",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 30,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "Burden",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 10,
+        "min_magnitude": 200,
+        "max_magnitude": 200
+      },
+      {
+        "magic_effect": "DemoralizeCreature",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 10,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      },
+      {
+        "magic_effect": "DemoralizeHumanoid",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 10,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      },
+      {
+        "magic_effect": "DisintegrateArmor",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 5,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "DisintegrateWeapon",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 5,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 197,
+      "max_charge": 197,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_blackdespair_en",
+    "effects": [
+      {
+        "magic_effect": "DamageAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 40,
+      "max_charge": 40,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_blackfate_en",
+    "effects": [
+      {
+        "magic_effect": "DamageAttribute",
+        "skill": "None",
+        "attribute": "Luck",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 40,
+      "max_charge": 40,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_blackmind_en",
+    "effects": [
+      {
+        "magic_effect": "DamageAttribute",
+        "skill": "None",
+        "attribute": "Intelligence",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 40,
+      "max_charge": 40,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_blackscorn_en",
+    "effects": [
+      {
+        "magic_effect": "DamageAttribute",
+        "skill": "None",
+        "attribute": "Personality",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 40,
+      "max_charge": 40,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_blacksloth_en",
+    "effects": [
+      {
+        "magic_effect": "DamageAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 40,
+      "max_charge": 40,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_blackweakness_en",
+    "effects": [
+      {
+        "magic_effect": "DamageAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 40,
+      "max_charge": 40,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_bloodfire_en",
+    "effects": [
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "FortifyAttackBonus",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 18,
+      "max_charge": 18,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_bloodthief_en",
+    "effects": [
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Endurance",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 80,
+      "max_charge": 80,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_brevasavertedeyes_en",
+    "effects": [
+      {
+        "magic_effect": "Invisibility",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "Chameleon",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 60,
+      "max_charge": 60,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_celerity_en",
+    "effects": [
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 60,
+      "max_charge": 60,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_corruptarcanix_en",
+    "effects": [
+      {
+        "magic_effect": "Dispel",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 1,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      },
+      {
+        "magic_effect": "DamageMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 1,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 75,
+      "max_charge": 75,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_dawnsprite_en",
+    "effects": [
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 40,
+        "max_magnitude": 40
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 60,
+      "max_charge": 60,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_dedresmasterfuleye_en",
+    "effects": [
+      {
+        "magic_effect": "CalmCreature",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 20,
+        "duration": 30,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 31,
+      "max_charge": 31,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_didalasknack_en",
+    "effects": [
+      {
+        "magic_effect": "Charm",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 90,
+      "max_charge": 90,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_elevramssty_en",
+    "effects": [
+      {
+        "magic_effect": "Blind",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 60,
+        "max_magnitude": 60
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 56,
+      "max_charge": 56,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_fadersleadenflesh_en",
+    "effects": [
+      {
+        "magic_effect": "Burden",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 400,
+        "max_magnitude": 400
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 56,
+      "max_charge": 56,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_feldramstrepidation_en",
+    "effects": [
+      {
+        "magic_effect": "DemoralizeHumanoid",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 20,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 225,
+      "max_charge": 225,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_fifthbarrier_en",
+    "effects": [
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 75,
+      "max_charge": 75,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_firstbarrier_en",
+    "effects": [
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 15,
+        "max_magnitude": 15
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 15,
+      "max_charge": 15,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_flamebane_en",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToFire",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 75,
+        "max_magnitude": 75
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 45,
+      "max_charge": 45,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_flameguard_en",
+    "effects": [
+      {
+        "magic_effect": "ResistFire",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 75,
+        "max_magnitude": 75
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 60,
+      "max_charge": 60,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_fourthbarrier_en",
+    "effects": [
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 40,
+        "max_magnitude": 40
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 60,
+      "max_charge": 60,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_frostbane_en",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToFrost",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 75,
+        "max_magnitude": 75
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 45,
+      "max_charge": 45,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_frostguard_en",
+    "effects": [
+      {
+        "magic_effect": "ResistFrost",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 75,
+        "max_magnitude": 75
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 60,
+      "max_charge": 60,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_galmsesseal_en",
+    "effects": [
+      {
+        "magic_effect": "Lock",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 1,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 8,
+      "max_charge": 8,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_gamblersprayer_en",
+    "effects": [
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Luck",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 90,
+      "max_charge": 90,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_gonarsgoad_en",
+    "effects": [
+      {
+        "magic_effect": "FrenzyCreature",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      },
+      {
+        "magic_effect": "Blind",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 45,
+      "max_charge": 45,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_greaterdomination_en",
+    "effects": [
+      {
+        "magic_effect": "CommandCreature",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "CommandHumanoid",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 675,
+      "max_charge": 1350,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_greydeath_en",
+    "effects": [
+      {
+        "magic_effect": "DrainHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 60,
+        "max_magnitude": 60
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_greydespair_en",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "DrainFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_greyfate_en",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Luck",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "DrainFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_greymind_en",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Intelligence",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "DrainFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_greyscorn_en",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Personality",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "DrainFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_greysloth_en",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "DrainFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_greyweakness_en",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "DrainFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_healing_en",
+    "effects": [
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 13,
+      "max_charge": 13,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_heartwise_en",
+    "effects": [
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Personality",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 40,
+        "max_magnitude": 40
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 60,
+      "max_charge": 60,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_inasismysticfinger_en",
+    "effects": [
+      {
+        "magic_effect": "Telekinesis",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_insight_en",
+    "effects": [
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Intelligence",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 40,
+        "max_magnitude": 40
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 60,
+      "max_charge": 60,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_lesserdomination_en",
+    "effects": [
+      {
+        "magic_effect": "CommandCreature",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "CommandHumanoid",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 270,
+      "max_charge": 270,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_llirosglowingeye_en",
+    "effects": [
+      {
+        "magic_effect": "NightEye",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 120,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_mageseye_en",
+    "effects": [
+      {
+        "magic_effect": "DetectEnchantment",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 150,
+        "max_magnitude": 150
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_mageweal_en",
+    "effects": [
+      {
+        "magic_effect": "FortifyMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 120,
+      "max_charge": 120,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_manarape_en",
+    "effects": [
+      {
+        "magic_effect": "AbsorbMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 15
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 60,
+      "max_charge": 270,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_mindfeeder_en",
+    "effects": [
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Intelligence",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Luck",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Personality",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 120,
+      "max_charge": 120,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_mondensinstigator_en",
+    "effects": [
+      {
+        "magic_effect": "FrenzyHumanoid",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 20,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 90,
+      "max_charge": 90,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_ninthbarrier_en",
+    "effects": [
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      },
+      {
+        "magic_effect": "ResistFire",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 75,
+        "max_magnitude": 75
+      },
+      {
+        "magic_effect": "ResistFrost",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 75,
+        "max_magnitude": 75
+      },
+      {
+        "magic_effect": "ResistShock",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 75,
+        "max_magnitude": 75
+      },
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 20,
+        "min_magnitude": 0,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 560,
+      "max_charge": 575,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_oathfast_en",
+    "effects": [
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 40,
+        "max_magnitude": 40
+      },
+      {
+        "magic_effect": "ResistMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 60,
+      "max_charge": 60,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_princeovsbrightball_en",
+    "effects": [
+      {
+        "magic_effect": "Light",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 180,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 36,
+      "max_charge": 36,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_purityofbody_en",
+    "effects": [
+      {
+        "magic_effect": "CureCommonDisease",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "CureBlightDisease",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "CurePoison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 200,
+        "max_magnitude": 200
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 100,
+      "max_charge": 350,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_radiyasicymask_en",
+    "effects": [
+      {
+        "magic_effect": "FrostShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 113,
+      "max_charge": 113,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_radrenesspellbreaker_en",
+    "effects": [
+      {
+        "magic_effect": "Dispel",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 25,
+      "max_charge": 25,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_reddespair_en",
+    "effects": [
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_redfate_en",
+    "effects": [
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Luck",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_redmind_en",
+    "effects": [
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Intelligence",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_redscorn_en",
+    "effects": [
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Personality",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_redsloth_en",
+    "effects": [
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_redweakness_en",
+    "effects": [
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_reynosbeastfinder_en",
+    "effects": [
+      {
+        "magic_effect": "DetectAnimal",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 150,
+        "max_magnitude": 150
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 23,
+      "max_charge": 23,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_salensvivication_en",
+    "effects": [
+      {
+        "magic_effect": "CurePoison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "CureCommonDisease",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "ResistPoison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 75,
+        "max_magnitude": 75
+      },
+      {
+        "magic_effect": "ResistParalysis",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 75,
+        "max_magnitude": 75
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 25,
+      "max_charge": 25,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_savagemight_en",
+    "effects": [
+      {
+        "magic_effect": "FortifyAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 40,
+        "max_magnitude": 40
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 60,
+      "max_charge": 60,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_secondbarrier_en",
+    "effects": [
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_selisfieryward_en",
+    "effects": [
+      {
+        "magic_effect": "FireShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 113,
+      "max_charge": 113,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_shockbane_en",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToShock",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 75,
+        "max_magnitude": 75
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_shockguard_en",
+    "effects": [
+      {
+        "magic_effect": "ResistShock",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 75,
+        "max_magnitude": 75
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 120,
+      "max_charge": 120,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_sixthbarrier_en",
+    "effects": [
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 60,
+        "max_magnitude": 60
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 90,
+      "max_charge": 90,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_stormward_en",
+    "effects": [
+      {
+        "magic_effect": "LightningShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 113,
+      "max_charge": 113,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_supremedomination_en",
+    "effects": [
+      {
+        "magic_effect": "CommandCreature",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "CommandHumanoid",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 1350,
+      "max_charge": 2700,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_telvinscourage_en",
+    "effects": [
+      {
+        "magic_effect": "RallyHumanoid",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 15,
+        "duration": 60,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      },
+      {
+        "magic_effect": "RallyCreature",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 15,
+        "duration": 60,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      },
+      {
+        "magic_effect": "FortifyAttackBonus",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 15,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 63,
+      "max_charge": 126,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_tendilstrembling_en",
+    "effects": [
+      {
+        "magic_effect": "DemoralizeCreature",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 15,
+        "duration": 10,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      },
+      {
+        "magic_effect": "DemoralizeHumanoid",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 15,
+        "duration": 10,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 63,
+      "max_charge": 126,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_tevilspeace_en",
+    "effects": [
+      {
+        "magic_effect": "CalmHumanoid",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      },
+      {
+        "magic_effect": "CalmCreature",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 70,
+      "max_charge": 140,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_tevralshawkshaw_en",
+    "effects": [
+      {
+        "magic_effect": "DetectKey",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 150,
+        "max_magnitude": 150
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 90,
+      "max_charge": 90,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_thirdbarrier_en",
+    "effects": [
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 45,
+      "max_charge": 45,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_tinurshoptoad_en",
+    "effects": [
+      {
+        "magic_effect": "Jump",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 40,
+        "max_magnitude": 40
+      },
+      {
+        "magic_effect": "SlowFall",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 60,
+      "max_charge": 1080,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_toususabidingbeast_en",
+    "effects": [
+      {
+        "magic_effect": "RallyCreature",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      },
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 3,
+        "max_magnitude": 3
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 36,
+      "max_charge": 36,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_tranasasspelltwist_en",
+    "effects": [
+      {
+        "magic_effect": "Reflect",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "SpellAbsorption",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 150,
+      "max_charge": 800,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_ulmjuicedasfeather_en",
+    "effects": [
+      {
+        "magic_effect": "Feather",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 120,
+        "min_magnitude": 250,
+        "max_magnitude": 250
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 60,
+      "max_charge": 1200,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_vaerminaspromise_en",
+    "effects": [
+      {
+        "magic_effect": "Charm",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 40,
+        "max_magnitude": 40
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 360,
+      "max_charge": 360,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_vigor_en",
+    "effects": [
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_windform_en",
+    "effects": [
+      {
+        "magic_effect": "Invisibility",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "Levitate",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 500,
+        "max_magnitude": 500
+      },
+      {
+        "magic_effect": "SlowFall",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 20,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 4560,
+      "max_charge": 4560,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_alvusiaswarping",
+    "name": "Scroll of Alvusia's Warping",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_alvusiaswarping_en",
+    "text": "<FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">BY THE POWER OF THE GODS, I INVOKE THEE</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_argentglow",
+    "name": "Scroll of The Argent Glow",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_argentglow_en",
+    "text": "<FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">I AM THAT IS, ALWAYS WAS, AND ALWAYS SHALL BE</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_balefulsuffering",
+    "name": "Scroll of Baleful Suffering",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_balefulsuffering_en",
+    "text": "<FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">SUFFER NO FOOLS. INVOKE WITH NO DOUBTS, NO HESITATION.</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 150,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_blackdespair",
+    "name": "Scroll of Black Despair",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_blackdespair_en",
+    "text": "<FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">INVOKE WITH FAITH THAT YOUR ENEMIES MUST BE DESTROYED.</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_blackfate",
+    "name": "Scroll of Black Fate",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_blackfate_en",
+    "text": "<FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">INVOKE SWIFTLY AND WISELY </FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_blackmind",
+    "name": "Scroll of Black Mind",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_blackmind_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">BE WISE INVOKING YOUR WILL</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_blackscorn",
+    "name": "Scroll of Black Scorn",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_blackscorn_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">DEATH AND DESTRUCTION TO YOUR ENEMIES</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_blacksloth",
+    "name": "Scroll of Black Sloth",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_blacksloth_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WHERE'S THE MONEY IN THAT?</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_blackstorm",
+    "name": "Scroll of The Black Storm",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_blackstorm_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">LONG LIVE THE PROPHECY</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 120,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_blackweakness",
+    "name": "Scroll of Black Weakness",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_blackweakness_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">DOWN WITH DUNMER OPPRESSION</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_bloodfire",
+    "name": "Scroll of Bloodfire",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_bloodfire_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">STRENGTH AND HONOR</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_bloodthief",
+    "name": "Scroll of The Blood Thief",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_bloodthief_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">MAY YOUR FEET BE SWIFT AND SURE</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 150,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_brevasavertedeyes",
+    "name": "Scroll of Breva's Averted Eyes",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_brevasavertedeyes_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">MY GODS, MAY THIS INVOCATION PROVE MY DEDICATION AND WORTH</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 120,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_celerity",
+    "name": "Scroll of Celerity",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_celerity_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">INVOKE IN THE NAME OF RIGHTEOUSNESS</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_corruptarcanix",
+    "name": "Scroll of Corrupt Arcanix",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_corruptarcanix_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">INVOKE SWIFTLY AND WISELY </FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_dawnsprite",
+    "name": "Scroll of The Dawn Sprite",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_dawnsprite_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">FOR THE GODS!</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_daynarsairybubble",
+    "name": "Scroll of Daynar's Airy Bubble",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_daynarsairybubble_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 50,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_dedresmasterfuleye",
+    "name": "Scroll of Dedres' Masterful Eye",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_dedresmasterfuleye_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">BY THE GODS, I INVOKE THIS POWER</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 80,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_didalasknack",
+    "name": "Scroll of Didala's Knack",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_didalasknack_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">IN THE NAME OF THE GODS!</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 40,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_drathiswinterguest",
+    "name": "Scroll of Drathis' Winter Guest",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_drathiswinterguest_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">GREED EVENTUALLY TRAPS US ALL</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 50,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_ekashslocksplitter",
+    "name": "Scroll of Ekash's Lock Splitter",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_ekashslocksplitter_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 150,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_elementalburstfire",
+    "name": "Scroll of Elemental Burst:Fire",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_elementalburstfire_en",
+    "text": "<DIV ALIGN=\"center\"><FONT SIZE=\"36\" FACE=\"Daedric\">Elemental Burst - Fire<P>\r\n\r\nThe afore-mentioned personage has been marked for honorable execution in accordance to the lawful tradition and practice of the Morag Tong Guild. The Bearer of this non-disputable document has official sanctioned license to kill the afore-mentioned personage.<P>\r\n\r\nThe afore-mentioned personage has been marked for honorable execution in accordance to the lawful tradition and practice of the Morag Tong Guild. The Bearer of this non-disputable document has official sanctioned license to kill the afore-mentioned personage.<P>\r\n\r\n</FONT>\r\n</DIV>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_elementalburstfrost",
+    "name": "Scroll of Elemental Burst:Frost",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_elementalburstfrost_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"12\" FACE=\"Daedric\">CRUSH YOUR ENEMIES</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_elementalburstshock",
+    "name": "Scroll of Elemental Burst:Shock",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_elementalburstshock_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">DESTRUCTION TO ALL FOES</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_elevramssty",
+    "name": "Scroll of Elevram's Sty",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_elevramssty_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">I INVOKE FOR THE GODS, FOR MY ANCESTORS, AND FOR REVENGE</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_fadersleadenflesh",
+    "name": "Scroll of Fader's Leaden Flesh",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_fadersleadenflesh_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">DEATH STALKS US ALL</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_feldramstrepidation",
+    "name": "Scroll of Feldram's Trepidation",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_feldramstrepidation_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 80,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_fifthbarrier",
+    "name": "Scroll of The Fifth Barrier",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_fifthbarrier_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">ENDLESS PAIN AND SUFFERING</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 120,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_firstbarrier",
+    "name": "Scroll of The First Barrier",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_firstbarrier_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 40,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_flamebane",
+    "name": "Scroll of Flamebane",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_flamebane_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_flameguard",
+    "name": "Scroll of Flameguard",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_flameguard_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 80,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_fourthbarrier",
+    "name": "Scroll of The Fourth Barrier",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_fourthbarrier_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 90,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_fphyggisgemfeeder",
+    "name": "Scroll of Fphyggi's Gem-Feeder",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_fphyggisgemfeeder_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 40,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_frostbane",
+    "name": "Scroll of Frostbane",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_frostbane_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_frostguard",
+    "name": "Scroll of Frostguard",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_frostguard_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 80,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_galmsesseal",
+    "name": "Scroll of Galmes' Seal",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_galmsesseal_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 40,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_gamblersprayer",
+    "name": "Scroll of The Gambler's Prayer",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_gamblersprayer_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_gonarsgoad",
+    "name": "Scroll of Gonar's Goad",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_gonarsgoad_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_greydeath",
+    "name": "Scroll of Grey Death",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_greydeath_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_greydespair",
+    "name": "Scroll of Grey Despair",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_greydespair_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_greyfate",
+    "name": "Scroll of Grey Fate",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_greyfate_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_greymind",
+    "name": "Scroll of Grey Mind",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_greymind_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_greyscorn",
+    "name": "Scroll of Grey Scorn",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_greyscorn_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_greysloth",
+    "name": "Scroll of Grey Sloth",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_greysloth_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_greyweakness",
+    "name": "Scroll of Grey Weakness",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_greyweakness_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_healing",
+    "name": "Scroll of Healing",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_healing_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_heartwise",
+    "name": "Scroll of Heartwise",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_heartwise_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_hellfire",
+    "name": "Scroll of Hellfire",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_hellfire_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">SANCTIFY WITH BLOOD AND FIRE</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 120,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_inaschastening",
+    "name": "Scroll of Inas' Chastening",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_inaschastening_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 50,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_inasismysticfinger",
+    "name": "Scroll of Inasi's Mystic Finger",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_inasismysticfinger_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 40,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_insight",
+    "name": "Scroll of Insight",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_insight_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">IN THE NAME OF THE GODS!</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_invisibility",
+    "name": "Scroll of Invisibility",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_invisibility_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">SHADOWS AND FOG</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 100
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_lesserdomination",
+    "name": "Scroll of Lesser Domination",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_lesserdomination_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 150,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_llirosglowingeye",
+    "name": "Scroll of Lliros' Glowing Eye",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_llirosglowingeye_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 40,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_lordmhasvengeance",
+    "name": "Scroll of Lord Mhas' Vengeance",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_lordmhasvengeance_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 120,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_mageseye",
+    "name": "Scroll of The Mage's Eye",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_mageseye_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 40,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_mageweal",
+    "name": "Scroll of Mageweal",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_mageweal_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_manarape",
+    "name": "Scroll of Manarape",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_manarape_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 120,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_mindfeeder",
+    "name": "Scroll of The Mind Feeder",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_mindfeeder_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 150,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_mondensinstigator",
+    "name": "Scroll of Monden's Instigator",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_mondensinstigator_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_oathfast",
+    "name": "Scroll of The Oathfast",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_oathfast_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_princeovsbrightball",
+    "name": "Scroll of Prince Ov's Brightbal",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_princeovsbrightball_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 40,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_radiyasicymask",
+    "name": "Scroll of Radiya's Icy Mask",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_radiyasicymask_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 80,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_radrenesspellbreaker",
+    "name": "Scroll of Radrene'sSpellBreaker",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_radrenesspellbreaker_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 40,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_reddespair",
+    "name": "Scroll of Red Despair",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_reddespair_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_redfate",
+    "name": "Scroll of Red Fate",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_redfate_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_redmind",
+    "name": "Scroll of Red Mind",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_redmind_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_redscorn",
+    "name": "Scroll of Red Scorn",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_redscorn_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_redsloth",
+    "name": "Scroll of Red Sloth",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_redsloth_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_redweakness",
+    "name": "Scroll of Red Weakness",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_redweakness_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_restoration",
+    "name": "Scroll of Restoration",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_restoration_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">I AM THAT IS AND ALWAYS WAS</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 120,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_reynosbeastfinder",
+    "name": "Scroll of Reynos' Beast Finder",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_reynosbeastfinder_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 40,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_reynosfins",
+    "name": "Scroll of Reynos' Fins",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_reynosfins_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_salensvivication",
+    "name": "Scroll of Salen's Vivication",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_salensvivication_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 80,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_savagemight",
+    "name": "Scroll of Savage Might",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_savagemight_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_secondbarrier",
+    "name": "Scroll of The Second Barrier",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_secondbarrier_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 50,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_selisfieryward",
+    "name": "Scroll of Selis' Fiery Ward",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_selisfieryward_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 80,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_selynsmistslippers",
+    "name": "Scroll of Selyn's Mist Slippers",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_selynsmistslippers_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 50,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_sertisesporphyry",
+    "name": "Scroll of Sertises' Porphyry",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_sertisesporphyry_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 150,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_shockbane",
+    "name": "Scroll of Shockbane",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_shockbane_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_shockguard",
+    "name": "Scroll of Shockguard",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_shockguard_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 80,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_sixthbarrier",
+    "name": "Scroll of The Sixth Barrier",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_sixthbarrier_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 150,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_stormward",
+    "name": "Scroll of Stormward",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_stormward_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 80,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_summonflameatronach",
+    "name": "Scroll of Summon Flame Atronach",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_summonflameatronach_EN",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">BEHOLD!</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 120,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 100
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_summonfrostatronach",
+    "name": "Scroll of Summon Frost Atronach",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_summonfrostatronach_EN",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 140,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 100
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_summonskeletalservant",
+    "name": "Scroll of Summon Skeleton",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_summonskeletalminion",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">THE DUST SHALL SERVE ME!</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_taldamsscorcher",
+    "name": "Scroll of Taldam's Scorcher",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_taldamsscorcher_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">THE DUST SHALL SERVE ME!</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 50,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_telvinscourage",
+    "name": "Scroll of Telvin's Courage",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_telvinscourage_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_tendilstrembling",
+    "name": "Scroll of Tendil's Trembling",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_tendilstrembling_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_tevilspeace",
+    "name": "Scroll of Tevil's Peace",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_tevilspeace_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 80,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_tevralshawkshaw",
+    "name": "Scroll of Tevral's Hawkshaw",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_tevralshawkshaw_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 40,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_thirdbarrier",
+    "name": "Scroll of The Third Barrier",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_thirdbarrier_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 70,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_tinurshoptoad",
+    "name": "Scroll of Tinur's Hoptoad",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_tinurshoptoad_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_toususabidingbeast",
+    "name": "Scroll of Tousu's Abiding Beast",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_toususabidingbeast_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_tranasasspellmire",
+    "name": "Scroll of Tranasa's Spellmire",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_tranasasspellmire_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 150,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_tranasasspelltrap",
+    "name": "Scroll of Tranasa's Spelltrap",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_tranasasspelltrap_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 150,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 100
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_tranasasspelltwist",
+    "name": "Scroll of Tranasa's Spelltwist",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_tranasasspelltwist_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 150,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_ulmjuicedasfeather",
+    "name": "Scroll of Ulm Juiceda's Feather",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_ulmjuicedasfeather_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 60,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_uthshandofheaven",
+    "name": "Scroll of Uth's Hand of Heaven",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_uthshandofheaven_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 120,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_vaerminaspromise",
+    "name": "Scroll of Vaermina's Promise",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_vaerminaspromise_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 100,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_vigor",
+    "name": "Scroll of Vigor",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_vigor_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">STRENGTH AND HONOR</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 50,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_vitality",
+    "name": "Scroll of Vitality",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_vitality_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">SHE WAS A LOVELY CHILD, FULL OF LIFE AND BEAUTY. MY ACTIONS PAINED ME, BUT I DID WHAT HAD TO BE DONE...TO SAVE HER.</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 80,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 0
+    }
+  },
+  {
+    "type": "Book",
+    "flags": "",
+    "id": "sc_windform",
+    "name": "Scroll of Windform",
+    "script": "",
+    "mesh": "m\\text_scroll_01.nif",
+    "icon": "m\\tx_scroll_open_01.tga",
+    "enchanting": "sc_windform_en",
+    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
+    "data": {
+      "weight": 0.2,
+      "value": 150,
+      "book_type": "Scroll",
+      "skill": "None",
+      "enchantment": 100
     }
   }
 ]

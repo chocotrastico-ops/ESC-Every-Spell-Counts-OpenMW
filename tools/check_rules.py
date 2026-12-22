@@ -3,9 +3,10 @@
 
 Structure: one Header record first, the declared object count, record IDs, and the
 three masters in load order; only game settings, magic effects (whole records, positive
-values) and spells. Spell records: no auto-calc (docs/DECISIONS.md, decision 4),
+values), spells and scrolls (Book and Enchanting records). Spell records: no auto-calc (docs/DECISIONS.md, decision 4),
 1 to 8 effects, whole non-negative costs, names the game can show (at most 31
-characters, Windows-1252), valid effect fields. Balance itself is not checked here:
+characters, Windows-1252), valid effect fields. Scrolls: still scrolls, still single-use,
+a price of at least 1, valid effect fields. Balance itself is not checked here:
 it lives in the spell tables (docs/DESIGN.md) that tools/sync_spells.py reads.
 
 Exit code 0: no structural errors.
@@ -118,6 +119,20 @@ def check(records: Any) -> tuple[list[str], Counter[str]]:
 
         if record_type == "Spell":
             errors += check_spell(record)
+        elif record_type == "Book":
+            data = record.get("data", {})
+            if data.get("book_type") != "Scroll" or not record.get("enchanting"):
+                errors.append(f"Book {record_id!r}: only scrolls with an enchantment belong in the plugin.")
+            value = data.get("value")
+            if not isinstance(value, int) or isinstance(value, bool) or value < 1:
+                errors.append(f"Book {record_id!r}: price must be a whole number of at least 1; found {value!r}.")
+            for field in ("name", "mesh", "icon", "text"):
+                if not record.get(field):
+                    errors.append(f"Book {record_id!r}: {field} is empty; the plugin replaces the whole record.")
+        elif record_type == "Enchanting":
+            if record.get("data", {}).get("enchant_type") != "CastOnce":
+                errors.append(f"Enchanting {record_id!r}: a scroll's enchantment must be CastOnce.")
+            errors += check_effects(f"Enchanting {record_id!r}", record.get("effects"))
         elif record_type == "GameSetting":
             value = record.get("value", {}).get("data")
             if not isinstance(value, (int, float)) or isinstance(value, bool) or value <= 0:
@@ -155,7 +170,11 @@ def check_spell(record: dict[str, Any]) -> list[str]:
     cost = data.get("cost")
     if not isinstance(cost, int) or isinstance(cost, bool) or cost < 0:
         errors.append(f"{where}: cost must be a whole number of at least 0; found {cost!r}.")
-    effects = record.get("effects")
+    return errors + check_effects(where, record.get("effects"))
+
+
+def check_effects(where: str, effects: Any) -> list[str]:
+    errors: list[str] = []
     if not isinstance(effects, list) or not 1 <= len(effects) <= 8:
         errors.append(f"{where}: must have 1 to 8 effects.")
         return errors

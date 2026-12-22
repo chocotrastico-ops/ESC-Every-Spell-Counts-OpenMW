@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build ESC.json (the plugin's canonical source) from the ESC spell tables.
+"""Build ESC.json (the plugin's canonical source) from the ESC spell and scroll tables.
 
 The spell values are designed in Markdown tables (one file per school, plus the
 NPC-only and creature spell files); see docs/DESIGN.md. Each table row carries the
@@ -10,6 +10,9 @@ turns those rows into Spell records:
   name), effects and cost, with auto-calc turned off.
 - Every other vanilla spell is left out of the plugin, so it stays pure vanilla
   (decision 8).
+
+design-scrolls.md holds the scrolls. A new effect becomes an Enchanting record, a new price
+a Book record; what a scroll keeps from vanilla is left out (decision 12).
 
 economy.md in the same folder adds the game settings and the effect base costs whose
 ESC value differs from vanilla (decision 9).
@@ -45,8 +48,10 @@ SCHOOL_FILES = ["alteration", "conjuration", "destruction", "illusion", "mystici
 OTHER_FILES = ["npc-spells", "creature-spells"]
 SOLD_FILES = [f"design-{school}.md" for school in SCHOOL_FILES]
 FOR_SALE = ROOT / "tools" / "spells_for_sale.json"  # used by make_spell_list.py
+SCROLL_GROUPS = ROOT / "tools" / "scroll_groups.json"  # used by make_spell_list.py
+SCROLL_HEADER = "| Scroll | ID | Vanilla | ESC | Gold before | Gold | Why |"
 DESCRIPTION = (
-    "ESC - Every Spell Counts: every vanilla spell reworked so it is usable, useful and worth casting. "
+    "ESC - Every Spell Counts: every vanilla spell and scroll reworked so it is usable, useful and worth casting. "
     "OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too."
 )
 
@@ -219,6 +224,70 @@ def read_economy(folder: Path) -> tuple[dict[str, tuple[float, float]], dict[str
     return settings, base_costs
 
 
+def read_scrolls(path: Path) -> list[dict]:
+    """The scroll table's rows; "esc" is None where the effect stays vanilla."""
+    rows, group, in_table = [], None, False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("## "):
+            group = line[3:].strip()
+        if line == SCROLL_HEADER:
+            in_table = True
+        elif not line.startswith("|"):
+            in_table = False
+        elif in_table and not line.startswith("|---"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if len(cells) != 7:
+                raise ValueError(f"{path.name}: row has {len(cells)} cells instead of 7: {line[:80]}")
+            name, sid, vanilla, esc, before, gold, _ = cells
+            rows.append({
+                "group": group, "name": name, "id": sid.strip("`").lower(), "vanilla": vanilla.split("<br>"),
+                "esc": None if esc == "unchanged" else esc.split("<br>"), "before": int(before), "gold": int(gold),
+            })
+    return rows
+
+
+def build_scrolls(rows: list[dict], books: dict[str, dict], enchantments: dict[str, dict], index: dict,
+                  default_duration: dict[str, int], errors: list[str]) -> tuple[list[dict], list[dict]]:
+    """The Book and Enchanting records of the scrolls that change. Adds problems to errors."""
+    scrolls = {i: b for i, b in books.items() if b["data"]["book_type"] == "Scroll" and b["enchanting"]}
+    ids = [r["id"] for r in rows]
+    errors += [f"scroll {i!r} is listed twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    errors += [f"scroll {i!r} is missing from the table" for i in sorted(set(scrolls) - set(ids))]
+    users: dict[str, int] = {}
+    for b in books.values():
+        users[b["enchanting"].lower()] = users.get(b["enchanting"].lower(), 0) + 1
+    new_books, new_enchantments, final = [], [], []
+    for row in rows:
+        where = f"scroll {row['id']!r}"
+        book = scrolls.get(row["id"])
+        if book is None:
+            errors.append(f"{where}: no such scroll in the masters")
+            continue
+        ench = enchantments[book["enchanting"].lower()]
+        try:
+            vanilla = [parse_effect(t, index, default_duration) for t in row["vanilla"]]
+            effects = None if row["esc"] is None else [parse_effect(t, index, default_duration) for t in row["esc"]]
+        except ValueError as exc:
+            errors.append(f"{where}: {exc}")
+            continue
+        if row["name"] != book["name"] or row["before"] != book["data"]["value"] or len(vanilla) != len(
+            ench["effects"]) or not all(same_effect(x, y) for x, y in zip(vanilla, ench["effects"])):
+            errors.append(f"{where}: name, vanilla effect or old price does not match the masters")
+        if effects is not None:
+            if len(effects) > 8:
+                errors.append(f"{where}: {len(effects)} effects (the game allows 8)")
+            if ench["data"]["enchant_type"] != "CastOnce" or users[book["enchanting"].lower()] > 1:
+                errors.append(f"{where}: its enchantment is shared or not single-use; it can't be changed")
+            new_enchantments.append(dict(ench, effects=effects))
+        if row["gold"] != book["data"]["value"]:
+            new_books.append(dict(book, data=dict(book["data"], value=row["gold"])))
+        final.append({"id": row["id"], "name": row["name"], "gold": row["gold"], "effects": effects or ench["effects"]})
+    errors += balance_checks.check_scrolls(final)
+    new_books.sort(key=lambda r: r["id"])
+    new_enchantments.sort(key=lambda r: r["id"])
+    return new_books, new_enchantments
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("masters", nargs=3, type=Path, help="Morrowind.esm Tribunal.esm Bloodmoon.esm")
@@ -231,6 +300,9 @@ def main() -> int:
     spells: dict[str, dict] = {}
     mgef: dict[str, dict] = {}
     gmst: dict[str, dict] = {}
+    books: dict[str, dict] = {}
+    enchantments: dict[str, dict] = {}
+    worn: set[str] = set()  # enchantments on anything that is not a book
     with tempfile.TemporaryDirectory() as tmp:
         for esm in args.masters:
             for rec in to_json(converter, esm, Path(tmp)):
@@ -240,6 +312,12 @@ def main() -> int:
                     mgef[rec["effect_id"]] = rec
                 elif rec["type"] == "GameSetting":
                     gmst[rec["id"]] = rec
+                elif rec["type"] == "Book":
+                    books[rec["id"].lower()] = rec
+                elif rec["type"] == "Enchanting":
+                    enchantments[rec["id"].lower()] = rec
+                elif rec.get("enchanting"):
+                    worn.add(rec["enchanting"].lower())
     effect_ids = list(mgef)
     index = build_name_index(effect_ids)
 
@@ -339,6 +417,10 @@ def main() -> int:
     costs = {me: rec["data"]["base_cost"] for me, rec in mgef.items()}
     costs.update({name.replace(" ", ""): esc for name, (_, esc) in base_costs.items()})
     errors += balance_checks.check([r for r in records if design[r["id"].lower()]["sold"]], costs)
+    scroll_rows = read_scrolls(args.design / "design-scrolls.md")
+    new_books, new_enchantments = build_scrolls(scroll_rows, books, enchantments, index, default_duration, errors)
+    errors += [f"enchantment {r['id']!r} is also on a weapon, armor or clothing"
+               for r in new_enchantments if r["id"].lower() in worn]
     missing = set(design) - {r["id"].lower() for r in records}
     errors += [f"designed spell {m!r} was not written" for m in sorted(missing)]
     for w in warnings:
@@ -351,7 +433,7 @@ def main() -> int:
 
     new_settings.sort(key=lambda r: r["id"])
     new_effects.sort(key=lambda r: effect_ids.index(r["effect_id"]))
-    records = new_settings + new_effects + records
+    records = new_settings + new_effects + records + new_enchantments + new_books
 
     header = {
         "type": "Header", "flags": "", "version": 1.3, "file_type": "Esp",
@@ -366,7 +448,13 @@ def main() -> int:
             for school in SCHOOL_FILES
         }
         FOR_SALE.write_text(json.dumps(for_sale, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"{args.output.name}: {changed} designed spells, {len(new_settings)} game settings, "
+        groups: dict[str, list[dict[str, str]]] = {}
+        for row in scroll_rows:
+            groups.setdefault(row["group"], []).append(
+                {"id": row["id"], "name": row["name"], "enchantment": books[row["id"]]["enchanting"].lower()})
+        SCROLL_GROUPS.write_text(json.dumps(groups, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"{args.output.name}: {changed} designed spells, {len(new_books)} scroll prices, "
+          f"{len(new_enchantments)} scroll effects, {len(new_settings)} game settings, "
           f"{len(new_effects)} effect base costs, {len(records)} records.")
     return 0
 

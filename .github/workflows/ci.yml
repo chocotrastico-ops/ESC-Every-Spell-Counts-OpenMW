@@ -45,7 +45,7 @@ jobs:
       - name: Check ESC.json rules
         run: python tools/check_rules.py
 
-      - name: Check that the public spell list is up to date
+      - name: Check that the public spell and scroll lists are up to date
         run: python tools/make_spell_list.py --check
 
       - name: Build the ESP, verify the round-trip, and check the committed ESP is up to date
