@@ -2,6 +2,11 @@
 
 Notable project and release changes are recorded here.
 
+## Unreleased — Public spell list (2026-12-22)
+
+- Added `docs/SPELLS.md`: every spell for sale with its effect, magicka, skill and gold, made from the plugin by `tools/make_spell_list.py`. CI checks that it is up to date.
+- `docs/DESIGN.md` is shorter: it keeps the rules and reasons and no longer copies the values.
+
 ## Unreleased — Every spell works (2026-12-22)
 
 84 spells for sale changed (decision 11). (T) is Touch, (R) is Ranged; the last number is magicka.

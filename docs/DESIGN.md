@@ -2,7 +2,7 @@
 
 **Sibling document:** [INTENT.md](INTENT.md) holds Remmy's intent: what he wants and why, in his own words. This document holds the *how*: every rule, number and naming convention that turns that intent into spells. **Authority:** the intent document carries slightly more authority than this one: "the rules serve the cause, not the other way around" (Remmy, 2026-12-19). If the two disagree, lean toward the intent, and raise the conflict with Remmy instead of settling it silently.
 
-This is the single source of truth for ESC's design (updated 2026-12-22: the 1.0 plan, decision 11). The spell values themselves live in the spell tables listed in §12. Project decisions and their whys are in [DECISIONS.md](DECISIONS.md). Where a point is Claude's reading rather than Remmy's decision, it says so.
+This is the single source of truth for ESC's design (updated 2026-12-22: the 1.0 plan, decision 11). It holds rules, not copies of the values: those are in [SPELLS.md](SPELLS.md), made from the plugin, and in the spell tables (§12). Project decisions and their whys are in [DECISIONS.md](DECISIONS.md). Where a point is Claude's reading rather than Remmy's decision, it says so.
 
 ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is usable, useful and has a personality of its own, and so that a base spell is a real alternative to spellmaking. VARI (Vanilla Alchemy Re-Implemented) is its foundation.
 
@@ -10,7 +10,7 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
 
 ## 1. Scope
 
-1. **In scope:** every Spell record of type "spell" in Morrowind, Tribunal and Bloodmoon. That covers the 357 spells for sale (including what the 3 auto-calc vendors pick at runtime) and the NPC-only and creature-only spells, but for those only part of them (§9).
+1. **In scope:** every Spell record of type "spell" in Morrowind, Tribunal and Bloodmoon. That covers the 359 spells for sale (including what the 3 auto-calc vendors pick at runtime) and the NPC-only and creature-only spells, but for those only part of them (§9).
    Also three effect base costs and two game settings (§15).
 2. **Out of scope for now** (Remmy: "We'll leave the scrolls and MWSE for later"): scrolls, enchanted items, potions, powers, abilities, diseases, and an MWSE version.
 3. **Platform:** OpenMW 0.51+ is the official target. MWSE is secondary. If it doesn't work in OpenMW, the project is cancelled.
@@ -73,10 +73,10 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
 ## 6. Personality
 
 1. **No two spells do the same thing.** Vanilla twins (two sold spells that were exact copies under different names) become **creative variants (~)**. That means not just a stronger copy, a random magnitude or a Touch/Ranged copy (Remmy, 2026-12-19):
-   - Ulms's Juicedaw's Feather: Feather 150 + Jump 10 for 300 s, cost 35.
-   - Hide: Invisibility 30 s + Chameleon 10 for 60 s, cost 40.
-   - Demoralize Beast and Rally Beast: area 10, costs 30 and 15.
-   - Energy Leech: Absorb Fatigue 5-10 + Absorb Magicka 1 for 30 s, cost 45.
+   - Ulms's Juicedaw's Feather: Feather plus Jump.
+   - Hide: Invisibility plus a longer, weak Chameleon.
+   - Demoralize Beast and Rally Beast: an area.
+   - Energy Leech: Absorb Fatigue plus Absorb Magicka.
 2. **Don't combine effects that work against each other** (Jump + Slow Fall, Water Walking + Water Breathing).
 3. **Damage personalities** apply to every damage effect, in any school:
    - **Fire:** the vanilla hit, plus a second effect of 20% of it over 5 s (at least 1 per second).
@@ -93,60 +93,47 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
 5. **Touch vs Ranged:** a ranged spell isn't automatically an upgrade over a touch one, nor the reverse. They can share a tier.
 6. Gimmick spells stay small. Black Hand deals Damage Health 1 and Poison 1-2 for 10 s.
 
-## 7. Decided values by school
+## 7. Rules by school
 
-Full values are in the spell files. These are the rules behind them.
+Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This section holds only the rules and reasons that a list of values can't show.
 
 **Alteration**
-- Feather: 50/200/300 for 300 s at costs 5/35/50.
-- Burden: three lines, each rising by 100 per step, 10 s (15 s for the Crushing ones). Burden runs 200/300/400 (Touch 400/600), Weary 200-400 plus Damage Fatigue 5/10/15 for 30 s, and Burden of Sin 300-500 with an area. In the engine, 300 pins about half of hostile people and 400 about 9 in 10.
-- Shield: seven steps, 10 to 60 for 60 s. Elemental shields: 10/40/80 for 60 s at 5/30/85, plus Cold Aura (Frost Shield 5 for 180 s, cost 10).
-- Levitate: 10 for 10 s (cost 10), 20 for 10 s (25), 30 for 30 s (60); Wild Levitate 50 for 60 s (100). Short hops sit near the formula, and long flight is discounted.
-- Jump 20 and Slow Fall 100, both 300 s at 10. Tinur's Hoptoad is Jump only.
-- Water Breathing 60/300 s at 5/10; Water Walking 300 s at 10; Swift Swim 40/80 at 10/15.
-- Locks: Fenrick's Doorjam Lock 20 (5); Open 50 Touch (25), 75 Target (45); Wild Open 35-100 (30).
+- **Feather and Burden** go far past vanilla (Remmy).
+- **Burden** pins the target (§2.11), so it is short: 10 s, or 15 s for the Crushing spells. In the engine, 300 pins about half of hostile people and 400 about 9 in 10. **Weary** pins less and also drains stamina. **Of Sin** hits an area.
+- **Shield** is one ladder of seven steps. **Elemental shields** have three. Cold Aura is the long, light variant.
+- **Levitate:** short hops cost about what spellmaking asks, and long flight is discounted.
+- **Tinur's Hoptoad** is Jump only, so a high jump still risks the landing.
 
 **Restoration**
-- Instant heals: vanilla with the minimum raised by 50%, at vanilla costs. All are Heal I, and Hearth Heal is Heal II. A bigger I-V ladder was tried and **reverted**: about 70 NPCs cast these heals, so enemy healers would restore hundreds of HP.
-- Hearth Heal is a starting spell: **don't touch**.
-- Regenerate: 1 or 3 HP/s for 300 s, at 40 and 90. Veloth's Grace stays vanilla.
-- Fortify attributes: Fort I = 10 for 25, Fort II = 20 for 50, both 300 s. Speed is 40/80 at the same costs. Divine Aid gives 5 each for 10. Turn of the Wheel is vanilla, at 20 for 60 s.
-- Fortify skills: 5/10/20 for 20/40/80, 300 s. Assured is 5 for 600 s at 25.
-- Fortify Health (a loan): 25/50/100 for 300 s at 15/40/90. Powerwell: 50 magicka for 300 s at 25.
-- Resist Fire, Frost and Shock: 20/50/75% for 300 s, at 20/60/110. Variable is 25-50% for 30 s at 20. Wards are 95% for 30 s at 75. The elemental shields do part of the same job, so higher costs were not worth paying.
-- Resist poison and disease: VARI ladders, 600 s, capped at 95%. Cures are instant, and the vanilla twins get a second effect (a Resist).
-- Restore attributes: 50 instantly, cost 5.
+- **Instant heals:** vanilla, with the minimum raised by 50%, at vanilla costs. All are Heal I, and Hearth Heal is Heal II. A bigger ladder was tried and **reverted**: about 70 NPCs cast these heals, so enemy healers would restore hundreds of HP.
+- **Hearth Heal** is a starting spell: **don't touch**. Veloth's Grace and Turn of the Wheel keep their vanilla strength.
+- **Fortify attributes and skills** are 300 s ladders. Speed gives more points at the same cost. Assured is the long, weak variant.
+- **Fortify Health and Powerwell** are loans (§4.7).
+- **Resist Fire, Frost and Shock** are priced against the elemental shields, which do part of the same job.
+- **Resist poison and disease** follow VARI: 600 s. Cures are instant, and vanilla's twins get a second effect (a Resist).
 
 **Illusion**
-- Kept vanilla: Calm, and the effects of the Invisibility family and Paralyze.
-- Invisibility costs double: 20/60 for 10/30 s, Hide 80; Concealment (90 s) is 120, because 180 was almost uncastable. Paralyze costs 5 magicka per second: 25 for 5 s, 75 for 15 s. Silence: 10 s for 25, 20 s for 50.
-- Mind spells (§2.10): Demoralize 85 for 10 s at 15 (Touch), 20 (Ranged) and 30 (area); Frenzy 55 for 10 s at 5-15; Rally 85 plus Restore Fatigue 5 for 30 s at 5-15. Remmy asked for "70-85% usefulness". In the engine, Demoralize scared 27 of 58 charging fighters, against 33 with a spell that can't get any stronger (82%), and Frenzy made 55 of 64 calm people attack (86%).
-- Sanctuary: fixed 20 for 60 s at 25; the random ones at 10 (1-20) and 20 (5-40, 30 s); Shadow Weave 35.
-- Chameleon: vanilla magnitudes for 30/40/60 s, at costs 10/15/90.
-- Light and Night-Eye: 20 for 300 s (Light on Self).
-- Charm: 5 s, with the most magnitude the vanilla formula gives at cost 20/30.
-- Blind: a 30 s ladder.
-- Sound: every spell is Ranged with an area and has two Sound effects that add up: a weak, random one for 30 s (5-15, 10-30, 20-60) and a strong one for 5 s (20, 40, 80), "a loving reminder of the useless durations of the vanilla versions" (Remmy). Noise has area 10 (5/20/30 magicka), Earwig area 20 (10/25/40). Wild Earwig is the gamble (5-60 and 20-80, for 30).
+- **Kept vanilla:** Calm, and the effects of the Invisibility family and Paralyze, at higher costs. Concealment (90 s) costs 120 instead of a doubled 180, which was almost uncastable. Paralyze costs 5 magicka per second.
+- **Mind spells** are switches (§2.10). Demoralize is 85, Frenzy 55, and Rally 85 to cancel fear, plus Fatigue. Remmy asked for "70-85% usefulness". In the engine, Demoralize scared 27 of 58 charging fighters, against 33 with a spell that can't get any stronger (82%), and Frenzy made 55 of 64 calm people attack (86%).
+- **Sanctuary** has a sure version and random ones, at gently raised costs.
+- **Charm** lasts 5 s, with the most magnitude spellmaking gives for its cost.
+- **Sound:** every spell is Ranged with an area and has two Sound effects that add up: a weak, random one for 30 s and a strong one for 5 s, "a loving reminder of the useless durations of the vanilla versions" (Remmy). Wild Earwig is the gamble.
 
 **Destruction**
 - Fire, Frost, Shock and Poison follow §6.3.
-- Weakness: 50% for 60 s at 35, plus a cheap first step of 25% at 25. Weakness to Common Disease: 90% for 300 s, plus Weakness to Poison 25% for 60 s, at 15.
-- Drain skills: 25 for 60 s at 20. Drain attributes: 20 for 60 s at 20 (Touch) or 25 (Ranged); Strength Leech and Blood Despair 30. Drain Health 10, Fatigue in steps of 100, Magicka in steps of 20.
-- Damage attributes: 5 until cured, cost 5. Damage Fatigue in steps of 50; Damage Magicka 20.
+- **Weakness** to an element has a cheap first step. Weakness to Common Disease also adds Weakness to Poison, because the disease part does nothing in a fight.
+- **Drain attributes** are strong and last a minute, because Damage does the same until cured for 5 magicka. Strength Leech and Blood Despair drain harder.
+- **Damage attributes** last until cured.
 
 **Conjuration**
-- Vanilla, with costs rounded to 5. Bound items keep cost 6. Summons last 60 s.
-- Turn Undead: 85 everywhere, because less turns nothing. The spells differ in duration (10/30/60 s), range and area. By the game's data, 85 turns 18 of the 53 kinds of undead right away (mostly skeletons) and 9 more once they can't cast; bonewalkers and most ghosts never flee. Not seen in the engine: creatures can't be tested there.
-- Command Creature and Command Humanoid now reach level 10: Creature 60 s at 40, Humanoid 60 s at 120, Commanding Touch 30 s at 60.
+- **Vanilla**, with costs rounded to 5. Bound items keep cost 6. Summons last 60 s.
+- **Command** spells reach level 10, because vanilla asked 169 magicka to control a level-5 target for 30 s.
+- **Turn Undead** is 85 everywhere, because less turns nothing. The spells differ in duration, range and area. By the game's data, 85 turns 18 of the 53 kinds of undead right away (mostly skeletons) and 9 more once they can't cast. Bonewalkers and most ghosts never flee. Creatures can't be tested in the engine without the game's models, so nobody has seen this yet.
 
 **Mysticism**
-- Vanilla, with costs rounded to 5, except:
-  - Reflect and Spell Absorption: one magnitude ladder each, 30 s.
-  - Absorb attributes: 20 for 60 s, at 35 Touch and 45 ranged; Crimson Despair 30 at 65. Absorb Fatigue keeps its effect at 45 and 65.
-  - Absorb Health (hard nerf): 10 and 35.
-  - Dispel: 50 for 5, 100 for 10.
-  - Detect: 150 for 5 s (Detect Key 50/150 at 5/10).
-  - Mark and Recall cost 20; the Interventions cost 10.
+- **Vanilla**, with costs rounded to 5, except: Reflect and Spell Absorption are one magnitude ladder each, 30 s; Detect is 150 for 5 s, with a cheap Detect Key of 50; Dispel has two steps.
+- **Absorb attributes** work like Drain, and you gain what the target loses, so they cost more.
+- **Absorb Health** got a hard nerf (Remmy).
 
 ## 8. Names and tables
 
@@ -196,16 +183,7 @@ Full values are in the spell files. These are the rules behind them.
 
 ## 12. Files and build
 
-**In this repository**
-
-| Path | What |
-|---|---|
-| `docs/INTENT.md` | Remmy's intent and whys (sibling of this file) |
-| `docs/DESIGN.md` | This file |
-| `docs/DECISIONS.md` | Project decisions, with their whys and the rejected alternatives |
-| `ESC.json` | The plugin's source, in tes3conv JSON. Generated by `tools/sync_spells.py`; don't edit by hand |
-| `ESC - Every Spell Counts.ESP` | The plugin, built from `ESC.json` by `tools/build_esc.py` and committed so it can be downloaded as-is |
-| `ESC - Every Spell Counts.omwscripts`, `scripts/ESC/` | The NPC spell script (§1.5) |
+What each file of this repository is for is in the [README](../README.md#repository-layout).
 
 **In the private project folder** (`/mnt/project-files/esc/`, because it holds Bethesda data)
 
@@ -223,6 +201,7 @@ Full values are in the spell files. These are the rules behind them.
 python3 tools/sync_spells.py --design /mnt/project-files/esc/spells Morrowind.esm Tribunal.esm Bloodmoon.esm
 python3 tools/check_rules.py
 python3 tools/build_esc.py
+python3 tools/make_spell_list.py
 ```
 
 `sync_spells.py` stops with an error if a row's ID is unknown, an effect can't be read, or the Vanilla column (or a vanilla value in `economy.md`) no longer matches the master files, or a spell for sale breaks a rule of §3.3 or §3.4, and warns when the derived columns are out of date. The old generators (`tools/design_<school>.py`, `rebuild.sh` in the project folder) rewrite the tables from scratch, so **running them would erase hand edits**; they are kept for reference only.
@@ -235,17 +214,7 @@ python3 tools/build_esc.py
 
 ## 14. History
 
-- **2026-12-17:** the origin audit of vanilla spells for sale, the auto-calc decision and the NPC spell script (PR 1).
-- **2026-12-18:** Phase 2, design by school: Alteration, Restoration, Illusion, Destruction.
-- **2026-12-19:** Conjuration and Mysticism.
-- **2026-12-19:** Phase 3 refinement (pointless spells removed, the naming scheme, the NPC and creature damage files) and the stress test (heal revert, Levitate, starting spells, twins as variants).
-- **2026-12-19:** renamed from VSRI to ESC - Every Spell Counts.
-- **2026-12-19:** moved into the repository (git-only workflow), spell ID column added to the tables, first plugin built ("ESC - Every Spell Counts.ESP"). The NPC spell data was re-baked in the engine's load order (PR 1 had it in alphabetical order).
-
-- **2026-12-21:** economy (§15), Sound rebuilt, Silence, Paralyze and Invisibility made dearer, NPC-only combat spells redesigned, unchanged spells returned to vanilla.
-- **2026-12-22:** the 1.0 plan: 84 spells changed (fear, Burden, Drain and Absorb, loans, resists), spellmaking gold × 30, and engine tests.
-
-The review logs and the early magicka framework were folded into this file and deleted.
+See [CHANGELOG.md](../CHANGELOG.md) for what changed and [DECISIONS.md](DECISIONS.md) for why.
 
 ## 15. Economy and spellmaking (2026-12-21)
 

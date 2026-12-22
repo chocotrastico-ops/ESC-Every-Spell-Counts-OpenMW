@@ -32,11 +32,12 @@ Requires Morrowind, Tribunal and Bloodmoon. Without the `.omwscripts` file, abou
 | Document | What it holds |
 | --- | --- |
 | [docs/INTENT.md](docs/INTENT.md) | What the mod is for and why, in Remmy's own words. Carries slightly more authority than the design: "the rules serve the cause, not the other way around." |
+| [docs/SPELLS.md](docs/SPELLS.md) | **Every spell you can buy**: effect, magicka, skill and gold. Made from the plugin. |
 | [docs/DESIGN.md](docs/DESIGN.md) | The single source of truth for the rules: engine facts, how a spell is judged, numbers, durations, personalities, values by school, names, NPCs, exceptions and open questions, workflow, files. |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Project decisions with their whys and the rejected alternatives. |
 | [CHANGELOG.md](CHANGELOG.md) | History. |
 
-The spell-by-spell tables (every spell's vanilla and ESC values) are kept privately because they contain Bethesda data; the plugin is built from them (DESIGN.md §12).
+The working tables, which also hold every spell's vanilla values, are kept privately because they contain Bethesda data; the plugin is built from them (DESIGN.md §12).
 
 ## Repository layout
 
@@ -47,6 +48,7 @@ The spell-by-spell tables (every spell's vanilla and ESC values) are kept privat
 | `ESC - Every Spell Counts.omwscripts`, `scripts/ESC/` | OpenMW Lua: gives auto-stat NPCs their spells. |
 | `tools/sync_spells.py` | Spell tables, `economy.md` and master files → `ESC.json`, with consistency checks. |
 | `tools/balance_checks.py` | Two balance rules that `sync_spells.py` checks: no worse copies, and nothing much dearer than a homemade version. |
+| `tools/make_spell_list.py`, `tools/spells_for_sale.json` | `ESC.json` → `docs/SPELLS.md`. |
 | `tools/check_rules.py` | Checks `ESC.json`: structure, masters, and spell rules (no auto-calc, 1–8 effects, names of at most 31 characters, valid effect fields). |
 | `tools/build_esc.py` | `ESC.json` → ESP, with a JSON → ESP → JSON round-trip check; `--check` verifies the committed ESP is up to date. |
 | `tools/gen_npc_spell_data.py` | Generates `scripts/ESC/npc_spell_data.lua` from the three master files. |
@@ -65,6 +67,8 @@ python3 tools/sync_spells.py --design /path/to/spells Morrowind.esm Tribunal.esm
 python3 tools/check_rules.py
 # 3. Build "ESC - Every Spell Counts.ESP" at the repository root
 python3 tools/build_esc.py
+# 4. Update the public spell list
+python3 tools/make_spell_list.py
 ```
 
 `build_esc.py --check` rebuilds in a temporary folder and fails if the committed ESP differs (tes3conv's output is deterministic). These checks prove the data is consistent, not that the balance is right or that it plays well in game.
