@@ -2,6 +2,15 @@
 
 Notable project and release changes are recorded here.
 
+## Unreleased — Name tags (2026-12-22)
+
+All 456 spells and 125 scrolls in the plugin start with a tag: `[DFiA1] Fireball` is Destruction, Fire, Area, tier 1 (decision 13). `docs/SPELLS.md` explains the letters. No effect, cost or price changes.
+
+- **The vanilla names are back** after the tag. Some are shorter to fit 31 characters, and some say what they work on: "[DDaT] Luck Hex".
+- **Creature spells** have a tag too.
+- **Scrolls** drop "Scroll of". Prince Ov's Brightball and Radrene's Spellbreaker are spelled right now. Nine special scrolls (quest items and unique finds) keep their vanilla name.
+- **Build:** `spell_tags.py` stops the build if a tag doesn't fit the spell's effects, and no two spells may share a name.
+
 ## Unreleased — Scrolls (2026-12-22)
 
 113 of the 134 vanilla scrolls changed: 102 prices and 99 effects (decision 12). Every value is in `docs/SCROLLS.md`.
@@ -19,7 +28,7 @@ Notable project and release changes are recorded here.
 - **Attribute scrolls:** Grey drains 30 from a distance, Red absorbs 30 by touch, Black damages 50 by touch. Each has a second effect.
 - **Weaker:** Manarape gives 100 magicka (was 225), the Black family takes 50 of an attribute (was about 100).
 - **Domination:** level 10 / 20 / 50 for 60 s (was 6 / 10 / 20 for 20-30 s).
-- 21 scrolls, and all shops and loot lists, stay vanilla.
+- 21 scrolls keep their vanilla effect and price (12 of them get a tag, see above), and all shops and loot lists stay vanilla.
 
 ### Tools
 - The scroll table is part of the build. `sync_spells.py` checks it against the master files and stops if a scroll is a worse copy of another or breaks a convention of the spells.

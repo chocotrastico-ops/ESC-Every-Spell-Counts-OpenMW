@@ -94,6 +94,12 @@
 
 > "If a spell in the vanilla game contains a proper noun, try to incorporate it into the new name—for example, "Veloth's Benison." The word "Benison" can be removed or replaced, but since the spell was created by Veloth, that is the part of the lore that matters." (2026-12-19)
 
+> "The naming scheme fails to categorize spells by school and function. It's a total failure; my initial instinct was the right one—using tags like [DFRA I] (Destruction, Fire, Ranged/Area, Tier I)." (2026-12-22, about the first ESC names)
+
+> "[…] we need to use the fewest characters possible." (2026-12-22, about the tags)
+
+> "[…] use an extra character or two to distinguish between "damage attribute" and "drain attribute" (and other similar cases)." (2026-12-22)
+
 ## 8. NPCs and creatures
 
 > "The idea, obviously, is for players to be affected by the negative spells." (2026-12-17, when turning auto-calc off stripped NPCs of their spells)

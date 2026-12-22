@@ -9,7 +9,7 @@ In vanilla Morrowind most spells for sale are too weak or too short to matter (t
 - **Every spell earns its place.** Buffs last long enough to use (most 300 s), harmful spells hit hard enough to beat casting damage twice, and no spell is matched or beaten by another for the same magicka.
 - **Spells have a personality.** Fire burns on after the hit, frost lingers, shock is cheaper, poison is weak but long. Vanilla's identical twins became creative variants.
 - **Magicka stays scarce, and spells can fail.** Costs are set by hand (auto-calc is off), mostly near vanilla. Cost is still the skill gate.
-- **Names you can read at a glance.** "Fire II (RA) Greater Fireball": effect, step, range tag, lore name, sorted so each ladder reads in order.
+- **Names that sort themselves.** `[DFiA1] Fireball` is Destruction, Fire, Area, tier 1. Your spell list groups by school, then by what a spell does. [How to read a name](docs/SPELLS.md#how-to-read-a-name).
 - **Strong spells are earned.** Spells cost twice as much gold, making your own costs even more, and Paralyze, Absorb Health and Invisibility cost more magicka to put in your own spells.
 - **Scrolls are for using.** Most cost 40-120 gold and do one clear job; a few very powerful ones stay expensive.
 - **NPCs and creatures keep their spells** and cast the new versions; their damage spells are never weaker than the ones you can buy.
@@ -18,7 +18,7 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 ## Status
 
-**Testing phase.** The plugin holds 456 spells, 113 scrolls, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Nobody has played this version yet; parts of it are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
+**Testing phase.** The plugin holds 456 spells, 125 scrolls, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Nobody has played this version yet; parts of it are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
 
 ## Installation (OpenMW 0.51 or newer)
 
@@ -51,6 +51,7 @@ The working tables, which also hold every spell's vanilla values, are kept priva
 | `tools/sync_spells.py` | Spell and scroll tables, `economy.md` and master files → `ESC.json`, with consistency checks. |
 | `tools/balance_checks.py` | Two balance rules that `sync_spells.py` checks: no worse copies (spells and scrolls), and no spell much dearer than a homemade version. |
 | `tools/make_spell_list.py`, `tools/spells_for_sale.json`, `tools/scroll_groups.json` | `ESC.json` → `docs/SPELLS.md` and `docs/SCROLLS.md`. |
+| `tools/spell_tags.py` | The letters of the name tags, and the check that each tag fits its spell. |
 | `tools/check_rules.py` | Checks `ESC.json`: structure, masters, and spell rules (no auto-calc, 1–8 effects, names of at most 31 characters, valid effect fields), and scroll rules. |
 | `tools/build_esc.py` | `ESC.json` → ESP, with a JSON → ESP → JSON round-trip check; `--check` verifies the committed ESP is up to date. |
 | `tools/gen_npc_spell_data.py` | Generates `scripts/ESC/npc_spell_data.lua` from the three master files. |

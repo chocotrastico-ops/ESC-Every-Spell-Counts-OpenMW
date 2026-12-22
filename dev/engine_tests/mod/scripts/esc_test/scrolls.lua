@@ -80,7 +80,7 @@ local function testRecords()
             for i, e in ipairs(effectsOf(book.id)) do
                 words[i] = string.format('%s,%d,%d,%d,%d', e.id, e.magnitudeMin, e.magnitudeMax, e.duration, e.area)
             end
-            print(string.format('[ESC test] SCROLL %s|%d|%s', book.id, book.value, table.concat(words, ';')))
+            print(string.format('[ESC test] SCROLL %s|%d|%s|%s', book.id, book.value, book.name, table.concat(words, ';')))
             local ok, err = pcall(read, target, book.id, target)
             if ok then applied = applied + 1 else
                 failed = failed + 1

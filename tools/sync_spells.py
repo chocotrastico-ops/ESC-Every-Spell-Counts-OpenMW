@@ -6,13 +6,13 @@ NPC-only and creature spell files); see docs/DESIGN.md. Each table row carries t
 spell ID, the new name, the ESC effects and the hand-set magicka cost. This tool
 turns those rows into Spell records:
 
-- Every spell in the tables gets its ESC name (creature spells keep their vanilla
-  name), effects and cost, with auto-calc turned off.
+- Every spell in the tables gets its ESC name, effects and cost, with auto-calc turned
+  off. The tag in front of the name is checked against the effects (spell_tags.py).
 - Every other vanilla spell is left out of the plugin, so it stays pure vanilla
   (decision 8).
 
-design-scrolls.md holds the scrolls. A new effect becomes an Enchanting record, a new price
-a Book record; what a scroll keeps from vanilla is left out (decision 12).
+design-scrolls.md holds the scrolls. A new effect becomes an Enchanting record, a new name or
+price a Book record; what a scroll keeps from vanilla is left out (decision 12).
 
 economy.md in the same folder adds the game settings and the effect base costs whose
 ESC value differs from vanilla (decision 9).
@@ -42,6 +42,7 @@ from gen_npc_spell_data import (  # noqa: E402  (shared helpers and engine data)
     HARDCODED_FLAGS, NO_DURATION, NO_MAGNITUDE, TES3CONV_ALIASES, to_json,
 )
 import balance_checks  # noqa: E402
+import spell_tags  # noqa: E402
 
 OUTPUT = ROOT / "ESC.json"
 SCHOOL_FILES = ["alteration", "conjuration", "destruction", "illusion", "mysticism", "restoration"]
@@ -49,7 +50,7 @@ OTHER_FILES = ["npc-spells", "creature-spells"]
 SOLD_FILES = [f"design-{school}.md" for school in SCHOOL_FILES]
 FOR_SALE = ROOT / "tools" / "spells_for_sale.json"  # used by make_spell_list.py
 SCROLL_GROUPS = ROOT / "tools" / "scroll_groups.json"  # used by make_spell_list.py
-SCROLL_HEADER = "| Scroll | ID | Vanilla | ESC | Gold before | Gold | Why |"
+SCROLL_HEADER = "| New name | Scroll | ID | Vanilla | ESC | Gold before | Gold | Why |"
 DESCRIPTION = (
     "ESC - Every Spell Counts: every vanilla spell and scroll reworked so it is usable, useful and worth casting. "
     "OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too."
@@ -178,7 +179,7 @@ def read_tables(folder: Path) -> list[dict]:
         path = folder / f"design-{stem}.md"
         header = None
         for line in path.read_text(encoding="utf-8").splitlines():
-            if line.startswith("| New name |") or line.startswith("| Spell | ID |"):
+            if line.startswith("| New name |"):
                 header = [c.strip() for c in line.strip().strip("|").split("|")]
                 continue
             if header is None or not line.startswith("| ") or line.startswith("|---"):
@@ -192,7 +193,7 @@ def read_tables(folder: Path) -> list[dict]:
             rows.append({
                 "file": path.name,
                 "id": row["ID"].strip("`"),
-                "name": row.get("New name"),
+                "name": row["New name"],
                 "cost": int(row["Magicka"]),
                 "esc": row["ESC"].split("<br>"),
                 "vanilla": row["Vanilla (magicka)"],
@@ -236,11 +237,11 @@ def read_scrolls(path: Path) -> list[dict]:
             in_table = False
         elif in_table and not line.startswith("|---"):
             cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            if len(cells) != 7:
-                raise ValueError(f"{path.name}: row has {len(cells)} cells instead of 7: {line[:80]}")
-            name, sid, vanilla, esc, before, gold, _ = cells
+            if len(cells) != 8:
+                raise ValueError(f"{path.name}: row has {len(cells)} cells instead of 8: {line[:80]}")
+            new_name, name, sid, vanilla, esc, before, gold, _ = cells
             rows.append({
-                "group": group, "name": name, "id": sid.strip("`").lower(), "vanilla": vanilla.split("<br>"),
+                "group": group, "new_name": new_name, "name": name, "id": sid.strip("`").lower(), "vanilla": vanilla.split("<br>"),
                 "esc": None if esc == "unchanged" else esc.split("<br>"), "before": int(before), "gold": int(gold),
             })
     return rows
@@ -279,9 +280,11 @@ def build_scrolls(rows: list[dict], books: dict[str, dict], enchantments: dict[s
             if ench["data"]["enchant_type"] != "CastOnce" or users[book["enchanting"].lower()] > 1:
                 errors.append(f"{where}: its enchantment is shared or not single-use; it can't be changed")
             new_enchantments.append(dict(ench, effects=effects))
-        if row["gold"] != book["data"]["value"]:
-            new_books.append(dict(book, data=dict(book["data"], value=row["gold"])))
-        final.append({"id": row["id"], "name": row["name"], "gold": row["gold"], "effects": effects or ench["effects"],
+        if row["gold"] != book["data"]["value"] or row["new_name"] != book["name"]:
+            new_books.append(dict(book, name=row["new_name"], data=dict(book["data"], value=row["gold"])))
+        if row["new_name"] != book["name"]:
+            errors += [f"{where}: {p}" for p in spell_tags.check_name(row["new_name"], effects or ench["effects"])]
+        final.append({"id": row["id"], "name": row["new_name"], "gold": row["gold"], "effects": effects or ench["effects"],
                       "special": row["group"].startswith("Special")})
     errors += balance_checks.check_scrolls(final) + balance_checks.check_scroll_conventions(final, sold)
     new_books.sort(key=lambda r: r["id"])
@@ -360,7 +363,8 @@ def main() -> int:
             errors.append(f"{where}: effects do not round-trip")
         if len(effects) > 8:
             errors.append(f"{where}: {len(effects)} effects (the game allows 8)")
-        if row["name"] is not None:
+        errors += [f"{where}: {p}" for p in spell_tags.check_name(row["name"], effects)]
+        if "Skill band" in row["cells"]:  # not in the creature table
             stale = [col for col, want in derived_columns(row["cost"]).items() if row["cells"].get(col) != want]
             if stale:
                 warnings.append(f"{where}: column(s) {', '.join(stale)} do not match magicka {row['cost']}")
@@ -369,9 +373,7 @@ def main() -> int:
         if sid in design:
             # A spell may be listed twice (e.g. under two creatures); both rows must agree.
             old = design[sid]
-            if (old["cost"], old["effects"]) != (new["cost"], new["effects"]) or (
-                new["name"] and old["name"] and new["name"] != old["name"]
-            ):
+            if any(old[k] != new[k] for k in ("cost", "effects", "name")):
                 errors.append(f"{where}: listed twice with different values")
             continue
         design[sid] = new
@@ -391,7 +393,7 @@ def main() -> int:
         # A spell for sale must be able to fail (docs/DESIGN.md §2.2).
         drop = {"AUTO_CALCULATE", "ALWAYS_SUCCEEDS"} if d["sold"] else {"AUTO_CALCULATE"}
         new_flags = " | ".join(f for f in flags if f not in drop)
-        records.append(dict(rec, name=d["name"] or rec["name"], effects=d["effects"],
+        records.append(dict(rec, name=d["name"], effects=d["effects"],
                             data=dict(data, cost=d["cost"], flags=new_flags)))
         changed += 1
 
@@ -453,9 +455,9 @@ def main() -> int:
         groups: dict[str, list[dict[str, str]]] = {}
         for row in scroll_rows:
             groups.setdefault(row["group"], []).append(
-                {"id": row["id"], "name": row["name"], "enchantment": books[row["id"]]["enchanting"].lower()})
+                {"id": row["id"], "name": row["new_name"], "enchantment": books[row["id"]]["enchanting"].lower()})
         SCROLL_GROUPS.write_text(json.dumps(groups, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"{args.output.name}: {changed} designed spells, {len(new_books)} scroll prices, "
+    print(f"{args.output.name}: {changed} designed spells, {len(new_books)} scroll names and prices, "
           f"{len(new_enchantments)} scroll effects, {len(new_settings)} game settings, "
           f"{len(new_effects)} effect base costs, {len(records)} records.")
     return 0

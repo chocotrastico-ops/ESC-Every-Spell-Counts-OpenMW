@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 from gen_npc_spell_data import NO_MAGNITUDE
+from spell_tags import FUNCTIONS, SCHOOLS
 from sync_spells import FOR_SALE, RANGE_NAMES, ROOT, SCROLL_GROUPS, display_name, flags_of
 
 OUTPUT = ROOT / "docs" / "SPELLS.md"
@@ -26,18 +27,29 @@ INTRO = """# The spells for sale
 
 All {count} spells you can buy, with ESC's values. This list is made by `tools/make_spell_list.py` from the plugin itself, so don't edit it by hand. The rules behind the numbers are in [DESIGN.md](DESIGN.md).
 
-- **(T)** is Touch, **(R)** is Ranged, **A** means it hits an area, and **~** is a creative variant.
 - **Skill** is the skill at which the spell works 80% of the time, with Willpower 40, Luck 40 and full fatigue.
 - **Gold** is the base price. Haggling changes it.
+
+## How to read a name
+
+`[DFiA1] Fireball` is **D**estruction, **Fi**re, **A**rea, tier **1**. Scrolls use the same letters.
+
+1. **School:** {schools}.
+2. **What it does:** one or two letters, see the table.
+3. **How it reaches:** **T** is touch and **A** is an area. No T means ranged, or on yourself for a spell that helps you. **R** is only there when you would expect yourself: a cure or a Dispel for someone else.
+4. **Tier:** higher is stronger. **~** is a creative variant, and no number means there is only one. **!** is a curse that only enemies cast.
+
+{letters}
 """
 
 SCROLL_INTRO = """# The scrolls
 
-The {count} scrolls ESC changes, with the new values. This list is made by `tools/make_spell_list.py` from the plugin itself, so don't edit it by hand. The rules behind the numbers are in [DESIGN.md](DESIGN.md), section 16.
+The {count} scrolls in the plugin, with the new values. This list is made by `tools/make_spell_list.py` from the plugin itself, so don't edit it by hand. The rules behind the numbers are in [DESIGN.md](DESIGN.md), section 16.
 
 - **vanilla** means that ESC leaves that part as it is in the original game.
 - **Gold** is the base price. Haggling changes it, and you sell for about half.
-- The other {rest} scrolls are not in the plugin and stay fully vanilla.
+- The letters in front of each name are explained in [SPELLS.md](SPELLS.md#how-to-read-a-name). A number on a scroll means there is a weaker or stronger version.
+- The other {rest} scrolls are quest items and special finds. They are not in the plugin and stay fully vanilla, name included.
 """
 
 
@@ -63,6 +75,14 @@ def effects_and_range(effects: list[dict]) -> tuple[str, str]:
     return " + ".join(words), where
 
 
+def letter_table() -> str:
+    lines = ["| School | Letters |", "| --- | --- |"]
+    for letter, school in SCHOOLS.items():
+        codes = [f"**{code}** {meaning}" for (s, code), (meaning, _) in FUNCTIONS.items() if s == letter]
+        lines.append(f"| {letter} {school} | {'; '.join(codes)} |")
+    return "\n".join(lines)
+
+
 def spell_row(record: dict, gold_per_magicka: float) -> str:
     cost = record["data"]["cost"]
     words, where = effects_and_range(record["effects"])
@@ -75,7 +95,8 @@ def make_list() -> str:
     spells = {r["id"].lower(): r for r in records if r["type"] == "Spell"}
     gold = next(r["value"]["data"] for r in records if r.get("id") == "fSpellValueMult")
     schools = json.loads(FOR_SALE.read_text(encoding="utf-8"))
-    lines = [INTRO.format(count=sum(map(len, schools.values())))]
+    lines = [INTRO.format(count=sum(map(len, schools.values())), letters=letter_table(),
+                          schools=", ".join(f"**{k}** {v}" for k, v in SCHOOLS.items()))]
     for school, ids in schools.items():
         lines.append(f"## {school.capitalize()} ({len(ids)})\n")
         lines.append("| Spell | Effect | Range | Magicka | Skill | Gold |\n| --- | --- | --- | --- | --- | --- |")
@@ -99,9 +120,9 @@ def make_scroll_list() -> str:
                 continue
             words, where = effects_and_range(enchantment["effects"]) if enchantment else ("vanilla", "vanilla")
             gold = f"{book['data']['value']:,}" if book else "vanilla"
-            rows.append(f"| {scroll['name'].removeprefix('Scroll of ')} | {words} | {where} | {gold} |")
+            rows.append(f"| {scroll['name']} | {words} | {where} | {gold} |")
         if rows:
-            body += [f"## {group} ({len(rows)})\n", "| Scroll of | Effect | Range | Gold |\n| --- | --- | --- | --- |", *rows, ""]
+            body += [f"## {group} ({len(rows)})\n", "| Scroll | Effect | Range | Gold |\n| --- | --- | --- | --- |", *rows, ""]
         count += len(rows)
     rest = sum(map(len, data.values())) - count
     return "\n".join([SCROLL_INTRO.format(count=count, rest=rest)] + body)
