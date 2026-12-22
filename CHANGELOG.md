@@ -2,6 +2,10 @@
 
 Notable project and release changes are recorded here.
 
+## Unreleased — Patch for Devilish Elemental Spells (2026-12-22)
+
+A first patch in the new `patches/` folder (decision 14). The mod itself is unchanged. With Devilish Elemental Spells 3.6.8, eleven fire and frost spells and four lightning channels get Devilish's streams, splinters and explosions with ESC's names, costs and damage. Known drawback: Devilish's spells never fail.
+
 ## Unreleased — Name tags (2026-12-22)
 
 All 456 spells and 125 scrolls in the plugin start with a tag: `[DFiA1] Fireball` is Destruction, Fire, Area, tier 1, and `[RRF2] Stamina` is Restoration, Restore, Fatigue, tier 2 (decision 13). `docs/SPELLS.md` explains the letters. No effect, cost or price changes.

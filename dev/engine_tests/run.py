@@ -9,9 +9,11 @@
           that they do what they should.
   scrolls Compares every scroll's price and effects in the game with ESC.json, applies each
           one, and casts the riskier ones on people.
+  devilish  Loads the patch for Devilish Elemental Spells with that mod (--devilish DIR), and
+          casts the spells it changes on people. Skipped without --devilish.
 
 Usage:
-    python3 dev/engine_tests/run.py --openmw DIR --data "Data Files" --models DIR [npcs] [spells] [effects] [scrolls]
+    python3 dev/engine_tests/run.py --openmw DIR --data "Data Files" --models DIR [npcs] [spells] [effects] [scrolls] [devilish]
 
 See README.md in this folder for what each folder must hold. Linux only (needs xvfb).
 Standard library only.
@@ -34,17 +36,20 @@ ROOT = HERE.parent.parent
 MASTERS = ("Morrowind.esm", "Tribunal.esm", "Bloodmoon.esm")
 ESC = ("ESC - Every Spell Counts.ESP", "ESC - Every Spell Counts.omwscripts")
 TAG = "[ESC test] "
+DEVILISH = ("Devilish Elemental Spells.esp", "Devilish Elemental Spells.omwscripts")
+DEVILISH_PATCH = "ESC - Devilish Elemental Spells patch.omwscripts"
 
 
-def run_game(args, work: Path, name: str, scripts: str, with_esc: bool, part: int = 0, parts: int = 1) -> list[str]:
+def run_game(args, work: Path, name: str, scripts: str, with_esc: bool, part: int = 0, parts: int = 1,
+             more_data: tuple = (), more_content: tuple = ()) -> list[str]:
     """Starts one copy of the game with one test script; returns the lines it printed."""
     config = work / name
     mod = config / "mod"
     shutil.copytree(HERE / "mod", mod)
     (mod / "scripts/esc_test/part.lua").write_text(f"return {{ part = {part}, parts = {parts} }}\n")
     shutil.copy(HERE / "settings.cfg", config)
-    data = [args.models, args.data] + ([ROOT] if with_esc else []) + [mod]
-    content = list(MASTERS) + (list(ESC) if with_esc else []) + [scripts]
+    data = [args.models, args.data] + ([ROOT] if with_esc else []) + list(more_data) + [mod]
+    content = list(MASTERS) + (list(ESC) if with_esc else []) + list(more_content) + [scripts]
     (config / "openmw.cfg").write_text(
         "".join(f'data="{d}"\n' for d in data) + "".join(f"content={c}\n" for c in content) + "encoding=win1252\n"
     )
@@ -156,7 +161,23 @@ def test_scrolls(args, work: Path) -> bool:
     return not failed
 
 
-TESTS = {"npcs": test_npcs, "spells": test_spells, "effects": test_effects, "scrolls": test_scrolls}
+def test_devilish(args, work: Path) -> bool:
+    if not args.devilish:
+        print("devilish: skipped, it needs --devilish")
+        return True
+    data = (args.devilish, ROOT / "patches" / "Devilish Elemental Spells")
+    with ThreadPoolExecutor(args.jobs) as pool:
+        runs = pool.map(lambda i: run_game(args, work, f"devilish{i}", "esc_devilish.omwscripts", True, i, args.jobs,
+                                           data, DEVILISH + (DEVILISH_PATCH,)), range(args.jobs))
+        lines = [line for run in runs for line in run if line[:4] in ("PASS", "FAIL")]
+    failed = [line for line in lines if line.startswith("FAIL")]
+    print("\n".join("  " + line for line in lines))
+    print(f"devilish: {'FAILED' if failed or not lines else 'ok'}, {len(lines) - len(failed)} of {len(lines)} checks passed")
+    return bool(lines) and not failed
+
+
+TESTS = {"npcs": test_npcs, "spells": test_spells, "effects": test_effects, "scrolls": test_scrolls,
+         "devilish": test_devilish}
 
 
 def main() -> int:
@@ -164,6 +185,7 @@ def main() -> int:
     parser.add_argument("--openmw", type=Path, required=True, help="folder with the openmw program (0.51.0)")
     parser.add_argument("--data", type=Path, required=True, help="folder with Morrowind.esm, Tribunal.esm and Bloodmoon.esm")
     parser.add_argument("--models", type=Path, required=True, help="data folder of the OpenMW example suite's game_template")
+    parser.add_argument("--devilish", type=Path, help="folder with Devilish Elemental Spells 3.6.8 (only for that test)")
     parser.add_argument("--jobs", type=int, default=4, help="copies of the game to run at once (default 4)")
     parser.add_argument("--timeout", type=int, default=300, help="seconds before a run is stopped (default 300)")
     parser.add_argument("tests", nargs="*", help=f"any of: {', '.join(TESTS)} (default: all)")
@@ -173,6 +195,8 @@ def main() -> int:
         parser.error(f"unknown test: {', '.join(sorted(unknown))}")
     for name in ("openmw", "data", "models"):
         setattr(args, name, getattr(args, name).resolve())
+    if args.devilish:
+        args.devilish = args.devilish.resolve()
     with tempfile.TemporaryDirectory(prefix="esc-engine-") as work:
         results = [TESTS[name](args, Path(work)) for name in (args.tests or TESTS)]
     return 0 if all(results) else 1

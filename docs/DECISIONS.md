@@ -157,6 +157,24 @@ Every spell and scroll in the plugin starts with a tag like `[DFiA1]`: **D**estr
 
 **Rejected:** *"Fire II (RA) Greater Fireball"*, the old names (no school, and the effect written in full); *`[D-Fire RA I]`* (too long); *letters that aren't in the word*, like C for Frost and L for Drain (hard to learn).
 
+## 14. Patches for other mods live in `patches/`, starting with Devilish Elemental Spells (2026-12-22)
+
+Remmy asked for "a folder for main versions and a folder dedicated to patches", and chose this mod as the first try: "this is a recent popular mod, try creating a patch for it."
+
+**The clash.** Devilish only turns a spell into its own version if the spell has a single effect. ESC's fire burns on and its frost lingers, so they have two, and Devilish skips them: eleven spells look vanilla. The shock spells it does turn get its own names, and four of them its own costs and damage.
+
+**What the patch does.** Devilish delivers, ESC decides the numbers. The patch shows Devilish the hit alone, lets Devilish's own code turn the spell, and then writes ESC's name, cost and damage. A second script adds the burn or chill. On OpenMW 0.51 it also adds the area, because Devilish asks for it with an engine function that this version doesn't have.
+
+- **Streams keep ESC's total damage**, spread over Devilish's four seconds.
+- **Devilish's sliders and on/off switches keep working.**
+- **None of Devilish's files are copied into this repository.** The patch reads them from the installed mod.
+
+**Left as Devilish has it:** the touch spells and the Chain Lightning spells. Devilish recognizes its chain spells by name, so with ESC's names the lightning would stop jumping. The damage of the jumps from the lightning channels is also Devilish's.
+
+**Known drawback:** Devilish's versions never fail. That goes against ESC's rule that spells must be able to fail (cost is the skill gate). Open: whether the patch should change that.
+
+**Rejected:** *removing ESC's second effect when Devilish is there* (loses the personality of fire and frost); *an ESP that only fixes names and costs* (Devilish would still skip fire and frost).
+
 ## Parked
 
 - **Enchanting service, training, travel and merchant gold:** not part of the spell economy yet.
@@ -171,4 +189,4 @@ Every spell and scroll in the plugin starts with a tag like `[DFiA1]`: **D**estr
 | 2026-12-17 | Project started as VSRI; auto-calc decision and NPC spell script (PR 1). |
 | 2026-12-19 | Renamed to ESC. The pre-design framework (old DESIGN.md and its 28 open questions) was replaced by the finished design; the questions are answered there. Decisions 5–7 added, decision 4 corrected (load order). |
 | 2026-12-21 | Decisions 8 and 9 added; decision 4 narrowed to the spells ESC changes. |
-| 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. Decision 11 added: the 1.0 plan; it changes the spellmaking price of decision 9. Decision 12 added: scrolls. Decision 13 added: name tags. |
+| 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. Decision 11 added: the 1.0 plan; it changes the spellmaking price of decision 9. Decision 12 added: scrolls. Decision 13 added: name tags. Decision 14 added: patches, starting with Devilish Elemental Spells. |

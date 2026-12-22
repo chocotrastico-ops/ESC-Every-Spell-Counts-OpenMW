@@ -1,0 +1,3 @@
+# ESC patch for Devilish Elemental Spells. Load it after both mods.
+LOAD: scripts/ESC_Devilish/load.lua
+GLOBAL: scripts/ESC_Devilish/linger.lua

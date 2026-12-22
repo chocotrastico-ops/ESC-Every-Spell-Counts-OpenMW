@@ -28,6 +28,18 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 Requires Morrowind, Tribunal and Bloodmoon. Without the `.omwscripts` file, about 520 NPCs would lose their spells (see below).
 
+## Patches for other mods
+
+Each folder in `patches/` is a small separate mod. Install it only if you use the mod it is for.
+
+| Patch | What it does |
+| --- | --- |
+| `patches/Devilish Elemental Spells` | For [Devilish Elemental Spells](https://www.nexusmods.com/morrowind/mods/61305) 3.6.8. Its streams, splinters and fireballs deliver ESC's fire, frost and lightning channels, with ESC's names, costs and damage. |
+
+To install it, add the patch's folder as one more data directory and enable **ESC - Devilish Elemental Spells patch.omwscripts** below both mods. If a mod is missing or the order is wrong, the patch does nothing and says so in `openmw.log`.
+
+**Before you use it:** with Devilish, the 15 spells in this patch never fail, whatever your skill. In ESC, the cost is what keeps strong spells away from beginners, so this makes the game easier. The touch and Chain Lightning spells stay as they are without the patch: Devilish renames the shock ones, and needs those names for its lightning to jump. A new version of Devilish can break the patch.
+
 ## Documentation
 
 | Document | What it holds |
@@ -55,6 +67,8 @@ The working tables, which also hold every spell's vanilla values, are kept priva
 | `tools/check_rules.py` | Checks `ESC.json`: structure, masters, and spell rules (no auto-calc, 1–8 effects, names of at most 31 characters, valid effect fields), and scroll rules. |
 | `tools/build_esc.py` | `ESC.json` → ESP, with a JSON → ESP → JSON round-trip check; `--check` verifies the committed ESP is up to date. |
 | `tools/gen_npc_spell_data.py` | Generates `scripts/ESC/npc_spell_data.lua` from the three master files. |
+| `patches/` | Patches for other mods, one folder each. |
+| `tools/make_devilish_patch.py` | `ESC.json` → the numbers of the Devilish patch; `--check` verifies they are up to date. |
 | `tools/hardcoded_effect_flags.txt` | Magic effect flags the engine keeps outside the ESM (from OpenMW 0.51.0). |
 | `dev/engine_tests/` | Tests that run ESC in the real OpenMW 0.51, without a screen. See its [README](dev/engine_tests/README.md). |
 | `.github/workflows/ci.yml` | CI: Python and Lua syntax, `check_rules.py`, the round-trip build and the up-to-date check. |
@@ -72,6 +86,8 @@ python3 tools/check_rules.py
 python3 tools/build_esc.py
 # 4. Update the public spell and scroll lists
 python3 tools/make_spell_list.py
+# 5. Update the patch for Devilish Elemental Spells
+python3 tools/make_devilish_patch.py
 ```
 
 `build_esc.py --check` rebuilds in a temporary folder and fails if the committed ESP differs (tes3conv's output is deterministic). These checks prove the data is consistent, not that the balance is right or that it plays well in game.
