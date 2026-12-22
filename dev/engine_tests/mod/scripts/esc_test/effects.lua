@@ -73,7 +73,7 @@ local function testFear(player)
     local before = distances(group)
     wait(9)
     local far = distances(group)
-    wait(13)
+    wait(21) -- the slowest need more than 13 s to stop and walk back
     local after = distances(group)
     local ran, back = 0, 0
     for i = 1, #group do

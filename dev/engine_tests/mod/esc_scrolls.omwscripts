@@ -1,0 +1,2 @@
+GLOBAL: scripts/esc_test/scrolls.lua
+NPC, PLAYER: scripts/esc_test/actor.lua

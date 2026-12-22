@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Writes docs/SPELLS.md, the public list of the spells for sale, from ESC.json.
+"""Writes docs/SPELLS.md and docs/SCROLLS.md, the public lists of spells and scrolls, from ESC.json.
 
 tools/spells_for_sale.json (written by sync_spells.py) says which spells are for sale
-and in which school. The values come from ESC.json, which is the plugin.
+and in which school; tools/scroll_groups.json (same) puts every scroll in a group. The values come from ESC.json, which is the plugin.
 
 Usage: python3 tools/make_spell_list.py [--check]
---check fails if the committed list is out of date and writes nothing.
+--check fails if a committed list is out of date and writes nothing.
 """
 
 from __future__ import annotations
@@ -16,9 +16,10 @@ import sys
 from pathlib import Path
 
 from gen_npc_spell_data import NO_MAGNITUDE
-from sync_spells import FOR_SALE, RANGE_NAMES, ROOT, display_name, flags_of
+from sync_spells import FOR_SALE, RANGE_NAMES, ROOT, SCROLL_GROUPS, display_name, flags_of
 
 OUTPUT = ROOT / "docs" / "SPELLS.md"
+SCROLL_OUTPUT = ROOT / "docs" / "SCROLLS.md"
 PERCENT = ("Resist", "Weakness", "Reflect", "SpellAbsorption", "Dispel", "Chameleon", "Blind", "Sound")
 
 INTRO = """# The spells for sale
@@ -28,6 +29,15 @@ All {count} spells you can buy, with ESC's values. This list is made by `tools/m
 - **(T)** is Touch, **(R)** is Ranged, **A** means it hits an area, and **~** is a creative variant.
 - **Skill** is the skill at which the spell works 80% of the time, with Willpower 40, Luck 40 and full fatigue.
 - **Gold** is the base price. Haggling changes it.
+"""
+
+SCROLL_INTRO = """# The scrolls
+
+The {count} scrolls ESC changes, with the new values. This list is made by `tools/make_spell_list.py` from the plugin itself, so don't edit it by hand. The rules behind the numbers are in [DESIGN.md](DESIGN.md), section 16.
+
+- **vanilla** means that ESC leaves that part as it is in the original game.
+- **Gold** is the base price. Haggling changes it, and you sell for about half.
+- The other {rest} scrolls are not in the plugin and stay fully vanilla.
 """
 
 
@@ -45,14 +55,19 @@ def effect_words(effect: dict) -> str:
     return text
 
 
+def effects_and_range(effects: list[dict]) -> tuple[str, str]:
+    # The effects of one spell can have different ranges; name each one only then.
+    ranges = {e["range"] for e in effects}
+    words = [effect_words(e) + (f" ({RANGE_NAMES[e['range']]})" if len(ranges) > 1 else "") for e in effects]
+    where = " / ".join(sorted(RANGE_NAMES[r] for r in ranges)) if len(ranges) == 1 else "Mixed"
+    return " + ".join(words), where
+
+
 def spell_row(record: dict, gold_per_magicka: float) -> str:
     cost = record["data"]["cost"]
-    # The effects of one spell can have different ranges; name each one only then.
-    ranges = {e["range"] for e in record["effects"]}
-    words = [effect_words(e) + (f" ({RANGE_NAMES[e['range']]})" if len(ranges) > 1 else "") for e in record["effects"]]
-    where = " / ".join(sorted(RANGE_NAMES[r] for r in ranges)) if len(ranges) == 1 else "Mixed"
+    words, where = effects_and_range(record["effects"])
     skill = max(0, math.ceil((cost + 52) / 2))
-    return f"| {record['name']} | {' + '.join(words)} | {where} | {cost} | {skill} | {cost * gold_per_magicka:,.0f} |"
+    return f"| {record['name']} | {words} | {where} | {cost} | {skill} | {cost * gold_per_magicka:,.0f} |"
 
 
 def make_list() -> str:
@@ -70,17 +85,40 @@ def make_list() -> str:
     return "\n".join(lines)
 
 
+def make_scroll_list() -> str:
+    records = json.loads((ROOT / "ESC.json").read_text(encoding="utf-8"))
+    data = json.loads(SCROLL_GROUPS.read_text(encoding="utf-8"))
+    books = {r["id"].lower(): r for r in records if r["type"] == "Book"}
+    enchantments = {r["id"].lower(): r for r in records if r["type"] == "Enchanting"}
+    count, body = 0, []
+    for group, scrolls in data.items():
+        rows = []
+        for scroll in scrolls:
+            book, enchantment = books.get(scroll["id"]), enchantments.get(scroll["enchantment"])
+            if not book and not enchantment:
+                continue
+            words, where = effects_and_range(enchantment["effects"]) if enchantment else ("vanilla", "vanilla")
+            gold = f"{book['data']['value']:,}" if book else "vanilla"
+            rows.append(f"| {scroll['name'].removeprefix('Scroll of ')} | {words} | {where} | {gold} |")
+        if rows:
+            body += [f"## {group} ({len(rows)})\n", "| Scroll of | Effect | Range | Gold |\n| --- | --- | --- | --- |", *rows, ""]
+        count += len(rows)
+    rest = sum(map(len, data.values())) - count
+    return "\n".join([SCROLL_INTRO.format(count=count, rest=rest)] + body)
+
+
 def main() -> int:
-    text = make_list()
-    if "--check" in sys.argv[1:]:
-        if not OUTPUT.exists() or OUTPUT.read_text(encoding="utf-8") != text:
-            print("docs/SPELLS.md is out of date. Run python3 tools/make_spell_list.py.")
-            return 1
-        print("docs/SPELLS.md matches ESC.json.")
-        return 0
-    OUTPUT.write_text(text, encoding="utf-8")
-    print(f"{OUTPUT.name}: {text.count(chr(10))} lines")
-    return 0
+    failed = False
+    for output, text in ((OUTPUT, make_list()), (SCROLL_OUTPUT, make_scroll_list())):
+        if "--check" not in sys.argv[1:]:
+            output.write_text(text, encoding="utf-8")
+            print(f"{output.name}: {text.count(chr(10))} lines")
+        elif not output.exists() or output.read_text(encoding="utf-8") != text:
+            print(f"docs/{output.name} is out of date. Run python3 tools/make_spell_list.py.")
+            failed = True
+        else:
+            print(f"docs/{output.name} matches ESC.json.")
+    return int(failed)
 
 
 if __name__ == "__main__":

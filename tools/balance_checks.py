@@ -1,8 +1,10 @@
-"""Two design rules that can be checked by a program (docs/DESIGN.md §3), for the spells for sale:
+"""Two design rules that can be checked by a program (docs/DESIGN.md §3, §16), for the spells for sale:
 
 - No spell may be a worse copy of another one: same effects, no better in any number,
   and no cheaper.
 - No spell may cost more than 1 magicka above the same spell made at a spellmaker.
+
+The first rule also holds for scrolls, compared by gold.
 
 `tools/sync_spells.py` runs them on every build of ESC.json, because they need the effect
 base costs from the master files. A deliberate exception goes in the lists below, with a reason.
@@ -16,6 +18,9 @@ from gen_npc_spell_data import APPLIED_ONCE, HARDCODED_FLAGS, NO_DURATION, NO_MA
 DEARER_THAN_HOMEMADE: dict[str, str] = {}
 # (worse spell ID, better spell ID) -> why it may stay
 WORSE_COPIES: dict[tuple[str, str], str] = {}
+
+# scrolls outside the comparison: a test copy that is not in the game, and quest items
+SCROLLS_LEFT_ALONE = {"sc_chappy_sniper_test", "sc_hiddenkiller", "sc_chridittepanacea"}
 
 REACH = {"OnSelf": 0, "OnTouch": 1, "OnTarget": 2}
 
@@ -57,6 +62,18 @@ def covers(a: dict, b: dict) -> bool:
     ):
         return False
     return a["area"] >= b["area"]
+
+
+def check_scrolls(scrolls: list[dict]) -> list[str]:
+    """scrolls: id, name, gold and effects of every scroll. Returns the scrolls that are a worse copy of another."""
+    errors = []
+    for s in scrolls:
+        for other in scrolls:
+            if other is s or other["gold"] > s["gold"] or s["id"] in SCROLLS_LEFT_ALONE or other["id"] in SCROLLS_LEFT_ALONE:
+                continue
+            if all(any(covers(x, y) for x in other["effects"]) for y in s["effects"]):
+                errors.append(f"{s['name']} ({s['gold']} gold) is a worse copy of {other['name']} ({other['gold']} gold)")
+    return errors
 
 
 def check(spells: list[dict], base_costs: dict[str, float]) -> list[str]:

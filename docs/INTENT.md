@@ -112,6 +112,8 @@
 
 > "**but We'll leave the scrolls and MWSE for later**" (2026-12-19)
 
+*Claude: scrolls started on 2026-12-22, see §15.*
+
 ## 10. How Remmy works on it
 
 > "[…] keep in mind that if I decide to edit all of this a month from now, I'll be looking at the .md files first, and only then the .esp files." (2026-12-19)
@@ -151,3 +153,24 @@
 > "Justify the high numbers; reconsider them if you find them excessive. I have to be honest, nobody ever uses these spells, so I don't really know what they do." (2026-12-22, about Turn Undead and the mind spells)
 
 > "Okay, look, I know it sounds harsh, but they sound a bit too powerful. I think they should be (just a little) useless. […] Have them at 70-85% usefulness (this is just a hunch/instinct). Also, leave the duration at 10 seconds." (2026-12-22)
+
+## 15. Scrolls
+
+> "The problem with scrolls is that nobody uses them and everyone sells them; they're too expensive, costing more than a spell (in vanilla). Their effect is "useful" (often not), but they're worth more as treasure to sell than as an item you buy to actually use." (2026-12-22)
+
+> "My idea is that they should be cheaper and their effect more consistently useful. Don't confuse this with being better or a buff; sometimes a nerf is the best solution." (2026-12-22)
+
+> "[…] it should be the go-to option if you want to heal in the middle of an adventure. It should cost, say, 50 (or maybe 100, I don't know; perhaps 50 is too low) and heal almost everyone in the early and mid-game, except for tanky characters." (2026-12-22, about the Healing scroll)
+
+> "Additionally, scrolls can afford to be quite powerful (provided it's not to a ridiculous or excessive degree), since you pay for them with gold and they are single-use items. They ought to be somewhat stronger than an equivalent spell—it's a delicate balancing act.
+> For instance, an invisibility scroll should definitely last 60 seconds for a cost of 100 gold; after all, you purchase such an item with a specific intent—"I'm buying this for an emergency, in case I need to make an escape."" (2026-12-22)
+
+> "[…] it's perfectly okay for some (a very small number) to be expensive—but, as the saying goes, "every spell counts." The goal is for players to choose to purchase them with the genuine intention of using them; they shouldn't break the game, nor should they exist solely as items to be sold." (2026-12-22)
+
+> "Don't overlook the items based on the "I'm super powerful" gimmick—those *should* be expensive." (2026-12-22)
+
+> "Important: Just because a spell in the game has been nerfed, it doesn't mean that a scroll with the same magical effect should also be nerfed. This applies primarily to situational scrolls, such as *invisibility*." (2026-12-22)
+
+> "[…] they don't follow the standard durations for my mods (spells and potions). You should incorporate my durations (with a few exceptions)." (2026-12-22, about the first version of the scrolls)
+
+> "One last thing: for spells and scrolls, this should be instantaneous—that way, they would objectively be better than potions." (2026-12-22, about restoring health, magicka and fatigue)

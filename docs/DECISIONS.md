@@ -121,11 +121,30 @@ Remmy made Claude project director for one plan and approved it as a whole. It c
 
 **Rejected:** *a Demoralize below 80* (it stops working on most animals and on all undead); *an MWSE version for 1.0*; *new spells, menus or scripts*.
 
+## 12. Scrolls: a price for each job, and an effect you can count on (2026-12-22)
+
+All 134 vanilla scrolls were audited in the game data and in the running engine. 101 get a new price and 89 a new effect; 26 stay fully vanilla. The rules are in DESIGN §16, and the reason for each scroll is in the table.
+
+*Why (Remmy):* "The problem with scrolls is that nobody uses them and everyone sells them". The audit found two causes. Vanilla prices barely follow the effect: 51 scrolls cost exactly 112 gold, whatever they do. And about 38 scrolls were too weak, too short or too random to help, so a lower price alone would not save them.
+
+- **Prices:** most ordinary scrolls cost 40-120 gold. The five exceptional ones keep their vanilla price.
+- **The same durations as the spells and potions** (DESIGN §5, exceptions in §16.5). The first version had its own numbers (120, 180, 240 s). Remmy: "they don't follow the standard durations for my mods (spells and potions)".
+- **Restoring is instant, for scrolls and spells.** *Why (Remmy):* "that way, they would objectively be better than potions". So three spells change too: Veloth's Grace (20 health), Rest of St. Merris (100 fatigue) and Stamina (400 fatigue) give the same total as before, at once.
+- **Healing is the scroll to carry:** 100 health for 100 gold. Purity of Body healed 200 for 119, so it now heals 50 and cures everything instead.
+- **Paralyze, Silence and Invisibility keep their full strength.** Claude first wanted to nerf the first two, because ESC nerfed the spells. Remmy: "Just because a spell in the game has been nerfed, it doesn't mean that a scroll with the same magical effect should also be nerfed."
+- **Nerfed on their own account:** Purity of Body, Manarape (about 225 magicka from any target, now about 100) and the Black family (about 100 points of an attribute for good, now 50 plus some damage).
+
+**Rejected:**
+- *A price formula based on magicka.* Remmy: "Scrolls are single-use consumables, so why is Magika involved?" The draft would also have made 92 scrolls dearer.
+- *50 gold for almost everything:* scrolls found in the world would lose about half their value, on top of ESC's doubled spell prices. Now they lose 22%.
+- *Changing shops or loot lists:* conflicts with other mods (same reason as decision 9). So Healing is still not sold in Seyda Neen.
+- *New texts that explain each scroll:* the item's tooltip already lists the effects.
+
 ## Parked
 
 - **Enchanting service, training, travel and merchant gold:** not part of the spell economy yet.
 
-- **Scrolls and an MWSE version:** later (Remmy, 2026-12-19).
+- **An MWSE version:** later (Remmy, 2026-12-19).
 - **Open design questions** are listed in [DESIGN.md](DESIGN.md) §10.
 
 ## History
@@ -135,4 +154,4 @@ Remmy made Claude project director for one plan and approved it as a whole. It c
 | 2026-12-17 | Project started as VSRI; auto-calc decision and NPC spell script (PR 1). |
 | 2026-12-19 | Renamed to ESC. The pre-design framework (old DESIGN.md and its 28 open questions) was replaced by the finished design; the questions are answered there. Decisions 5–7 added, decision 4 corrected (load order). |
 | 2026-12-21 | Decisions 8 and 9 added; decision 4 narrowed to the spells ESC changes. |
-| 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. Decision 11 added: the 1.0 plan; it changes the spellmaking price of decision 9. |
+| 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. Decision 11 added: the 1.0 plan; it changes the spellmaking price of decision 9. Decision 12 added: scrolls. |

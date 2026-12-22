@@ -7,9 +7,11 @@
           to an NPC and fails on any error.
   effects Casts Demoralize, Frenzy, Burden, Vitality and Powerwell on people and checks
           that they do what they should.
+  scrolls Compares every scroll's price and effects in the game with ESC.json, applies each
+          one, and casts the riskier ones on people.
 
 Usage:
-    python3 dev/engine_tests/run.py --openmw DIR --data "Data Files" --models DIR [npcs] [spells] [effects]
+    python3 dev/engine_tests/run.py --openmw DIR --data "Data Files" --models DIR [npcs] [spells] [effects] [scrolls]
 
 See README.md in this folder for what each folder must hold. Linux only (needs xvfb).
 Standard library only.
@@ -18,6 +20,7 @@ Standard library only.
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import shutil
 import subprocess
@@ -119,7 +122,37 @@ def test_effects(args, work: Path) -> bool:
     return bool(lines) and not failed
 
 
-TESTS = {"npcs": test_npcs, "spells": test_spells, "effects": test_effects}
+def test_scrolls(args, work: Path) -> bool:
+    lines = run_game(args, work, "scrolls", "esc_scrolls.omwscripts", True)
+    results = [line for line in lines if line[:4] in ("PASS", "FAIL")]
+    in_game = {}
+    for line in lines:
+        if line.startswith("SCROLL "):
+            scroll, gold, effects = line[7:].split("|")
+            in_game[scroll] = (int(gold), [e.split(",") for e in effects.split(";")])
+    records = json.loads((ROOT / "ESC.json").read_text(encoding="utf-8"))
+    groups = json.loads((ROOT / "tools" / "scroll_groups.json").read_text(encoding="utf-8"))
+    enchantment_of = {s["enchantment"]: s["id"] for group in groups.values() for s in group}
+    wrong = []
+    for r in records:
+        if r["type"] == "Book" and in_game.get(r["id"].lower(), (None,))[0] != r["data"]["value"]:
+            wrong.append(f"{r['id']}: price is not {r['data']['value']} in the game")
+        elif r["type"] == "Enchanting":
+            _, effects = in_game.get(enchantment_of[r["id"].lower()], (0, []))
+            # The game may show 1 where the record says 0 for effects without a duration or magnitude.
+            numbers = [[max(1, int(x)) for x in e[1:4]] + [int(e[4])] for e in effects]
+            fields = ("min_magnitude", "max_magnitude", "duration")
+            if numbers != [[max(1, e[f]) for f in fields] + [e["area"]] for e in r["effects"]]:
+                wrong.append(f"{r['id']}: effects differ in the game: {effects}")
+    results.append(f"{'FAIL' if wrong or not in_game else 'PASS'} The game shows ESC.json's prices and effects: "
+                   f"{len(in_game)} scrolls read, {len(wrong)} differences")
+    print("\n".join("  " + line for line in wrong[:10] + results))
+    failed = [line for line in results if line.startswith("FAIL")]
+    print(f"scrolls: {'FAILED' if failed else 'ok'}, {len(results) - len(failed)} of {len(results)} checks passed")
+    return not failed
+
+
+TESTS = {"npcs": test_npcs, "spells": test_spells, "effects": test_effects, "scrolls": test_scrolls}
 
 
 def main() -> int:
