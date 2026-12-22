@@ -123,22 +123,38 @@ Remmy made Claude project director for one plan and approved it as a whole. It c
 
 ## 12. Scrolls: a price for each job, and an effect you can count on (2026-12-22)
 
-All 134 vanilla scrolls were audited in the game data and in the running engine. 101 get a new price and 89 a new effect; 26 stay fully vanilla. The rules are in DESIGN §16, and the reason for each scroll is in the table.
+All 134 vanilla scrolls were audited in the game data and in the running engine. 102 get a new price and 99 a new effect; 21 stay fully vanilla. The rules are in DESIGN §16, and the reason for each scroll is in the table.
 
 *Why (Remmy):* "The problem with scrolls is that nobody uses them and everyone sells them". The audit found two causes. Vanilla prices barely follow the effect: 51 scrolls cost exactly 112 gold, whatever they do. And about 38 scrolls were too weak, too short or too random to help, so a lower price alone would not save them.
 
 - **Prices:** most ordinary scrolls cost 40-120 gold. The five exceptional ones keep their vanilla price.
 - **The same durations as the spells and potions** (DESIGN §5, exceptions in §16.5). The first version had its own numbers (120, 180, 240 s). Remmy: "they don't follow the standard durations for my mods (spells and potions)".
+- **The same strengths and personalities as the spells and potions** (DESIGN §16.6). The first version followed only the durations. Remmy: "The scrolls don’t follow the conventions used for other spells, aside from their durations." So 55 scrolls were corrected, and the build now checks it.
 - **Restoring is instant, for scrolls and spells.** *Why (Remmy):* "that way, they would objectively be better than potions". So three spells change too: Veloth's Grace (20 health), Rest of St. Merris (100 fatigue) and Stamina (400 fatigue) give the same total as before, at once.
-- **Healing is the scroll to carry:** 100 health for 100 gold. Purity of Body healed 200 for 119, so it now heals 50 and cures everything instead.
+- **Healing is the scroll to carry:** 75 health at once for 50 gold (Remmy's numbers; it was 100 for 100 at first). Purity of Body healed 200 for 119, so it now heals 50 and cures everything instead.
+- **A second look at the prices** (Remmy, 2026-12-22): Detect 10 gold, Mystic Finger 20, Summon Skeleton 25, water scrolls half price, the two scrolls that open locks twice the price. He gave no separate reason for these; about Healing he said "scrolls should be better than potions".
 - **Paralyze, Silence and Invisibility keep their full strength.** Claude first wanted to nerf the first two, because ESC nerfed the spells. Remmy: "Just because a spell in the game has been nerfed, it doesn't mean that a scroll with the same magical effect should also be nerfed."
-- **Nerfed on their own account:** Purity of Body, Manarape (about 225 magicka from any target, now about 100) and the Black family (about 100 points of an attribute for good, now 50 plus some damage).
+- **Nerfed on their own account:** Purity of Body, Manarape (about 225 magicka from any target, now 100) and the Black family (about 100 points of an attribute for good, now 50 plus some damage).
 
 **Rejected:**
 - *A price formula based on magicka.* Remmy: "Scrolls are single-use consumables, so why is Magika involved?" The draft would also have made 92 scrolls dearer.
-- *50 gold for almost everything:* scrolls found in the world would lose about half their value, on top of ESC's doubled spell prices. Now they lose 22%.
+- *50 gold for almost everything:* scrolls found in the world would lose about half their value, on top of ESC's doubled spell prices. Now they lose 25%.
 - *Changing shops or loot lists:* conflicts with other mods (same reason as decision 9). So Healing is still not sold in Seyda Neen.
 - *New texts that explain each scroll:* the item's tooltip already lists the effects.
+
+## 13. Names start with a tag: school, function, reach, tier (2026-12-22)
+
+Every spell and scroll in the plugin starts with a tag like `[DFiA1]`: **D**estruction, **Fi**re, **A**rea, tier **1**. After it comes the vanilla name again. The rules are in DESIGN §8 and the letters in [SPELLS.md](SPELLS.md#how-to-read-a-name).
+
+*Why (Remmy):* "The naming scheme fails to categorize spells by school and function. It's a total failure; my initial instinct was the right one—using tags like [DFRA I] (Destruction, Fire, Ranged/Area, Tier I)." And: "we need to use the fewest characters possible."
+
+- **A digit instead of a Roman numeral**, without a space: `[DFRA I]` became `[DFRA1]`.
+- **No R for ranged.** *Remmy's idea:* mark only touch. He worried that it would be inconsistent if only damage spells did it, so every school does. R stays for the few ranged spells that you would expect on yourself.
+- **A second letter where two functions of a school start with the same one**: Da Damage and Dr Drain (Remmy), and by the same rule Fi Fire and Fr Frost. Claude added the reason that with a plain F the game's list would put Frost between Fireball and Fire Bite.
+- **Shorter names where needed** (Remmy): "provided they retain the same or a similar meaning within the context of vanilla lore".
+- **All scrolls except nine** get a tag, so 12 scrolls that stay vanilla otherwise are now in the plugin too. A list with half its scrolls tagged would be hard to read. The cost is 23 more item records in the plugin (those 12, plus 11 scrolls that only had a new effect), so ESC conflicts with more mods that edit scrolls.
+
+**Rejected:** *"Fire II (RA) Greater Fireball"*, the old names (no school, and the effect written in full); *`[D-Fire RA I]`* (too long); *letters that aren't in the word*, like C for Frost and L for Drain (hard to learn).
 
 ## Parked
 
@@ -154,4 +170,4 @@ All 134 vanilla scrolls were audited in the game data and in the running engine.
 | 2026-12-17 | Project started as VSRI; auto-calc decision and NPC spell script (PR 1). |
 | 2026-12-19 | Renamed to ESC. The pre-design framework (old DESIGN.md and its 28 open questions) was replaced by the finished design; the questions are answered there. Decisions 5–7 added, decision 4 corrected (load order). |
 | 2026-12-21 | Decisions 8 and 9 added; decision 4 narrowed to the spells ESC changes. |
-| 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. Decision 11 added: the 1.0 plan; it changes the spellmaking price of decision 9. Decision 12 added: scrolls. |
+| 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. Decision 11 added: the 1.0 plan; it changes the spellmaking price of decision 9. Decision 12 added: scrolls. Decision 13 added: name tags. |

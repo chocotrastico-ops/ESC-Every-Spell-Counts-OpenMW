@@ -8,7 +8,10 @@ local util = require('openmw.util')
 local frame, target, applied, failed, nextSpell = 0, nil, 0, 0, 1
 local spells = {}
 for _, spell in ipairs(core.magic.spells.records) do
-    if spell.type == core.magic.SPELL_TYPE.Spell and not spell.isAutocalc then spells[#spells + 1] = spell end
+    if spell.type == core.magic.SPELL_TYPE.Spell and not spell.isAutocalc then
+        spells[#spells + 1] = spell
+        print('[ESC test] NAME ' .. spell.id .. '|' .. spell.name)
+    end
 end
 
 return {

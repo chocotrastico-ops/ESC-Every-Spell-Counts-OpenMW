@@ -2,25 +2,36 @@
 
 Notable project and release changes are recorded here.
 
+## Unreleased — Name tags (2026-12-22)
+
+All 456 spells and 125 scrolls in the plugin start with a tag: `[DFiA1] Fireball` is Destruction, Fire, Area, tier 1 (decision 13). `docs/SPELLS.md` explains the letters. No effect, cost or price changes.
+
+- **The vanilla names are back** after the tag. Some are shorter to fit 31 characters, and some say what they work on: "[DDaT] Luck Hex".
+- **Creature spells** have a tag too.
+- **Scrolls** drop "Scroll of". Prince Ov's Brightball and Radrene's Spellbreaker are spelled right now. Nine special scrolls (quest items and unique finds) keep their vanilla name.
+- **Build:** `spell_tags.py` stops the build if a tag doesn't fit the spell's effects, and no two spells may share a name.
+
 ## Unreleased — Scrolls (2026-12-22)
 
-108 of the 134 vanilla scrolls changed: 101 prices and 89 effects (decision 12). Every value is in `docs/SCROLLS.md`.
+113 of the 134 vanilla scrolls changed: 102 prices and 99 effects (decision 12). Every value is in `docs/SCROLLS.md`.
 
-- **Prices:** most ordinary scrolls cost 40-120 gold (the median was 112, now 100). Windwalker, Golden Saint, the Ninth Barrier and the two big Dominations keep theirs.
+- **Prices:** most ordinary scrolls cost 40-120 gold. The cheapest are the Detect scrolls (10), Inasi's Mystic Finger (20), Summon Skeleton (25) and the water scrolls (30-40). The two scrolls that open locks cost 150 (Ondusi's Unhinging) and 300 (Ekash's Lock Splitter). Windwalker, Golden Saint, the Ninth Barrier and the two big Dominations keep theirs.
 - **Durations:** the same as the spells and VARI's potions. Adventure scrolls (water, light, Feather, Hoptoad) last 300 s, regeneration 100 s, fights 60 s, and Detect, Telekinesis, Charm and Heartwise 5 s. The exceptions are in DESIGN §16.5.
+- **Strengths and personalities:** also the same as the spells and potions. Celerity is Speed 50, elemental shields 40, Weakness 50, Demoralize 85, Frenzy 55, Detect 150. Fire burns on, frost lingers, poison is slow and long, and Damage Health and Absorb Health are instant. Scrolls named after a spell do what that spell does (Flameguard 95% for 30 s, Hoptoad Jump 20 for 300 s, Feather with Jump). The exceptions are in DESIGN §16.6.
 - **Restoring is instant**, also for three spells: Veloth's Grace (20 health), Rest of St. Merris (100 fatigue) and Stamina (400 fatigue). Same totals and magicka as before.
-- **Healing:** 100 health at once for 100 gold (was 50 in 5 s for 107). Purity of Body heals 50 and cures poison too (was 200).
+- **Healing:** 75 health at once for 50 gold (was 50 in 5 s for 107). Purity of Body heals 50 and cures poison too (was 200).
+- **Vigor:** 2 fatigue per second for 300 s (was 5 for 120 s), now 50 gold.
 - **Invisibility:** still 60 s, now 100 gold.
 - **Useless scrolls now work:** calm, fear, frenzy, Burden, Blind, Charm, Weakness, Resist, elemental shields, Detect, Telekinesis, Feather and more.
-- **Barriers:** as strong as the ESC spells of the same name (Shield 15-60), for 60 s. Ninth Barrier: Shield 100 and Resist Fire, Frost and Shock 75% for 60 s.
+- **Barriers:** as strong as the ESC spells of the same name (Shield 15-60), for 60 s. Ninth Barrier: Shield 90 and Resist Fire, Frost and Shock 75% for 60 s.
 - **Twins split:** Breva's Averted Eyes, Spelltwist and Windform are no longer copies of Invisibility, Spelltrap and Windwalker.
 - **Attribute scrolls:** Grey drains 30 from a distance, Red absorbs 30 by touch, Black damages 50 by touch. Each has a second effect.
-- **Weaker:** Manarape gives about 100 magicka (was 225), the Black family takes 50 of an attribute (was about 100).
+- **Weaker:** Manarape gives 100 magicka (was 225), the Black family takes 50 of an attribute (was about 100).
 - **Domination:** level 10 / 20 / 50 for 60 s (was 6 / 10 / 20 for 20-30 s).
-- 26 scrolls, and all shops and loot lists, stay vanilla.
+- 21 scrolls keep their vanilla effect and price (12 of them get a tag, see above), and all shops and loot lists stay vanilla.
 
 ### Tools
-- The scroll table is part of the build. `sync_spells.py` checks it against the master files and stops if a scroll is a worse copy of another.
+- The scroll table is part of the build. `sync_spells.py` checks it against the master files and stops if a scroll is a worse copy of another or breaks a convention of the spells.
 - `make_spell_list.py` also writes `docs/SCROLLS.md`. New engine test: `scrolls`.
 - The engine test `effects` waits longer before it counts who came back; it sometimes failed for no good reason.
 

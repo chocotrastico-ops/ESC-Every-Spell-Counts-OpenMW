@@ -5,7 +5,8 @@ Structure: one Header record first, the declared object count, record IDs, and t
 three masters in load order; only game settings, magic effects (whole records, positive
 values), spells and scrolls (Book and Enchanting records). Spell records: no auto-calc (docs/DECISIONS.md, decision 4),
 1 to 8 effects, whole non-negative costs, names the game can show (at most 31
-characters, Windows-1252), valid effect fields. Scrolls: still scrolls, still single-use,
+characters, Windows-1252), a tag that fits the effects (spell_tags.py), no name used twice,
+valid effect fields. Scrolls: the same for names, still scrolls, still single-use,
 a price of at least 1, valid effect fields. Balance itself is not checked here:
 it lives in the spell tables (docs/DESIGN.md) that tools/sync_spells.py reads.
 
@@ -22,6 +23,8 @@ import sys
 from collections import Counter
 from pathlib import Path
 from typing import Any
+
+import spell_tags
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -87,6 +90,9 @@ def check(records: Any) -> tuple[list[str], Counter[str]]:
         if names != MASTERS:
             errors.append(f"Header masters are {names}; expected {MASTERS} in this order.")
 
+    enchantments = {r["id"].casefold(): r.get("effects") or [] for r in records
+                    if isinstance(r, dict) and r.get("type") == "Enchanting" and isinstance(r.get("id"), str)}
+    names: dict[str, list[str]] = {"Spell": [], "Book": []}
     seen: dict[tuple[str, str], str] = {}
     for index, record in enumerate(records):
         if index == headers[0][0]:
@@ -117,10 +123,14 @@ def check(records: Any) -> tuple[list[str], Counter[str]]:
         else:
             seen[key] = record_id
 
+        if record_type in names and isinstance(record.get("name"), str):
+            names[record_type].append(record["name"])
         if record_type == "Spell":
             errors += check_spell(record)
         elif record_type == "Book":
             data = record.get("data", {})
+            errors += check_text(f"Book {record_id!r}", record)
+            errors += check_tag(record, enchantments.get(str(record.get("enchanting")).casefold()))
             if data.get("book_type") != "Scroll" or not record.get("enchanting"):
                 errors.append(f"Book {record_id!r}: only scrolls with an enchantment belong in the plugin.")
             value = data.get("value")
@@ -147,12 +157,26 @@ def check(records: Any) -> tuple[list[str], Counter[str]]:
         else:
             errors.append(f"Unexpected record type {record_type!r} ({record_id!r}).")
 
+    for kind, used in names.items():
+        errors += spell_tags.check_unique(used, "spells" if kind == "Spell" else "scrolls")
+        if not errors:
+            errors += spell_tags.check_groups(used)
     return errors, counts
 
 
-def check_spell(record: dict[str, Any]) -> list[str]:
+def check_tag(record: dict[str, Any], effects: Any) -> list[str]:
+    """The tag must fit the effects. A scroll with vanilla effects is only checked by sync_spells.py."""
+    name = str(record.get("name"))
+    where = f"{record['type']} {record['id']!r}: "
+    try:
+        spell_tags.split(name)
+        return [where + p for p in spell_tags.check_name(name, effects)] if effects else []
+    except (ValueError, KeyError, TypeError) as exc:
+        return [where + str(exc)]
+
+
+def check_text(where: str, record: dict[str, Any]) -> list[str]:
     errors: list[str] = []
-    where = f"Spell {record['id']!r}"
     for field, value in (("id", record["id"]), ("name", record.get("name"))):
         if not isinstance(value, str):
             errors.append(f"{where}: {field} must be a string.")
@@ -163,6 +187,12 @@ def check_spell(record: dict[str, Any]) -> list[str]:
             value.encode("cp1252")
         except UnicodeEncodeError:
             errors.append(f"{where}: {field} {value!r} has characters outside Windows-1252.")
+    return errors
+
+
+def check_spell(record: dict[str, Any]) -> list[str]:
+    where = f"Spell {record['id']!r}"
+    errors = check_text(where, record) + check_tag(record, record.get("effects"))
     data = record.get("data", {})
     flags = str(data.get("flags", ""))
     if data.get("spell_type") == "Spell" and "AUTO_CALCULATE" in flags:

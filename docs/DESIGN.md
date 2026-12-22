@@ -137,27 +137,31 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 
 ## 8. Names and tables
 
-1. **Pattern:** Effect, step, range tag, short lore name, for example "Fire II (RA) Greater Fireball" or "Heal II Hearth". "Fort" stands for Fortify.
-2. **Name limits:** at most 31 characters, Windows-1252 only. If a name is too long, shorten the lore word, never the tag.
-3. **Tiers are cost levels.** Spells of the same cost share a tier (I, II, III…), ordered by magicka. A Touch or Ranged copy shares the tier of the spell it copies. The instant heals are tiered by hand.
-4. **Variants** get **~** instead of a numeral ("Resist Fire ~ Variable"). OpenMW sorts spell names alphabetically, ignoring case, and "~" sorts after every letter, so variants appear after the ladder in game.
-5. **Curses** (vanilla name contains "Curse") that only NPCs cast get **(!)** after the step and tag.
-6. **Range tags** go right after the step: (T) Touch, (R) Ranged, plus A for area, as (TA) or (RA). Every Destruction spell has one. Elsewhere, only spells that exist in both Touch and Ranged forms get one.
-7. **Lore protection:** a proper noun in the vanilla name (Veloth, Balyna, Vivec, St. Olms…) stays in the new name. Other words may go.
+1. **Pattern:** a tag, then the vanilla name: `[DFiA1] Fireball`. The tag is school, function, reach, tier, always in that order, so the game's alphabetical list groups the spells by school, then by function (Remmy, 2026-12-22; decision 13). The letters are listed in [SPELLS.md](SPELLS.md#how-to-read-a-name) and defined in `tools/spell_tags.py`.
+2. **Every spell and scroll in the plugin has a tag**, creature and NPC spells included. The build stops if a tag doesn't fit the effects, if a name is used twice, if a function would be split up in the game's list, or if a name has more than 31 characters or one outside Windows-1252.
+3. **School and function:** one letter each. If two functions of a school start with the same letter, both get a second, small one: Da Damage, Dr Drain, Di Disintegrate; Fi Fire, Fr Frost (Remmy: "use an extra character or two"). It also keeps the game's list tidy: with a plain F, Frost would land between Fireball and Fire Bite. Tu (Turn Undead) and Te (Telekinesis) have one too, because T means touch. All letters come from the word itself. When a spell has several functions, the tag names the main one.
+4. **Reach:** T is touch, A is an area. **No T means not touch:** ranged for a spell on others, yourself for a spell that helps you (Remmy's idea, applied to every school). R is only written where you would expect yourself: a ranged cure or Dispel.
+5. **Tiers are cost levels.** Spells of the same cost share a tier (1, 2, 3…), ordered by magicka. A Touch or Ranged copy shares the tier of the spell it copies. The instant heals are tiered by hand. No number means there is no ladder. A **scroll** only has a number if there is a weaker or stronger version of it; the Barriers use the numbers of the spells.
+6. **~ marks a variant**, not a step. **! marks a curse** that only enemies cast (the vanilla name contains "Curse"). OpenMW sorts names alphabetically, ignoring case, and "~" sorts after every letter and digit, so variants come after the ladder.
+7. **The name after the tag** is the vanilla name.
+   - If one letter covers several targets and the name doesn't say which, the target comes first: "[DDaT] Luck Hex", "[RC2] Blight Vivec's Tears". A spell with several targets or functions doesn't need it.
+   - If it is too long, it gets a shorter word with the same meaning ("Great Resist Disease"), and the tier replaces "Surpassing" and "Masterful". Proper nouns stay (Veloth, Balyna, Vivec, St. Olms…).
+   - "Spell Points" is Magicka.
+   - Scrolls drop "Scroll of": in the inventory, everything with a tag is a scroll. Two names that vanilla cut short or misspelled are repaired: Prince Ov's Brightball and Radrene's Spellbreaker.
 8. **Table columns:**
    - *New name*, *Vanilla name*, *ID* (the spell's record ID; the build matches rows to records by it), *Skill band*.
    - *Vanilla (magicka)*: the vanilla effects, with the vanilla cost in brackets. The build checks this column against the master files. *ESC*: the new effects, which go into the plugin. *Magicka*: the hand-set cost, which goes into the plugin.
    - *80% at skill*, *Casts (35 / 150)*: casts per full pool at both ends of the reference range. *Gold*, *Role*. Skill band, 80% at skill, Casts and Gold follow from the cost; the build warns when they are out of date.
-   - The creature table: *Spell*, *ID*, *Vanilla (magicka)*, *ESC*, *Magicka*, *Why*. Its spells keep the vanilla name. The NPC table has the same columns as the school files.
+   - The creature table: *New name*, *Vanilla name*, *ID*, *Vanilla (magicka)*, *ESC*, *Magicka*, *Why*. The NPC table has the same columns as the school files.
    - **Effect text** in the ESC and Vanilla columns: `Name magnitude[-max] [duration s] [area N] Self|Touch|Target`, several effects joined by `<br>`. No duration means instant; effects without a magnitude in game (summons, Mark, cures) may show none or 1.
-   - The word "tier" means only the Roman step in a name.
+   - The word "tier" means only the number in a tag.
 9. **Table order:** grouped by effect. Each ladder comes first, cheapest first within a tier, then its variants. Tables without a ladder are sorted by cost.
 
 ## 9. NPCs and creatures
 
 1. NPCs keep the spells they had in vanilla, plus a few extra (§1.5), and cast the ESC versions.
 2. **NPC spells nobody sells** (Remmy, 2026-12-20): only the harmful combat ones are changed: Fire, Frost, Shock, Poison; Damage, Drain and Absorb of Health, Fatigue and Magicka; Paralyze, Silence, Blind, Sound, Burden, Disintegrate; Weakness to an element, Magicka or Poison. They are treated like sold spells: a tier borrowed from the sold ladder, a new name, and the cost rounded down to a multiple of 5 (under 5 stays). Damage effects use the personalities of §6.3; other effects stay vanilla, except Sound. Drains and damage of attributes and skills stay vanilla ("overreaching").
-   **Creature spells:** only their damage effects change, and they keep their vanilla name. Self-cast damage is left alone.
+   **Creature spells:** only their damage effects change. Their vanilla name gets a tag. Self-cast damage is left alone.
 3. **They are never weaker per magicka than the sold spells.** For a Touch spell, the floor is Fire/Frost/Shock 4.5, Poison 6 (total), Fatigue 5, Health 3 and Magicka 1.33 damage per magicka. Divide by 1.5 for Target, and by (1 + area/20) for area. A spell more than 10% below the floor has its magnitudes raised, at most ×3. Claude fitted these rates on a handful of sold spells.
 
 ## 10. Known exceptions and open questions
@@ -191,12 +195,12 @@ What each file of this repository is for is in the [README](../README.md#reposit
 |---|---|
 | `spells/design-<school>.md` | The six schools: every sold spell, vanilla vs ESC. **The source of every sold spell's name, effects and cost** |
 | `spells/design-npc-spells.md`, `spells/design-creature-spells.md` | Unsold NPC combat spells, and creature spells (damage only) |
-| `spells/design-scrolls.md` | All 134 scrolls, vanilla vs ESC, with the reason for each. **The source of every scroll's effects and price** (§16) |
+| `spells/design-scrolls.md` | All 134 scrolls, vanilla vs ESC, with the reason for each. **The source of every scroll's name, effects and price** (§16) |
 | `spells/economy.md` | Game settings and effect base costs (§15), with the reasons. The build reads its two tables |
 | `reference/` | Vanilla tables: all 924 vanilla spells with sellers and casters, and the inputs for the NPC and creature files |
 | `tools/` | The generators that drafted the tables, with a spells-only extract of the three ESMs |
 
-**How to change a spell:** edit its row in the spell table (the ESC and Magicka cells, and the New name), then rebuild the plugin:
+**How to change a spell:** edit its row in the spell table (the ESC and Magicka cells, and the New name with its tag), then rebuild the plugin:
 
 ```sh
 python3 tools/sync_spells.py --design /mnt/project-files/esc/spells Morrowind.esm Tribunal.esm Bloodmoon.esm
@@ -205,11 +209,11 @@ python3 tools/build_esc.py
 python3 tools/make_spell_list.py
 ```
 
-`sync_spells.py` stops with an error if a row's ID is unknown, an effect can't be read, or the Vanilla column (or a vanilla value in `economy.md`) no longer matches the master files, or a spell for sale breaks a rule of §3.3 or §3.4, and warns when the derived columns are out of date. The old generators (`tools/design_<school>.py`, `rebuild.sh` in the project folder) rewrite the tables from scratch, so **running them would erase hand edits**; they are kept for reference only.
+`sync_spells.py` stops with an error if a row's ID is unknown, an effect can't be read, or the Vanilla column (or a vanilla value in `economy.md`) no longer matches the master files, or a tag doesn't fit its spell (§8), or a spell for sale breaks a rule of §3.3 or §3.4, and warns when the derived columns are out of date. The old generators (`tools/design_<school>.py`, `rebuild.sh` in the project folder) rewrite the tables from scratch, so **running them would erase hand edits**; they are kept for reference only.
 
-**How to change a scroll:** edit its ESC cell ("unchanged" keeps the vanilla effect) or its Gold cell in `design-scrolls.md`, then run the same four commands.
+**How to change a scroll:** edit its New name, its ESC cell ("unchanged" keeps the vanilla effect) or its Gold cell in `design-scrolls.md`, then run the same four commands.
 
-**What the plugin holds:** every spell in the tables, with its ESC name, effects and cost, auto-calc off; the scrolls that change (§16.6); two game settings; and three magic effects (whole vanilla records with a new base cost). Spells not in the tables are not in the plugin (decision 8 in DECISIONS.md). Abilities, powers, diseases and blights are not in the plugin.
+**What the plugin holds:** every spell in the tables, with its ESC name, effects and cost, auto-calc off; the scrolls except nine special ones (§16.7); two game settings; and three magic effects (whole vanilla records with a new base cost). Spells not in the tables are not in the plugin (decision 8 in DECISIONS.md). Abilities, powers, diseases and blights are not in the plugin.
 
 ## 13. Repository
 
@@ -248,25 +252,29 @@ The goal: players buy scrolls to use them, not only to sell them (INTENT §15). 
    - The same scroll twice replaces itself; different scrolls add up (tested). For the Barriers that matters little, because armor never removes more than 75% of a hit.
    - Dispel removes spells but not scroll effects (tested).
    - Clicking a scroll in the inventory only opens its text. It is cast from the magic menu or a quick key.
-2. **A price fits a job, not a formula.** Small helpers cost 40-60 gold, emergency tools 80-120, strong ones about 150, and exceptional ones 500 and up. The median went from 112 to 100.
+2. **A price fits a job, not a formula.** Small helpers cost 10-60 gold, emergency tools 80-120, strong ones about 150, and exceptional ones 500 and up. The median of the ordinary scrolls went from 112 to 80. Scrolls should be better than potions (Remmy, about Healing). Two scrolls cost about twice their first ESC price (Remmy): Ondusi's Unhinging 150 and Ekash's Lock Splitter 300.
 3. **A scroll must do its job when you read it.** No rolls that start near zero, unless the gamble is the point (The Gambler's Prayer), and nothing below the point where the engine ignores it (§2.10).
 4. **A nerfed spell doesn't mean a nerfed scroll** (Remmy). You pay for every use and get one try, so a scroll is judged by itself: 15 s of Paralyze, 30 s of Silence and 60 s of Invisibility stay.
 5. **Durations follow §5, like the spells and the potions** (Remmy). In short: Restore is instant, regeneration 100 s, adventure 300 s, Resist Poison 600 s, one fight 60 s, one action 5 s (Detect, Telekinesis, Charm, Personality: talking and the map pause the game), and fear, frenzy, calm and Burden 10 s. The exceptions:
    - **Invisibility** 60 s; **Paralyze** and **Silence** keep their vanilla time (rule 4).
-   - **Resist Fire, Frost and Shock** 60 s: 75% for 300 s would be far too strong for 80 gold.
+   - **Flameguard, Frostguard and Shockguard** 30 s: they are wards, like the spells of the same name (§6.4).
    - **Reflect and Spell Absorption** 30 s, like the spells.
    - **Uth's Hand of Heaven** 30 s and **Windform** 10 s of flight: 5 s takes you nowhere.
-   - **Vigor** 300 s: it is for the road (Remmy likes it as it is). **Bloodfire** 60 s: it is for a fight.
-   - **Damage over time** keeps its own time, and so do the exceptional (rule 9) and special scrolls.
-   - A scroll that got longer costs more now: the Fortify attribute scrolls 80 gold, Hoptoad and Feather 100, water and light 60-80.
-6. **What already works stays vanilla:** 26 scrolls are not in the plugin at all, and 19 only get a new price. Names, texts, weights, shops and loot lists are not touched.
-7. **No two scrolls do the same thing,** and none is a worse copy of another (the build checks the second part). The three vanilla pairs were split: Breva's Averted Eyes is the thief's Invisibility, Spelltwist is half Reflect and half Spell Absorption, and Windform is a 10 s dash.
-8. **Three color families for attributes:** Grey drains 30 from a distance (plus 100 Fatigue), Red absorbs 30 by touch (plus 25 Health), Black damages 50 for good by touch (plus 50 Health). The second effect gives even Luck and Personality a use.
-9. **Exceptional scrolls** keep their vanilla price: Windwalker, Summon Golden Saint, The Ninth Barrier, Greater and Supreme Domination. The last three were expensive without being powerful, so they got stronger.
-10. **Slow Fall 1** only removes fall damage. Higher values also brake you in the air on every physics step, which is why vanilla's Hoptoad (Slow Fall 80) hardly jumped forward. This is the exception to §6.2.
-11. **Loot is worth less:** the 240 scrolls lying around the world lose 22% of their total value (42,179 to 33,014 gold).
+   - **Vigor** 2 per second for 300 s: it is for the road (Remmy). **Bloodfire** 60 s: it is for a fight.
+   - **Damage over time** keeps its own time, and so do the exceptional (rule 10) and special scrolls.
+   - A scroll that got longer costs more now: the Fortify attribute scrolls 80 gold, Feather 100, light 60. The water scrolls got cheaper all the same (30-40).
+6. **Strengths and personalities follow the spells and the potions too** (Remmy, about Celerity: "it ought to have a magnitude of 50"). The build checks the first four points and stops if a scroll breaks them (`tools/balance_checks.py`).
+   - **A known step:** a scroll uses a strength that a spell for sale or a VARI potion already has, for example Fortify attribute 40 and Speed 50 (the best potions), elemental shields 40, Weakness 50, Demoralize 85, Frenzy 55, Detect 150.
+   - **Damage** follows §6.3: fire burns on, frost lingers, shock doesn't. Poison is 1-3 per second for 30 s or more.
+   - **Damage Health and Magicka, Absorb Health and Magicka, and Damage attribute** are instant. The total stays what it was.
+   - **Exceptions** are listed in `tools/balance_checks.py`, each with a reason: restoring (Healing 75), a few vanilla strengths (Black Death, Red Death, Spelltrap, Golnara's Eye-Maze and others), the exceptional scrolls, Calm (85 instead of the spells' 30, so that it works), Charm 40, the Gambler's Prayer, Grey Death, Galmes' Seal, and the Black and Red families.
+   - **Same name, same job:** a scroll named after a spell does what that spell does. The Barriers are as strong as theirs, the -guards are 95% wards, Hoptoad is Jump 20 without Slow Fall (§7), Ulm Juiceda's Feather also has Jump, and Elevram's Sty is a gamble. Vigor is the exception: it restores fatigue for 300 s, which Remmy likes.
+7. **What already works stays vanilla:** 21 scrolls keep their effect and price, and 14 more keep their effect. Of the 21, the 12 ordinary ones are in the plugin only for their tag; the nine special ones (quest items and unique finds) are not in it at all and keep their vanilla name. Texts, weights, shops and loot lists are not touched.
+8. **No two scrolls do the same thing,** and none is a worse copy of another (the build checks the second part). The three vanilla pairs were split: Breva's Averted Eyes is the thief's Invisibility, Spelltwist is half Reflect and half Spell Absorption, and Windform is a 10 s dash.
+9. **Three color families for attributes:** Grey drains 30 from a distance (plus 100 Fatigue), Red absorbs 30 by touch (plus 25 Health), Black damages 50 for good by touch (plus 50 Health). The second effect gives even Luck and Personality a use.
+10. **Exceptional scrolls** keep their vanilla price: Windwalker, Summon Golden Saint, The Ninth Barrier, Greater and Supreme Domination. The last three were expensive without being powerful, so they got stronger. The Ninth Barrier is the ninth step of the Barriers: the Sixth is 60 and each step adds 10, so it is 90.
+11. **Loot is worth less:** the 240 scrolls lying around the world lose 25% of their total value (42,179 to 31,464 gold).
 12. **Compatibility:** a Book or Enchanting record is replaced whole, so another mod that edits the same scroll conflicts, and the last one loaded wins.
 
 **Open**
-- Some names are cut short or missing a space in vanilla ("Radrene'sSpellBreaker", "Prince Ov's Brightbal"). The full names would be 32 characters, one over the limit of 31, so they stay.
 - Creatures can't be tested in the engine, so the scrolls that calm, scare or command them are only tested on people.

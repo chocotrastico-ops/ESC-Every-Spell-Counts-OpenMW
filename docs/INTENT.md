@@ -94,6 +94,12 @@
 
 > "If a spell in the vanilla game contains a proper noun, try to incorporate it into the new name—for example, "Veloth's Benison." The word "Benison" can be removed or replaced, but since the spell was created by Veloth, that is the part of the lore that matters." (2026-12-19)
 
+> "The naming scheme fails to categorize spells by school and function. It's a total failure; my initial instinct was the right one—using tags like [DFRA I] (Destruction, Fire, Ranged/Area, Tier I)." (2026-12-22, about the first ESC names)
+
+> "[…] we need to use the fewest characters possible." (2026-12-22, about the tags)
+
+> "[…] use an extra character or two to distinguish between "damage attribute" and "drain attribute" (and other similar cases)." (2026-12-22)
+
 ## 8. NPCs and creatures
 
 > "The idea, obviously, is for players to be affected by the negative spells." (2026-12-17, when turning auto-calc off stripped NPCs of their spells)
@@ -174,3 +180,10 @@
 > "[…] they don't follow the standard durations for my mods (spells and potions). You should incorporate my durations (with a few exceptions)." (2026-12-22, about the first version of the scrolls)
 
 > "One last thing: for spells and scrolls, this should be instantaneous—that way, they would objectively be better than potions." (2026-12-22, about restoring health, magicka and fatigue)
+
+> "The scrolls don’t follow the conventions used for other spells, aside from their durations.
+> For instance, the *Celerity* scroll shouldn’t last 300 seconds, and it ought to have a magnitude of 50. There are several other cases like this." (2026-12-22)
+
+*Claude: Celerity is 50 for 60 s, the strength of VARI's best Speed potion for the length of a fight.*
+
+> "beats a potion as intended, scrolls should be better than potions" (2026-12-22, about the Healing scroll)

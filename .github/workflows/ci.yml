@@ -35,7 +35,7 @@ jobs:
           install -m 755 "$binary" "$RUNNER_TEMP/tes3conv-bin"
 
       - name: Check Python source
-        run: python -m py_compile tools/balance_checks.py tools/build_esc.py tools/check_rules.py tools/gen_npc_spell_data.py tools/make_spell_list.py tools/sync_spells.py dev/engine_tests/run.py
+        run: python -m py_compile tools/balance_checks.py tools/build_esc.py tools/check_rules.py tools/gen_npc_spell_data.py tools/make_spell_list.py tools/spell_tags.py tools/sync_spells.py dev/engine_tests/run.py
 
       - name: Check Lua syntax
         run: |
