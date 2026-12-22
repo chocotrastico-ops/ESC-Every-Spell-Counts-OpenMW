@@ -81,7 +81,7 @@ The plugin holds only the spells in the tables. The other vanilla auto-calc spel
 
 **Consequence:** the engine hands these spells to auto-stat NPCs itself, and with ESC's spells out of its list it has room for more. 504 of 1,939 auto-stat NPCs know extra spells, about 12 each. *Remmy:* "If the problem is simply that the NPCs have more spells, I don't see that as a bad thing." The 3 auto-calc vendors may sell a few extra spells too.
 
-**Script change it needed:** the NPC script stopped as soon as an NPC already knew the first spell on its list. With the engine giving spells too, 153 NPCs would have lost the rest, so it now checks every spell. `dev/check_npc_spells.py` tests this.
+**Script change it needed:** the NPC script stopped as soon as an NPC already knew the first spell on its list. With the engine giving spells too, 153 NPCs would have lost the rest, so it now checks every spell. `dev/engine_tests/` tests this in the real engine.
 
 **Rejected:** *removing the extra spells by script* (more work per NPC, for something Remmy doesn't mind).
 
@@ -97,6 +97,16 @@ Shop prices double (`fSpellValueMult` 20), spellmaking gold goes up (`fSpellMaki
 - *Concealment at a doubled 180:* almost uncastable even at Illusion 100, so it is 120.
 - *A stronger, dearer Sanctuary:* Remmy asked not to nerf it too hard, so only its costs went up a little.
 
+## 10. NPC stats are worked out from the record, and tests run in the real engine (2026-12-22)
+
+The NPC spell script computes each NPC's stats from race, class and level (a port of the engine's `autoCalculateAttributes` and `autoCalculateSkills`). It no longer reads them from the NPC.
+
+*Why:* 17 vampires were missing 163 vanilla spells. The engine picks spells first; then the vampires' own scripts raise their stats (vampire abilities, and Restoration set directly). Our script read the raised stats and picked other spells.
+
+The old offline check used a Python copy of the engine's rules with the NPCs' calculated stats, so it could not see this. `dev/engine_tests/` replaces it: it starts OpenMW 0.51 with and without ESC and compares all 1,939 auto-stat NPCs. It fails on the old script (17 NPCs, 163 spells) and passes on the new one.
+
+**Rejected:** *subtracting the vampire abilities from the stats* (tried: 99 spells were still missing, because Restoration is not raised by an ability).
+
 ## Parked
 
 - **Enchanting service, training, travel and merchant gold:** not part of the spell economy yet.
@@ -111,3 +121,4 @@ Shop prices double (`fSpellValueMult` 20), spellmaking gold goes up (`fSpellMaki
 | 2026-12-17 | Project started as VSRI; auto-calc decision and NPC spell script (PR 1). |
 | 2026-12-19 | Renamed to ESC. The pre-design framework (old DESIGN.md and its 28 open questions) was replaced by the finished design; the questions are answered there. Decisions 5–7 added, decision 4 corrected (load order). |
 | 2026-12-21 | Decisions 8 and 9 added; decision 4 narrowed to the spells ESC changes. |
+| 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. |

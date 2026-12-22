@@ -2,6 +2,14 @@
 
 Notable project and release changes are recorded here.
 
+## Unreleased — Vampire fix and engine tests (2026-12-22)
+
+### Fixed
+- 17 vampires were missing 163 vanilla spells between them, because the NPC spell script read stats their own scripts had already raised. It now works the stats out from race, class and level. All 1,939 auto-stat NPCs keep every vanilla spell (tested in OpenMW 0.51).
+
+### Tools
+- Added `dev/engine_tests/`: runs ESC in the real OpenMW and checks the spells of every auto-stat NPC, and that every ESC spell can be applied without an error. It replaces `dev/check_npc_spells.py`, which could not see the vampire bug.
+
 ## Unreleased — Economy, Sound and NPC spells (2026-12-21)
 
 ### Economy

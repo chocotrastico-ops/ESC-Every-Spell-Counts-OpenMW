@@ -1,0 +1,74 @@
+-- Spawns every auto-stat NPC in groups and prints the spells each one knows.
+-- PART and PARTS split the list, so several copies of the game can share the work.
+local world = require('openmw.world')
+local core = require('openmw.core')
+local types = require('openmw.types')
+local util = require('openmw.util')
+
+local part = require('scripts.esc_test.part')
+
+local GROUP = 60
+local ids = {}
+do
+    local n = 0
+    for _, record in ipairs(types.NPC.records) do
+        if record.isAutocalc and record.id ~= 'player' then
+            n = n + 1
+            if n % part.parts == part.part then ids[#ids + 1] = record.id end
+        end
+    end
+end
+
+local frame, nextId, wait = 0, 1, 0
+local live = {}
+
+local function spawnGroup()
+    local player = world.players[1]
+    for i = nextId, math.min(nextId + GROUP - 1, #ids) do
+        local ok, npc = pcall(world.createObject, ids[i], 1)
+        if ok then
+            local angle, distance = (i - nextId) * 0.6, 400 + i - nextId
+            npc:teleport(player.cell, player.position
+                + util.vector3(math.cos(angle) * distance, math.sin(angle) * distance, 200))
+            live[#live + 1] = npc
+        else
+            print('[ESC test] FAIL ' .. ids[i] .. ': ' .. tostring(npc))
+        end
+    end
+    nextId = nextId + GROUP
+end
+
+local function report(npc)
+    local spells = {}
+    for _, spell in ipairs(types.Actor.spells(npc)) do
+        if spell.type == core.magic.SPELL_TYPE.Spell then spells[#spells + 1] = spell.id end
+    end
+    table.sort(spells)
+    print('[ESC test] NPC ' .. npc.recordId .. '|' .. table.concat(spells, ','))
+end
+
+return {
+    engineHandlers = {
+        onUpdate = function()
+            frame = frame + 1
+            if frame < 5 then return end
+            if #live == 0 then
+                if nextId > #ids then
+                    print('[ESC test] DONE ' .. #ids)
+                    core.quit()
+                    return
+                end
+                spawnGroup()
+                wait = 3 -- frames, so that every script on the NPC has run
+                return
+            end
+            wait = wait - 1
+            if wait > 0 then return end
+            for _, npc in ipairs(live) do
+                report(npc)
+                npc:remove()
+            end
+            live = {}
+        end,
+    },
+}

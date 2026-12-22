@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""Runs ESC in the real OpenMW 0.51, without a screen, and checks the result.
+
+  npcs    Spawns every auto-stat NPC twice, once without ESC and once with it, and
+          fails if an NPC loses a spell it has in vanilla.
+  spells  Applies every spell with a hand-set cost (all of ESC's, plus vanilla's own)
+          to an NPC and fails on any error.
+
+Usage:
+    python3 dev/engine_tests/run.py --openmw DIR --data "Data Files" --models DIR [npcs] [spells]
+
+See README.md in this folder for what each folder must hold. Linux only (needs xvfb).
+Standard library only.
+"""
+
+from __future__ import annotations
+
+import argparse
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+MASTERS = ("Morrowind.esm", "Tribunal.esm", "Bloodmoon.esm")
+ESC = ("ESC - Every Spell Counts.ESP", "ESC - Every Spell Counts.omwscripts")
+TAG = "[ESC test] "
+
+
+def run_game(args, work: Path, name: str, scripts: str, with_esc: bool, part: int = 0, parts: int = 1) -> list[str]:
+    """Starts one copy of the game with one test script; returns the lines it printed."""
+    config = work / name
+    mod = config / "mod"
+    shutil.copytree(HERE / "mod", mod)
+    (mod / "scripts/esc_test/part.lua").write_text(f"return {{ part = {part}, parts = {parts} }}\n")
+    shutil.copy(HERE / "settings.cfg", config)
+    data = [args.models, args.data] + ([ROOT] if with_esc else []) + [mod]
+    content = list(MASTERS) + (list(ESC) if with_esc else []) + [scripts]
+    (config / "openmw.cfg").write_text(
+        "".join(f'data="{d}"\n' for d in data) + "".join(f"content={c}\n" for c in content) + "encoding=win1252\n"
+    )
+    command = [
+        "xvfb-run", "-a", "-s", "-screen 0 640x480x24", "./openmw", "--replace=config",
+        f"--config={args.openmw}", f"--config={config}", f"--user-data={config / 'user'}",
+        "--skip-menu=1", "--no-grab=1", "--no-sound=1", "--start=Seyda Neen",
+    ]
+    env = dict(os.environ, LIBGL_ALWAYS_SOFTWARE="1", SDL_AUDIODRIVER="dummy")
+    with open(config / "run.log", "w+", encoding="utf-8", errors="replace") as log:
+        try:
+            subprocess.run(command, cwd=args.openmw, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=args.timeout)
+        except subprocess.TimeoutExpired:
+            pass
+        log.seek(0)
+        text = log.read()
+    lines = [line.split(TAG, 1)[1] for line in text.splitlines() if TAG in line]
+    errors = [line for line in text.splitlines() if "ESC" in line and "error" in line.lower()]
+    if not any(line.startswith("DONE") for line in lines):
+        sys.exit(f"{name}: the game stopped before the test was done. Last lines:\n" + "\n".join(text.splitlines()[-15:]))
+    if errors:
+        sys.exit(f"{name}: script errors:\n" + "\n".join(errors[:10]))
+    return lines
+
+
+def npc_spells(args, work: Path, with_esc: bool) -> dict[str, set[str]]:
+    name = "esc" if with_esc else "vanilla"
+    with ThreadPoolExecutor(args.jobs) as pool:
+        runs = pool.map(
+            lambda i: run_game(args, work, f"{name}{i}", "esc_npcs.omwscripts", with_esc, i, args.jobs), range(args.jobs)
+        )
+        lines = [line for run in runs for line in run]
+    failed = [line for line in lines if line.startswith("FAIL")]
+    if failed:
+        sys.exit("\n".join(failed[:10]))
+    result = {}
+    for line in lines:
+        if line.startswith("NPC "):
+            npc, spells = line[4:].split("|", 1)
+            result[npc] = {s for s in spells.split(",") if s}
+    return result
+
+
+def test_npcs(args, work: Path) -> bool:
+    vanilla = npc_spells(args, work, False)
+    esc = npc_spells(args, work, True)
+    if vanilla.keys() != esc.keys():
+        print(f"npcs: FAILED, {len(vanilla)} NPCs without ESC but {len(esc)} with it")
+        return False
+    missing = {npc: vanilla[npc] - esc[npc] for npc in vanilla if vanilla[npc] - esc[npc]}
+    extra = {npc: esc[npc] - vanilla[npc] for npc in vanilla if esc[npc] - vanilla[npc]}
+    for npc, spells in sorted(missing.items()):
+        print(f"  {npc} lost {', '.join(sorted(spells))}")
+    print(
+        f"npcs: {'FAILED' if missing else 'ok'}, {len(vanilla)} NPCs, "
+        f"{sum(1 for s in vanilla.values() if s)} with vanilla spells; "
+        f"{len(missing)} lost spells ({sum(map(len, missing.values()))} in all); "
+        f"{len(extra)} know extra ones ({sum(map(len, extra.values()))} in all, allowed: decision 8)"
+    )
+    return bool(vanilla) and not missing
+
+
+def test_spells(args, work: Path) -> bool:
+    lines = run_game(args, work, "spells", "esc_spells.omwscripts", True)
+    failed = [line for line in lines if line.startswith("FAIL")]
+    print("\n".join(failed[:10] + [f"spells: {'FAILED' if failed else 'ok'}, {next(l for l in lines if l.startswith('SPELLS'))[7:]}"]))
+    return not failed
+
+
+TESTS = {"npcs": test_npcs, "spells": test_spells}
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Runs ESC's tests in the real OpenMW 0.51.")
+    parser.add_argument("--openmw", type=Path, required=True, help="folder with the openmw program (0.51.0)")
+    parser.add_argument("--data", type=Path, required=True, help="folder with Morrowind.esm, Tribunal.esm and Bloodmoon.esm")
+    parser.add_argument("--models", type=Path, required=True, help="data folder of the OpenMW example suite's game_template")
+    parser.add_argument("--jobs", type=int, default=4, help="copies of the game to run at once (default 4)")
+    parser.add_argument("--timeout", type=int, default=300, help="seconds before a run is stopped (default 300)")
+    parser.add_argument("tests", nargs="*", help=f"any of: {', '.join(TESTS)} (default: all)")
+    args = parser.parse_args()
+    unknown = set(args.tests) - set(TESTS)
+    if unknown:
+        parser.error(f"unknown test: {', '.join(sorted(unknown))}")
+    for name in ("openmw", "data", "models"):
+        setattr(args, name, getattr(args, name).resolve())
+    with tempfile.TemporaryDirectory(prefix="esc-engine-") as work:
+        results = [TESTS[name](args, Path(work)) for name in (args.tests or TESTS)]
+    return 0 if all(results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -17,7 +17,7 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 ## Status
 
-**Testing phase.** The plugin holds 456 spells, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells it doesn't change are left alone. This version has not been tested in game yet. Scrolls and an MWSE version come later.
+**Testing phase.** The plugin holds 456 spells, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells it doesn't change are left alone. Nobody has played this version yet; the NPC spells are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). Scrolls and an MWSE version come later.
 
 ## Installation (OpenMW 0.51 or newer)
 
@@ -50,7 +50,7 @@ The spell-by-spell tables (every spell's vanilla and ESC values) are kept privat
 | `tools/build_esc.py` | `ESC.json` → ESP, with a JSON → ESP → JSON round-trip check; `--check` verifies the committed ESP is up to date. |
 | `tools/gen_npc_spell_data.py` | Generates `scripts/ESC/npc_spell_data.lua` from the three master files. |
 | `tools/hardcoded_effect_flags.txt` | Magic effect flags the engine keeps outside the ESM (from OpenMW 0.51.0). |
-| `dev/check_npc_spells.py` | Offline check of the NPC spell script against a Python port of OpenMW's rules. |
+| `dev/engine_tests/` | Tests that run ESC in the real OpenMW 0.51, without a screen. See its [README](dev/engine_tests/README.md). |
 | `.github/workflows/ci.yml` | CI: Python and Lua syntax, `check_rules.py`, the round-trip build and the up-to-date check. |
 
 ## Building
@@ -74,6 +74,7 @@ ESC turns auto-calc off on the spells it changes so it can set its own costs. Op
 
 `scripts/ESC/npc_spells.lua` fixes this. When an auto-stat NPC loads, it runs OpenMW 0.51's own spell-picking rules with vanilla's spell costs and load order (baked into `npc_spell_data.lua`), so every auto-stat NPC gets every spell ID it gets in vanilla. Those spells carry ESC's effects. The engine still hands out the spells ESC leaves vanilla, so about 500 NPCs know some extra ones.
 
+- Works out each NPC's stats from its race, class and level, like the engine does, instead of reading them. The vampires' own scripts raise their stats after the engine has picked, so reading them gave 17 vampires the wrong spells.
 - Runs once per NPC type per session; after that, each NPC load is one table lookup and one check per picked spell. Stores nothing in the save.
 - **Check mode:** if `ESC - Every Spell Counts.ESP` is not loaded, the script changes nothing and prints `[ESC check] MATCH` or `MISMATCH` for each auto-stat NPC, comparing its pick with the engine's.
 - Set `DEBUG = true` in `npc_spells.lua` to print every NPC type's picked spells.
