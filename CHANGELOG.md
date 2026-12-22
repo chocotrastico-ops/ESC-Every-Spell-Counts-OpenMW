@@ -2,6 +2,39 @@
 
 Notable project and release changes are recorded here.
 
+## Unreleased — Every spell works (2026-12-22)
+
+84 spells for sale changed (decision 11). (T) is Touch, (R) is Ranged; the last number is magicka.
+
+### Fear, anger and courage
+- Demoralize Humanoid (T) / (R): 85 for 10 s, 15 / 20. Demoralize Creature 20, Beast (area) 30. They were 5 for 10 s, which did nothing.
+- Frenzy: 55 for 10 s, 15 for people and 5 / 10 for creatures.
+- Rally: 85 for 30 s, and it restores 5 Fatigue per second. 5-15.
+- Turn Undead: every spell is 85; they differ in duration (10, 30, 60 s), range and area. 5-35. Blessed Touch can fail now.
+
+### Burden
+- Burden lasts 10 s (15 s for the Crushing ones) instead of 30, because an overloaded foe can't move at all. Weary's weight drops by 100 for 10 s; its Fatigue damage stays.
+
+### Drain and Absorb
+- Drain attributes: 20 for 60 s, 20 / 25 (was 10 for 40 magicka). Strength Leech and Blood Despair: 30. Wild Distraction: 5-40.
+- Absorb attributes: 20 for 60 s, 35 / 45. Crimson Despair: 30, 65.
+- Cheaper with the same effect: Drain Blood 25, Absorb Fatigue 45 / 65, Energy Leech 45.
+
+### Protection and loans
+- Fortify Health: 25 / 50 / 100 for 300 s, 15 / 40 / 90. Vitality could kill you when it ended.
+- Powerwell: 50 magicka for 300 s, 25 (was 60, more than it gave).
+- Resist Fire, Frost, Shock: 20 / 60 / 110. Variable 20, the wards 75. Same effects. Cold Aura 10.
+
+### Small fixes
+- Far Silence 20 s. Cruel Firebloom 14-20 for 10. Lightning Storm area 20. Levitate I 10 s. Charm I 10. Vivec's Feast 35, Weak Spelldrinker a fixed 20 for 45. Wild Reflect and Wild Spelldrinker 75. Weakness to Common Disease adds Weakness to Poison 25% for 60 s, 15.
+
+### Economy
+- Spellmaking gold: `fSpellMakingValueMult` 10 → 30.
+
+### Tools
+- `sync_spells.py` stops if a spell for sale is a worse copy of another, or costs over 1 magicka more than its homemade version (`tools/balance_checks.py`).
+- `dev/engine_tests/` has a new test, `effects`.
+
 ## Unreleased — Vampire fix and engine tests (2026-12-22)
 
 ### Fixed

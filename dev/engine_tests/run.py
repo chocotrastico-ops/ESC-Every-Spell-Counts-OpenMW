@@ -5,9 +5,11 @@
           fails if an NPC loses a spell it has in vanilla.
   spells  Applies every spell with a hand-set cost (all of ESC's, plus vanilla's own)
           to an NPC and fails on any error.
+  effects Casts Demoralize, Frenzy, Burden, Vitality and Powerwell on people and checks
+          that they do what they should.
 
 Usage:
-    python3 dev/engine_tests/run.py --openmw DIR --data "Data Files" --models DIR [npcs] [spells]
+    python3 dev/engine_tests/run.py --openmw DIR --data "Data Files" --models DIR [npcs] [spells] [effects]
 
 See README.md in this folder for what each folder must hold. Linux only (needs xvfb).
 Standard library only.
@@ -109,7 +111,15 @@ def test_spells(args, work: Path) -> bool:
     return not failed
 
 
-TESTS = {"npcs": test_npcs, "spells": test_spells}
+def test_effects(args, work: Path) -> bool:
+    lines = [line for line in run_game(args, work, "effects", "esc_effects.omwscripts", True) if line[:4] in ("PASS", "FAIL")]
+    failed = [line for line in lines if line.startswith("FAIL")]
+    print("\n".join("  " + line for line in lines))
+    print(f"effects: {'FAILED' if failed or not lines else 'ok'}, {len(lines) - len(failed)} of {len(lines)} checks passed")
+    return bool(lines) and not failed
+
+
+TESTS = {"npcs": test_npcs, "spells": test_spells, "effects": test_effects}
 
 
 def main() -> int:

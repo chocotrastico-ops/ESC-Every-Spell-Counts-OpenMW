@@ -10,14 +10,14 @@ In vanilla Morrowind most spells for sale are too weak or too short to matter (t
 - **Spells have a personality.** Fire burns on after the hit, frost lingers, shock is cheaper, poison is weak but long. Vanilla's identical twins became creative variants.
 - **Magicka stays scarce, and spells can fail.** Costs are set by hand (auto-calc is off), mostly near vanilla. Cost is still the skill gate.
 - **Names you can read at a glance.** "Fire II (RA) Greater Fireball": effect, step, range tag, lore name, sorted so each ladder reads in order.
-- **Strong spells are earned.** Spells cost twice as much gold, and Paralyze, Absorb Health and Invisibility cost more magicka to put in your own spells.
+- **Strong spells are earned.** Spells cost twice as much gold, making your own costs even more, and Paralyze, Absorb Health and Invisibility cost more magicka to put in your own spells.
 - **NPCs and creatures keep their spells** and cast the new versions; their damage spells are never weaker than the ones you can buy.
 
 ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.com/chocotrastico-ops/VARI-Vanilla-Alchemy-Re-Implemented-Morrowind), its foundation.
 
 ## Status
 
-**Testing phase.** The plugin holds 456 spells, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells it doesn't change are left alone. Nobody has played this version yet; the NPC spells are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). Scrolls and an MWSE version come later.
+**Testing phase.** The plugin holds 456 spells, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells it doesn't change are left alone. Nobody has played this version yet; parts of it are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). Scrolls and an MWSE version come later.
 
 ## Installation (OpenMW 0.51 or newer)
 
@@ -46,6 +46,7 @@ The spell-by-spell tables (every spell's vanilla and ESC values) are kept privat
 | `ESC.json` | The plugin's source (tes3conv JSON), generated from the spell tables by `tools/sync_spells.py`. |
 | `ESC - Every Spell Counts.omwscripts`, `scripts/ESC/` | OpenMW Lua: gives auto-stat NPCs their spells. |
 | `tools/sync_spells.py` | Spell tables, `economy.md` and master files → `ESC.json`, with consistency checks. |
+| `tools/balance_checks.py` | Two balance rules that `sync_spells.py` checks: no worse copies, and nothing much dearer than a homemade version. |
 | `tools/check_rules.py` | Checks `ESC.json`: structure, masters, and spell rules (no auto-calc, 1–8 effects, names of at most 31 characters, valid effect fields). |
 | `tools/build_esc.py` | `ESC.json` → ESP, with a JSON → ESP → JSON round-trip check; `--check` verifies the committed ESP is up to date. |
 | `tools/gen_npc_spell_data.py` | Generates `scripts/ESC/npc_spell_data.lua` from the three master files. |

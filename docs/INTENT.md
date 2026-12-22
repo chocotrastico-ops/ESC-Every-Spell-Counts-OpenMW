@@ -145,3 +145,9 @@
 > "I like the idea of variable sound; it adds flavor to the "noise is preventing you from thinking" or "it interrupts your casting" scenario." (2026-12-21)
 
 > "All noise spells will have a second, more powerful noise effect lasting 5 seconds, a loving reminder of the useless durations of the vanilla versions." (2026-12-21)
+
+## 14. Fear, anger and courage
+
+> "Justify the high numbers; reconsider them if you find them excessive. I have to be honest, nobody ever uses these spells, so I don't really know what they do." (2026-12-22, about Turn Undead and the mind spells)
+
+> "Okay, look, I know it sounds harsh, but they sound a bit too powerful. I think they should be (just a little) useless. […] Have them at 70-85% usefulness (this is just a hunch/instinct). Also, leave the duration at 10 seconds." (2026-12-22)

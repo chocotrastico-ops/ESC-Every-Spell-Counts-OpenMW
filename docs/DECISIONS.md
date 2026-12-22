@@ -87,7 +87,7 @@ The plugin holds only the spells in the tables. The other vanilla auto-calc spel
 
 ## 9. Economy by game settings and base costs, no scripts (2026-12-21)
 
-Shop prices double (`fSpellValueMult` 20), spellmaking gold goes up (`fSpellMakingValueMult` 10), and Paralyze, Absorb Health and Invisibility get higher base costs. Details in DESIGN.md §15.
+Shop prices double (`fSpellValueMult` 20), spellmaking gold goes up (`fSpellMakingValueMult` 10; 30 since decision 11), and Paralyze, Absorb Health and Invisibility get higher base costs. Details in DESIGN.md §15.
 
 *Why (Remmy):* "A large part of the balance is progression. We will indirectly nerf powerful spells". And: "It's not that they're overpowered—it's just that they're actually worth buying now."
 
@@ -107,6 +107,20 @@ The old offline check used a Python copy of the engine's rules with the NPCs' ca
 
 **Rejected:** *subtracting the vampire abilities from the stats* (tried: 99 spells were still missing, because Restoration is not raised by an ability).
 
+## 11. The 1.0 plan: every spell for sale has to work (2026-12-22)
+
+Remmy made Claude project director for one plan and approved it as a whole. It changes 84 of the 359 spells for sale and one setting, and freezes the design until 1.0 is out. Running ESC in the real engine had shown spells that did nothing, two traps, and one spell family that broke fights.
+
+- **Demoralize, Frenzy, Rally and Turn Undead work now.** They work like a switch (DESIGN §2.10), and vanilla's +5 almost never reaches it. Demoralize and Turn Undead are 85, Frenzy 55. *Why (Remmy):* "they sound a bit too powerful. I think they should be (just a little) useless. [...] Have them at 70-85% usefulness". The first draft (110 for 20 s) was the strongest these spells can be; 85 scares about 80% as many people. This replaces "the mind spells stay vanilla".
+- **Burden is a short pin** (10-15 s instead of 30). An overloaded foe can't move at all, and enemies cast it on you too.
+- **Vitality and Powerwell are no longer traps.** Vitality killed an NPC at 30 health when it ended; now it is smaller and lasts 300 s. Powerwell cost more than it gave; now it is a real loan.
+- **Drain and Absorb attributes:** 20 for 60 s, at half the price or less. *Why (Remmy's own test):* "why would anyone use one of these spells instead of just casting a damage spell... twice?" This replaces "10 for 40 magicka".
+- **Spellmaking gold × 30** (it was × 10, from decision 9). At × 10 a homemade spell cost half the gold of the shop's, against 70% in vanilla.
+- **Blessed Touch can fail**, like every other spell for sale.
+- **Two rules are checked on every build:** no spell for sale is a worse copy of another, and none costs over 1 magicka more than its homemade version (`tools/balance_checks.py`).
+
+**Rejected:** *a Demoralize below 80* (it stops working on most animals and on all undead); *an MWSE version for 1.0*; *new spells, menus or scripts*.
+
 ## Parked
 
 - **Enchanting service, training, travel and merchant gold:** not part of the spell economy yet.
@@ -121,4 +135,4 @@ The old offline check used a Python copy of the engine's rules with the NPCs' ca
 | 2026-12-17 | Project started as VSRI; auto-calc decision and NPC spell script (PR 1). |
 | 2026-12-19 | Renamed to ESC. The pre-design framework (old DESIGN.md and its 28 open questions) was replaced by the finished design; the questions are answered there. Decisions 5–7 added, decision 4 corrected (load order). |
 | 2026-12-21 | Decisions 8 and 9 added; decision 4 narrowed to the spells ESC changes. |
-| 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. |
+| 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. Decision 11 added: the 1.0 plan; it changes the spellmaking price of decision 9. |
