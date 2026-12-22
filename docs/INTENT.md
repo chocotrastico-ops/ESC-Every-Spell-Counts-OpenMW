@@ -174,3 +174,8 @@
 > "[…] they don't follow the standard durations for my mods (spells and potions). You should incorporate my durations (with a few exceptions)." (2026-12-22, about the first version of the scrolls)
 
 > "One last thing: for spells and scrolls, this should be instantaneous—that way, they would objectively be better than potions." (2026-12-22, about restoring health, magicka and fatigue)
+
+> "The scrolls don’t follow the conventions used for other spells, aside from their durations.
+> For instance, the *Celerity* scroll shouldn’t last 300 seconds, and it ought to have a magnitude of 50. There are several other cases like this." (2026-12-22)
+
+*Claude: Celerity is 50 for 60 s, the strength of VARI's best Speed potion for the length of a fight.*

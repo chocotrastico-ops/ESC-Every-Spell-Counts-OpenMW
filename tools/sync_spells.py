@@ -247,7 +247,7 @@ def read_scrolls(path: Path) -> list[dict]:
 
 
 def build_scrolls(rows: list[dict], books: dict[str, dict], enchantments: dict[str, dict], index: dict,
-                  default_duration: dict[str, int], errors: list[str]) -> tuple[list[dict], list[dict]]:
+                  default_duration: dict[str, int], sold: list[dict], errors: list[str]) -> tuple[list[dict], list[dict]]:
     """The Book and Enchanting records of the scrolls that change. Adds problems to errors."""
     scrolls = {i: b for i, b in books.items() if b["data"]["book_type"] == "Scroll" and b["enchanting"]}
     ids = [r["id"] for r in rows]
@@ -281,8 +281,9 @@ def build_scrolls(rows: list[dict], books: dict[str, dict], enchantments: dict[s
             new_enchantments.append(dict(ench, effects=effects))
         if row["gold"] != book["data"]["value"]:
             new_books.append(dict(book, data=dict(book["data"], value=row["gold"])))
-        final.append({"id": row["id"], "name": row["name"], "gold": row["gold"], "effects": effects or ench["effects"]})
-    errors += balance_checks.check_scrolls(final)
+        final.append({"id": row["id"], "name": row["name"], "gold": row["gold"], "effects": effects or ench["effects"],
+                      "special": row["group"].startswith("Special")})
+    errors += balance_checks.check_scrolls(final) + balance_checks.check_scroll_conventions(final, sold)
     new_books.sort(key=lambda r: r["id"])
     new_enchantments.sort(key=lambda r: r["id"])
     return new_books, new_enchantments
@@ -416,9 +417,10 @@ def main() -> int:
             new_effects.append(dict(rec, data=dict(rec["data"], base_cost=esc)))
     costs = {me: rec["data"]["base_cost"] for me, rec in mgef.items()}
     costs.update({name.replace(" ", ""): esc for name, (_, esc) in base_costs.items()})
-    errors += balance_checks.check([r for r in records if design[r["id"].lower()]["sold"]], costs)
+    sold = [r for r in records if design[r["id"].lower()]["sold"]]
+    errors += balance_checks.check(sold, costs)
     scroll_rows = read_scrolls(args.design / "design-scrolls.md")
-    new_books, new_enchantments = build_scrolls(scroll_rows, books, enchantments, index, default_duration, errors)
+    new_books, new_enchantments = build_scrolls(scroll_rows, books, enchantments, index, default_duration, sold, errors)
     errors += [f"enchantment {r['id']!r} is also on a weapon, armor or clothing"
                for r in new_enchantments if r["id"].lower() in worn]
     missing = set(design) - {r["id"].lower() for r in records}

@@ -194,44 +194,33 @@ local function testBurden(player)
     remove(group)
 end
 
--- Two groups jump equally high; only one has the scroll's Slow Fall. Who lands in the sea doesn't count.
-local function testLanding(player)
+-- Six guards jump with the scroll and six without it.
+local function testJump(player)
     local ids = { 'imperial guard', 'imperial guard', 'imperial guard', 'imperial guard', 'imperial guard', 'imperial guard' }
-    local bare, safe = spawnRing(ids, 400), spawnRing(ids, 600)
+    local bare, scroll = spawnRing(ids, 400), spawnRing(ids, 600)
     wait(1)
-    local before, ground, top = {}, {}, 0
-    for i, npc in ipairs(safe) do
-        read(npc, 'sc_tinurshoptoad', npc)
-        Actor.activeSpells(bare[i]):add({ id = 'sc_tinurshoptoad', effects = { 0 }, caster = bare[i] })
-    end
+    for _, npc in ipairs(scroll) do read(npc, 'sc_tinurshoptoad', npc) end
     wait(0.3)
-    for i, npc in ipairs(safe) do
-        before[i], ground[i] = health(npc), npc.position.z
-        npc:sendEvent('EscTestJump')
+    local ground, top, lowest = {}, { 0, 0 }, 1
+    for i = 1, #ids do
+        ground[i] = { bare[i].position.z, scroll[i].position.z }
         bare[i]:sendEvent('EscTestJump')
+        scroll[i]:sendEvent('EscTestJump')
     end
-    local bareBefore = health(bare[1])
-    local stop = core.getSimulationTime() + 15
-    while core.getSimulationTime() < stop do
+    local start = core.getSimulationTime()
+    while core.getSimulationTime() < start + 8 do
         coroutine.yield()
-        for i, npc in ipairs(safe) do top = math.max(top, npc.position.z - ground[i]) end
-    end
-    local bareLanded, bareHurt, safeLanded, safeHurt = 0, 0, 0, 0
-    for i, npc in ipairs(safe) do
-        if npc.position.z > 0 then
-            safeLanded = safeLanded + 1
-            if health(npc) < before[i] then safeHurt = safeHurt + 1 end
-        end
-        if bare[i].position.z > 0 then
-            bareLanded = bareLanded + 1
-            if health(bare[i]) < bareBefore then bareHurt = bareHurt + 1 end
+        -- only the jump itself: later they walk around, also uphill
+        for i = 1, core.getSimulationTime() < start + 1.5 and #ids or 0 do
+            top[1] = math.max(top[1], bare[i].position.z - ground[i][1])
+            top[2] = math.max(top[2], scroll[i].position.z - ground[i][2])
         end
     end
-    check(top > 500 and safeLanded > 0 and safeHurt == 0 and bareHurt > 0, "Tinur's Hoptoad lands safely",
-        string.format('jumps up to %.0f high; hurt on landing: %d of %d with the scroll, %d of %d without its Slow Fall',
-            top, safeHurt, safeLanded, bareHurt, bareLanded))
+    for _, npc in ipairs(scroll) do lowest = math.min(lowest, health(npc) / Actor.stats.dynamic.health(npc).base) end
+    check(top[2] > 2 * top[1] and lowest > 0, "Tinur's Hoptoad jumps high", string.format(
+        'up to %.0f, without it %.0f; the worst landing left %.0f%% health', top[2], top[1], lowest * 100))
     remove(bare)
-    remove(safe)
+    remove(scroll)
 end
 
 local run = coroutine.create(function()
@@ -245,7 +234,7 @@ local run = coroutine.create(function()
     testInstigator(player)
     testPeaceAndFear(player)
     testBurden(player)
-    testLanding(player)
+    testJump(player)
     print('[ESC test] DONE')
     core.quit()
 end)
