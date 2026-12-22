@@ -6,7 +6,7 @@
     "file_type": "Esp",
     "author": "chocotrastico-ops",
     "description": "ESC - Every Spell Counts: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too.",
-    "num_objects": 646,
+    "num_objects": 651,
     "masters": [
       [
         "Morrowind.esm",
@@ -7907,9 +7907,9 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 4,
-        "min_magnitude": 25,
-        "max_magnitude": 25
+        "duration": 1,
+        "min_magnitude": 100,
+        "max_magnitude": 100
       }
     ],
     "data": {
@@ -9140,9 +9140,9 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 4,
-        "min_magnitude": 100,
-        "max_magnitude": 100
+        "duration": 1,
+        "min_magnitude": 400,
+        "max_magnitude": 400
       }
     ],
     "data": {
@@ -10532,7 +10532,7 @@
     "type": "Spell",
     "flags": "",
     "id": "veloth's grace",
-    "name": "Heal ~ Veloth's Grace",
+    "name": "Heal I Veloth's Grace",
     "effects": [
       {
         "magic_effect": "RestoreHealth",
@@ -10540,9 +10540,9 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 2,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 1,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
@@ -12041,6 +12041,49 @@
   {
     "type": "Enchanting",
     "flags": "",
+    "id": "sc_argentglow_en",
+    "effects": [
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 100,
+        "min_magnitude": 2,
+        "max_magnitude": 2
+      },
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 100,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "RestoreMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 100,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 36,
+      "max_charge": 36,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
     "id": "sc_balefulsuffering_en",
     "effects": [
       {
@@ -12439,7 +12482,7 @@
         "attribute": "Speed",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 100,
         "max_magnitude": 100
       }
@@ -12495,7 +12538,7 @@
         "attribute": "Agility",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 40,
         "max_magnitude": 40
       }
@@ -12510,6 +12553,29 @@
   {
     "type": "Enchanting",
     "flags": "",
+    "id": "sc_daynarsairybubble_en",
+    "effects": [
+      {
+        "magic_effect": "WaterBreathing",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 36,
+      "max_charge": 36,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
     "id": "sc_dedresmasterfuleye_en",
     "effects": [
       {
@@ -12518,7 +12584,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 20,
-        "duration": 30,
+        "duration": 10,
         "min_magnitude": 85,
         "max_magnitude": 85
       }
@@ -12541,7 +12607,7 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
+        "duration": 5,
         "min_magnitude": 20,
         "max_magnitude": 20
       }
@@ -12610,7 +12676,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 20,
+        "duration": 10,
         "min_magnitude": 100,
         "max_magnitude": 100
       }
@@ -12840,7 +12906,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 10,
         "min_magnitude": 85,
         "max_magnitude": 85
       },
@@ -12929,7 +12995,7 @@
         "attribute": "Willpower",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 30,
         "max_magnitude": 30
       },
@@ -12939,7 +13005,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 100,
         "max_magnitude": 100
       }
@@ -12962,7 +13028,7 @@
         "attribute": "Luck",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 30,
         "max_magnitude": 30
       },
@@ -12972,7 +13038,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 100,
         "max_magnitude": 100
       }
@@ -12995,7 +13061,7 @@
         "attribute": "Intelligence",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 30,
         "max_magnitude": 30
       },
@@ -13005,7 +13071,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 100,
         "max_magnitude": 100
       }
@@ -13028,7 +13094,7 @@
         "attribute": "Personality",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 30,
         "max_magnitude": 30
       },
@@ -13038,7 +13104,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 100,
         "max_magnitude": 100
       }
@@ -13061,7 +13127,7 @@
         "attribute": "Agility",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 30,
         "max_magnitude": 30
       },
@@ -13071,7 +13137,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 100,
         "max_magnitude": 100
       }
@@ -13094,7 +13160,7 @@
         "attribute": "Strength",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 30,
         "max_magnitude": 30
       },
@@ -13104,7 +13170,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 100,
         "max_magnitude": 100
       }
@@ -13127,9 +13193,9 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 5,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "duration": 1,
+        "min_magnitude": 100,
+        "max_magnitude": 100
       }
     ],
     "data": {
@@ -13150,7 +13216,7 @@
         "attribute": "Personality",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 5,
         "min_magnitude": 40,
         "max_magnitude": 40
       }
@@ -13173,7 +13239,7 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 5,
         "min_magnitude": 50,
         "max_magnitude": 50
       }
@@ -13196,7 +13262,7 @@
         "attribute": "Intelligence",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 40,
         "max_magnitude": 40
       }
@@ -13252,7 +13318,7 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 120,
+        "duration": 300,
         "min_magnitude": 50,
         "max_magnitude": 50
       }
@@ -13275,9 +13341,9 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 150,
-        "max_magnitude": 150
+        "duration": 5,
+        "min_magnitude": 200,
+        "max_magnitude": 200
       }
     ],
     "data": {
@@ -13397,7 +13463,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 20,
+        "duration": 10,
         "min_magnitude": 85,
         "max_magnitude": 85
       }
@@ -13483,7 +13549,7 @@
         "attribute": "Willpower",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 40,
         "max_magnitude": 40
       },
@@ -13493,7 +13559,7 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 25,
         "max_magnitude": 25
       }
@@ -13516,7 +13582,7 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 180,
+        "duration": 300,
         "min_magnitude": 50,
         "max_magnitude": 50
       }
@@ -13838,6 +13904,49 @@
   {
     "type": "Enchanting",
     "flags": "",
+    "id": "sc_restoration_en",
+    "effects": [
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 100,
+        "min_magnitude": 2,
+        "max_magnitude": 2
+      },
+      {
+        "magic_effect": "RestoreMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 100,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 100,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 53,
+      "max_charge": 53,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
     "id": "sc_reynosbeastfinder_en",
     "effects": [
       {
@@ -13846,9 +13955,9 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 150,
-        "max_magnitude": 150
+        "duration": 5,
+        "min_magnitude": 200,
+        "max_magnitude": 200
       }
     ],
     "data": {
@@ -13856,6 +13965,39 @@
       "cost": 23,
       "max_charge": 23,
       "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_reynosfins_en",
+    "effects": [
+      {
+        "magic_effect": "SwiftSwim",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "WaterBreathing",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 90,
+      "max_charge": 1854,
+      "flags": ""
     }
   },
   {
@@ -13889,7 +14031,7 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 60,
+        "duration": 600,
         "min_magnitude": 75,
         "max_magnitude": 75
       },
@@ -13922,7 +14064,7 @@
         "attribute": "Strength",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 40,
         "max_magnitude": 40
       }
@@ -13977,6 +14119,29 @@
       "enchant_type": "CastOnce",
       "cost": 113,
       "max_charge": 113,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_selynsmistslippers_en",
+    "effects": [
+      {
+        "magic_effect": "WaterWalking",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 36,
+      "max_charge": 36,
       "flags": "AUTO_CALCULATE"
     }
   },
@@ -14192,7 +14357,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 10,
         "min_magnitude": 85,
         "max_magnitude": 85
       },
@@ -14202,7 +14367,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 10,
         "min_magnitude": 85,
         "max_magnitude": 85
       }
@@ -14225,9 +14390,9 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 150,
-        "max_magnitude": 150
+        "duration": 5,
+        "min_magnitude": 200,
+        "max_magnitude": 200
       }
     ],
     "data": {
@@ -14271,7 +14436,7 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 60,
+        "duration": 300,
         "min_magnitude": 40,
         "max_magnitude": 40
       },
@@ -14281,7 +14446,7 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 60,
+        "duration": 300,
         "min_magnitude": 1,
         "max_magnitude": 1
       }
@@ -14314,9 +14479,9 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 60,
-        "min_magnitude": 3,
-        "max_magnitude": 3
+        "duration": 100,
+        "min_magnitude": 2,
+        "max_magnitude": 2
       }
     ],
     "data": {
@@ -14370,7 +14535,7 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 120,
+        "duration": 300,
         "min_magnitude": 250,
         "max_magnitude": 250
       }
@@ -14393,7 +14558,7 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
+        "duration": 5,
         "min_magnitude": 40,
         "max_magnitude": 40
       }
@@ -14425,6 +14590,72 @@
       "enchant_type": "CastOnce",
       "cost": 30,
       "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_vitality_en",
+    "effects": [
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 100,
+        "min_magnitude": 2,
+        "max_magnitude": 2
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 30,
+      "max_charge": 30,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_warriorsblessing_en",
+    "effects": [
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 40,
+        "max_magnitude": 160
+      },
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 40,
+        "max_magnitude": 160
+      },
+      {
+        "magic_effect": "FortifyAttackBonus",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 30
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 90,
+      "max_charge": 90,
       "flags": "AUTO_CALCULATE"
     }
   },
@@ -14717,7 +14948,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">INVOKE IN THE NAME OF RIGHTEOUSNESS</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 60,
+      "value": 80,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -14753,7 +14984,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">FOR THE GODS!</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 60,
+      "value": 80,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -14771,7 +15002,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 50,
+      "value": 60,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -14789,7 +15020,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">BY THE GODS, I INVOKE THIS POWER</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 80,
+      "value": 60,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -14951,7 +15182,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 80,
+      "value": 60,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -15383,7 +15614,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">IN THE NAME OF THE GODS!</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 60,
+      "value": 80,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -15437,7 +15668,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 40,
+      "value": 60,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -15545,7 +15776,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 60,
+      "value": 40,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -15563,7 +15794,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 60,
+      "value": 80,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -15581,7 +15812,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 40,
+      "value": 60,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -15734,24 +15965,6 @@
   {
     "type": "Book",
     "flags": "",
-    "id": "sc_restoration",
-    "name": "Scroll of Restoration",
-    "script": "",
-    "mesh": "m\\text_scroll_01.nif",
-    "icon": "m\\tx_scroll_open_01.tga",
-    "enchanting": "sc_restoration_en",
-    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">I AM THAT IS AND ALWAYS WAS</FONT><BR>",
-    "data": {
-      "weight": 0.2,
-      "value": 120,
-      "book_type": "Scroll",
-      "skill": "None",
-      "enchantment": 0
-    }
-  },
-  {
-    "type": "Book",
-    "flags": "",
     "id": "sc_reynosbeastfinder",
     "name": "Scroll of Reynos' Beast Finder",
     "script": "",
@@ -15779,24 +15992,6 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 60,
-      "book_type": "Scroll",
-      "skill": "None",
-      "enchantment": 0
-    }
-  },
-  {
-    "type": "Book",
-    "flags": "",
-    "id": "sc_salensvivication",
-    "name": "Scroll of Salen's Vivication",
-    "script": "",
-    "mesh": "m\\text_scroll_01.nif",
-    "icon": "m\\tx_scroll_open_01.tga",
-    "enchanting": "sc_salensvivication_en",
-    "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
-    "data": {
-      "weight": 0.2,
       "value": 80,
       "book_type": "Scroll",
       "skill": "None",
@@ -15815,7 +16010,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 60,
+      "value": 80,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -15869,7 +16064,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 50,
+      "value": 60,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -16085,7 +16280,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 80,
+      "value": 60,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -16139,7 +16334,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 60,
+      "value": 100,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -16229,7 +16424,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 60,
+      "value": 100,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -16301,7 +16496,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">SHE WAS A LOVELY CHILD, FULL OF LIFE AND BEAUTY. MY ACTIONS PAINED ME, BUT I DID WHAT HAD TO BE DONE...TO SAVE HER.</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 80,
+      "value": 100,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0

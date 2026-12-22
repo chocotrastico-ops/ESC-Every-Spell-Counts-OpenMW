@@ -68,7 +68,9 @@ local function inCombat(group, key)
     return count
 end
 
-local function testRecords(player)
+-- The guard reads every scroll himself: with the player as the caster, Reflect could make the
+-- player invisible, and the later tests would fail.
+local function testRecords()
     local target = spawn('imperial guard', 300, 0)
     wait(0.3)
     local applied, failed = 0, 0
@@ -79,7 +81,7 @@ local function testRecords(player)
                 words[i] = string.format('%s,%d,%d,%d,%d', e.id, e.magnitudeMin, e.magnitudeMax, e.duration, e.area)
             end
             print(string.format('[ESC test] SCROLL %s|%d|%s', book.id, book.value, table.concat(words, ';')))
-            local ok, err = pcall(read, target, book.id, player)
+            local ok, err = pcall(read, target, book.id, target)
             if ok then applied = applied + 1 else
                 failed = failed + 1
                 print('[ESC test] FAIL ' .. book.id .. ': ' .. tostring(err))
@@ -99,9 +101,9 @@ local function testHealing()
     wait(0.2)
     local before = health(npc)
     read(npc, 'sc_healing', npc)
-    wait(6)
+    wait(1.2)
     local after = health(npc)
-    check(math.abs(after - before - 100) < 3, 'Healing heals 100', string.format('%.0f, then %.0f', before, after))
+    check(math.abs(after - before - 100) < 3, 'Healing heals 100 within a second', string.format('%.0f, then %.0f', before, after))
     remove({ npc })
 end
 
@@ -159,7 +161,9 @@ local function testPeaceAndFear(player)
         wait(9)
         if case[1] == 'sc_tevilspeace' then
             local still = inCombat(group, 'after')
-            check(still <= fighting / 2, case[2], fighting .. ' fought, ' .. still .. ' still fight after 9 s')
+            wait(5)
+            check(still <= fighting / 2, case[2], string.format('%d fought, %d still fight after 9 s, %d after 14 s',
+                fighting, still, inCombat(group, 'later')))
         else
             local ran = 0
             for i, npc in ipairs(group) do
@@ -190,34 +194,51 @@ local function testBurden(player)
     remove(group)
 end
 
--- Two people jump equally high; only one of them has the scroll's Slow Fall.
+-- Two groups jump equally high; only one has the scroll's Slow Fall. Who lands in the sea doesn't count.
 local function testLanding(player)
-    local bare, safe = spawn('imperial guard', 400, 0), spawn('imperial guard', -400, 0)
+    local ids = { 'imperial guard', 'imperial guard', 'imperial guard', 'imperial guard', 'imperial guard', 'imperial guard' }
+    local bare, safe = spawnRing(ids, 400), spawnRing(ids, 600)
     wait(1)
-    Actor.activeSpells(bare):add({ id = 'sc_tinurshoptoad', effects = { 0 }, caster = bare })
-    read(safe, 'sc_tinurshoptoad', safe)
+    local before, ground, top = {}, {}, 0
+    for i, npc in ipairs(safe) do
+        read(npc, 'sc_tinurshoptoad', npc)
+        Actor.activeSpells(bare[i]):add({ id = 'sc_tinurshoptoad', effects = { 0 }, caster = bare[i] })
+    end
     wait(0.3)
-    local before, ground = { health(bare), health(safe) }, { bare.position.z, safe.position.z }
-    bare:sendEvent('EscTestJump')
-    safe:sendEvent('EscTestJump')
-    local top = { 0, 0 }
+    for i, npc in ipairs(safe) do
+        before[i], ground[i] = health(npc), npc.position.z
+        npc:sendEvent('EscTestJump')
+        bare[i]:sendEvent('EscTestJump')
+    end
+    local bareBefore = health(bare[1])
     local stop = core.getSimulationTime() + 15
     while core.getSimulationTime() < stop do
         coroutine.yield()
-        top[1] = math.max(top[1], bare.position.z - ground[1])
-        top[2] = math.max(top[2], safe.position.z - ground[2])
+        for i, npc in ipairs(safe) do top = math.max(top, npc.position.z - ground[i]) end
     end
-    check(top[2] > 500 and health(bare) < before[1] and health(safe) >= before[2], "Tinur's Hoptoad lands safely",
-        string.format('jump %.0f high without Slow Fall: %.0f to %.0f health; jump %.0f with it: %.0f to %.0f',
-            top[1], before[1], health(bare), top[2], before[2], health(safe)))
-    remove({ bare, safe })
+    local bareLanded, bareHurt, safeLanded, safeHurt = 0, 0, 0, 0
+    for i, npc in ipairs(safe) do
+        if npc.position.z > 0 then
+            safeLanded = safeLanded + 1
+            if health(npc) < before[i] then safeHurt = safeHurt + 1 end
+        end
+        if bare[i].position.z > 0 then
+            bareLanded = bareLanded + 1
+            if health(bare[i]) < bareBefore then bareHurt = bareHurt + 1 end
+        end
+    end
+    check(top > 500 and safeLanded > 0 and safeHurt == 0 and bareHurt > 0, "Tinur's Hoptoad lands safely",
+        string.format('jumps up to %.0f high; hurt on landing: %d of %d with the scroll, %d of %d without its Slow Fall',
+            top, safeHurt, safeLanded, bareHurt, bareLanded))
+    remove(bare)
+    remove(safe)
 end
 
 local run = coroutine.create(function()
     wait(0.5)
     local player = world.players[1]
     player:sendEvent('EscTestSetHealth', { base = 1e6, current = 1e6 })
-    testRecords(player)
+    testRecords()
     world.setSimulationTimeScale(2)
     testHealing()
     testGreyDeath(player)

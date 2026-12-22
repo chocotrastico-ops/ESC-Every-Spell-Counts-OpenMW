@@ -123,11 +123,13 @@ Remmy made Claude project director for one plan and approved it as a whole. It c
 
 ## 12. Scrolls: a price for each job, and an effect you can count on (2026-12-22)
 
-All 134 vanilla scrolls were audited in the game data and in the running engine. 103 get a new price and 82 a new effect; 27 stay fully vanilla. The rules are in DESIGN §16, and the reason for each scroll is in the table.
+All 134 vanilla scrolls were audited in the game data and in the running engine. 101 get a new price and 89 a new effect; 26 stay fully vanilla. The rules are in DESIGN §16, and the reason for each scroll is in the table.
 
 *Why (Remmy):* "The problem with scrolls is that nobody uses them and everyone sells them". The audit found two causes. Vanilla prices barely follow the effect: 51 scrolls cost exactly 112 gold, whatever they do. And about 38 scrolls were too weak, too short or too random to help, so a lower price alone would not save them.
 
 - **Prices:** most ordinary scrolls cost 40-120 gold. The five exceptional ones keep their vanilla price.
+- **The same durations as the spells and potions** (DESIGN §5, exceptions in §16.5). The first version had its own numbers (120, 180, 240 s). Remmy: "they don't follow the standard durations for my mods (spells and potions)".
+- **Restoring is instant, for scrolls and spells.** *Why (Remmy):* "that way, they would objectively be better than potions". So three spells change too: Veloth's Grace (20 health), Rest of St. Merris (100 fatigue) and Stamina (400 fatigue) give the same total as before, at once.
 - **Healing is the scroll to carry:** 100 health for 100 gold. Purity of Body healed 200 for 119, so it now heals 50 and cures everything instead.
 - **Paralyze, Silence and Invisibility keep their full strength.** Claude first wanted to nerf the first two, because ESC nerfed the spells. Remmy: "Just because a spell in the game has been nerfed, it doesn't mean that a scroll with the same magical effect should also be nerfed."
 - **Nerfed on their own account:** Purity of Body, Manarape (about 225 magicka from any target, now about 100) and the Black family (about 100 points of an attribute for good, now 50 plus some damage).

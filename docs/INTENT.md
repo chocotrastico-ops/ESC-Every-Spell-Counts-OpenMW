@@ -170,3 +170,7 @@
 > "Don't overlook the items based on the "I'm super powerful" gimmick—those *should* be expensive." (2026-12-22)
 
 > "Important: Just because a spell in the game has been nerfed, it doesn't mean that a scroll with the same magical effect should also be nerfed. This applies primarily to situational scrolls, such as *invisibility*." (2026-12-22)
+
+> "[…] they don't follow the standard durations for my mods (spells and potions). You should incorporate my durations (with a few exceptions)." (2026-12-22, about the first version of the scrolls)
+
+> "One last thing: for spells and scrolls, this should be instantaneous—that way, they would objectively be better than potions." (2026-12-22, about restoring health, magicka and fatigue)

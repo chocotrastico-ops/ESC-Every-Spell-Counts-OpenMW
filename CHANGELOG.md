@@ -4,10 +4,12 @@ Notable project and release changes are recorded here.
 
 ## Unreleased — Scrolls (2026-12-22)
 
-107 of the 134 vanilla scrolls changed: 103 prices and 82 effects (decision 12). Every value is in `docs/SCROLLS.md`.
+108 of the 134 vanilla scrolls changed: 101 prices and 89 effects (decision 12). Every value is in `docs/SCROLLS.md`.
 
-- **Prices:** most ordinary scrolls cost 40-120 gold (the median was 112, now 85). Windwalker, Golden Saint, the Ninth Barrier and the two big Dominations keep theirs.
-- **Healing:** 100 health in 5 s for 100 gold (was 50 for 107). Purity of Body heals 50 and cures poison too (was 200).
+- **Prices:** most ordinary scrolls cost 40-120 gold (the median was 112, now 100). Windwalker, Golden Saint, the Ninth Barrier and the two big Dominations keep theirs.
+- **Durations:** the same as the spells and VARI's potions. Adventure scrolls (water, light, Feather, Hoptoad) last 300 s, regeneration 100 s, fights 60 s, and Detect, Telekinesis, Charm and Heartwise 5 s. The exceptions are in DESIGN §16.5.
+- **Restoring is instant**, also for three spells: Veloth's Grace (20 health), Rest of St. Merris (100 fatigue) and Stamina (400 fatigue). Same totals and magicka as before.
+- **Healing:** 100 health at once for 100 gold (was 50 in 5 s for 107). Purity of Body heals 50 and cures poison too (was 200).
 - **Invisibility:** still 60 s, now 100 gold.
 - **Useless scrolls now work:** calm, fear, frenzy, Burden, Blind, Charm, Weakness, Resist, elemental shields, Detect, Telekinesis, Feather and more.
 - **Barriers:** as strong as the ESC spells of the same name (Shield 15-60), for 60 s. Ninth Barrier: Shield 100 and Resist Fire, Frost and Shock 75% for 60 s.
@@ -15,11 +17,12 @@ Notable project and release changes are recorded here.
 - **Attribute scrolls:** Grey drains 30 from a distance, Red absorbs 30 by touch, Black damages 50 by touch. Each has a second effect.
 - **Weaker:** Manarape gives about 100 magicka (was 225), the Black family takes 50 of an attribute (was about 100).
 - **Domination:** level 10 / 20 / 50 for 60 s (was 6 / 10 / 20 for 20-30 s).
-- 27 scrolls, and all shops and loot lists, stay vanilla.
+- 26 scrolls, and all shops and loot lists, stay vanilla.
 
 ### Tools
 - The scroll table is part of the build. `sync_spells.py` checks it against the master files and stops if a scroll is a worse copy of another.
 - `make_spell_list.py` also writes `docs/SCROLLS.md`. New engine test: `scrolls`.
+- The engine test `effects` waits longer before it counts who came back; it sometimes failed for no good reason.
 
 ## Unreleased — Leaner NPC script (2026-12-22)
 

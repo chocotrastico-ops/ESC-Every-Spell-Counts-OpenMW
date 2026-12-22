@@ -64,10 +64,10 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
 
 ## 5. Durations
 
-1. VARI categories: Pre-adventure 600 s, Adventure 300 s, Combat 60 s, Utility 5 s, Regeneration 100 s.
+1. VARI categories, for spells and scrolls: Pre-adventure 600 s, Adventure 300 s, Combat 60 s, Utility 5 s, Regeneration 100 s.
 2. **Buffs: 300 s** (Fortify, resists, Feather, Light, Night-Eye, Water Walking, Swift Swim).
 3. **Harm on enemies: 30-60 s** (Weakness 60, Drains 30-60). Harm that takes a foe out of the fight is short: Burden 10-15 s, fear and Frenzy 10 s. Shields and Reflect: 60 s and 30 s.
-4. **Restoration is instant** unless healing over time is the spell's gimmick (Regenerate 1 or 3 HP/s for 300 s).
+4. **Restoring health, magicka or fatigue is instant**, for spells and scrolls. *Why (Remmy):* "that way, they would objectively be better than potions" (VARI's take 4 s). Only regeneration is slow on purpose: the Regenerate spells (1 or 3 HP/s for 300 s), the regeneration scrolls (100 s) and the extra Fatigue on Rally.
 5. Per-spell exceptions where they make sense: Levitate 10/10/30 s, Wild Levitate 60 s, Cold Aura 180 s, Charm 5 s, the wards 30 s, Detect 5 s.
 
 ## 6. Personality
@@ -88,7 +88,7 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
    - random ranges (Variable, Wild: the gamble),
    - wards (-guard: 95% for 30 s),
    - long and weak (Assured: 5 for 600 s, cost 25),
-   - combos (Shadow Weave, Cold Aura, Veloth's Grace, Father's Hand),
+   - combos (Shadow Weave, Cold Aura, Father's Hand),
    - the twins above.
 5. **Touch vs Ranged:** a ranged spell isn't automatically an upgrade over a touch one, nor the reverse. They can share a tier.
 6. Gimmick spells stay small. Black Hand deals Damage Health 1 and Poison 1-2 for 10 s.
@@ -106,7 +106,7 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 
 **Restoration**
 - **Instant heals:** vanilla, with the minimum raised by 50%, at vanilla costs. All are Heal I, and Hearth Heal is Heal II. A bigger ladder was tried and **reverted**: about 70 NPCs cast these heals, so enemy healers would restore hundreds of HP.
-- **Hearth Heal** is a starting spell: **don't touch**. Veloth's Grace and Turn of the Wheel keep their vanilla strength.
+- **Hearth Heal** is a starting spell: **don't touch**. Veloth's Grace and Turn of the Wheel keep their vanilla strength; Veloth's Grace gives its 20 health at once.
 - **Fortify attributes and skills** are 300 s ladders. Speed gives more points at the same cost. Assured is the long, weak variant.
 - **Fortify Health and Powerwell** are loans (§4.7).
 - **Resist Fire, Frost and Shock** are priced against the elemental shields, which do part of the same job.
@@ -248,16 +248,23 @@ The goal: players buy scrolls to use them, not only to sell them (INTENT §15). 
    - The same scroll twice replaces itself; different scrolls add up (tested). For the Barriers that matters little, because armor never removes more than 75% of a hit.
    - Dispel removes spells but not scroll effects (tested).
    - Clicking a scroll in the inventory only opens its text. It is cast from the magic menu or a quick key.
-2. **A price fits a job, not a formula.** Small helpers cost 40-60 gold, emergency tools 80-120, strong ones about 150, and exceptional ones 500 and up. The median went from 112 to 85.
+2. **A price fits a job, not a formula.** Small helpers cost 40-60 gold, emergency tools 80-120, strong ones about 150, and exceptional ones 500 and up. The median went from 112 to 100.
 3. **A scroll must do its job when you read it.** No rolls that start near zero, unless the gamble is the point (The Gambler's Prayer), and nothing below the point where the engine ignores it (§2.10).
 4. **A nerfed spell doesn't mean a nerfed scroll** (Remmy). You pay for every use and get one try, so a scroll is judged by itself: 15 s of Paralyze, 30 s of Silence and 60 s of Invisibility stay.
-5. **Scrolls and potions:** for an emergency (healing, escaping) a scroll may beat a VARI potion of the same price. For something long, the potion is the better buy. So the Fortify attribute scrolls are strong and last 30 s.
-6. **What already works stays vanilla:** 27 scrolls are not in the plugin at all, and 25 only get a new price. Names, texts, weights, shops and loot lists are not touched.
+5. **Durations follow §5, like the spells and the potions** (Remmy). In short: Restore is instant, regeneration 100 s, adventure 300 s, Resist Poison 600 s, one fight 60 s, one action 5 s (Detect, Telekinesis, Charm, Personality: talking and the map pause the game), and fear, frenzy, calm and Burden 10 s. The exceptions:
+   - **Invisibility** 60 s; **Paralyze** and **Silence** keep their vanilla time (rule 4).
+   - **Resist Fire, Frost and Shock** 60 s: 75% for 300 s would be far too strong for 80 gold.
+   - **Reflect and Spell Absorption** 30 s, like the spells.
+   - **Uth's Hand of Heaven** 30 s and **Windform** 10 s of flight: 5 s takes you nowhere.
+   - **Vigor** 300 s: it is for the road (Remmy likes it as it is). **Bloodfire** 60 s: it is for a fight.
+   - **Damage over time** keeps its own time, and so do the exceptional (rule 9) and special scrolls.
+   - A scroll that got longer costs more now: the Fortify attribute scrolls 80 gold, Hoptoad and Feather 100, water and light 60-80.
+6. **What already works stays vanilla:** 26 scrolls are not in the plugin at all, and 19 only get a new price. Names, texts, weights, shops and loot lists are not touched.
 7. **No two scrolls do the same thing,** and none is a worse copy of another (the build checks the second part). The three vanilla pairs were split: Breva's Averted Eyes is the thief's Invisibility, Spelltwist is half Reflect and half Spell Absorption, and Windform is a 10 s dash.
 8. **Three color families for attributes:** Grey drains 30 from a distance (plus 100 Fatigue), Red absorbs 30 by touch (plus 25 Health), Black damages 50 for good by touch (plus 50 Health). The second effect gives even Luck and Personality a use.
 9. **Exceptional scrolls** keep their vanilla price: Windwalker, Summon Golden Saint, The Ninth Barrier, Greater and Supreme Domination. The last three were expensive without being powerful, so they got stronger.
 10. **Slow Fall 1** only removes fall damage. Higher values also brake you in the air on every physics step, which is why vanilla's Hoptoad (Slow Fall 80) hardly jumped forward. This is the exception to §6.2.
-11. **Loot is worth less:** the 240 scrolls lying around the world lose 22% of their total value (42,179 to 32,760 gold).
+11. **Loot is worth less:** the 240 scrolls lying around the world lose 22% of their total value (42,179 to 33,014 gold).
 12. **Compatibility:** a Book or Enchanting record is replaced whole, so another mod that edits the same scroll conflicts, and the last one loaded wins.
 
 **Open**

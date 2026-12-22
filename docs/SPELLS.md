@@ -343,8 +343,8 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | Heal I Balyna's Soothing | Restore Health 5-12 | Self | 2 | 27 | 40 |
 | Heal I Mother's Kiss | Restore Health 15-20 | Self | 4 | 28 | 80 |
 | Heal I Veloth's Benison | Restore Health 15 | Self | 3 | 28 | 60 |
+| Heal I Veloth's Grace | Restore Health 20 | Self | 5 | 29 | 100 |
 | Heal II Hearth | Restore Health 30-80 | Self | 13 | 33 | 260 |
-| Heal ~ Veloth's Grace | Restore Health 10 for 2 s | Self | 5 | 29 | 100 |
 | Regenerate I | Restore Health 1 for 300 s | Self | 40 | 46 | 800 |
 | Regenerate II Rapid | Restore Health 3 for 300 s | Self | 90 | 71 | 1,800 |
 | Resist Blight I Vivec's Mercy | Resist Blight Disease 70% for 600 s | Self | 25 | 39 | 500 |
@@ -386,8 +386,8 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | Resist Shock ~ Variable | Resist Shock 25-50% for 30 s | Self | 20 | 36 | 400 |
 | Restore Agility | Restore Agility 50 | Self | 5 | 29 | 100 |
 | Restore Endurance | Restore Endurance 50 | Self | 5 | 29 | 100 |
-| Restore Fatigue I St. Merris | Restore Fatigue 25 for 4 s | Self | 5 | 29 | 100 |
-| Restore Fatigue II Stamina | Restore Fatigue 100 for 4 s | Self | 15 | 34 | 300 |
+| Restore Fatigue I St. Merris | Restore Fatigue 100 | Self | 5 | 29 | 100 |
+| Restore Fatigue II Stamina | Restore Fatigue 400 | Self | 15 | 34 | 300 |
 | Restore Intelligence | Restore Intelligence 50 | Self | 5 | 29 | 100 |
 | Restore Luck | Restore Luck 50 | Self | 5 | 29 | 100 |
 | Restore Personality | Restore Personality 50 | Self | 5 | 29 | 100 |
