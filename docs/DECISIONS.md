@@ -131,13 +131,13 @@ All 134 vanilla scrolls were audited in the game data and in the running engine.
 - **The same durations as the spells and potions** (DESIGN §5, exceptions in §16.5). The first version had its own numbers (120, 180, 240 s). Remmy: "they don't follow the standard durations for my mods (spells and potions)".
 - **The same strengths and personalities as the spells and potions** (DESIGN §16.6). The first version followed only the durations. Remmy: "The scrolls don’t follow the conventions used for other spells, aside from their durations." So 55 scrolls were corrected, and the build now checks it.
 - **Restoring is instant, for scrolls and spells.** *Why (Remmy):* "that way, they would objectively be better than potions". So three spells change too: Veloth's Grace (20 health), Rest of St. Merris (100 fatigue) and Stamina (400 fatigue) give the same total as before, at once.
-- **Healing is the scroll to carry:** 100 health for 100 gold. Purity of Body healed 200 for 119, so it now heals 50 and cures everything instead.
+- **Healing is the scroll to carry:** 75 health at once for 50 gold (Remmy's numbers; it was 100 for 100 at first). Purity of Body healed 200 for 119, so it now heals 50 and cures everything instead.
 - **Paralyze, Silence and Invisibility keep their full strength.** Claude first wanted to nerf the first two, because ESC nerfed the spells. Remmy: "Just because a spell in the game has been nerfed, it doesn't mean that a scroll with the same magical effect should also be nerfed."
 - **Nerfed on their own account:** Purity of Body, Manarape (about 225 magicka from any target, now 100) and the Black family (about 100 points of an attribute for good, now 50 plus some damage).
 
 **Rejected:**
 - *A price formula based on magicka.* Remmy: "Scrolls are single-use consumables, so why is Magika involved?" The draft would also have made 92 scrolls dearer.
-- *50 gold for almost everything:* scrolls found in the world would lose about half their value, on top of ESC's doubled spell prices. Now they lose 22%.
+- *50 gold for almost everything:* scrolls found in the world would lose about half their value, on top of ESC's doubled spell prices. Now they lose 25%.
 - *Changing shops or loot lists:* conflicts with other mods (same reason as decision 9). So Healing is still not sold in Seyda Neen.
 - *New texts that explain each scroll:* the item's tooltip already lists the effects.
 

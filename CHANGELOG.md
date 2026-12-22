@@ -6,11 +6,11 @@ Notable project and release changes are recorded here.
 
 112 of the 134 vanilla scrolls changed: 101 prices and 99 effects (decision 12). Every value is in `docs/SCROLLS.md`.
 
-- **Prices:** most ordinary scrolls cost 40-120 gold (the median was 112, now 100). Windwalker, Golden Saint, the Ninth Barrier and the two big Dominations keep theirs.
+- **Prices:** most ordinary scrolls cost 40-120 gold (the median was 112, now 95). Windwalker, Golden Saint, the Ninth Barrier and the two big Dominations keep theirs.
 - **Durations:** the same as the spells and VARI's potions. Adventure scrolls (water, light, Feather, Hoptoad) last 300 s, regeneration 100 s, fights 60 s, and Detect, Telekinesis, Charm and Heartwise 5 s. The exceptions are in DESIGN §16.5.
 - **Strengths and personalities:** also the same as the spells and potions. Celerity is Speed 50, elemental shields 40, Weakness 50, Demoralize 85, Frenzy 55, Detect 150. Fire burns on, frost lingers, poison is slow and long, and Damage Health and Absorb Health are instant. Scrolls named after a spell do what that spell does (Flameguard 95% for 30 s, Hoptoad Jump 20 for 300 s, Feather with Jump). The exceptions are in DESIGN §16.6.
 - **Restoring is instant**, also for three spells: Veloth's Grace (20 health), Rest of St. Merris (100 fatigue) and Stamina (400 fatigue). Same totals and magicka as before.
-- **Healing:** 100 health at once for 100 gold (was 50 in 5 s for 107). Purity of Body heals 50 and cures poison too (was 200).
+- **Healing:** 75 health at once for 50 gold (was 50 in 5 s for 107). Purity of Body heals 50 and cures poison too (was 200).
 - **Invisibility:** still 60 s, now 100 gold.
 - **Useless scrolls now work:** calm, fear, frenzy, Burden, Blind, Charm, Weakness, Resist, elemental shields, Detect, Telekinesis, Feather and more.
 - **Barriers:** as strong as the ESC spells of the same name (Shield 15-60), for 60 s. Ninth Barrier: Shield 90 and Resist Fire, Frost and Shock 75% for 60 s.

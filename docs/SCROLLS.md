@@ -10,7 +10,7 @@ The 112 scrolls ESC changes, with the new values. This list is made by `tools/ma
 
 | Scroll of | Effect | Range | Gold |
 | --- | --- | --- | --- |
-| Healing | Restore Health 100 | Self | 100 |
+| Healing | Restore Health 75 | Self | 50 |
 | Vitality | Restore Health 2 for 100 s | Self | 100 |
 | Restoration | Restore Health 2 for 100 s + Restore Magicka 1 for 100 s + Restore Fatigue 5 for 100 s | Self | vanilla |
 | Warrior's Blessing | Restore Health 40-160 + Restore Fatigue 40-160 + Fortify Attack Bonus 10-30 for 60 s | Self | vanilla |
