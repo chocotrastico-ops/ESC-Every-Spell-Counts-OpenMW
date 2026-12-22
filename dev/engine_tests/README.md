@@ -11,8 +11,9 @@ python3 dev/engine_tests/run.py --openmw OPENMW --data DATA --models MODELS npcs
 | --- | --- |
 | `npcs` | All 1,939 auto-stat NPCs, with and without ESC: no NPC may lose a vanilla spell. |
 | `spells` | Every spell with a hand-set cost is applied to an NPC without an error. |
+| `effects` | On people: Demoralize scares some fighters for its duration, Frenzy makes calm people attack, Crushing Burden pins and lets go, Vitality doesn't kill, Powerwell is a loan. |
 
-All tests take about a minute and a half on four cores. They are not part of CI, because they need the game's master files.
+All tests take about two minutes on four cores. They are not part of CI, because they need the game's master files.
 
 ## What you need
 

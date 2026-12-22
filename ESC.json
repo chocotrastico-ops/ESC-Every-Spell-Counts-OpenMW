@@ -28,7 +28,7 @@
     "id": "fSpellMakingValueMult",
     "value": {
       "type": "Float",
-      "data": 10.0
+      "data": 30.0
     }
   },
   {
@@ -522,14 +522,14 @@
         "attribute": "Agility",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -545,14 +545,14 @@
         "attribute": "Endurance",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -575,7 +575,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 75,
+      "cost": 45,
       "flags": ""
     }
   },
@@ -598,7 +598,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 115,
+      "cost": 65,
       "flags": ""
     }
   },
@@ -660,14 +660,14 @@
         "attribute": "Intelligence",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -683,14 +683,14 @@
         "attribute": "Luck",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -706,14 +706,14 @@
         "attribute": "Personality",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -729,14 +729,14 @@
         "attribute": "Personality",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 55,
+      "cost": 45,
       "flags": ""
     }
   },
@@ -752,14 +752,14 @@
         "attribute": "Speed",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -775,14 +775,14 @@
         "attribute": "Speed",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 55,
+      "cost": 45,
       "flags": ""
     }
   },
@@ -844,14 +844,14 @@
         "attribute": "Strength",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -867,14 +867,14 @@
         "attribute": "Strength",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 55,
+      "cost": 45,
       "flags": ""
     }
   },
@@ -890,14 +890,14 @@
         "attribute": "Willpower",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -1362,14 +1362,14 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 30,
-        "min_magnitude": 100,
-        "max_magnitude": 100
+        "min_magnitude": 85,
+        "max_magnitude": 85
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
-      "flags": "ALWAYS_SUCCEEDS"
+      "cost": 10,
+      "flags": ""
     }
   },
   {
@@ -1431,13 +1431,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "min_magnitude": 30,
+        "max_magnitude": 30
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 50,
+      "cost": 40,
       "flags": ""
     }
   },
@@ -1453,14 +1453,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 60,
-        "min_magnitude": 100,
-        "max_magnitude": 100
+        "duration": 300,
+        "min_magnitude": 50,
+        "max_magnitude": 50
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 75,
+      "cost": 40,
       "flags": ""
     }
   },
@@ -1851,7 +1851,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 10,
         "min_magnitude": 200,
         "max_magnitude": 200
       }
@@ -1874,14 +1874,14 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 10,
-        "duration": 30,
+        "duration": 10,
         "min_magnitude": 300,
         "max_magnitude": 300
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 50,
+      "cost": 40,
       "flags": ""
     }
   },
@@ -2069,8 +2069,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 5,
-        "min_magnitude": 8,
-        "max_magnitude": 8
+        "min_magnitude": 10,
+        "max_magnitude": 10
       }
     ],
     "data": {
@@ -2137,14 +2137,14 @@
         "attribute": "Agility",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -2253,13 +2253,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "min_magnitude": 30,
+        "max_magnitude": 30
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 60,
+      "cost": 65,
       "flags": ""
     }
   },
@@ -2309,8 +2309,8 @@
         "range": "OnTarget",
         "area": 10,
         "duration": 1,
-        "min_magnitude": 10,
-        "max_magnitude": 16
+        "min_magnitude": 14,
+        "max_magnitude": 20
       },
       {
         "magic_effect": "FireDamage",
@@ -2325,7 +2325,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -2374,9 +2374,9 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 400,
-        "max_magnitude": 400
+        "duration": 10,
+        "min_magnitude": 300,
+        "max_magnitude": 300
       },
       {
         "magic_effect": "DamageFatigue",
@@ -2407,14 +2407,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 15,
         "min_magnitude": 400,
         "max_magnitude": 400
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 45,
       "flags": ""
     }
   },
@@ -2430,7 +2430,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 15,
-        "duration": 30,
+        "duration": 15,
         "min_magnitude": 500,
         "max_magnitude": 500
       }
@@ -2453,14 +2453,14 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
+        "duration": 15,
         "min_magnitude": 600,
         "max_magnitude": 600
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 45,
       "flags": ""
     }
   },
@@ -2706,14 +2706,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 60,
-        "min_magnitude": 200,
-        "max_magnitude": 200
+        "duration": 300,
+        "min_magnitude": 100,
+        "max_magnitude": 100
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 125,
+      "cost": 90,
       "flags": ""
     }
   },
@@ -2822,13 +2822,13 @@
         "range": "OnTarget",
         "area": 10,
         "duration": 10,
-        "min_magnitude": 5,
-        "max_magnitude": 5
+        "min_magnitude": 85,
+        "max_magnitude": 85
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 6,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -2845,13 +2845,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 10,
-        "min_magnitude": 5,
-        "max_magnitude": 5
+        "min_magnitude": 85,
+        "max_magnitude": 85
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 4,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -2868,13 +2868,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 10,
-        "min_magnitude": 5,
-        "max_magnitude": 5
+        "min_magnitude": 85,
+        "max_magnitude": 85
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 4,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -2891,13 +2891,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 10,
-        "min_magnitude": 5,
-        "max_magnitude": 5
+        "min_magnitude": 85,
+        "max_magnitude": 85
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 3,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -3186,9 +3186,9 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 500,
-        "max_magnitude": 500
+        "duration": 10,
+        "min_magnitude": 400,
+        "max_magnitude": 400
       },
       {
         "magic_effect": "DamageFatigue",
@@ -3289,13 +3289,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -3311,14 +3311,14 @@
         "attribute": "Intelligence",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -3522,7 +3522,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 50,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -3828,7 +3828,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 75,
+      "cost": 45,
       "flags": ""
     }
   },
@@ -3844,14 +3844,14 @@
         "attribute": "Endurance",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -3982,7 +3982,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 20,
         "min_magnitude": 1,
         "max_magnitude": 1
       }
@@ -4553,7 +4553,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 140,
+      "cost": 75,
       "flags": ""
     }
   },
@@ -4912,13 +4912,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 10,
-        "min_magnitude": 5,
-        "max_magnitude": 5
+        "min_magnitude": 55,
+        "max_magnitude": 55
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 3,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -4935,13 +4935,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 10,
-        "min_magnitude": 5,
-        "max_magnitude": 5
+        "min_magnitude": 55,
+        "max_magnitude": 55
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 4,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -4958,13 +4958,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 10,
-        "min_magnitude": 5,
-        "max_magnitude": 5
+        "min_magnitude": 55,
+        "max_magnitude": 55
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 3,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -5099,7 +5099,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -5264,7 +5264,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 140,
+      "cost": 75,
       "flags": ""
     }
   },
@@ -5583,7 +5583,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 10,
-        "duration": 30,
+        "duration": 10,
         "min_magnitude": 400,
         "max_magnitude": 400
       }
@@ -5705,7 +5705,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 155,
+      "cost": 110,
       "flags": ""
     }
   },
@@ -5728,7 +5728,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 155,
+      "cost": 110,
       "flags": ""
     }
   },
@@ -5774,7 +5774,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 155,
+      "cost": 110,
       "flags": ""
     }
   },
@@ -6269,14 +6269,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
+        "duration": 10,
         "min_magnitude": 300,
         "max_magnitude": 300
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -6292,14 +6292,14 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 500,
-        "max_magnitude": 500
+        "duration": 10,
+        "min_magnitude": 400,
+        "max_magnitude": 400
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -6372,13 +6372,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "min_magnitude": 85,
+        "max_magnitude": 85
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -6394,14 +6394,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 60,
-        "min_magnitude": 5,
-        "max_magnitude": 5
+        "duration": 10,
+        "min_magnitude": 85,
+        "max_magnitude": 85
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -6555,7 +6555,7 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 5,
+        "duration": 10,
         "min_magnitude": 10,
         "max_magnitude": 10
       }
@@ -6646,7 +6646,7 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
+        "area": 20,
         "duration": 10,
         "min_magnitude": 2,
         "max_magnitude": 10
@@ -7413,14 +7413,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 60,
+        "duration": 300,
         "min_magnitude": 50,
         "max_magnitude": 50
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 60,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -7460,13 +7460,23 @@
         "range": "OnTarget",
         "area": 10,
         "duration": 30,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      },
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 30,
         "min_magnitude": 5,
         "max_magnitude": 5
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 3,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -7483,13 +7493,23 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 30,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      },
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
         "min_magnitude": 5,
         "max_magnitude": 5
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 2,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -7506,13 +7526,23 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 30,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      },
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
         "min_magnitude": 5,
         "max_magnitude": 5
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 2,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -7529,13 +7559,23 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 30,
+        "min_magnitude": 85,
+        "max_magnitude": 85
+      },
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 30,
         "min_magnitude": 5,
         "max_magnitude": 5
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 2,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -7736,7 +7776,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -7759,7 +7799,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -7851,7 +7891,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -8162,15 +8202,15 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTouch",
-        "area": 0,
+        "area": 10,
         "duration": 60,
-        "min_magnitude": 25,
-        "max_magnitude": 25
+        "min_magnitude": 85,
+        "max_magnitude": 85
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -8185,15 +8225,15 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 0,
+        "area": 10,
         "duration": 60,
-        "min_magnitude": 25,
-        "max_magnitude": 25
+        "min_magnitude": 85,
+        "max_magnitude": 85
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -8683,7 +8723,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 140,
+      "cost": 75,
       "flags": ""
     }
   },
@@ -9077,14 +9117,14 @@
         "attribute": "Personality",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -9179,14 +9219,14 @@
         "attribute": "Strength",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "duration": 60,
+        "min_magnitude": 30,
+        "max_magnitude": 30
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -9370,7 +9410,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 90,
+      "cost": 60,
       "flags": ""
     }
   },
@@ -9393,7 +9433,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 90,
+      "cost": 60,
       "flags": ""
     }
   },
@@ -9462,7 +9502,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 90,
+      "cost": 60,
       "flags": ""
     }
   },
@@ -10053,14 +10093,14 @@
         "attribute": "Willpower",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -10168,14 +10208,14 @@
         "attribute": "Speed",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -10261,8 +10301,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 10,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "min_magnitude": 85,
+        "max_magnitude": 85
       }
     ],
     "data": {
@@ -10369,7 +10409,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 50,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -10392,7 +10432,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 50,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -10461,7 +10501,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 50,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -10615,14 +10655,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 60,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "duration": 300,
+        "min_magnitude": 25,
+        "max_magnitude": 25
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -10645,7 +10685,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -10860,13 +10900,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 30,
-        "min_magnitude": 10,
+        "min_magnitude": 20,
         "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 45,
       "flags": ""
     }
   },
@@ -10885,11 +10925,21 @@
         "duration": 300,
         "min_magnitude": 90,
         "max_magnitude": 90
+      },
+      {
+        "magic_effect": "WeaknessToPoison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -11066,9 +11116,9 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 300,
-        "max_magnitude": 300
+        "duration": 10,
+        "min_magnitude": 200,
+        "max_magnitude": 200
       },
       {
         "magic_effect": "DamageFatigue",
@@ -11147,12 +11197,12 @@
         "area": 0,
         "duration": 60,
         "min_magnitude": 5,
-        "max_magnitude": 20
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -11300,7 +11350,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 85,
+      "cost": 75,
       "flags": ""
     }
   },
@@ -11346,7 +11396,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 85,
+      "cost": 75,
       "flags": ""
     }
   },

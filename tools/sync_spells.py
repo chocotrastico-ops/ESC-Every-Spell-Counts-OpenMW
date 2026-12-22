@@ -38,6 +38,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from gen_npc_spell_data import (  # noqa: E402  (shared helpers and engine data)
     HARDCODED_FLAGS, NO_DURATION, NO_MAGNITUDE, TES3CONV_ALIASES, to_json,
 )
+import balance_checks  # noqa: E402
 
 OUTPUT = ROOT / "ESC.json"
 SCHOOL_FILES = ["alteration", "conjuration", "destruction", "illusion", "mysticism", "restoration"]
@@ -282,7 +283,8 @@ def main() -> int:
             stale = [col for col, want in derived_columns(row["cost"]).items() if row["cells"].get(col) != want]
             if stale:
                 warnings.append(f"{where}: column(s) {', '.join(stale)} do not match magicka {row['cost']}")
-        new = {"name": row["name"], "cost": row["cost"], "effects": effects}
+        new = {"name": row["name"], "cost": row["cost"], "effects": effects,
+               "sold": row["file"] in [f"design-{s}.md" for s in SCHOOL_FILES]}
         if sid in design:
             # A spell may be listed twice (e.g. under two creatures); both rows must agree.
             old = design[sid]
@@ -302,10 +304,12 @@ def main() -> int:
                 errors.append(f"{sid!r} is a {data['spell_type']}, not a Spell")
             continue
         flags = [f.strip() for f in data["flags"].split("|") if f.strip()]
-        new_flags = " | ".join(f for f in flags if f != "AUTO_CALCULATE")
         if sid not in design:
             continue  # stays pure vanilla
         d = design[sid]
+        # A spell for sale must be able to fail (docs/DESIGN.md §2.2).
+        drop = {"AUTO_CALCULATE", "ALWAYS_SUCCEEDS"} if d["sold"] else {"AUTO_CALCULATE"}
+        new_flags = " | ".join(f for f in flags if f not in drop)
         records.append(dict(rec, name=d["name"] or rec["name"], effects=d["effects"],
                             data=dict(data, cost=d["cost"], flags=new_flags)))
         changed += 1
@@ -330,6 +334,9 @@ def main() -> int:
             errors.append(f"economy.md: base cost of {name} is not {vanilla:g} in the masters")
         elif esc != vanilla:
             new_effects.append(dict(rec, data=dict(rec["data"], base_cost=esc)))
+    costs = {me: rec["data"]["base_cost"] for me, rec in mgef.items()}
+    costs.update({name.replace(" ", ""): esc for name, (_, esc) in base_costs.items()})
+    errors += balance_checks.check([r for r in records if design[r["id"].lower()]["sold"]], costs)
     missing = set(design) - {r["id"].lower() for r in records}
     errors += [f"designed spell {m!r} was not written" for m in sorted(missing)]
     for w in warnings:
