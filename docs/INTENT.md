@@ -100,6 +100,11 @@
 
 > "[…] use an extra character or two to distinguish between "damage attribute" and "drain attribute" (and other similar cases)." (2026-12-22)
 
+> "The tags are still incorrect—take a look at this proper example:
+> restore health [RRH]
+> restore fatigue [RRF]
+> There are other instances where this isn’t the case, where the functionality of the tag is compromised just to save a character or two." (2026-12-22)
+
 ## 8. NPCs and creatures
 
 > "The idea, obviously, is for players to be affected by the negative spells." (2026-12-17, when turning auto-calc off stripped NPCs of their spells)

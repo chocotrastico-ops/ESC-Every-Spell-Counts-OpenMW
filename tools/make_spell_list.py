@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 from gen_npc_spell_data import NO_MAGNITUDE
-from spell_tags import FUNCTIONS, SCHOOLS
+from spell_tags import ATTRIBUTES, FUNCTIONS, SCHOOLS, TARGETS
 from sync_spells import FOR_SALE, RANGE_NAMES, ROOT, SCROLL_GROUPS, display_name, flags_of
 
 OUTPUT = ROOT / "docs" / "SPELLS.md"
@@ -32,14 +32,17 @@ All {count} spells you can buy, with ESC's values. This list is made by `tools/m
 
 ## How to read a name
 
-`[DFiA1] Fireball` is **D**estruction, **Fi**re, **A**rea, tier **1**. Scrolls use the same letters.
+`[DFiA1] Fireball` is **D**estruction, **Fi**re, **A**rea, tier **1**. `[RRF2] Stamina` is **R**estoration, **R**estore, **F**atigue, tier **2**. Every part starts with a capital, and scrolls use the same letters.
 
 1. **School:** {schools}.
-2. **What it does:** one or two letters, see the table.
-3. **How it reaches:** **T** is touch and **A** is an area. No T means ranged, or on yourself for a spell that helps you. **R** is only there when you would expect yourself: a cure or a Dispel for someone else.
-4. **Tier:** higher is stronger. **~** is a creative variant, and no number means there is only one. **!** is a curse that only enemies cast.
+2. **What it does:** one or two letters, see the first table.
+3. **What it works on**, if there is a choice: see the second table. Several targets stand one after the other: `[RCDBT3] Rilm's Gift` cures **D**isease and **B**light by **T**ouch.
+4. **How it reaches:** **T** is touch and **A** is an area. No T means ranged, or on yourself for a spell that helps you. **R** is only there when you would expect yourself: a cure or a Dispel for someone else.
+5. **Tier:** higher is stronger. **~** is a creative variant, and no number means there is only one. **!** is a curse that only enemies cast.
 
 {letters}
+
+{targets}
 """
 
 SCROLL_INTRO = """# The scrolls
@@ -83,6 +86,18 @@ def letter_table() -> str:
     return "\n".join(lines)
 
 
+def target_table() -> str:
+    def words(pairs) -> str:
+        return "; ".join(f"**{letters}** {word}" for letters, word in pairs)
+
+    return "\n".join([
+        "| Works on | Letters |", "| --- | --- |",
+        f"| Attributes | {words((v, k) for k, v in ATTRIBUTES.items())}; **Atr** several attributes, or the one that the name says (Restore Agility) |",
+        "| Skills | the first three letters, like **Alc** Alchemy |",
+        f"| The rest | {words(TARGETS.items())} |",
+    ])
+
+
 def spell_row(record: dict, gold_per_magicka: float) -> str:
     cost = record["data"]["cost"]
     words, where = effects_and_range(record["effects"])
@@ -95,7 +110,7 @@ def make_list() -> str:
     spells = {r["id"].lower(): r for r in records if r["type"] == "Spell"}
     gold = next(r["value"]["data"] for r in records if r.get("id") == "fSpellValueMult")
     schools = json.loads(FOR_SALE.read_text(encoding="utf-8"))
-    lines = [INTRO.format(count=sum(map(len, schools.values())), letters=letter_table(),
+    lines = [INTRO.format(count=sum(map(len, schools.values())), letters=letter_table(), targets=target_table(),
                           schools=", ".join(f"**{k}** {v}" for k, v in SCHOOLS.items()))]
     for school, ids in schools.items():
         lines.append(f"## {school.capitalize()} ({len(ids)})\n")

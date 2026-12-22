@@ -142,15 +142,16 @@ All 134 vanilla scrolls were audited in the game data and in the running engine.
 - *Changing shops or loot lists:* conflicts with other mods (same reason as decision 9). So Healing is still not sold in Seyda Neen.
 - *New texts that explain each scroll:* the item's tooltip already lists the effects.
 
-## 13. Names start with a tag: school, function, reach, tier (2026-12-22)
+## 13. Names start with a tag: school, function, target, reach, tier (2026-12-22)
 
-Every spell and scroll in the plugin starts with a tag like `[DFiA1]`: **D**estruction, **Fi**re, **A**rea, tier **1**. After it comes the vanilla name again. The rules are in DESIGN §8 and the letters in [SPELLS.md](SPELLS.md#how-to-read-a-name).
+Every spell and scroll in the plugin starts with a tag like `[DFiA1]`: **D**estruction, **Fi**re, **A**rea, tier **1**. `[RRF2]` is **R**estoration, **R**estore, **F**atigue. After it comes the vanilla name again. The rules are in DESIGN §8 and the letters in [SPELLS.md](SPELLS.md#how-to-read-a-name).
 
 *Why (Remmy):* "The naming scheme fails to categorize spells by school and function. It's a total failure; my initial instinct was the right one—using tags like [DFRA I] (Destruction, Fire, Ranged/Area, Tier I)." And: "we need to use the fewest characters possible."
 
 - **A digit instead of a Roman numeral**, without a space: `[DFRA I]` became `[DFRA1]`.
 - **No R for ranged.** *Remmy's idea:* mark only touch. He worried that it would be inconsistent if only damage spells did it, so every school does. R stays for the few ranged spells that you would expect on yourself.
 - **A second letter where two functions of a school start with the same one**: Da Damage and Dr Drain (Remmy), and by the same rule Fi Fire and Fr Frost. Claude added the reason that with a plain F the game's list would put Frost between Fireball and Fire Bite.
+- **The target is in the tag** (Remmy, after the first version): "restore health [RRH], restore fatigue [RRF]". The first version wrote H for Heal and Re for every other Restore, and put the target in the name ("[DDaT] Luck Hex"). *Why (Remmy):* "the functionality of the tag is compromised just to save a character or two." So `[DDaLucT] Hex` now, and the vanilla name can stay as it is.
 - **Shorter names where needed** (Remmy): "provided they retain the same or a similar meaning within the context of vanilla lore".
 - **All scrolls except nine** get a tag, so 12 scrolls that stay vanilla otherwise are now in the plugin too. A list with half its scrolls tagged would be hard to read. The cost is 23 more item records in the plugin (those 12, plus 11 scrolls that only had a new effect), so ESC conflicts with more mods that edit scrolls.
 
