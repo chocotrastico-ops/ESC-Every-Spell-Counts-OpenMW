@@ -43,6 +43,8 @@ import balance_checks  # noqa: E402
 OUTPUT = ROOT / "ESC.json"
 SCHOOL_FILES = ["alteration", "conjuration", "destruction", "illusion", "mysticism", "restoration"]
 OTHER_FILES = ["npc-spells", "creature-spells"]
+SOLD_FILES = [f"design-{school}.md" for school in SCHOOL_FILES]
+FOR_SALE = ROOT / "tools" / "spells_for_sale.json"  # used by make_spell_list.py
 DESCRIPTION = (
     "ESC - Every Spell Counts: every vanilla spell reworked so it is usable, useful and worth casting. "
     "OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too."
@@ -284,7 +286,7 @@ def main() -> int:
             if stale:
                 warnings.append(f"{where}: column(s) {', '.join(stale)} do not match magicka {row['cost']}")
         new = {"name": row["name"], "cost": row["cost"], "effects": effects,
-               "sold": row["file"] in [f"design-{s}.md" for s in SCHOOL_FILES]}
+               "sold": row["file"] in SOLD_FILES, "file": row["file"]}
         if sid in design:
             # A spell may be listed twice (e.g. under two creatures); both rows must agree.
             old = design[sid]
@@ -358,6 +360,12 @@ def main() -> int:
             ["Morrowind.esm", "Tribunal.esm", "Bloodmoon.esm"], args.masters)],
     }
     args.output.write_text(json.dumps([header] + records, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    if args.output == OUTPUT:
+        for_sale = {
+            school: sorted((sid for sid, d in design.items() if d["file"] == f"design-{school}.md"))
+            for school in SCHOOL_FILES
+        }
+        FOR_SALE.write_text(json.dumps(for_sale, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{args.output.name}: {changed} designed spells, {len(new_settings)} game settings, "
           f"{len(new_effects)} effect base costs, {len(records)} records.")
     return 0
