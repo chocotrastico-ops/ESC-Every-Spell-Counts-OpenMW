@@ -81,8 +81,7 @@ ESC turns auto-calc off on the spells it changes so it can set its own costs. Op
 
 - Works out each NPC's stats from its race, class and level, like the engine does, instead of reading them. The vampires' own scripts raise their stats after the engine has picked, so reading them gave 17 vampires the wrong spells.
 - Runs once per NPC type per session; after that, each NPC load is one table lookup and one check per picked spell. Stores nothing in the save.
-- **Check mode:** if `ESC - Every Spell Counts.ESP` is not loaded, the script changes nothing and prints `[ESC check] MATCH` or `MISMATCH` for each auto-stat NPC, comparing its pick with the engine's.
-- Set `DEBUG = true` in `npc_spells.lua` to print every NPC type's picked spells.
+- If `ESC - Every Spell Counts.ESP` is not loaded, the script says so once in the log (`openmw.log`) and does nothing.
 - Known difference: OpenMW gives auto-calc spells only to the first copy of an auto-stat NPC loaded at the same time; the script gives every copy its spells.
 
 To regenerate the data table (needs `tes3conv`):
