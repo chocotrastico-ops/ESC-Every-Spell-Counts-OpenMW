@@ -44,34 +44,64 @@ local function loadGmst()
     gmstLoaded = true
 end
 
-local skillStats = types.NPC.stats.skills
-local attrStats = types.Actor.stats.attributes
+local ATTRIBUTES = { 'strength', 'intelligence', 'willpower', 'agility', 'speed', 'endurance', 'personality', 'luck' }
+
+-- Rounds like the engine: halves go to the even number.
+local function round(x)
+    local low = math.floor(x)
+    local rest = x - low
+    if rest > 0.5 or (rest == 0.5 and low % 2 == 1) then return low + 1 end
+    return low
+end
+
+-- Port of autoCalculateAttributes and autoCalculateSkills (mwclass/npc.cpp).
+-- The stats are worked out from the NPC's record, not read from the NPC: the engine
+-- picks spells before the NPC's own script runs, and the vampires' scripts then raise
+-- their stats (vampire abilities, SetRestoration). Reading them gives the wrong spells.
+local function autoStats(actor, record)
+    local race = types.NPC.races.record(record.race)
+    local class = types.NPC.classes.record(record.class)
+    if not race or not class then return nil end
+    local levels = types.Actor.stats.level(actor).current - 1
+
+    local majors, minors = class.majorSkills, class.minorSkills
+    local weight, skills = {}, {} -- attribute gain per level; skill values
+    for _, id in ipairs(minors) do weight[id] = 0.5 end
+    for _, id in ipairs(majors) do weight[id] = 1 end
+    for _, id in ipairs(minors) do skills[id] = (skills[id] or 0) + 10 end
+    for _, id in ipairs(majors) do skills[id] = (skills[id] or 0) + 25 end
+
+    local gain = {}
+    for _, skill in ipairs(core.stats.Skill.records) do
+        local id = skill.id
+        gain[skill.attribute] = (gain[skill.attribute] or 0) + (weight[id] or 0.2)
+        local perLevel, bonus = weight[id] and 1 or 0.1, 5 + (race.skills[id] or 0)
+        if skill.specialization == class.specialization then
+            perLevel = perLevel + 0.5
+            bonus = bonus + 5
+        end
+        skills[id] = math.min(round((skills[id] or 0) + bonus + levels * perLevel), 100)
+    end
+
+    local attrs = {}
+    for _, id in ipairs(ATTRIBUTES) do
+        attrs[id] = race.attributes[id][record.isMale and 'male' or 'female']
+    end
+    for _, id in ipairs(class.attributes) do attrs[id] = attrs[id] + 10 end
+    for _, id in ipairs(ATTRIBUTES) do
+        attrs[id] = math.min(round(attrs[id] + levels * (gain[id] or 0)), 100)
+    end
+    return attrs, skills
+end
 
 -- Port of autoCalcNpcSpells. Returns the list of picked spell IDs (may be empty).
 local function pickSpells(actor, record)
     if not gmstLoaded then loadGmst() end
 
-    -- Base values read lazily: most NPCs touch only a few skills.
-    local skillCache = {}
-    local function skill(id)
-        local v = skillCache[id]
-        if v == nil then
-            local getter = skillStats[id]
-            v = getter and getter(actor).base or 0
-            skillCache[id] = v
-        end
-        return v
-    end
-    local attrCache = {}
-    local function attr(id)
-        local v = attrCache[id]
-        if v == nil then
-            local getter = attrStats[id]
-            v = getter and getter(actor).base or 0
-            attrCache[id] = v
-        end
-        return v
-    end
+    local attrs, skills = autoStats(actor, record)
+    if not attrs then return {} end
+    local function skill(id) return skills[id] or 0 end
+    local function attr(id) return attrs[id] or 0 end
 
     local baseMagicka = fNPCbaseMagickaMult * attr('intelligence')
     local willLuck = 0.2 * attr('willpower') + 0.1 * attr('luck')
