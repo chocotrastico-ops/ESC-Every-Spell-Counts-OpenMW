@@ -10,7 +10,7 @@
   scrolls Compares every scroll's price and effects in the game with ESC.json, applies each
           one, and casts the riskier ones on people.
   devilish  Loads the patch for Devilish Elemental Spells with that mod (--devilish DIR), and
-          casts the spells it changes on people. Skipped without --devilish.
+          compares its spells with ESC.json, then casts them. Skipped without --devilish.
 
 Usage:
     python3 dev/engine_tests/run.py --openmw DIR --data "Data Files" --models DIR [npcs] [spells] [effects] [scrolls] [devilish]
@@ -37,7 +37,7 @@ MASTERS = ("Morrowind.esm", "Tribunal.esm", "Bloodmoon.esm")
 ESC = ("ESC - Every Spell Counts.ESP", "ESC - Every Spell Counts.omwscripts")
 TAG = "[ESC test] "
 DEVILISH = ("Devilish Elemental Spells.esp", "Devilish Elemental Spells.omwscripts")
-DEVILISH_PATCH = "ESC - Devilish Elemental Spells patch.omwscripts"
+DEVILISH_PATCH = "ESC - Devilish Elemental Spells patch.ESP"
 
 
 def run_game(args, work: Path, name: str, scripts: str, with_esc: bool, part: int = 0, parts: int = 1,
@@ -165,11 +165,34 @@ def test_devilish(args, work: Path) -> bool:
     if not args.devilish:
         print("devilish: skipped, it needs --devilish")
         return True
+    sys.path.insert(0, str(ROOT / "tools"))
+    from build_devilish_patch import SPELLS, STREAMS
+
     data = (args.devilish, ROOT / "patches" / "Devilish Elemental Spells")
     with ThreadPoolExecutor(args.jobs) as pool:
         runs = pool.map(lambda i: run_game(args, work, f"devilish{i}", "esc_devilish.omwscripts", True, i, args.jobs,
                                            data, DEVILISH + (DEVILISH_PATCH,)), range(args.jobs))
-        lines = [line for run in runs for line in run if line[:4] in ("PASS", "FAIL")]
+        printed = [line for run in runs for line in run]
+    lines = [line for line in printed if line[:4] in ("PASS", "FAIL")]
+    esc = {r["id"].lower(): r for r in json.loads((ROOT / "ESC.json").read_text(encoding="utf-8")) if r["type"] == "Spell"}
+
+    def check(ok: bool, text: str) -> None:
+        lines.append(f"{'PASS' if ok else 'FAIL'} {text}")
+
+    for line in printed:
+        kind, _, rest = line.partition(" ")
+        if kind == "SPELL":
+            spell, name, cost, menu = rest.split("|")
+            want = (SPELLS | STREAMS)[spell], esc[spell]["data"]["cost"]
+            check((name, int(cost)) == want, f"{spell} is {name} for {cost} magicka: {menu}")
+        elif kind == "HIT":
+            # The most it can do is ESC's most, rounded up for each of four seconds. Devilish's frost can
+            # freeze people, and then they take double damage.
+            spell, lost = rest.split("|")
+            effects = [e for e in esc[spell]["effects"] if e["magic_effect"] in ("FireDamage", "FrostDamage", "ShockDamage")]
+            most = sum(e["max_magnitude"] * max(1, e["duration"]) for e in effects) + 4
+            most *= 2 if effects[0]["magic_effect"] == "FrostDamage" else 1
+            check(0 < float(lost) <= most, f"{spell} hurts: {float(lost):.0f}, at most {most}")
     failed = [line for line in lines if line.startswith("FAIL")]
     print("\n".join("  " + line for line in lines))
     print(f"devilish: {'FAILED' if failed or not lines else 'ok'}, {len(lines) - len(failed)} of {len(lines)} checks passed")

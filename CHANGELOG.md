@@ -2,9 +2,9 @@
 
 Notable project and release changes are recorded here.
 
-## Unreleased — Patch for Devilish Elemental Spells (2026-12-22)
+## Unreleased — Patch for Devilish Elemental Spells (2026-12-23)
 
-A first patch in the new `patches/` folder (decision 14). The mod itself is unchanged. With Devilish Elemental Spells 3.6.8, eleven fire and frost spells and four lightning channels get Devilish's streams, splinters and explosions with ESC's names, costs and damage. Known drawback: Devilish's spells never fail.
+A first patch in the new `patches/` folder (decision 14). The mod itself is unchanged. With Devilish Elemental Spells 3.6.8, 24 fire, frost and shock spells keep Devilish's look and reactions, with ESC's damage, magicka and name tags. Fire burns on for 20% over 5 s and frost lingers for 10% over 3 s. New tag letters: C (channel), V (volley), J (jumps). Known drawback: most of Devilish's spells never fail.
 
 ## Unreleased — Name tags (2026-12-22)
 
