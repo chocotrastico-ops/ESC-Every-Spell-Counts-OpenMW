@@ -35,18 +35,22 @@ jobs:
           install -m 755 "$binary" "$RUNNER_TEMP/tes3conv-bin"
 
       - name: Check Python source
-        run: python -m py_compile tools/balance_checks.py tools/build_esc.py tools/check_rules.py tools/gen_npc_spell_data.py tools/make_spell_list.py tools/spell_tags.py tools/sync_spells.py dev/engine_tests/run.py
+        run: python -m py_compile tools/balance_checks.py tools/build_esc.py tools/check_rules.py tools/gen_npc_spell_data.py tools/build_devilish_patch.py tools/make_spell_list.py tools/spell_tags.py tools/sync_spells.py dev/engine_tests/run.py
 
       - name: Check Lua syntax
         run: |
           sudo apt-get install -y -qq luajit > /dev/null
-          for f in scripts/ESC/*.lua dev/engine_tests/mod/scripts/esc_test/*.lua; do luajit -b "$f" /dev/null; done
+          shopt -s globstar
+          for f in scripts/ESC/*.lua patches/**/*.lua dev/engine_tests/mod/scripts/esc_test/*.lua; do luajit -b "$f" /dev/null; done
 
       - name: Check ESC.json rules
         run: python tools/check_rules.py
 
       - name: Check that the public spell and scroll lists are up to date
         run: python tools/make_spell_list.py --check
+
+      - name: Check that the Devilish patch is up to date with ESC.json
+        run: python tools/build_devilish_patch.py --converter "$RUNNER_TEMP/tes3conv-bin" --check
 
       - name: Build the ESP, verify the round-trip, and check the committed ESP is up to date
         run: python tools/build_esc.py --converter "$RUNNER_TEMP/tes3conv-bin" --check
