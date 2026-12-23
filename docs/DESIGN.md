@@ -300,3 +300,10 @@ The goal: the other mod's spells fit next to ESC's and stay what their authors m
 9. **Spells that only enemies cast** (Claude): their strengths stay, and damage over time stays over time. Only ESC's durations, burn and chill, slow poison and tags go in. *Why:* the other author tuned the fight as a whole.
 10. **No patch needs the NPC spell script's table** (§1.5), because mods write their spells on the NPCs themselves. The build stops if a patch would take an auto-calculated spell away from NPCs.
 11. **Every patch has its own version,** in its `about.json` and in the plugin's description.
+
+## 18. Installer and versions (2026-12-23)
+
+1. **A folder per download.** `main/<name>/` is a complete version of the mod, and the player gets one. `patches/<name>/` is an extra for another mod, and the player picks any number.
+2. **`about.json` in each folder** gives the name, version, description and files. The installer's pages come from it, so nobody edits the installer by hand.
+3. **The installer suggests, it never decides** (decision 17).
+4. **Versions** have three numbers. Everything below 1.0.0 is a test version. A change of ESC, a patch or the installer raises its own number, and `VERSION` with it. How to release is in the [README](../README.md#building).

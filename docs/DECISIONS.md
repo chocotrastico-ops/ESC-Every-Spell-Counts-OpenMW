@@ -30,7 +30,7 @@ Every spell ESC changes has auto-calc turned off and uses a cost set by hand. (U
 
 **Consequence found in OpenMW's code:** auto-stat NPCs only receive spells that keep the auto-calc flag (`apps/openmw/mwmechanics/autocalcspell.cpp`). The check is in the engine's C++ and can't be switched off by a mod. Remmy confirmed it in game with a test ESP.
 
-**Chosen fix:** an OpenMW Lua global script (`scripts/ESC/npc_spells.lua`) gives auto-stat NPCs their spells, using vanilla's own picking rules with vanilla's baked costs and record order, so the distribution stays exactly vanilla's.
+**Chosen fix:** an OpenMW Lua global script (`npc_spells.lua`) gives auto-stat NPCs their spells, using vanilla's own picking rules with vanilla's baked costs and record order, so the distribution stays exactly vanilla's.
 
 *Why (Remmy):* "The idea, obviously, is for players to be affected by the negative spells." He also asked that the vanilla distribution be kept, so that "spells characteristic of certain enemies are still distributed as they were originally", and that the script be "as optimized and lightweight as possible, without compromising functionality".
 
@@ -63,7 +63,7 @@ Spell values are designed in Markdown tables, one per school plus the NPC and cr
 
 The whole mod is one ESP, named in full "ESC - Every Spell Counts.ESP", with Morrowind.esm, Tribunal.esm and Bloodmoon.esm as masters. The script file is "ESC - Every Spell Counts.omwscripts".
 
-*Why (Remmy):* "create the .esp file—naming it in full as "ESC - Every Spell Counts"—and I will merge it and download it directly from there." He downloads it from GitHub, so the built ESP is committed at the repository root instead of a build folder. CI rebuilds it from `ESC.json` and fails if the committed file is out of date. One ESP rather than one per school (an open question until then): Remmy asked for "the .esp file".
+*Why (Remmy):* "create the .esp file—naming it in full as "ESC - Every Spell Counts"—and I will merge it and download it directly from there." He downloads it from GitHub, so the built ESP is committed instead of left in a build folder (at the root until 2026-12-23, in `main/` since decision 17). CI rebuilds it from `ESC.json` and fails if the committed file is out of date. One ESP rather than one per school (an open question until then): Remmy asked for "the .esp file".
 
 **Masters:** all three, because the tables cover Tribunal and Bloodmoon spells too.
 
@@ -206,6 +206,22 @@ Remmy asked for a patch for both mods and gave Claude full authority to finish t
 
 **Rejected:** *one script per combination of mods* (Remmy's idea; the script already works from whatever is loaded, so all the copies would be the same); *a patch for Bloodmoon Rebalance or Tribunal Rebalance* (they share nothing with ESC; giving Tribunal Rebalance's vendors their lost spells would mean editing merchants, see decision 9).
 
+## 17. A FOMOD installer, built by GitHub (2026-12-23)
+
+Remmy asked for a FOMOD installer that GitHub builds on every update, with a folder for main versions and one for patches, and wants it as one more way to install: the separate files stay. The details below are **Claude's choice** under the same authority as decision 16.
+
+- **`main/` and `patches/`.** One folder per version and per patch; the installer's pages come from the folders. *Why:* a new patch then needs no work on the installer. **Known cost:** ESC's files are no longer at the root, so everyone who uses the repository as a data directory has to change the path once.
+- **No question while there is one main version.** A page with one answer only costs a click.
+- **It suggests, it never decides.** A patch is ticked beforehand when the mod manager sees the other mod. No patch is blocked or installed silently, because managers don't always see every plugin.
+- **The last page says to enable the `.omwscripts` file.** *Why:* it is the easiest mistake to make, and then about 520 NPCs lose their spells.
+- **Every part has its own version:** the installer (`VERSION`), ESC and each patch (`about.json`). *Why:* a patch can change without a new ESC. The build stops if the README, the changelog or a plugin says something else.
+- **Two downloads.** "Latest test build" is replaced after every merge, for Remmy's tests. A new number in `VERSION` makes a release that stays. **Known cost:** the repository is public, so every merge is public too. Before 1.0.0 both are marked as pre-releases.
+- **0.9.0 for everything,** and 1.0.0 after Remmy has played it. *Why:* a test in the engine isn't a played game.
+
+**Tested:** the build plays every combination of choices and compares the installed files with the originals. On 2026-12-23 the result was also checked against the FOMOD schema and with a second, independent program (pyfomod), and with an invented second main version and fourth patch. **Not tested:** a real mod manager.
+
+**Rejected:** *writing the installer's XML by hand* (it goes out of date with the first new patch); *committing the zip* (every update would add a copy to the repository for good).
+
 ## Parked
 
 - **Enchanting service, training, travel and merchant gold:** not part of the spell economy yet.
@@ -221,4 +237,4 @@ Remmy asked for a patch for both mods and gave Claude full authority to finish t
 | 2026-12-19 | Renamed to ESC. The pre-design framework (old DESIGN.md and its 28 open questions) was replaced by the finished design; the questions are answered there. Decisions 5–7 added, decision 4 corrected (load order). |
 | 2026-12-21 | Decisions 8 and 9 added; decision 4 narrowed to the spells ESC changes. |
 | 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. Decision 11 added: the 1.0 plan; it changes the spellmaking price of decision 9. Decision 12 added: scrolls. Decision 13 added: name tags. |
-| 2026-12-23 | Decision 14 added: no patch for Devilish Elemental Spells, and the rule for patches. Decision 15 added: the patch for Tamriel Rebuilt. Decision 16 added: the patches for Beware the Sixth House and More Deadly Morrowind Denizens. |
+| 2026-12-23 | Decision 14 added: no patch for Devilish Elemental Spells, and the rule for patches. Decision 15 added: the patch for Tamriel Rebuilt. Decision 16 added: the patches for Beware the Sixth House and More Deadly Morrowind Denizens. Decision 17 added: the installer, and ESC's files moved to `main/`. |

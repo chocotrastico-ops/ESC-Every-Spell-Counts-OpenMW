@@ -27,14 +27,14 @@ from pathlib import Path
 import balance_checks
 import check_rules
 import spell_tags
-from build_esc import PLUGIN_NAME, ROOT, canonical, find_converter, run_converter
+from build_esc import MAIN, PLUGIN_NAME, ROOT, canonical, find_converter, run_converter
 from gen_npc_spell_data import to_json
 from make_spell_list import effects_and_range
 from sync_spells import (
     FOR_SALE, SPELL_VALUE_MULT, build_name_index, effect_text, parse_effect, read_economy, same_effect,
 )
 
-NPC_TABLE = ROOT / "scripts" / "ESC" / "npc_spell_data.lua"
+NPC_TABLE = MAIN / "scripts" / "ESC" / "npc_spell_data.lua"
 GAME = [["Morrowind.esm", 79837557], ["Tribunal.esm", 4565686], ["Bloodmoon.esm", 9631798]]
 
 

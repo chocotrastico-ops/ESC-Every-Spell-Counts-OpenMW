@@ -34,6 +34,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
+MAIN = ROOT / "main" / "ESC - Every Spell Counts"
 MASTERS = ("Morrowind.esm", "Tribunal.esm", "Bloodmoon.esm")
 ESC = ("ESC - Every Spell Counts.ESP", "ESC - Every Spell Counts.omwscripts")
 TAG = "[ESC test] "
@@ -47,7 +48,7 @@ def run_game(args, work: Path, name: str, scripts: str, with_esc: bool, part: in
     shutil.copytree(HERE / "mod", mod)
     (mod / "scripts/esc_test/part.lua").write_text(f"return {{ part = {part}, parts = {parts} }}\n")
     shutil.copy(HERE / "settings.cfg", config)
-    data = [args.models, args.data] + ([ROOT] if with_esc else []) + list(more_data) + [mod]
+    data = [args.models, args.data] + ([MAIN] if with_esc else []) + list(more_data) + [mod]
     content = [*(content or MASTERS + (ESC if with_esc else ())), scripts]
     (config / "openmw.cfg").write_text(
         "".join(f'data="{d}"\n' for d in data) + "".join(f"content={c}\n" for c in content) + "encoding=win1252\n"

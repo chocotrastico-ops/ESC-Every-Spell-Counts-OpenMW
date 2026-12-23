@@ -2,7 +2,17 @@
 
 Notable project and release changes are recorded here.
 
-## Unreleased — Patches for two enemy mods (2026-12-23)
+## 0.9.0 — First test version (2026-12-23)
+
+The first version with a number: ESC itself, three patches (all 0.9.0) and an installer. Nobody has played it yet. It becomes 1.0.0 after Remmy has. The sections below are the steps that led to it, newest first.
+
+### Installer (2026-12-23)
+
+- **One download:** a FOMOD installer with ESC and the three patches, for mod managers. It also works by hand (decision 17).
+- **GitHub builds it.** Every merge to `main` renews the download "Latest test build", and every new version number gets a release of its own.
+- **The files moved:** ESC is in `main/ESC - Every Spell Counts/` now. If you use this repository as a data directory, change the path to that folder.
+
+### Patches for two enemy mods (2026-12-23)
 
 Two new patches (decision 16): **Beware the Sixth House** (18 spells) and **More Deadly Morrowind Denizens** (147 spells). ESC itself doesn't change.
 
@@ -14,7 +24,7 @@ Two new patches (decision 16): **Beware the Sixth House** (18 spells) and **More
 - **Tag letters:** `Pro` also for spells that absorb skills: `[MAProT] De-Fend`.
 - The README lists two mods that need no patch: Bloodmoon Rebalance and Tribunal Rebalance.
 
-## Unreleased — Patch for Tamriel Rebuilt (2026-12-23)
+### Patch for Tamriel Rebuilt (2026-12-23)
 
 A new `patches/` folder with a first patch (decision 15). ESC itself doesn't change. The 72 spells that Tamriel Rebuilt's vendors sell get ESC's name tags, durations, strengths and magicka. They keep TR's effects. Seven fire and frost spells burn on or linger like ESC's. Every value is in `patches/Tamriel Rebuilt/SPELLS.md`.
 
@@ -22,7 +32,7 @@ A new `patches/` folder with a first patch (decision 15). ESC itself doesn't cha
 - **Build:** `tools/build_tr_patch.py` (now `build_patches.py`) stops if a patch adds, removes or moves one of the other mod's effects.
 - **New engine test:** `tr` (now `patches`) loads the patch with Tamriel Rebuilt's real files.
 
-## Unreleased — Name tags (2026-12-22)
+### Name tags (2026-12-22)
 
 All 456 spells and 125 scrolls in the plugin start with a tag: `[DFiA1] Fireball` is Destruction, Fire, Area, tier 1, and `[RRF2] Stamina` is Restoration, Restore, Fatigue, tier 2 (decision 13). `docs/SPELLS.md` explains the letters. No effect, cost or price changes.
 
@@ -31,7 +41,7 @@ All 456 spells and 125 scrolls in the plugin start with a tag: `[DFiA1] Fireball
 - **Scrolls** drop "Scroll of". Prince Ov's Brightball and Radrene's Spellbreaker are spelled right now. Nine special scrolls (quest items and unique finds) keep their vanilla name.
 - **Build:** `spell_tags.py` stops the build if a tag doesn't fit the spell's effects, and no two spells may share a name.
 
-## Unreleased — Scrolls (2026-12-22)
+### Scrolls (2026-12-22)
 
 113 of the 134 vanilla scrolls changed: 102 prices and 99 effects (decision 12). Every value is in `docs/SCROLLS.md`.
 
@@ -50,12 +60,12 @@ All 456 spells and 125 scrolls in the plugin start with a tag: `[DFiA1] Fireball
 - **Domination:** level 10 / 20 / 50 for 60 s (was 6 / 10 / 20 for 20-30 s).
 - 21 scrolls keep their vanilla effect and price (12 of them get a tag, see above), and all shops and loot lists stay vanilla.
 
-### Tools
+#### Tools
 - The scroll table is part of the build. `sync_spells.py` checks it against the master files and stops if a scroll is a worse copy of another or breaks a convention of the spells.
 - `make_spell_list.py` also writes `docs/SCROLLS.md`. New engine test: `scrolls`.
 - The engine test `effects` waits longer before it counts who came back; it sometimes failed for no good reason.
 
-## Unreleased — Leaner NPC script (2026-12-22)
+### Leaner NPC script (2026-12-22)
 
 No gameplay change: all 1,939 auto-stat NPCs get the same spells as before.
 
@@ -63,130 +73,130 @@ No gameplay change: all 1,939 auto-stat NPCs get the same spells as before.
 - `npc_spell_data.lua` takes less than half the memory (147 KB instead of 342).
 - Removed the script's check mode and `DEBUG` switch. `dev/engine_tests` does that job better. The script now looks at the spells, not at the plugin's file name, to see if ESC is loaded, so it also works from a renamed or merged plugin.
 
-## Unreleased — Public spell list (2026-12-22)
+### Public spell list (2026-12-22)
 
 - Added `docs/SPELLS.md`: every spell for sale with its effect, magicka, skill and gold, made from the plugin by `tools/make_spell_list.py`. CI checks that it is up to date.
 - `docs/DESIGN.md` is shorter: it keeps the rules and reasons and no longer copies the values.
 
-## Unreleased — Every spell works (2026-12-22)
+### Every spell works (2026-12-22)
 
 84 spells for sale changed (decision 11). (T) is Touch, (R) is Ranged; the last number is magicka.
 
-### Fear, anger and courage
+#### Fear, anger and courage
 - Demoralize Humanoid (T) / (R): 85 for 10 s, 15 / 20. Demoralize Creature 20, Beast (area) 30. They were 5 for 10 s, which did nothing.
 - Frenzy: 55 for 10 s, 15 for people and 5 / 10 for creatures.
 - Rally: 85 for 30 s, and it restores 5 Fatigue per second. 5-15.
 - Turn Undead: every spell is 85; they differ in duration (10, 30, 60 s), range and area. 5-35. Blessed Touch can fail now.
 
-### Burden
+#### Burden
 - Burden lasts 10 s (15 s for the Crushing ones) instead of 30, because an overloaded foe can't move at all. Weary's weight drops by 100 for 10 s; its Fatigue damage stays.
 
-### Drain and Absorb
+#### Drain and Absorb
 - Drain attributes: 20 for 60 s, 20 / 25 (was 10 for 40 magicka). Strength Leech and Blood Despair: 30. Wild Distraction: 5-40.
 - Absorb attributes: 20 for 60 s, 35 / 45. Crimson Despair: 30, 65.
 - Cheaper with the same effect: Drain Blood 25, Absorb Fatigue 45 / 65, Energy Leech 45.
 
-### Protection and loans
+#### Protection and loans
 - Fortify Health: 25 / 50 / 100 for 300 s, 15 / 40 / 90. Vitality could kill you when it ended.
 - Powerwell: 50 magicka for 300 s, 25 (was 60, more than it gave).
 - Resist Fire, Frost, Shock: 20 / 60 / 110. Variable 20, the wards 75. Same effects. Cold Aura 10.
 
-### Small fixes
+#### Small fixes
 - Far Silence 20 s. Cruel Firebloom 14-20 for 10. Lightning Storm area 20. Levitate I 10 s. Charm I 10. Vivec's Feast 35, Weak Spelldrinker a fixed 20 for 45. Wild Reflect and Wild Spelldrinker 75. Weakness to Common Disease adds Weakness to Poison 25% for 60 s, 15.
 
-### Economy
+#### Economy
 - Spellmaking gold: `fSpellMakingValueMult` 10 → 30.
 
-### Tools
+#### Tools
 - `sync_spells.py` stops if a spell for sale is a worse copy of another, or costs over 1 magicka more than its homemade version (`tools/balance_checks.py`).
 - `dev/engine_tests/` has a new test, `effects`.
 
-## Unreleased — Vampire fix and engine tests (2026-12-22)
+### Vampire fix and engine tests (2026-12-22)
 
-### Fixed
+#### Fixed
 - 17 vampires were missing 163 vanilla spells between them, because the NPC spell script read stats their own scripts had already raised. It now works the stats out from race, class and level. All 1,939 auto-stat NPCs keep every vanilla spell (tested in OpenMW 0.51).
 
-### Tools
+#### Tools
 - Added `dev/engine_tests/`: runs ESC in the real OpenMW and checks the spells of every auto-stat NPC, and that every ESC spell can be applied without an error. It replaces `dev/check_npc_spells.py`, which could not see the vampire bug.
 
-## Unreleased — Economy, Sound and NPC spells (2026-12-21)
+### Economy, Sound and NPC spells (2026-12-21)
 
-### Economy
+#### Economy
 - Spells cost twice as much gold (`fSpellValueMult` 10 → 20). Spellmaking gold: `fSpellMakingValueMult` 7 → 10.
 - Effect base costs, which drive spellmaking and enchanting: Paralyze 40 → 80, Absorb Health 8 → 24, Invisibility 20 → 40.
 
-### Spells for sale
+#### Spells for sale
 - Sound rebuilt: all Ranged with an area, a strong burst for 5 s plus a weaker, random noise for 30 s.
 - Silence 15/40 → 25/50 magicka. Paralysis 10 → 25, Medusa's Gaze 45 → 75.
 - Invisibility 10/30 → 20/60, Concealment 90 → 120, Hide 40 → 80. Effects unchanged.
 - Sanctuary 15 → 25, Sotha's Grace 5 → 10, Father's Hand 15 → 20, Shadow Weave 25 → 35. Effects unchanged.
 
-### NPC spells
+#### NPC spells
 - 77 combat spells that only NPCs cast now have tiers, new names and rounded costs; curses are marked (!). Noise and Cruel Earwig joined the Sound ladders.
 
-### Compatibility
+#### Compatibility
 - Vanilla spells ESC doesn't change are no longer in the plugin (decision 8). The plugin now has 456 spells, 2 game settings and 3 magic effects (it had 748 spells).
 - About 500 auto-stat NPCs know some extra vanilla spells as a result.
 
-### Fixed
+#### Fixed
 - The NPC spell script stopped if an NPC already knew the first spell on its list. With unchanged spells back in the engine's hands, that would have cost 153 NPCs part of their spells. It now checks each one.
 
-### Tools
+#### Tools
 - `sync_spells.py` reads game settings and base costs from `economy.md`; `check_rules.py` and `build_esc.py` accept game settings and magic effects; `dev/check_npc_spells.py` also simulates the engine's own picks.
 
 Not tested in game yet.
 
-## Unreleased — First plugin build (2026-12-19)
+### First plugin build (2026-12-19)
 
-### Project
+#### Project
 - Renamed from VSRI (Vanilla Spells Re-Implemented) to **ESC - Every Spell Counts** (decision 1). Files renamed: `ESC.json`, `tools/build_esc.py`, `scripts/ESC/`, `ESC - Every Spell Counts.omwscripts`.
 - Git-only workflow (decision 7).
 
-### Plugin
+#### Plugin
 - First full plugin, `ESC - Every Spell Counts.ESP` (748 spell records; masters Morrowind, Tribunal, Bloodmoon), committed at the repository root:
   - 423 spells from the design tables (357 sold spells, named by the new scheme, plus NPC-only and creature spells with new damage), each with its hand-set cost and auto-calc off.
   - The other 325 vanilla spells that had auto-calc on: unchanged, except auto-calc is off and the cost is fixed at the vanilla auto-calc value.
 - Not tested in game yet.
 
-### Tools
+#### Tools
 - Added `tools/sync_spells.py`: builds `ESC.json` from the spell tables and the three master files, checking every row against the masters.
 - `tools/check_rules.py` now checks the masters and spell rules (no auto-calc, 1–8 effects, whole costs, names of at most 31 Windows-1252 characters, valid effect fields).
 - `tools/build_esc.py` writes the ESP at the repository root and has a `--check` mode; CI uses it to fail when the committed ESP is out of date.
 
-### Fixed
+#### Fixed
 - The NPC spell script's data (`scripts/ESC/npc_spell_data.lua`) listed the spells in alphabetical order instead of the engine's load order, so 441 of 1,939 auto-stat NPCs would have got a different spell list from vanilla. `tools/gen_npc_spell_data.py` now reads the order from the master files.
 - README: the number of NPCs that depend on the script is 523, not about 1,700.
 
-### Documentation
+#### Documentation
 - `docs/DESIGN.md` is now the finished design (replacing the pre-design framework) and `docs/INTENT.md` holds Remmy's intent in his own words; the two are siblings, and the intent carries slightly more authority.
 - `docs/DECISIONS.md` rewritten: decisions 1–7 with their whys; the old list of open questions was answered by the design.
 - README rewritten for players and contributors.
 
-## Unreleased — Initial design phase (2026-12-17)
+### Initial design phase (2026-12-17)
 
-### Project
+#### Project
 - Established VSRI (Vanilla Spells Re-Implemented) as a companion project to VARI.
 - Defined the initial project purpose and design pillars.
 - Recorded the intended shared five-tier spell-and-scroll framework referenced by VARI.
 - Documented the relationship between VSRI and VARI.
 
-### Documentation
+#### Documentation
 - Added the initial design framework in `docs/DESIGN.md`.
 - Added accepted project facts, provisional design direction, and open questions in `docs/DECISIONS.md`.
 
-### Source and build tooling
+#### Source and build tooling
 - Added `VSRI.json` as the canonical JSON source scaffold. It currently contains only a Header record and no masters.
 - Added `tools/build_vsri.py` to build an ESP through `tes3conv` and verify a JSON → ESP → JSON round trip before writing output.
 - Added `tools/check_rules.py` for structural validation; gameplay balance checks remain pending.
 - Added GitHub Actions CI with pinned `tes3conv` v0.4.1, Python syntax checks, structural validation, and an ESP round-trip build.
 - Added `.gitignore` entries for Python cache files and the generated `dist/` directory.
 
-### NPC spell script (OpenMW)
+#### NPC spell script (OpenMW)
 - Added `VSRI.omwscripts` and `scripts/VSRI/npc_spells.lua`: gives auto-stat NPCs the spells vanilla would give them, since VSRI turns auto-calc off on every spell (decision 6). Includes a check mode that compares its picks with the engine when `VSRI.ESP` is not loaded.
 - Added `tools/gen_npc_spell_data.py`, which generates `scripts/VSRI/npc_spell_data.lua` (715 vanilla auto-calc spells, record order, vanilla costs) from the three master files, and `tools/hardcoded_effect_flags.txt` (effect flags from OpenMW 0.51.0).
 - Added `dev/check_npc_spells.py`, an offline comparison of the Lua script with a Python port of OpenMW's C++ rules.
 
-### Gameplay data
+#### Gameplay data
 - No spell, enchantment, or scroll records have been added.
 - No gameplay values, master requirements, or balance rules have been finalized.
 - The current empty ESP build is a pipeline test artifact, not a playable plugin.

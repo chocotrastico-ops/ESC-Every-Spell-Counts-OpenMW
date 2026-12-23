@@ -20,17 +20,28 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 **Testing phase.** The plugin holds 456 spells, 125 scrolls, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Nobody has played this version yet; parts of it are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
 
+## Versions
+
+| Part | Version |
+| --- | --- |
+| Installer (FOMOD) | 0.9.0 |
+| ESC - Every Spell Counts | 0.9.0 |
+
+The patches have their own versions, [below](#patches-for-other-mods). Everything becomes 1.0.0 after Remmy has played it.
+
 ## Installation (OpenMW 0.51 or newer)
 
-1. Download `ESC - Every Spell Counts.ESP`, `ESC - Every Spell Counts.omwscripts` and the `scripts/` folder (or the whole repository).
-2. Add the folder as an OpenMW data directory.
-3. In the launcher, enable both **ESC - Every Spell Counts.ESP** and **ESC - Every Spell Counts.omwscripts**.
+Requires Morrowind, Tribunal and Bloodmoon.
 
-Requires Morrowind, Tribunal and Bloodmoon. Without the `.omwscripts` file, about 520 NPCs would lose their spells (see below).
+**With a mod manager that supports FOMOD:** download the zip from [Releases](https://github.com/chocotrastico-ops/ESC-Every-Spell-Counts-OpenMW/releases) and install it. It installs ESC and asks which patches you want.
+
+**By hand:** unzip the same file (or download this repository) and add `main/ESC - Every Spell Counts/` as an OpenMW data directory.
+
+**In both cases,** enable **ESC - Every Spell Counts.ESP** and **ESC - Every Spell Counts.omwscripts** in the launcher. Without the `.omwscripts` file, about 520 NPCs would lose their spells (see below).
 
 ## Patches for other mods
 
-Each folder in `patches/` is a small separate mod. Install it only if you use the mod it is for.
+Each folder in `patches/` is a small separate mod. Install it only if you use the mod it is for. The installer offers all of them.
 
 | Patch | Version | Made for | Needs, besides ESC | Spells |
 | --- | --- | --- | --- | --- |
@@ -38,7 +49,7 @@ Each folder in `patches/` is a small separate mod. Install it only if you use th
 | [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | 0.9.0 | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
 | [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.9.0 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [147, cast by its enemies](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
 
-To install one, add its folder as a data directory and enable its ESP **below** ESC and the mod it is for. The game doesn't start with a patch if one of the plugins it needs is missing. You can use all three together.
+To install one by hand, add its folder as a data directory and enable its ESP **below** ESC and the mod it is for. The game doesn't start with a patch if one of the plugins it needs is missing. You can use all three together.
 
 Good to know:
 
@@ -70,9 +81,8 @@ The working tables, which also hold every spell's vanilla values, are kept priva
 
 | Path | Purpose |
 | --- | --- |
-| `ESC - Every Spell Counts.ESP` | The plugin. Built from `ESC.json`; don't edit it by hand. |
+| `main/ESC - Every Spell Counts/` | **The mod**: everything a player installs. The ESP is built from `ESC.json`; don't edit it by hand. The `.omwscripts` file and `scripts/ESC/` are OpenMW Lua and give auto-stat NPCs their spells. `about.json` holds the version. |
 | `ESC.json` | The plugin's source (tes3conv JSON), generated from the spell and scroll tables by `tools/sync_spells.py`. |
-| `ESC - Every Spell Counts.omwscripts`, `scripts/ESC/` | OpenMW Lua: gives auto-stat NPCs their spells. |
 | `tools/sync_spells.py` | Spell and scroll tables, `economy.md` and master files → `ESC.json`, with consistency checks. |
 | `tools/balance_checks.py` | Two balance rules that `sync_spells.py` checks: no worse copies (spells and scrolls), and no spell much dearer than a homemade version. |
 | `tools/make_spell_list.py`, `tools/spells_for_sale.json`, `tools/scroll_groups.json` | `ESC.json` → `docs/SPELLS.md` and `docs/SCROLLS.md`. |
@@ -81,10 +91,11 @@ The working tables, which also hold every spell's vanilla values, are kept priva
 | `tools/build_esc.py` | `ESC.json` → ESP, with a JSON → ESP → JSON round-trip check; `--check` verifies the committed ESP is up to date. |
 | `patches/` | Patches for other mods, one folder each: the plugin, its source (`spells.json`), its spell list, and `about.json` (version, and the mod it is for). |
 | `tools/build_patches.py` | The patches: private tables and the other mods' files → `spells.json` and `SPELLS.md` → ESPs, with the rules for patches (DESIGN §17). `--check` verifies the committed ESPs. |
-| `tools/gen_npc_spell_data.py` | Generates `scripts/ESC/npc_spell_data.lua` from the three master files. |
+| `VERSION`, `tools/build_fomod.py` | The installer's version, and the tool that builds its zip from `main/` and `patches/`. It checks that the versions here and in the changelog agree, and plays every combination of choices. |
+| `tools/gen_npc_spell_data.py` | Generates `npc_spell_data.lua` from the three master files. |
 | `tools/hardcoded_effect_flags.txt` | Magic effect flags the engine keeps outside the ESM (from OpenMW 0.51.0). |
 | `dev/engine_tests/` | Tests that run ESC in the real OpenMW 0.51, without a screen. See its [README](dev/engine_tests/README.md). |
-| `.github/workflows/ci.yml` | CI: Python and Lua syntax, `check_rules.py`, the round-trip build and the up-to-date check. |
+| `.github/workflows/ci.yml` | CI: Python and Lua syntax, `check_rules.py`, the round-trip build and the up-to-date checks; builds the installer and publishes it after a merge. |
 
 ## Building
 
@@ -95,13 +106,17 @@ Needs Python 3.10+ and [`tes3conv` v0.4.1](https://github.com/Greatness7/tes3con
 python3 tools/sync_spells.py --design /path/to/spells Morrowind.esm Tribunal.esm Bloodmoon.esm
 # 2. Check the source
 python3 tools/check_rules.py
-# 3. Build "ESC - Every Spell Counts.ESP" at the repository root
+# 3. Build "ESC - Every Spell Counts.ESP" in main/
 python3 tools/build_esc.py
 # 4. Update the public spell and scroll lists
 python3 tools/make_spell_list.py
 # 5. Build the patches. Add --design and --data to read the private tables again.
 python3 tools/build_patches.py
+# 6. Build the installer in dist/
+python3 tools/build_fomod.py
 ```
+
+**A new version:** change the number in the `about.json` of what changed, in `VERSION` (always, or there is no new release), in the README's tables and in the changelog, and run steps 1 to 6. After the merge, GitHub makes the release.
 
 `build_esc.py --check` rebuilds in a temporary folder and fails if the committed ESP differs (tes3conv's output is deterministic). These checks prove the data is consistent, not that the balance is right or that it plays well in game.
 
@@ -109,7 +124,7 @@ python3 tools/build_patches.py
 
 ESC turns auto-calc off on the spells it changes so it can set its own costs. OpenMW only gives NPCs with auto-calculated stats ("auto-stat" NPCs) spells that keep the auto-calc flag, so without help the 523 vanilla NPCs that get spells this way (of 1,939 auto-stat NPCs) would lose them. NPCs with hand-made spell lists, creatures and spell vendors are not affected.
 
-`scripts/ESC/npc_spells.lua` fixes this. When an auto-stat NPC loads, it runs OpenMW 0.51's own spell-picking rules with vanilla's spell costs and load order (baked into `npc_spell_data.lua`), so every auto-stat NPC gets every spell ID it gets in vanilla. Those spells carry ESC's effects. The engine still hands out the spells ESC leaves vanilla, so about 500 NPCs know some extra ones.
+`npc_spells.lua` fixes this. When an auto-stat NPC loads, it runs OpenMW 0.51's own spell-picking rules with vanilla's spell costs and load order (baked into `npc_spell_data.lua`), so every auto-stat NPC gets every spell ID it gets in vanilla. Those spells carry ESC's effects. The engine still hands out the spells ESC leaves vanilla, so about 500 NPCs know some extra ones.
 
 - Works out each NPC's stats from its race, class and level, like the engine does, instead of reading them. The vampires' own scripts raise their stats after the engine has picked, so reading them gave 17 vampires the wrong spells.
 - Runs once per NPC type per session; after that, each NPC load is one table lookup and one check per picked spell. Stores nothing in the save.

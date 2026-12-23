@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bake vanilla's NPC spell-distribution data into scripts/ESC/npc_spell_data.lua.
+"""Bake vanilla's NPC spell-distribution data into npc_spell_data.lua, next to npc_spells.lua in main/.
 
 OpenMW gives auto-stat NPCs only spells that carry the auto-calc flag. ESC turns
 that flag off on the spells it changes, so scripts/ESC/npc_spells.lua re-runs OpenMW's own
@@ -27,7 +27,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-OUTPUT = ROOT / "scripts" / "ESC" / "npc_spell_data.lua"
+OUTPUT = ROOT / "main" / "ESC - Every Spell Counts" / "scripts" / "ESC" / "npc_spell_data.lua"
 
 # Effect flags the original engine keeps in its executable, not in the ESM
 # (tools/hardcoded_effect_flags.txt, copied from OpenMW 0.51.0).
