@@ -51,8 +51,9 @@ SOLD_FILES = [f"design-{school}.md" for school in SCHOOL_FILES]
 FOR_SALE = ROOT / "tools" / "spells_for_sale.json"  # used by make_spell_list.py
 SCROLL_GROUPS = ROOT / "tools" / "scroll_groups.json"  # used by make_spell_list.py
 SCROLL_HEADER = "| New name | Scroll | ID | Vanilla | ESC | Gold before | Gold | Why |"
+VERSION = json.loads((ROOT / "main" / "ESC - Every Spell Counts" / "about.json").read_text(encoding="utf-8"))["version"]
 DESCRIPTION = (
-    "ESC - Every Spell Counts: every vanilla spell and scroll reworked so it is usable, useful and worth casting. "
+    f"ESC - Every Spell Counts {VERSION}: every vanilla spell and scroll reworked so it is usable, useful and worth casting. "
     "OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too."
 )
 

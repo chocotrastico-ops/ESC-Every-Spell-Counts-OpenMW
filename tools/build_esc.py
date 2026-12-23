@@ -5,7 +5,7 @@ Requires Greatness7/tes3conv (v0.4.1 or compatible) on PATH.
 The checked-in ESC.json is the source of truth (tools/sync_spells.py writes it
 from the spell tables). The ESP is built in a temporary directory and written
 only after a JSON -> ESP -> JSON round-trip check confirms that serialized
-records were preserved. The built ESP is committed at the repository root so it
+records were preserved. The built ESP is committed in main/ so it
 can be downloaded and tested as-is; --check verifies that it matches ESC.json.
 """
 
@@ -24,8 +24,9 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "ESC.json"
+MAIN = ROOT / "main" / "ESC - Every Spell Counts"  # what a player installs
 PLUGIN_NAME = "ESC - Every Spell Counts.ESP"
-DEFAULT_OUTPUT = ROOT / PLUGIN_NAME
+DEFAULT_OUTPUT = MAIN / PLUGIN_NAME
 
 
 def find_converter(explicit: str | None) -> str:
@@ -205,7 +206,7 @@ def main() -> int:
         "--output",
         default=str(DEFAULT_OUTPUT.relative_to(ROOT)),
         help="Output ESP path (relative to the repository root, or absolute). "
-        f"Defaults to {PLUGIN_NAME!r} at the repository root.",
+        "Defaults to the committed ESP in main/.",
     )
     parser.add_argument(
         "--check",

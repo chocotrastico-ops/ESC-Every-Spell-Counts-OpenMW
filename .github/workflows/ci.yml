@@ -35,12 +35,12 @@ jobs:
           install -m 755 "$binary" "$RUNNER_TEMP/tes3conv-bin"
 
       - name: Check Python source
-        run: python -m py_compile tools/balance_checks.py tools/build_esc.py tools/build_patches.py tools/check_rules.py tools/gen_npc_spell_data.py tools/make_spell_list.py tools/spell_tags.py tools/sync_spells.py dev/engine_tests/run.py
+        run: python -m py_compile tools/balance_checks.py tools/build_esc.py tools/build_fomod.py tools/build_patches.py tools/check_rules.py tools/gen_npc_spell_data.py tools/make_spell_list.py tools/spell_tags.py tools/sync_spells.py dev/engine_tests/run.py
 
       - name: Check Lua syntax
         run: |
           sudo apt-get install -y -qq luajit > /dev/null
-          for f in scripts/ESC/*.lua dev/engine_tests/mod/scripts/esc_test/*.lua; do luajit -b "$f" /dev/null; done
+          for f in main/*/scripts/ESC/*.lua dev/engine_tests/mod/scripts/esc_test/*.lua; do luajit -b "$f" /dev/null; done
 
       - name: Check ESC.json rules
         run: python tools/check_rules.py
@@ -53,3 +53,43 @@ jobs:
 
       - name: Build the ESP, verify the round-trip, and check the committed ESP is up to date
         run: python tools/build_esc.py --converter "$RUNNER_TEMP/tes3conv-bin" --check
+
+      - name: Build the installer and play every combination of choices
+        run: python tools/build_fomod.py
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: installer
+          path: dist/*.zip
+          if-no-files-found: error
+
+  publish:
+    name: Publish the installer
+    if: github.event_name == 'push'
+    needs: json-esp-roundtrip
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    concurrency: publish
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build the installer
+        run: python3 tools/build_fomod.py
+
+      - name: Renew "Latest test build", and release a new version number
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(cat VERSION)"
+          gh release delete test-build --cleanup-tag --yes || echo "There was no test build yet."
+          gh release create test-build dist/*.zip --target "$GITHUB_SHA" --prerelease \
+            --title "Latest test build ($version)" --notes-file dist/notes.md
+          if gh release view "v$version" > /dev/null 2>&1; then
+            echo "v$version is already released."
+          else
+            case "$version" in 0.*) kind=--prerelease ;; *) kind=--latest ;; esac
+            gh release create "v$version" dist/*.zip --target "$GITHUB_SHA" "$kind" \
+              --title "ESC $version" --notes-file dist/notes.md
+          fi
