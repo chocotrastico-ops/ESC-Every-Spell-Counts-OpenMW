@@ -2,6 +2,14 @@
 
 Notable project and release changes are recorded here.
 
+## Unreleased — Patch for Tamriel Rebuilt (2026-12-23)
+
+A new `patches/` folder with a first patch (decision 15). ESC itself doesn't change. The 72 spells that Tamriel Rebuilt's vendors sell get ESC's name tags, durations, strengths and magicka. They keep TR's effects. Seven fire and frost spells burn on or linger like ESC's. Every value is in `patches/Tamriel Rebuilt/SPELLS.md`.
+
+- **New tag letters:** `Pro` (proficiency) for spells that restore skills: `[RRPro] Restore Finesse`. ESC itself has none.
+- **Build:** `tools/build_tr_patch.py` stops if a patch adds, removes or moves one of the other mod's effects.
+- **New engine test:** `tr` loads the patch with Tamriel Rebuilt's real files.
+
 ## Unreleased — Name tags (2026-12-22)
 
 All 456 spells and 125 scrolls in the plugin start with a tag: `[DFiA1] Fireball` is Destruction, Fire, Area, tier 1, and `[RRF2] Stamina` is Restoration, Restore, Fatigue, tier 2 (decision 13). `docs/SPELLS.md` explains the letters. No effect, cost or price changes.

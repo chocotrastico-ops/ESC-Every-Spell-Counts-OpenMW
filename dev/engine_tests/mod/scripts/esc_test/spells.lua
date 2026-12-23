@@ -11,6 +11,11 @@ for _, spell in ipairs(core.magic.spells.records) do
     if spell.type == core.magic.SPELL_TYPE.Spell and not spell.isAutocalc then
         spells[#spells + 1] = spell
         print('[ESC test] NAME ' .. spell.id .. '|' .. spell.name)
+        local numbers = { spell.cost }
+        for i, e in ipairs(spell.effects) do
+            numbers[i + 1] = string.format('%s,%d,%d,%d,%d', e.id, e.magnitudeMin, e.magnitudeMax, e.duration, e.area)
+        end
+        print('[ESC test] NUMBERS ' .. spell.id .. '|' .. table.concat(numbers, ';'))
     end
 end
 

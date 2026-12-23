@@ -28,6 +28,22 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 Requires Morrowind, Tribunal and Bloodmoon. Without the `.omwscripts` file, about 520 NPCs would lose their spells (see below).
 
+## Patches for other mods
+
+Each folder in `patches/` is a small separate mod. Install it only if you use the mod it is for.
+
+| Patch | What it does |
+| --- | --- |
+| [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | ESC's numbers and name tags for the 72 spells that Tamriel Rebuilt's vendors sell. [The full list](patches/Tamriel%20Rebuilt/SPELLS.md). Made for TR_Mainland 26.11a and Tamriel_Data 26.08. |
+
+To install it, add the patch's folder as a data directory and enable **ESC - Tamriel Rebuilt patch.ESP** below `ESC - Every Spell Counts.ESP`, `Tamriel_Data.esm` and `TR_Mainland.esm`. The game doesn't start with the patch if one of those three is missing.
+
+Good to know:
+
+- Tamriel Rebuilt's design comes first. No spell loses an effect, and "perfect" spells such as Etherealness stay at 100%. So a few of TR's spells are better than ESC's own.
+- TR's own people use these spells too, mostly Indoril guards.
+- TR's scrolls, and the spells that nobody sells, are not changed.
+
 ## Documentation
 
 | Document | What it holds |
@@ -54,6 +70,8 @@ The working tables, which also hold every spell's vanilla values, are kept priva
 | `tools/spell_tags.py` | The letters of the name tags, and the check that each tag fits its spell. |
 | `tools/check_rules.py` | Checks `ESC.json`: structure, masters, and spell rules (no auto-calc, 1–8 effects, names of at most 31 characters, valid effect fields), and scroll rules. |
 | `tools/build_esc.py` | `ESC.json` → ESP, with a JSON → ESP → JSON round-trip check; `--check` verifies the committed ESP is up to date. |
+| `patches/` | Patches for other mods, one folder each: the plugin, its source (`spells.json`) and its spell list. |
+| `tools/build_tr_patch.py` | The Tamriel Rebuilt patch: private table and TR's master files → `spells.json` and `SPELLS.md` → ESP, with the rules for patches (DESIGN §17). `--check` verifies the committed ESP. |
 | `tools/gen_npc_spell_data.py` | Generates `scripts/ESC/npc_spell_data.lua` from the three master files. |
 | `tools/hardcoded_effect_flags.txt` | Magic effect flags the engine keeps outside the ESM (from OpenMW 0.51.0). |
 | `dev/engine_tests/` | Tests that run ESC in the real OpenMW 0.51, without a screen. See its [README](dev/engine_tests/README.md). |
@@ -72,6 +90,8 @@ python3 tools/check_rules.py
 python3 tools/build_esc.py
 # 4. Update the public spell and scroll lists
 python3 tools/make_spell_list.py
+# 5. Build the Tamriel Rebuilt patch. Add --design and --data to read the private table again.
+python3 tools/build_tr_patch.py
 ```
 
 `build_esc.py --check` rebuilds in a temporary folder and fails if the committed ESP differs (tes3conv's output is deterministic). These checks prove the data is consistent, not that the balance is right or that it plays well in game.

@@ -165,6 +165,23 @@ A patch for this mod was built, merged (PR 11) and taken out again the same day.
 
 **For the next patches (Remmy):** "a straightforward approach, consistent with ESC". A patch "must require both of the involved ESP files to function".
 
+## 15. A patch for Tamriel Rebuilt: ESC's numbers, TR's design (2026-12-23)
+
+One plugin changes the 72 spells that Tamriel Rebuilt's vendors sell: 48 in `Tamriel_Data.esm` and 24 in `TR_Mainland.esm`. It has no scripts and replaces none of TR's files. The rules for this and later patches are in DESIGN §17, and Remmy's words in INTENT §16.
+
+- **The original design comes first** (Remmy). The first draft gave weak spells and twins new effects, and capped the "perfect" spells at 95%. Remmy rejected both: "TR's design surpasses that of my mod". So ESC's caps, its price floor for strong effects and its rule against copies don't bind TR's spells.
+- **Damage spells are the exception** (Remmy): fire and frost may get ESC's burn and chill as an extra effect.
+- **Only the spells for sale** (Remmy). They are the ones a player compares with ESC's.
+- **One plugin instead of two.** *Why:* TR always needs Tamriel Data, so one file is simpler to install and to maintain. *Downside:* people who use Tamriel Data for another mod, without Tamriel Rebuilt, can't use the patch.
+- **Ignite Foe is Remmy's:** 0-4 for 60 s plus 1 for 65 s, so that the fire burns on for 5 s after the long hit. In the engine it dealt 185 damage, against 181 for TR's version.
+- **A lower Slow Fall falls faster.** Seen in the engine: 10 falls about 2.8 m per second, 20 about 1.3 and 100 only 0.15. Any strength prevents the damage. That is why Slowfalling is 10 and Fuchon's Gentle Descent 20.
+
+**Known costs:** a few TR spells are now better than ESC's own (Light that Holds against Medusa's Gaze, Spider's Crawl against Concealment), and Remove Enchantment is a twin of Dispel. TR's own people cast the new versions too. If a TR update changes one of these spells, the patch hides that change until the table is updated.
+
+**Quests:** all of TR's scripts and dialogue were searched for the 72 spells. Three are used in quests (Dispel Magic, Dispel Other and Power of Oblivion), by their ID or their effect, and the patch changes neither.
+
+**Left out:** about 69 spells of Tamriel Data that stand in for new effects, such as new summons, because its own scripts seem to replace them; spells that only NPCs or creatures use; TR's 182 scrolls.
+
 ## Parked
 
 - **Enchanting service, training, travel and merchant gold:** not part of the spell economy yet.
@@ -180,4 +197,4 @@ A patch for this mod was built, merged (PR 11) and taken out again the same day.
 | 2026-12-19 | Renamed to ESC. The pre-design framework (old DESIGN.md and its 28 open questions) was replaced by the finished design; the questions are answered there. Decisions 5–7 added, decision 4 corrected (load order). |
 | 2026-12-21 | Decisions 8 and 9 added; decision 4 narrowed to the spells ESC changes. |
 | 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. Decision 11 added: the 1.0 plan; it changes the spellmaking price of decision 9. Decision 12 added: scrolls. Decision 13 added: name tags. |
-| 2026-12-23 | Decision 14 added: no patch for Devilish Elemental Spells, and the rule for patches. |
+| 2026-12-23 | Decision 14 added: no patch for Devilish Elemental Spells, and the rule for patches. Decision 15 added: the patch for Tamriel Rebuilt. |

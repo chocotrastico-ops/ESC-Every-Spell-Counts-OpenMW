@@ -200,6 +200,7 @@ What each file of this repository is for is in the [README](../README.md#reposit
 | `spells/design-<school>.md` | The six schools: every sold spell, vanilla vs ESC. **The source of every sold spell's name, effects and cost** |
 | `spells/design-npc-spells.md`, `spells/design-creature-spells.md` | Unsold NPC combat spells, and creature spells (damage only) |
 | `spells/design-scrolls.md` | All 134 scrolls, vanilla vs ESC, with the reason for each. **The source of every scroll's name, effects and price** (§16) |
+| `spells/design-tr.md` | The Tamriel Rebuilt patch: TR vs ESC, with the reason for each. **The source of that patch** (§17); `tools/build_tr_patch.py` reads it |
 | `spells/economy.md` | Game settings and effect base costs (§15), with the reasons. The build reads its two tables |
 | `reference/` | Vanilla tables: all 924 vanilla spells with sellers and casters, and the inputs for the NPC and creature files |
 | `tools/` | The generators that drafted the tables, with a spells-only extract of the three ESMs |
@@ -282,3 +283,16 @@ The goal: players buy scrolls to use them, not only to sell them (INTENT §15). 
 
 **Open**
 - Creatures can't be tested in the engine, so the scrolls that calm, scare or command them are only tested on people.
+
+## 17. Patches for other mods (2026-12-23)
+
+The goal: the other mod's spells fit next to ESC's and stay what their authors made (INTENT §16). Decision 15 has the first one, for Tamriel Rebuilt.
+
+1. **The other mod's design comes first** (Remmy). *Why:* "since it is a patch, it should respect the original mod". ESC's numbers go in wherever they fit.
+2. **No effect is added, removed or moved,** and its reach and area stay. Only magnitude, duration, magicka and the tag on the name change. The build stops if a patch breaks this.
+3. **Exception: damage** (Remmy). A fire or frost spell may get ESC's burn or chill (§6.3) as an extra effect. *Why:* it is the signature of ESC's fire and frost. If the original has a burn of its own, that one is kept. Poison only gets longer and weaker.
+4. **A gimmick is kept, and made clearer** (Remmy). A spell that is perfect stays perfect: the 95% cap (§4.6) is only for ESC's own spells. The price floor (§15.4) and the rule against worse copies (§3.4) also give way. The build lists those exceptions in the patch's script, each with a reason.
+5. **Costs stay near the original's** (Remmy), "even if it means slightly nerfing the spell's raw power". *Claude's reading of "slightly":* about a quarter of the total at most, and about 15 magicka.
+6. **A patch is one plugin that needs both mods,** so the game refuses to start without them. It has no scripts and no edited files of the other mod (decision 14). *Why:* a small mod must stay easy to maintain.
+7. **Say the implications before building** (Remmy): files, upkeep, risks and what gets lost.
+8. **Search the other mod's scripts and dialogue** for every spell that changes, before it is built. A quest finds a spell by its ID or its effect type, so a patch never changes those.
