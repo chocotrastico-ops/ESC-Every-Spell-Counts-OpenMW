@@ -200,7 +200,8 @@ What each file of this repository is for is in the [README](../README.md#reposit
 | `spells/design-<school>.md` | The six schools: every sold spell, vanilla vs ESC. **The source of every sold spell's name, effects and cost** |
 | `spells/design-npc-spells.md`, `spells/design-creature-spells.md` | Unsold NPC combat spells, and creature spells (damage only) |
 | `spells/design-scrolls.md` | All 134 scrolls, vanilla vs ESC, with the reason for each. **The source of every scroll's name, effects and price** (§16) |
-| `spells/design-tr.md` | The Tamriel Rebuilt patch: TR vs ESC, with the reason for each. **The source of that patch** (§17); `tools/build_tr_patch.py` reads it |
+| `spells/design-tr.md` | The Tamriel Rebuilt patch: TR vs ESC, with the reason for each. **The source of that patch** (§17); `tools/build_patches.py` reads it |
+| `spells/design-btsh.md`, `spells/design-mdmd.md` | The same for Beware the Sixth House and More Deadly Morrowind Denizens. The rows whose numbers changed come first |
 | `spells/economy.md` | Game settings and effect base costs (§15), with the reasons. The build reads its two tables |
 | `reference/` | Vanilla tables: all 924 vanilla spells with sellers and casters, and the inputs for the NPC and creature files |
 | `tools/` | The generators that drafted the tables, with a spells-only extract of the three ESMs |
@@ -286,7 +287,7 @@ The goal: players buy scrolls to use them, not only to sell them (INTENT §15). 
 
 ## 17. Patches for other mods (2026-12-23)
 
-The goal: the other mod's spells fit next to ESC's and stay what their authors made (INTENT §16). Decision 15 has the first one, for Tamriel Rebuilt.
+The goal: the other mod's spells fit next to ESC's and stay what their authors made (INTENT §16). Decision 15 has the first one, for Tamriel Rebuilt; decision 16 has the ones for Beware the Sixth House and More Deadly Morrowind Denizens.
 
 1. **The other mod's design comes first** (Remmy). *Why:* "since it is a patch, it should respect the original mod". ESC's numbers go in wherever they fit.
 2. **No effect is added, removed or moved,** and its reach and area stay. Only magnitude, duration, magicka and the tag on the name change. The build stops if a patch breaks this.
@@ -296,3 +297,6 @@ The goal: the other mod's spells fit next to ESC's and stay what their authors m
 6. **A patch is one plugin that needs both mods,** so the game refuses to start without them. It has no scripts and no edited files of the other mod (decision 14). *Why:* a small mod must stay easy to maintain.
 7. **Say the implications before building** (Remmy): files, upkeep, risks and what gets lost.
 8. **Search the other mod's scripts and dialogue** for every spell that changes, before it is built. A quest finds a spell by its ID or its effect type, so a patch never changes those.
+9. **Spells that only enemies cast** (Claude): their strengths stay, and damage over time stays over time. Only ESC's durations, burn and chill, slow poison and tags go in. *Why:* the other author tuned the fight as a whole.
+10. **No patch needs the NPC spell script's table** (§1.5), because mods write their spells on the NPCs themselves. The build stops if a patch would take an auto-calculated spell away from NPCs.
+11. **Every patch has its own version,** in its `about.json` and in the plugin's description.

@@ -1,0 +1,17 @@
+{
+  "name": "Tamriel Rebuilt",
+  "version": "0.9.0",
+  "plugin": "ESC - Tamriel Rebuilt patch.ESP",
+  "summary": "ESC's numbers and name tags for the 72 spells that Tamriel Rebuilt's vendors sell.",
+  "made_for": "TR_Mainland 26.11a and Tamriel_Data 26.08",
+  "needs": [
+    [
+      "Tamriel_Data.esm",
+      17199325
+    ],
+    [
+      "TR_Mainland.esm",
+      244642958
+    ]
+  ]
+}

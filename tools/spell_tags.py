@@ -57,7 +57,7 @@ FUNCTIONS: dict[tuple[str, str], tuple[str, tuple[str, ...]]] = {
     ("I", "Sa"): ("Sanctuary", ("Sanctuary",)),
     ("I", "Si"): ("Silence", ("Silence",)),
     ("I", "So"): ("Sound", ("Sound",)),
-    ("M", "A"): ("Absorb", ("AbsorbHealth", "AbsorbFatigue", "AbsorbMagicka", "AbsorbAttribute")),
+    ("M", "A"): ("Absorb", ("AbsorbHealth", "AbsorbFatigue", "AbsorbMagicka", "AbsorbAttribute", "AbsorbSkill")),
     ("M", "De"): ("Detect", ("Detect",)),
     ("M", "Di"): ("Dispel", ("Dispel",)),
     ("M", "Dm"): ("Demoralize", ("DemoralizeHumanoid", "DemoralizeCreature")),
@@ -80,13 +80,13 @@ TARGETS = {
     "H": "Health", "F": "Fatigue", "M": "Magicka", "Fi": "Fire", "Fr": "Frost", "S": "Shock", "Po": "Poison",
     "Pa": "Paralysis", "D": "Common Disease", "B": "Blight", "C": "Corprus", "Ar": "Armor", "We": "Weapon",
     "Hu": "Humanoid", "Cr": "Creature", "K": "Key", "E": "Enchantment",
-    "Pro": "Proficiency (skills)",  # only Restore, in the Tamriel Rebuilt patch; "Skl" would land among the Resists
+    "Pro": "Proficiency (skills)",  # only in patches: Restore and Absorb; "Skl" would land among the Resists
 }
 MANY = "Atr"  # several attributes; also Restore, where the name says which one
 # Effects whose target isn't simply the end of their ID.
 TARGET_OF = {
     "Shield": "", "LightningShield": "S", "FireShield": "Fi", "FrostShield": "Fr", "DetectAnimal": "Cr",
-    "CureParalyzation": "Pa", "FortifyAttackBonus": "", "RestoreSkill": "Pro",
+    "CureParalyzation": "Pa", "FortifyAttackBonus": "", "RestoreSkill": "Pro", "AbsorbSkill": "Pro",
     **{f"Bound{x}": "Ar" for x in ("Boots", "Cuirass", "Gloves", "Helm", "Shield")},
     **{f"Bound{x}": "We" for x in ("BattleAxe", "Dagger", "Longbow", "Longsword", "Mace", "Spear")},
 }

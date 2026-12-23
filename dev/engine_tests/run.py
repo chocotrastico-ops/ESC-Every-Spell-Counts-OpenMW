@@ -9,12 +9,12 @@
           that they do what they should.
   scrolls Compares every scroll's price and effects in the game with ESC.json, applies each
           one, and casts the riskier ones on people.
-  tr      Loads the patch for Tamriel Rebuilt with TR's own files (--tr DIR): the game must show its
-          names, costs and effects, apply every spell, and refuse to start if a parent is missing.
-          Skipped without --tr.
+  patches Loads the patches for other mods with those mods' own plugins (--mods DIR), one by one and all
+          together: the game must show their names, costs and effects, apply every spell, and refuse to
+          start if a parent is missing. A patch is skipped if its mod isn't in that folder.
 
 Usage:
-    python3 dev/engine_tests/run.py --openmw DIR --data "Data Files" --models DIR [npcs] [spells] [effects] [scrolls] [tr]
+    python3 dev/engine_tests/run.py --openmw DIR --data "Data Files" --models DIR [npcs] [spells] [effects] [scrolls] [patches]
 
 See README.md in this folder for what each folder must hold. Linux only (needs xvfb).
 Standard library only.
@@ -36,8 +36,6 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 MASTERS = ("Morrowind.esm", "Tribunal.esm", "Bloodmoon.esm")
 ESC = ("ESC - Every Spell Counts.ESP", "ESC - Every Spell Counts.omwscripts")
-TR = ("Tamriel_Data.esm", "TR_Mainland.esm")
-TR_PATCH = ROOT / "patches" / "Tamriel Rebuilt"
 TAG = "[ESC test] "
 
 
@@ -162,57 +160,77 @@ def test_scrolls(args, work: Path) -> bool:
     return not failed
 
 
-def test_tr(args, work: Path) -> bool:
-    if not args.tr:
-        print("tr: skipped, it needs --tr")
-        return True
-    patch = next(TR_PATCH.glob("*.ESP")).name
-    content = (*MASTERS, *TR, *ESC, patch)
+def wrong_numbers(records: list[dict], lines: list[str]) -> list[str]:
+    """Where the names, costs and effects in the game differ from the records."""
+    in_game = {kind: dict(line[len(kind) + 1:].split("|", 1) for line in lines if line.startswith(kind + " "))
+               for kind in ("NAME", "NUMBERS")}
+    fields = ("min_magnitude", "max_magnitude", "duration", "area")
+    # The game may show 1 where the record says 0, or the other way round, for effects without that number.
+    clean = lambda rows: [[max(1, x) if i in (1, 2) else x for i, x in enumerate(row)] for row in rows]
+    wrong = []
+    for r in records:
+        name = in_game["NAME"].get(r["id"].lower())
+        cost, *effects = in_game["NUMBERS"].get(r["id"].lower(), "none").split(";")
+        numbers = [[int(x) for x in e.split(",")[1:]] for e in effects]
+        if (name, cost) != (r["name"], str(r["data"]["cost"])) or \
+                clean(numbers) != clean([[e[f] for f in fields] for e in r["effects"]]):
+            wrong.append(f"{r['id']}: the game shows {name!r}, {cost}, {numbers}")
+    return wrong
 
-    def start(missing: str) -> list[str] | str:
+
+def test_patches(args, work: Path) -> bool:
+    patches = []  # (folder, plugin, the other mod's plugins, records)
+    for about in sorted((ROOT / "patches").glob("*/about.json")):
+        data = json.loads(about.read_text(encoding="utf-8"))
+        needs = tuple(name for name, _ in data["needs"])
+        if args.mods and all((args.mods / name).is_file() for name in needs):
+            records = json.loads((about.parent / "spells.json").read_text(encoding="utf-8"))
+            patches.append((about.parent, data["plugin"], needs, records))
+        else:
+            print(f"patches: {data['name']} skipped, it needs --mods with {' and '.join(needs)}")
+    if not patches:
+        return True
+
+    def start(run: tuple) -> list[str] | str:
         """The lines that the test printed, or the error if the game didn't start."""
+        chosen, missing = run
         # Without a parent the game gives up at once, but its process stays until it is stopped.
         wait = argparse.Namespace(**{**vars(args), "timeout": 25}) if missing else args
+        content = (*MASTERS, *(n for p in chosen for n in p[2]), *ESC, *(p[1] for p in chosen))
         try:
-            return run_game(wait, work, f"tr-{missing or 'all'}", "esc_spells.omwscripts", True, more_data=(args.tr, TR_PATCH),
-                            content=tuple(c for c in content if c != missing))
+            return run_game(wait, work, f"patches-{len(chosen)}-{chosen[0][0].name}-{missing}", "esc_spells.omwscripts", True,
+                            more_data=(args.mods, *(p[0] for p in chosen)), content=tuple(c for c in content if c != missing))
         except SystemExit as exc:
             return str(exc)
 
-    runs = ["", *TR, ESC[0]]
-    with ThreadPoolExecutor(args.jobs) as pool:
-        lines, *without = pool.map(start, runs)
-    if isinstance(lines, str):
-        print(lines)
-        return False
+    runs = [((p,), missing) for p in patches for missing in ("", *p[2], ESC[0])]
+    if len(patches) > 1:
+        runs.append((tuple(patches), ""))
     results = []
-    for missing, text in zip(runs[1:], without):
-        refused = isinstance(text, str) and "Quitting peacefully" in text
-        results.append(f"{'PASS' if refused else 'FAIL'} The game doesn't start without {missing}")
-    in_game = {kind: dict(line[len(kind) + 1:].split("|", 1) for line in lines if line.startswith(kind + " "))
-               for kind in ("NAME", "NUMBERS")}
-    records = json.loads((TR_PATCH / "spells.json").read_text(encoding="utf-8"))
-    wrong = []
-    for r in records:
-        cost, *effects = in_game["NUMBERS"].get(r["id"].lower(), "none").split(";")
-        numbers = [[int(x) for x in e.split(",")[1:]] for e in effects]
-        fields = ("min_magnitude", "max_magnitude", "duration", "area")
-        # The game may show 1 where the record says 0, or the other way round, for effects without that number.
-        clean = lambda rows: [[max(1, x) if i in (1, 2) else x for i, x in enumerate(row)] for row in rows]
-        if (in_game["NAME"].get(r["id"].lower()), cost) != (r["name"], str(r["data"]["cost"])) or \
-                clean(numbers) != clean([[e[f] for f in fields] for e in r["effects"]]):
-            wrong.append(f"{r['id']}: the game shows {in_game['NAME'].get(r['id'].lower())!r}, {cost}, {numbers}")
-    results.append(f"{'FAIL' if wrong else 'PASS'} The game shows the patch's names, costs and effects: "
-                   f"{len(records)} spells, {len(wrong)} differences")
-    applied = next(line for line in lines if line.startswith("SPELLS"))[7:]
-    results.append(f"{'PASS' if applied.endswith('failed 0') else 'FAIL'} Every spell can be applied: {applied}")
-    print("\n".join("  " + line for line in wrong[:10] + results))
+    with ThreadPoolExecutor(args.jobs) as pool:
+        for (chosen, missing), lines in zip(runs, pool.map(start, runs)):
+            what = chosen[0][0].name if len(chosen) == 1 else f"all {len(chosen)} together"
+            if missing:
+                refused = isinstance(lines, str) and "Quitting peacefully" in lines
+                results.append(f"{'PASS' if refused else 'FAIL'} {what}: the game doesn't start without {missing}")
+                continue
+            if isinstance(lines, str):
+                results.append(f"FAIL {what}: {lines}")
+                continue
+            records = [r for p in chosen for r in p[3]]
+            wrong = wrong_numbers(records, lines)
+            applied = next(line for line in lines if line.startswith("SPELLS"))[7:]
+            good = not wrong and applied.endswith("failed 0")
+            results.append(f"{'PASS' if good else 'FAIL'} {what}: {len(records)} spells, {len(wrong)} differ from the patch; "
+                           f"{applied} in the whole game")
+            results += [f"     {line}" for line in wrong[:10]]
+    print("\n".join("  " + line for line in results))
     failed = [line for line in results if line.startswith("FAIL")]
-    print(f"tr: {'FAILED' if failed else 'ok'}, {len(results) - len(failed)} of {len(results)} checks passed")
+    print(f"patches: {'FAILED' if failed else 'ok'}, {len(runs) - len(failed)} of {len(runs)} checks passed")
     return not failed
 
 
-TESTS = {"npcs": test_npcs, "spells": test_spells, "effects": test_effects, "scrolls": test_scrolls, "tr": test_tr}
+TESTS = {"npcs": test_npcs, "spells": test_spells, "effects": test_effects, "scrolls": test_scrolls, "patches": test_patches}
 
 
 def main() -> int:
@@ -220,7 +238,7 @@ def main() -> int:
     parser.add_argument("--openmw", type=Path, required=True, help="folder with the openmw program (0.51.0)")
     parser.add_argument("--data", type=Path, required=True, help="folder with Morrowind.esm, Tribunal.esm and Bloodmoon.esm")
     parser.add_argument("--models", type=Path, required=True, help="data folder of the OpenMW example suite's game_template")
-    parser.add_argument("--tr", type=Path, help="folder with Tamriel_Data.esm and TR_Mainland.esm (only for that test)")
+    parser.add_argument("--mods", type=Path, help="folder with the plugins that the patches are for (only for that test)")
     parser.add_argument("--jobs", type=int, default=4, help="copies of the game to run at once (default 4)")
     parser.add_argument("--timeout", type=int, default=300, help="seconds before a run is stopped (default 300)")
     parser.add_argument("tests", nargs="*", help=f"any of: {', '.join(TESTS)} (default: all)")
@@ -230,7 +248,7 @@ def main() -> int:
         parser.error(f"unknown test: {', '.join(sorted(unknown))}")
     for name in ("openmw", "data", "models"):
         setattr(args, name, getattr(args, name).resolve())
-    args.tr = args.tr and args.tr.resolve()
+    args.mods = args.mods and args.mods.resolve()
     with tempfile.TemporaryDirectory(prefix="esc-engine-") as work:
         results = [TESTS[name](args, Path(work)) for name in (args.tests or TESTS)]
     return 0 if all(results) else 1

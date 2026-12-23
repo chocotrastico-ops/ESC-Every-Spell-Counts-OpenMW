@@ -32,17 +32,26 @@ Requires Morrowind, Tribunal and Bloodmoon. Without the `.omwscripts` file, abou
 
 Each folder in `patches/` is a small separate mod. Install it only if you use the mod it is for.
 
-| Patch | What it does |
-| --- | --- |
-| [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | ESC's numbers and name tags for the 72 spells that Tamriel Rebuilt's vendors sell. [The full list](patches/Tamriel%20Rebuilt/SPELLS.md). Made for TR_Mainland 26.11a and Tamriel_Data 26.08. |
+| Patch | Version | Made for | Needs, besides ESC | Spells |
+| --- | --- | --- | --- | --- |
+| [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | 0.9.0 | TR_Mainland 26.11a, Tamriel_Data 26.08 | `TR_Mainland.esm`, `Tamriel_Data.esm` | [72, sold by its vendors](patches/Tamriel%20Rebuilt/SPELLS.md) |
+| [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | 0.9.0 | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
+| [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.9.0 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [147, cast by its enemies](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
 
-To install it, add the patch's folder as a data directory and enable **ESC - Tamriel Rebuilt patch.ESP** below `ESC - Every Spell Counts.ESP`, `Tamriel_Data.esm` and `TR_Mainland.esm`. The game doesn't start with the patch if one of those three is missing.
+To install one, add its folder as a data directory and enable its ESP **below** ESC and the mod it is for. The game doesn't start with a patch if one of the plugins it needs is missing. You can use all three together.
 
 Good to know:
 
-- Tamriel Rebuilt's design comes first. No spell loses an effect, and "perfect" spells such as Etherealness stay at 100%. So a few of TR's spells are better than ESC's own.
-- TR's own people use these spells too, mostly Indoril guards.
-- TR's scrolls, and the spells that nobody sells, are not changed.
+- **The other mod's design comes first.** No spell loses an effect, and "perfect" spells stay at 100%. So a few of Tamriel Rebuilt's spells are better than ESC's own.
+- **The other mod's people cast the changed spells too,** so some fights change.
+- **Not covered:** scrolls and unsold spells of Tamriel Rebuilt, the creature add-on of More Deadly Morrowind Denizens, and the modular files of Beware the Sixth House.
+
+### Mods that need no patch
+
+Checked against their files on 2026-12-23. They share no spell or scroll with ESC, so any load order works.
+
+- **Bloodmoon Rebalance 1.4.1**
+- **Tribunal Rebalance 1.2.** It changes three vendors in Mournhold. In the base game and its expansions, nobody then sells Great Levitate, Absorb Strength (ranged), Sublime Wisdom tier 3, Drain Alchemy and Drain Unarmored. Tamriel Rebuilt's vendors still sell the first two.
 
 ## Documentation
 
@@ -70,8 +79,8 @@ The working tables, which also hold every spell's vanilla values, are kept priva
 | `tools/spell_tags.py` | The letters of the name tags, and the check that each tag fits its spell. |
 | `tools/check_rules.py` | Checks `ESC.json`: structure, masters, and spell rules (no auto-calc, 1–8 effects, names of at most 31 characters, valid effect fields), and scroll rules. |
 | `tools/build_esc.py` | `ESC.json` → ESP, with a JSON → ESP → JSON round-trip check; `--check` verifies the committed ESP is up to date. |
-| `patches/` | Patches for other mods, one folder each: the plugin, its source (`spells.json`) and its spell list. |
-| `tools/build_tr_patch.py` | The Tamriel Rebuilt patch: private table and TR's master files → `spells.json` and `SPELLS.md` → ESP, with the rules for patches (DESIGN §17). `--check` verifies the committed ESP. |
+| `patches/` | Patches for other mods, one folder each: the plugin, its source (`spells.json`), its spell list, and `about.json` (version, and the mod it is for). |
+| `tools/build_patches.py` | The patches: private tables and the other mods' files → `spells.json` and `SPELLS.md` → ESPs, with the rules for patches (DESIGN §17). `--check` verifies the committed ESPs. |
 | `tools/gen_npc_spell_data.py` | Generates `scripts/ESC/npc_spell_data.lua` from the three master files. |
 | `tools/hardcoded_effect_flags.txt` | Magic effect flags the engine keeps outside the ESM (from OpenMW 0.51.0). |
 | `dev/engine_tests/` | Tests that run ESC in the real OpenMW 0.51, without a screen. See its [README](dev/engine_tests/README.md). |
@@ -90,8 +99,8 @@ python3 tools/check_rules.py
 python3 tools/build_esc.py
 # 4. Update the public spell and scroll lists
 python3 tools/make_spell_list.py
-# 5. Build the Tamriel Rebuilt patch. Add --design and --data to read the private table again.
-python3 tools/build_tr_patch.py
+# 5. Build the patches. Add --design and --data to read the private tables again.
+python3 tools/build_patches.py
 ```
 
 `build_esc.py --check` rebuilds in a temporary folder and fails if the committed ESP differs (tes3conv's output is deterministic). These checks prove the data is consistent, not that the balance is right or that it plays well in game.
