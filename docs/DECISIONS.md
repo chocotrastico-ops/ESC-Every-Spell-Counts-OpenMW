@@ -180,7 +180,31 @@ One plugin changes the 72 spells that Tamriel Rebuilt's vendors sell: 48 in `Tam
 
 **Quests:** all of TR's scripts and dialogue were searched for the 72 spells. Three are used in quests (Dispel Magic, Dispel Other and Power of Oblivion), by their ID or their effect, and the patch changes neither.
 
-**Left out:** about 69 spells of Tamriel Data that stand in for new effects, such as new summons, because its own scripts seem to replace them; spells that only NPCs or creatures use; TR's 182 scrolls.
+**Left out:** about 69 spells of Tamriel Data that stand in for new effects, such as new summons, because its own scripts fill them in when the game loads (checked on 2026-12-23; they touch none of the 72); spells that only NPCs or creatures use; TR's 182 scrolls.
+
+## 16. Patches for Beware the Sixth House and More Deadly Morrowind Denizens (2026-12-23)
+
+Remmy asked for a patch for both mods and gave Claude full authority to finish them: "You have full authority to do whatever is needed […] If there's anything I don't like, I'll make adjustments at the end". So every choice below is **Claude's**, within the rules of DESIGN §17, and open to change.
+
+**What they do.** Nobody sells these spells; they are cast by bosses and other enemies. The mods share 16 spells with ESC (14 and 2), so before, the wrong load order gave the bosses ESC's version of a spell instead of their mod's. A patch loads after both, so the order no longer matters. The rest is ESC's name tags and durations.
+
+- **Strengths stay.** *Why:* the authors tuned these fights as a whole, and nobody here has played them.
+- **Damage over time stays over time,** although ESC's own Damage Health is instant. *Why:* More Deadly Morrowind Denizens is slow on purpose, "giving you a chance to chug that Cheap Restore Health". And Dagoth Ur's Wrath would take up to 150 health in one moment.
+- **ESC's durations** go in where they don't break an idea: drains and absorbs of attributes and skills at least 30 s, combat buffs 60 s, slow poison with the same total. Summons and bound gear keep their short times, because that is how one mage can call several creatures.
+- **Burn and chill** only on a short hit of fire or frost. Fire that already lasts 5 s or has a second part of its own gets nothing extra.
+- **"Always succeeds" stays** on boss spells. ESC removes it only from spells for sale.
+- **Two repairs** in Beware the Sixth House. Its readme calls the Dispel of Dagoth Araynys a ward against debuffs, but at 1 it works 1% of the time; now it is 50, ESC's first step. The weakness of Dagoth Gilvoth's Wrath lasted 1 s; now 60 s.
+- **The NPC spell script and its table don't change.** Both mods write their spells on the NPCs themselves. The table is only for spells that the game hands out by itself, and the build now stops if a patch touches one that isn't in it.
+
+**Known costs:** two more mods to follow. If one of them changes a spell, the patch hides that until its table is updated. The fights are not tested in play.
+
+**Permission:** neither readme says whether others may reuse its files. The patches hold only changed spell records, and the README names both mods. Ask the authors before a release on Nexus.
+
+**Quests:** none of the scripts and dialogue lines of the three game files and the two mods names one of the 165 spells. The enemies' own scripts were not played.
+
+**Left out:** the creature add-on of More Deadly Morrowind Denizens (8 spells; needing it would lock out everyone who doesn't use it), abilities, enchanted items, and the modular files of Beware the Sixth House.
+
+**Rejected:** *one script per combination of mods* (Remmy's idea; the script already works from whatever is loaded, so all the copies would be the same); *a patch for Bloodmoon Rebalance or Tribunal Rebalance* (they share nothing with ESC; giving Tribunal Rebalance's vendors their lost spells would mean editing merchants, see decision 9).
 
 ## Parked
 
@@ -197,4 +221,4 @@ One plugin changes the 72 spells that Tamriel Rebuilt's vendors sell: 48 in `Tam
 | 2026-12-19 | Renamed to ESC. The pre-design framework (old DESIGN.md and its 28 open questions) was replaced by the finished design; the questions are answered there. Decisions 5–7 added, decision 4 corrected (load order). |
 | 2026-12-21 | Decisions 8 and 9 added; decision 4 narrowed to the spells ESC changes. |
 | 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. Decision 11 added: the 1.0 plan; it changes the spellmaking price of decision 9. Decision 12 added: scrolls. Decision 13 added: name tags. |
-| 2026-12-23 | Decision 14 added: no patch for Devilish Elemental Spells, and the rule for patches. Decision 15 added: the patch for Tamriel Rebuilt. |
+| 2026-12-23 | Decision 14 added: no patch for Devilish Elemental Spells, and the rule for patches. Decision 15 added: the patch for Tamriel Rebuilt. Decision 16 added: the patches for Beware the Sixth House and More Deadly Morrowind Denizens. |

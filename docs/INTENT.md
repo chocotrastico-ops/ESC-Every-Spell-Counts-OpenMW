@@ -202,3 +202,5 @@
 > "[…] damage spells don’t fall under the previous rule; they can have extra effects to incorporate the signature mechanics of fire, ice, and poison. […] In some specific cases, try to better represent each gimmick and get closer to their intended mana costs—even if it means slightly nerfing the spell’s raw power (wherever possible)." (2026-12-23)
 
 > "These have the gimmick of being perfect […] TR's design surpasses that of my mod […] we’ll fit our numbers in wherever we can, but the original design takes priority." (2026-12-23, about Etherealness and Dravayn's Obscured Visage)
+
+> "you're in charge until this is finished. You have full authority to do whatever is needed […] The only thing I ask is that you keep things organized for when I eventually take a look." (2026-12-23, about the patches for Beware the Sixth House and More Deadly Morrowind Denizens, and the installer)

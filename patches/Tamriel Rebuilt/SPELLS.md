@@ -1,6 +1,6 @@
 # Tamriel Rebuilt's spells with ESC's numbers
 
-The 72 spells that Tamriel Rebuilt's vendors sell, as they are in **ESC - Tamriel Rebuilt patch.ESP**. This list is made by `tools/build_tr_patch.py`, so don't edit it by hand. The letters in front of each name are explained in [ESC's spell list](../../docs/SPELLS.md#how-to-read-a-name). **Gold** is the base price, before haggling.
+The 72 spells that Tamriel Rebuilt's vendors sell, as they are in **ESC - Tamriel Rebuilt patch.ESP**. This list is made by `tools/build_patches.py`, so don't edit it by hand. The letters in front of each name are explained in [ESC's spell list](../../docs/SPELLS.md#how-to-read-a-name). **Gold** is the base price, before haggling.
 
 ## Alteration
 

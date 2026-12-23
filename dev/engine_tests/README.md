@@ -13,7 +13,7 @@ python3 dev/engine_tests/run.py --openmw OPENMW --data DATA --models MODELS npcs
 | `spells` | Every spell with a hand-set cost is applied to an NPC without an error, and the game shows ESC's names. |
 | `effects` | On people: Demoralize scares some fighters for its duration, Frenzy makes calm people attack, Crushing Burden pins and lets go, Vitality doesn't kill, Powerwell is a loan. |
 | `scrolls` | The game shows ESC.json's names, prices and effects, and all 134 scrolls can be applied. On people: Healing heals 75 within a second, Grey Death finishes the weak, Monden's Instigator provokes, Tevil's Peace stops fights, Feldram's Trepidation scares, Fader's Leaden Flesh pins, Tinur's Hoptoad jumps high. |
-| `tr` | The patch for Tamriel Rebuilt with TR's real files: the game shows its names, costs and effects, every spell can be applied, and the game doesn't start if ESC, Tamriel_Data or TR_Mainland is missing. Needs `--tr`, the folder with those two TR files; skipped without it. |
+| `patches` | The patches for other mods with those mods' real plugins, one by one and all together: the game shows their names, costs and effects, every spell can be applied, and the game doesn't start if a parent is missing. Needs `--mods`, a folder with those plugins; a patch whose mod isn't there is skipped. |
 
 All tests take about three minutes on four cores. They are not part of CI, because they need the game's master files.
 

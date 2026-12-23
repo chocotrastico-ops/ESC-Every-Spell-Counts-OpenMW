@@ -35,7 +35,7 @@ jobs:
           install -m 755 "$binary" "$RUNNER_TEMP/tes3conv-bin"
 
       - name: Check Python source
-        run: python -m py_compile tools/balance_checks.py tools/build_esc.py tools/build_tr_patch.py tools/check_rules.py tools/gen_npc_spell_data.py tools/make_spell_list.py tools/spell_tags.py tools/sync_spells.py dev/engine_tests/run.py
+        run: python -m py_compile tools/balance_checks.py tools/build_esc.py tools/build_patches.py tools/check_rules.py tools/gen_npc_spell_data.py tools/make_spell_list.py tools/spell_tags.py tools/sync_spells.py dev/engine_tests/run.py
 
       - name: Check Lua syntax
         run: |
@@ -48,8 +48,8 @@ jobs:
       - name: Check that the public spell and scroll lists are up to date
         run: python tools/make_spell_list.py --check
 
-      - name: Check the Tamriel Rebuilt patch and that its ESP is up to date
-        run: python tools/build_tr_patch.py --converter "$RUNNER_TEMP/tes3conv-bin" --check
+      - name: Check the patches and that their ESPs are up to date
+        run: python tools/build_patches.py --converter "$RUNNER_TEMP/tes3conv-bin" --check
 
       - name: Build the ESP, verify the round-trip, and check the committed ESP is up to date
         run: python tools/build_esc.py --converter "$RUNNER_TEMP/tes3conv-bin" --check

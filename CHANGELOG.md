@@ -2,13 +2,25 @@
 
 Notable project and release changes are recorded here.
 
+## Unreleased — Patches for two enemy mods (2026-12-23)
+
+Two new patches (decision 16): **Beware the Sixth House** (18 spells) and **More Deadly Morrowind Denizens** (147 spells). ESC itself doesn't change.
+
+- Their spells get ESC's name tags, and ESC's durations where they fit. Effects, reach, area and strengths stay, with two repairs in Beware the Sixth House.
+- With a patch, the load order of ESC and the other mod no longer matters. The patch loads after both.
+- **Every patch has a version now,** starting at 0.9.0. It is in the plugin's description and in the patch's `about.json`.
+- **One tool for all patches:** `tools/build_patches.py` replaces `build_tr_patch.py`. It also stops if a patch would take an auto-calculated spell away from NPCs.
+- **Engine test `patches`** replaces `tr`: every patch alone, all together, and with each parent missing.
+- **Tag letters:** `Pro` also for spells that absorb skills: `[MAProT] De-Fend`.
+- The README lists two mods that need no patch: Bloodmoon Rebalance and Tribunal Rebalance.
+
 ## Unreleased — Patch for Tamriel Rebuilt (2026-12-23)
 
 A new `patches/` folder with a first patch (decision 15). ESC itself doesn't change. The 72 spells that Tamriel Rebuilt's vendors sell get ESC's name tags, durations, strengths and magicka. They keep TR's effects. Seven fire and frost spells burn on or linger like ESC's. Every value is in `patches/Tamriel Rebuilt/SPELLS.md`.
 
 - **New tag letters:** `Pro` (proficiency) for spells that restore skills: `[RRPro] Restore Finesse`. ESC itself has none.
-- **Build:** `tools/build_tr_patch.py` stops if a patch adds, removes or moves one of the other mod's effects.
-- **New engine test:** `tr` loads the patch with Tamriel Rebuilt's real files.
+- **Build:** `tools/build_tr_patch.py` (now `build_patches.py`) stops if a patch adds, removes or moves one of the other mod's effects.
+- **New engine test:** `tr` (now `patches`) loads the patch with Tamriel Rebuilt's real files.
 
 ## Unreleased — Name tags (2026-12-22)
 
