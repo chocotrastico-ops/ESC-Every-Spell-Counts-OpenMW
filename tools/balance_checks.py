@@ -167,8 +167,8 @@ def check_scroll_conventions(scrolls: list[dict], sold: list[dict]) -> list[str]
     return errors
 
 
-def check(spells: list[dict], base_costs: dict[str, float]) -> list[str]:
-    """spells: the Spell records of the spells for sale. Returns the broken rules."""
+def check(spells: list[dict], base_costs: dict[str, float], worse_copies: dict[tuple[str, str], str] = WORSE_COPIES) -> list[str]:
+    """spells: the Spell records of the spells for sale; worse_copies: the exceptions. Returns the broken rules."""
     errors = []
     used_dearer, used_worse = set(), set()
     for s in spells:
@@ -184,9 +184,9 @@ def check(spells: list[dict], base_costs: dict[str, float]) -> list[str]:
             if all(any(covers(x, y) for x in other["effects"]) for y in s["effects"]):
                 pair = (sid, other["id"].lower())
                 used_worse.add(pair)
-                if pair not in WORSE_COPIES:
+                if pair not in worse_copies:
                     errors.append(f"{s['id']!r} ({s['name']}, {cost}) is a worse copy of "
                                   f"{other['id']!r} ({other['name']}, {other['data']['cost']})")
     errors += [f"balance_checks.py: {x!r} is no longer an exception" for x in
-               sorted(set(DEARER_THAN_HOMEMADE) - used_dearer) + sorted(set(WORSE_COPIES) - used_worse)]
+               sorted(set(DEARER_THAN_HOMEMADE) - used_dearer) + sorted(set(worse_copies) - used_worse)]
     return errors

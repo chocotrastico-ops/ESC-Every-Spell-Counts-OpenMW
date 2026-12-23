@@ -28,7 +28,7 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | --- | --- |
 | Attributes | **Str** Strength; **Int** Intelligence; **Wil** Willpower; **Agi** Agility; **Spd** Speed; **End** Endurance; **Per** Personality; **Luc** Luck; **Atr** several attributes, or the one that the name says (Restore Agility) |
 | Skills | the first three letters, like **Alc** Alchemy |
-| The rest | **H** Health; **F** Fatigue; **M** Magicka; **Fi** Fire; **Fr** Frost; **S** Shock; **Po** Poison; **Pa** Paralysis; **D** Common Disease; **B** Blight; **C** Corprus; **Ar** Armor; **We** Weapon; **Hu** Humanoid; **Cr** Creature; **K** Key; **E** Enchantment |
+| The rest | **H** Health; **F** Fatigue; **M** Magicka; **Fi** Fire; **Fr** Frost; **S** Shock; **Po** Poison; **Pa** Paralysis; **D** Common Disease; **B** Blight; **C** Corprus; **Ar** Armor; **We** Weapon; **Hu** Humanoid; **Cr** Creature; **K** Key; **E** Enchantment; **Pro** Proficiency (skills) |
 
 ## Alteration (47)
 

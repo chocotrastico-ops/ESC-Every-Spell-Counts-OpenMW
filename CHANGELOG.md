@@ -2,9 +2,13 @@
 
 Notable project and release changes are recorded here.
 
-## Unreleased — Patch for Devilish Elemental Spells (2026-12-23)
+## Unreleased — Patch for Tamriel Rebuilt (2026-12-23)
 
-A first patch in the new `patches/` folder (decision 14). The mod itself is unchanged. With Devilish Elemental Spells 3.6.8, 24 fire, frost and shock spells keep Devilish's look and reactions, with ESC's damage, magicka and name tags. Fire burns on for 20% over 5 s and frost lingers for 10% over 3 s. New tag letters: C (channel), V (volley), J (jumps). Known drawback: most of Devilish's spells never fail.
+A new `patches/` folder with a first patch (decision 15). ESC itself doesn't change. The 72 spells that Tamriel Rebuilt's vendors sell get ESC's name tags, durations, strengths and magicka. They keep TR's effects. Seven fire and frost spells burn on or linger like ESC's. Every value is in `patches/Tamriel Rebuilt/SPELLS.md`.
+
+- **New tag letters:** `Pro` (proficiency) for spells that restore skills: `[RRPro] Restore Finesse`. ESC itself has none.
+- **Build:** `tools/build_tr_patch.py` stops if a patch adds, removes or moves one of the other mod's effects.
+- **New engine test:** `tr` loads the patch with Tamriel Rebuilt's real files.
 
 ## Unreleased — Name tags (2026-12-22)
 

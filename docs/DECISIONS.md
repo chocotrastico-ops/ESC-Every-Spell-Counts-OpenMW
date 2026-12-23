@@ -157,34 +157,30 @@ Every spell and scroll in the plugin starts with a tag like `[DFiA1]`: **D**estr
 
 **Rejected:** *"Fire II (RA) Greater Fireball"*, the old names (no school, and the effect written in full); *`[D-Fire RA I]`* (too long); *letters that aren't in the word*, like C for Frost and L for Drain (hard to learn).
 
-## 14. Patches for other mods live in `patches/`, starting with Devilish Elemental Spells (2026-12-23)
+## 14. No patch for Devilish Elemental Spells (2026-12-23)
 
-Remmy asked for "a folder for main versions and a folder dedicated to patches", and chose this mod as the first try: "this is a recent popular mod, try creating a patch for it."
+A patch for this mod was built, merged (PR 11) and taken out again the same day. Remmy: "we can't maintain it without modifying 10 of its files—which is simply irresponsible for a small mod."
 
-**The clash.** Devilish only turns a spell into its own version if the spell has a single effect. ESC's fire burns on and its frost lingers, so they have two, and Devilish skips them: eleven spells look vanilla. Every spell it does turn gets its own name, without a tag, and some get its own damage and magicka.
+*Why it needed them:* Devilish's scripts run after every plugin and write their own names and numbers, so a plugin alone can't tag its spells or make them burn. Every new version of Devilish would have meant redoing ten files.
 
-**The plan (Remmy, 2026-12-23).** "Create an additional ESP (a plugin) that requires both mods to function." "Ensure that all spells from the other mod work seamlessly within our mod." "Infuse the spells from that mod with the 'ESC' style/personality." "We'll add tags to the other mod [...] and perhaps introduce a new identifier for this specific type of spell."
+**For the next patches (Remmy):** "a straightforward approach, consistent with ESC". A patch "must require both of the involved ESP files to function".
 
-**What is in it.**
+## 15. A patch for Tamriel Rebuilt: ESC's numbers, TR's design (2026-12-23)
 
-- **A plugin** gives Devilish the spells with the hit alone, so that it turns them, with ESC's magicka.
-- **Ten of Devilish's files with small changes**, which replace the originals. Four hold names and numbers, and six add the burn and chill (the lines marked "ESC"). *Why:* Devilish's scripts run after every plugin and write their own names, so a plugin alone can't tag these spells or make them burn. *Why not a script of our own:* Remmy wants no "intrusive changes to the script (since I want to be able to maintain it)". Devilish's page allows modified copies: "Feel free to modify, re-upload, redistribute or merge this mod into your own projects."
-- **ESC's balance.** Remmy first chose Devilish's, then: "we'll use our own balancing, as the current buff is so minor that it wouldn't really be effective". "+20% fire damage (spread over 5 seconds) and +10% ice damage (spread over 3 seconds)", at least 1 per second, as in ESC. Shock gets no extra: "No changes to Electric damage, as we will not be reducing Magicka costs". It has the damage and magicka it has in ESC.
-- **Spells that last four seconds** (streams, winds, lightning channels) do ESC's total damage in four seconds instead of 2 to 10.
-- **Names:** Devilish's name behind ESC's tag. Three letters are new, only in this patch: C (channel), V (volley of three splinters) and J (jumps). The tier numbers are ESC's.
-- **Flamebolt and Almalexia's Wrath stay as in ESC.** Devilish makes a stream of any spell with four seconds of one element, so the 5 s burn alone would have done that. Now only the first effect counts.
+One plugin changes the 72 spells that Tamriel Rebuilt's vendors sell: 48 in `Tamriel_Data.esm` and 24 in `TR_Mainland.esm`. It has no scripts and replaces none of TR's files. The rules for this and later patches are in DESIGN §17, and Remmy's words in INTENT §16.
 
-**Left as Devilish has it:** its reactions (knockdown, stun, freezing, burning ground), the damage of the jumps from the lightning channels, and the touch spells Fire Bite, Frostbite and Freezing Touch, which keep ESC's names and effects.
+- **The original design comes first** (Remmy). The first draft gave weak spells and twins new effects, and capped the "perfect" spells at 95%. Remmy rejected both: "TR's design surpasses that of my mod". So ESC's caps, its price floor for strong effects and its rule against copies don't bind TR's spells.
+- **Damage spells are the exception** (Remmy): fire and frost may get ESC's burn and chill as an extra effect.
+- **Only the spells for sale** (Remmy). They are the ones a player compares with ESC's.
+- **One plugin instead of two.** *Why:* TR always needs Tamriel Data, so one file is simpler to install and to maintain. *Downside:* people who use Tamriel Data for another mod, without Tamriel Rebuilt, can't use the patch.
+- **Ignite Foe is Remmy's:** 0-4 for 60 s plus 1 for 65 s, so that the fire burns on for 5 s after the long hit. In the engine it dealt 185 damage, against 181 for TR's version.
+- **A lower Slow Fall falls faster.** Seen in the engine: 10 falls about 2.8 m per second, 20 about 1.3 and 100 only 0.15. Any strength prevents the damage. That is why Slowfalling is 10 and Fuchon's Gentle Descent 20.
 
-**Known drawbacks:**
+**Known costs:** a few TR spells are now better than ESC's own (Light that Holds against Medusa's Gaze, Spider's Crawl against Concealment), and Remove Enchantment is a twin of Dispel. TR's own people cast the new versions too. If a TR update changes one of these spells, the patch hides that change until the table is updated.
 
-- Devilish's fire balls, splinters, streams, winds and channels never fail. That goes against ESC's rule that spells must be able to fail (cost is the skill gate).
-- On OpenMW 0.51 the balls and splinters don't hurt people beside the target, because Devilish asks for that with an engine function this version doesn't have.
-- Frozen people take double damage (a Devilish setting).
-- The edited files belong to version 3.6.8. A new version of Devilish needs a new patch.
-- 63 auto-stat NPCs lose Shard, because Devilish turns auto-calc off on it. This is so without ESC too.
+**Quests:** all of TR's scripts and dialogue were searched for the 72 spells. Three are used in quests (Dispel Magic, Dispel Other and Power of Oblivion), by their ID or their effect, and the patch changes neither.
 
-**Rejected:** *leaving the burn out* (loses the personality of fire and frost); *reading Devilish's files from the installed mod with our own scripts* (about 150 lines that only we would understand).
+**Left out:** about 69 spells of Tamriel Data that stand in for new effects, such as new summons, because its own scripts seem to replace them; spells that only NPCs or creatures use; TR's 182 scrolls.
 
 ## Parked
 
@@ -201,4 +197,4 @@ Remmy asked for "a folder for main versions and a folder dedicated to patches", 
 | 2026-12-19 | Renamed to ESC. The pre-design framework (old DESIGN.md and its 28 open questions) was replaced by the finished design; the questions are answered there. Decisions 5–7 added, decision 4 corrected (load order). |
 | 2026-12-21 | Decisions 8 and 9 added; decision 4 narrowed to the spells ESC changes. |
 | 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. Decision 11 added: the 1.0 plan; it changes the spellmaking price of decision 9. Decision 12 added: scrolls. Decision 13 added: name tags. |
-| 2026-12-23 | Decision 14 added: patches, starting with Devilish Elemental Spells. |
+| 2026-12-23 | Decision 14 added: no patch for Devilish Elemental Spells, and the rule for patches. Decision 15 added: the patch for Tamriel Rebuilt. |

@@ -192,3 +192,13 @@
 *Claude: Celerity is 50 for 60 s, the strength of VARI's best Speed potion for the length of a fight.*
 
 > "beats a potion as intended, scrolls should be better than potions" (2026-12-22, about the Healing scroll)
+
+## 16. Patches for other mods
+
+> "TR patches: the goal is a straightforward approach, consistent with ESC. - Edit the spells to reflect the personality, design, and balance of ESC. - Add tags to the names. - The patch must require both of the involved ESP files to function" (2026-12-23)
+
+> "As a general rule, do not add (or remove) magical effects to spells from mods for which we are creating patches, because their design takes precedence over ours (since it is a patch, it should respect the original mod). You should only adjust the numerical values to align with the ESC standards (i.e., the durations for pre-adventure, adventure, combat, and so on)." (2026-12-23)
+
+> "[…] damage spells don’t fall under the previous rule; they can have extra effects to incorporate the signature mechanics of fire, ice, and poison. […] In some specific cases, try to better represent each gimmick and get closer to their intended mana costs—even if it means slightly nerfing the spell’s raw power (wherever possible)." (2026-12-23)
+
+> "These have the gimmick of being perfect […] TR's design surpasses that of my mod […] we’ll fit our numbers in wherever we can, but the original design takes priority." (2026-12-23, about Etherealness and Dravayn's Obscured Visage)
