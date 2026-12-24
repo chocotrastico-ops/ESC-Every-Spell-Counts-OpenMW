@@ -270,7 +270,7 @@ Remmy asked for a check of every spell that enemies cast: "All creatures should 
 - **Why Intelligence:** see DESIGN §9.5. Measured in OpenMW, eight copies of each plaguebearer: 62 to 100 magicka now, never less than their dearest spell. Healthy ones have 100.
 - **Why Life Force is short:** at 30 s, a spell that suddenly works would drain up to 900 health.
 
-**Spells that were cast too rarely.** ESC had given 23 enemy spells a longer side effect, and the enemy didn't cast the spell again until it ended (DESIGN §9.6). Their durations and the matching strengths are the original author's again, or as short as the rest of the spell: 1 in ESC (Gedna's Damage), 3 in the patch for Beware the Sixth House, 12 in the one for More Deadly Morrowind Denizens and 7 in the one for Tamriel Rebuilt. ESC's burn and chill stay.
+**Spells that were cast too rarely.** ESC had given 24 enemy spells a longer side effect, and the enemy didn't cast the spell again until it ended (DESIGN §9.6). Their durations and the matching strengths are the original author's again, or as short as the rest of the spell: 2 in ESC (Gedna's Damage and Gothren's Gout), 3 in the patch for Beware the Sixth House, 12 in the one for More Deadly Morrowind Denizens and 7 in the one for Tamriel Rebuilt. ESC's burn and chill stay.
 
 **Two more:** Rapid Regenerate costs 85 instead of 90, and Purify (Tamriel Rebuilt) has its random Sanctuary back, 10 to 30 for 20 s.
 
@@ -278,7 +278,7 @@ Remmy asked for a check of every spell that enemies cast: "All creatures should 
 - These fights get harder, some of them a lot: a boss that never used its spell now does.
 - ESC now replaces six creatures and the Tamriel Rebuilt patch nine. If another mod changes the same creature, the one loaded last wins.
 - The seven Tamriel Rebuilt spells are also for sale, so the player's version changes too. Most get a shorter side effect.
-- Gothren without More Deadly Morrowind Denizens has the same problem (ESC's own Gothren's Gout: 30 s of poison on a 5 s spell). It turned up after the list was approved, so it is left as it was (DESIGN §10).
+- Gothren can paralyze you again and again, as in vanilla. Each cast of ESC's own Gothren's Gout does 10 poison damage instead of 30. It turned up after the list was approved; Remmy chose vanilla's poison (2 per second for 5 s) over a longer pause between casts.
 
 **Checked:** by calculation, every living creature of the main game, Tamriel Rebuilt and the two enemy mods can cast every spell it knows. In OpenMW, the changed creatures have the magicka. **Not tested:** the fights.
 

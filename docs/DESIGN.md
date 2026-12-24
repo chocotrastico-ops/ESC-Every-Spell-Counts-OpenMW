@@ -190,7 +190,6 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 - Does the law treat Frenzy or Demoralize on a peaceful person as a crime? By OpenMW's code neither counts as an attack; not seen in play.
 - Long names may be cut off in the spell window. Check in game.
 - Does Fenrick's Doorjam stop NPCs in OpenMW? Untested.
-- ESC's own Gothren's Gout breaks §9.6: its poison lasts 30 s, so Gothren paralyzes you only once in that time. The patch for More Deadly Morrowind Denizens doesn't have the problem. Not decided yet.
 - Magic Rebalance and Fixes 1.4.1 edits the same spells. Compatible or an alternative? Undecided.
 
 ## 11. Workflow

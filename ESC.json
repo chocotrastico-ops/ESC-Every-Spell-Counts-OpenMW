@@ -397,9 +397,9 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 1,
-        "max_magnitude": 1
+        "duration": 5,
+        "min_magnitude": 2,
+        "max_magnitude": 2
       }
     ],
     "data": {
