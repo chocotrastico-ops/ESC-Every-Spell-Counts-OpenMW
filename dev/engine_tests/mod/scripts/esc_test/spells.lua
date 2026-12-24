@@ -15,6 +15,7 @@ for _, spell in ipairs(core.magic.spells.records) do
         for i, e in ipairs(spell.effects) do
             numbers[i + 1] = string.format('%s,%d,%d,%d,%d', e.id, e.magnitudeMin, e.magnitudeMax, e.duration, e.area)
         end
+        if spell.alwaysSucceedFlag then print('[ESC test] ALWAYS ' .. spell.id .. '|') end
         print('[ESC test] NUMBERS ' .. spell.id .. '|' .. table.concat(numbers, ';'))
     end
 end

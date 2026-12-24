@@ -12,20 +12,20 @@ In vanilla Morrowind most spells for sale are too weak or too short to matter (t
 - **Names that sort themselves.** `[DFiA1] Fireball` is Destruction, Fire, Area, tier 1. Your spell list groups by school, then by what a spell does. [How to read a name](docs/SPELLS.md#how-to-read-a-name).
 - **Strong spells are earned.** Spells cost twice as much gold, making your own costs even more, and Paralyze, Absorb Health and Invisibility cost more magicka to put in your own spells.
 - **Scrolls are for using.** Most cost 40-120 gold and do one clear job; a few very powerful ones stay expensive.
-- **NPCs and creatures keep their spells** and cast the new versions; their damage spells are never weaker than the ones you can buy.
+- **NPCs and creatures keep their spells** and cast the new versions; their damage spells are never weaker than the ones you can buy. A few creatures that never had the magicka for their spell get one they can cast.
 
 ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.com/chocotrastico-ops/VARI-Vanilla-Alchemy-Re-Implemented-Morrowind), its foundation.
 
 ## Status
 
-**Testing phase.** The plugin holds 457 spells (one of them new), 125 scrolls, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the newest changes to poison are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
+**Testing phase.** The plugin holds 460 spells (one of them new), 125 scrolls, six creatures, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the newest changes to poison and enemies are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
 
 ## Versions
 
 | Part | Version |
 | --- | --- |
-| Installer (FOMOD) | 0.10.0 |
-| ESC - Every Spell Counts | 0.10.0 |
+| Installer (FOMOD) | 0.11.0 |
+| ESC - Every Spell Counts | 0.11.0 |
 
 The patches have their own versions, [below](#patches-for-other-mods). Everything becomes 1.0.0 after Remmy has played it.
 
@@ -45,9 +45,9 @@ Each folder in `patches/` is a small separate mod. Install it only if you use th
 
 | Patch | Version | Made for | Needs, besides ESC | Spells |
 | --- | --- | --- | --- | --- |
-| [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | 0.9.0 | TR_Mainland 26.11a, Tamriel_Data 26.08 | `TR_Mainland.esm`, `Tamriel_Data.esm` | [72, sold by its vendors](patches/Tamriel%20Rebuilt/SPELLS.md) |
-| [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | 0.9.0 | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
-| [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.9.0 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [147, cast by its enemies](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
+| [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | 0.10.0 | TR_Mainland 26.11a, Tamriel_Data 26.08 | `TR_Mainland.esm`, `Tamriel_Data.esm` | [72, sold by its vendors, and 9 creatures](patches/Tamriel%20Rebuilt/SPELLS.md) |
+| [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | 0.10.0 | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
+| [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.10.0 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [147, cast by its enemies](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
 
 To install one by hand, add its folder as a data directory and enable its ESP **below** ESC and the mod it is for. The game doesn't start with a patch if one of the plugins it needs is missing. You can use all three together.
 
@@ -55,6 +55,7 @@ Good to know:
 
 - **The other mod's design comes first.** No spell loses an effect, and "perfect" spells stay at 100%. So a few of Tamriel Rebuilt's spells are better than ESC's own.
 - **The other mod's people cast the changed spells too,** so some fights change.
+- **Another mod that edits the same creature** conflicts with ESC (five Centurion Spiders, the Goblin Grunt) or with the Tamriel Rebuilt patch (nine creatures): the last one loaded wins.
 - **Not covered:** scrolls and unsold spells of Tamriel Rebuilt, the creature add-on of More Deadly Morrowind Denizens, and the modular files of Beware the Sixth House.
 
 ### Mods that need no patch

@@ -379,7 +379,7 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [RRH1] Veloth's Benison | Restore Health 15 | Self | 3 | 28 | 60 |
 | [RRH1] Veloth's Grace | Restore Health 20 | Self | 5 | 29 | 100 |
 | [RRH2] Hearth Heal | Restore Health 30-80 | Self | 13 | 33 | 260 |
-| [RRH2] Rapid Regenerate | Restore Health 3 for 300 s | Self | 90 | 71 | 1,800 |
+| [RRH2] Rapid Regenerate | Restore Health 3 for 300 s | Self | 85 | 69 | 1,700 |
 | [RRHT1] Heal Companion | Restore Health 9-15 | Touch | 3 | 28 | 60 |
 | [RRsB1] Vivec's Mercy | Resist Blight Disease 70% for 600 s | Self | 25 | 39 | 500 |
 | [RRsB2] Shield of the Armiger | Resist Blight Disease 95% for 600 s | Self | 40 | 46 | 800 |

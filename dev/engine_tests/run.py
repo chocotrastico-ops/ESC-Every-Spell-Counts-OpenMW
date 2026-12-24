@@ -6,13 +6,14 @@
           Bandit's Cure must go to everyone with Restoration 20 or more who isn't a vendor, and to nobody else.
   spells  Applies every spell with a hand-set cost (all of ESC's, plus vanilla's own)
           to an NPC and fails on any error.
+          It also spawns the creatures that ESC changes: they must have the magicka for every spell they know.
   effects Casts Demoralize, Frenzy, Burden, Vitality and Powerwell on people and checks
           that they do what they should.
   scrolls Compares every scroll's price and effects in the game with ESC.json, applies each
           one, and casts the riskier ones on people.
   patches Loads the patches for other mods with those mods' own plugins (--mods DIR), one by one and all
           together: the game must show their names, costs and effects, apply every spell, and refuse to
-          start if a parent is missing. A patch is skipped if its mod isn't in that folder.
+          start if a parent is missing. The creatures of a patch are checked as in "spells". A patch is skipped if its mod isn't in that folder.
 
 Usage:
     python3 dev/engine_tests/run.py --openmw DIR --data "Data Files" --models DIR [npcs] [spells] [effects] [scrolls] [patches]
@@ -43,12 +44,14 @@ BANDITS_CURE = "esc_bandits_cure"
 
 
 def run_game(args, work: Path, name: str, scripts: str, with_esc: bool, part: int = 0, parts: int = 1,
-             more_data: tuple = (), content: tuple = ()) -> list[str]:
+             more_data: tuple = (), content: tuple = (), creatures: tuple = ()) -> list[str]:
     """Starts one copy of the game with one test script; returns the lines it printed. content replaces the usual plugins."""
     config = work / name
     mod = config / "mod"
     shutil.copytree(HERE / "mod", mod)
     (mod / "scripts/esc_test/part.lua").write_text(f"return {{ part = {part}, parts = {parts} }}\n")
+    ids = ", ".join(json.dumps(i.lower()) for i in creatures)
+    (mod / "scripts/esc_test/creature_ids.lua").write_text(f"return {{ {ids} }}\n")
     shutil.copy(HERE / "settings.cfg", config)
     data = [args.models, args.data] + ([MAIN] if with_esc else []) + list(more_data) + [mod]
     content = [*(content or MASTERS + (ESC if with_esc else ())), scripts]
@@ -122,14 +125,35 @@ def test_npcs(args, work: Path) -> bool:
     return bool(vanilla) and not missing and not wrong
 
 
+def weak_creatures(records: list[dict], lines: list[str]) -> tuple[int, list[str]]:
+    """How many creatures the test spawned, and those that lack a spell of theirs or the magicka for one."""
+    known = {r["id"].lower(): {s.lower() for s in r["spells"]} for r in records if r["type"] == "Creature"}
+    seen, weak = set(), []
+    for line in lines:
+        if line.startswith("CREATURE "):
+            creature, magicka, spells = line[9:].split("|")
+            costs = {i: int(cost) for i, cost in (s.rsplit("=", 1) for s in spells.split(",") if s)}
+            seen.add(creature)
+            if not costs or not costs.keys() <= known[creature] or float(magicka) < max(costs.values()):
+                weak.append(f"{creature}: {magicka} magicka, knows {spells}")
+    return len(seen), weak + [f"{c}: not spawned" for c in sorted(known.keys() - seen)]
+
+
 def test_spells(args, work: Path) -> bool:
+    records = json.loads((ROOT / "ESC.json").read_text(encoding="utf-8"))
     lines = run_game(args, work, "spells", "esc_spells.omwscripts", True)
     failed = [line for line in lines if line.startswith("FAIL")]
     names = dict(line[5:].split("|", 1) for line in lines if line.startswith("NAME "))
     failed += [f"FAIL {r['id']}: its name in the game is {names.get(r['id'].lower())!r}"
-               for r in json.loads((ROOT / "ESC.json").read_text(encoding="utf-8"))
-               if r["type"] == "Spell" and names.get(r["id"].lower()) != r["name"]]
-    print("\n".join(failed[:10] + [f"spells: {'FAILED' if failed else 'ok'}, {next(l for l in lines if l.startswith('SPELLS'))[7:]}"]))
+               for r in records if r["type"] == "Spell" and names.get(r["id"].lower()) != r["name"]]
+    always = {line[7:-1] for line in lines if line.startswith("ALWAYS ")}
+    failed += [f"FAIL {r['id']}: 'always succeeds' is wrong in the game" for r in records
+               if r["type"] == "Spell" and (r["id"].lower() in always) != ("ALWAYS_SUCCEEDS" in r["data"]["flags"])]
+    count, weak = weak_creatures(records, run_game(args, work, "creatures", "esc_creatures.omwscripts", True,
+                                                   creatures=tuple(r["id"] for r in records if r["type"] == "Creature")))
+    failed += [f"FAIL {w}" for w in weak]
+    print("\n".join(failed[:10] + [f"spells: {'FAILED' if failed else 'ok'}, {next(l for l in lines if l.startswith('SPELLS'))[7:]}; "
+                                    f"{count} creatures"]))
     return not failed
 
 
@@ -179,7 +203,12 @@ def wrong_numbers(records: list[dict], lines: list[str]) -> list[str]:
     # The game may show 1 where the record says 0, or the other way round, for effects without that number.
     clean = lambda rows: [[max(1, x) if i in (1, 2) else x for i, x in enumerate(row)] for row in rows]
     wrong = []
+    always = {line[7:-1] for line in lines if line.startswith("ALWAYS ")}
     for r in records:
+        if r["type"] != "Spell":
+            continue
+        if (r["id"].lower() in always) != ("ALWAYS_SUCCEEDS" in r["data"]["flags"]):
+            wrong.append(f"{r['id']}: 'always succeeds' is wrong in the game")
         name = in_game["NAME"].get(r["id"].lower())
         cost, *effects = in_game["NUMBERS"].get(r["id"].lower(), "none").split(";")
         numbers = [[int(x) for x in e.split(",")[1:]] for e in effects]
@@ -202,26 +231,36 @@ def test_patches(args, work: Path) -> bool:
     if not patches:
         return True
 
+    CREATURES = "(creatures)"  # in the place of the missing plugin: spawn the patch's creatures instead
+
     def start(run: tuple) -> list[str] | str:
         """The lines that the test printed, or the error if the game didn't start."""
         chosen, missing = run
         # Without a parent the game gives up at once, but its process stays until it is stopped.
-        wait = argparse.Namespace(**{**vars(args), "timeout": 25}) if missing else args
+        wait = argparse.Namespace(**{**vars(args), "timeout": 25}) if missing not in ("", CREATURES) else args
         content = (*MASTERS, *(n for p in chosen for n in p[2]), *ESC, *(p[1] for p in chosen))
+        ids = tuple(r["id"] for p in chosen for r in p[3] if r["type"] == "Creature") if missing == CREATURES else ()
+        test = "creatures" if ids else "spells"
         try:
-            return run_game(wait, work, f"patches-{len(chosen)}-{chosen[0][0].name}-{missing}", "esc_spells.omwscripts", True,
+            return run_game(wait, work, f"patches-{len(chosen)}-{chosen[0][0].name}-{missing}", f"esc_{test}.omwscripts", True, creatures=ids,
                             more_data=(args.mods, *(p[0] for p in chosen)), content=tuple(c for c in content if c != missing))
         except SystemExit as exc:
             return str(exc)
 
     runs = [((p,), missing) for p in patches for missing in ("", *p[2], ESC[0])]
+    runs += [((p,), CREATURES) for p in patches if any(r["type"] == "Creature" for r in p[3])]
     if len(patches) > 1:
         runs.append((tuple(patches), ""))
     results = []
     with ThreadPoolExecutor(args.jobs) as pool:
         for (chosen, missing), lines in zip(runs, pool.map(start, runs)):
             what = chosen[0][0].name if len(chosen) == 1 else f"all {len(chosen)} together"
-            if missing:
+            if missing == CREATURES and not isinstance(lines, str):
+                count, weak = weak_creatures(chosen[0][3], lines)
+                results.append(f"{'FAIL' if weak else 'PASS'} {what}: {count} creatures have the magicka for their spells")
+                results += [f"     {line}" for line in weak]
+                continue
+            if missing and missing != CREATURES:
                 refused = isinstance(lines, str) and "Quitting peacefully" in lines
                 results.append(f"{'PASS' if refused else 'FAIL'} {what}: the game doesn't start without {missing}")
                 continue
@@ -232,7 +271,7 @@ def test_patches(args, work: Path) -> bool:
             wrong = wrong_numbers(records, lines)
             applied = next(line for line in lines if line.startswith("SPELLS"))[7:]
             good = not wrong and applied.endswith("failed 0")
-            results.append(f"{'PASS' if good else 'FAIL'} {what}: {len(records)} spells, {len(wrong)} differ from the patch; "
+            results.append(f"{'PASS' if good else 'FAIL'} {what}: {sum(r['type'] == 'Spell' for r in records)} spells, {len(wrong)} differ from the patch; "
                            f"{applied} in the whole game")
             results += [f"     {line}" for line in wrong[:10]]
     print("\n".join("  " + line for line in results))

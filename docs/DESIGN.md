@@ -11,7 +11,7 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
 ## 1. Scope
 
 1. **In scope:** every Spell record of type "spell" in Morrowind, Tribunal and Bloodmoon. That covers the 359 spells for sale (including what the 3 auto-calc vendors pick at runtime) and the NPC-only and creature-only spells, but for those only part of them (§9).
-   Also three effect base costs and two game settings (§15), and the 134 scrolls (§16).
+   Also the creatures that can't cast their own spells (§9.5), three effect base costs and two game settings (§15), and the 134 scrolls (§16).
 2. **Out of scope for now:** enchanted items other than scrolls, potions, powers, abilities, diseases, and an MWSE version.
 3. **Platform:** OpenMW 0.51+ is the official target. MWSE is secondary. If it doesn't work in OpenMW, the project is cancelled.
 4. **Auto-calc is off** on every spell ESC changes, so costs are set by hand. Spells ESC doesn't change aren't in the plugin and stay pure vanilla (decision 8). Spellmaking works as in vanilla, but costs more gold, and three effects cost more magicka (§15).
@@ -174,6 +174,11 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
    **Creature spells:** only their damage effects change. Their vanilla name gets a tag. Self-cast damage is left alone.
 3. **They are never weaker per magicka than the sold spells.** For a Touch spell, the floor is Fire/Frost/Shock 4.5, Poison 6 (total), Fatigue 5, Health 3 and Magicka 1.33 damage per magicka. Divide by 1.5 for Target, and by (1 + area/20) for area. A spell more than 10% below the floor has its magnitudes raised, at most ×3. Claude fitted these rates on a handful of sold spells.
 4. **Bandit's Cure** (`esc_bandits_cure`, decision 18) is ESC's only new spell: Cure Poison on yourself for 3 magicka, not for sale. The NPC script gives it to everyone with Restoration 20 or more who isn't a vendor (sells no goods and no spells), also in other mods. *Why (Remmy):* otherwise a player poisons someone and climbs out of reach. Not everyone may have it: that would be "a bit broken".
+5. **Every creature can cast every spell it knows** (Remmy, 2026-12-24; decision 19). *Why:* a spell that is never cast doesn't count. Three ways, in this order:
+   - A **weak creature** gets a weaker spell that fits its threat, not more magicka. That edits its Creature record: 6 in ESC, 4 in the Tamriel Rebuilt patch.
+   - A **boss** or another strong enemy with the magicka but no chance gets a spell that always succeeds. Only for spells that nobody sells.
+   - The five **plaguebearers** of Tamriel Rebuilt get more Intelligence. OpenMW works out a creature's magicka as 2 × Intelligence again as soon as a disease drains it, so a higher magicka in the record does nothing.
+6. **A long side effect must not stop an enemy from repeating its spell** (decision 19). *Why:* the game's AI doesn't cast a spell again while any effect of it, from the same caster, is still active on the target. A hit that comes with 30 s of slow poison is cast once in 30 s. So in a spell that only enemies cast, no side effect outlasts the vanilla or original spell's longest effect, except ESC's 5 s burn and 3 s chill. A spell that is only a poison, or only a drain, may be long.
 
 ## 10. Known exceptions and open questions
 
@@ -185,6 +190,7 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 - Does the law treat Frenzy or Demoralize on a peaceful person as a crime? By OpenMW's code neither counts as an attack; not seen in play.
 - Long names may be cut off in the spell window. Check in game.
 - Does Fenrick's Doorjam stop NPCs in OpenMW? Untested.
+- ESC's own Gothren's Gout breaks §9.6: its poison lasts 30 s, so Gothren paralyzes you only once in that time. The patch for More Deadly Morrowind Denizens doesn't have the problem. Not decided yet.
 - Magic Rebalance and Fixes 1.4.1 edits the same spells. Compatible or an alternative? Undecided.
 
 ## 11. Workflow
@@ -226,9 +232,13 @@ python3 tools/make_spell_list.py
 
 **How to change a scroll:** edit its New name, its ESC cell ("unchanged" keeps the vanilla effect) or its Gold cell in `design-scrolls.md`, then run the same four commands.
 
+**A spell that can't fail:** "always" behind its magicka ("315 always"). Only for spells that nobody sells.
+
+**How to give a creature another spell or Intelligence:** a row in the "Creatures" table of `design-creature-spells.md` (ESC) or of a patch's table. The build copies the rest of the creature from its master file.
+
 **How to add a spell of ESC's own:** a row with a new ID and "new" in the Vanilla column. Bandit's Cure is the only one.
 
-**What the plugin holds:** every spell in the tables, with its ESC name, effects and cost, auto-calc off; the scrolls except nine special ones (§16.7); two game settings; and three magic effects (whole vanilla records with a new base cost). Spells not in the tables are not in the plugin (decision 8 in DECISIONS.md). Abilities, powers, diseases and blights are not in the plugin.
+**What the plugin holds:** every spell in the tables, with its ESC name, effects and cost, auto-calc off; the scrolls except nine special ones (§16.7); six creatures (whole vanilla records with one other spell); two game settings; and three magic effects (whole vanilla records with a new base cost). Spells not in the tables are not in the plugin (decision 8 in DECISIONS.md). Abilities, powers, diseases and blights are not in the plugin.
 
 ## 13. Repository
 
@@ -254,7 +264,7 @@ The goal is progression (INTENT §12): strong spells stay strong, but the player
    | Absorb Health | 8 | 24 | "Above all" (Remmy): the strongest one to make at home |
    | Invisibility | 20 | 40 | Doubles together with the sold spells |
 
-6. **Side effects of a base cost:** new enchantments with these effects cost more. About 30 existing vanilla items with auto-calculated enchantments keep their number of uses but take 2-3 times longer to recharge. "Life Force" (14 Dagoth creatures) is in the plugin only to pin its vanilla cost of 315, so they can still cast it with their 340 magicka. A magic effect record is replaced whole, so another mod that edits the same three effects conflicts, and the last one loaded wins.
+6. **Side effects of a base cost:** new enchantments with these effects cost more. About 30 existing vanilla items with auto-calculated enchantments keep their number of uses but take 2-3 times longer to recharge. "Life Force" (14 Dagoth creatures, 340 magicka) keeps its vanilla cost of 315. Until 2026-12-24 this section said that they could cast it, which was wrong: their chance was 0%. Now it always succeeds and lasts 5 s (decision 19). A magic effect record is replaced whole, so another mod that edits the same three effects conflicts, and the last one loaded wins.
 
 ## 16. Scrolls (2026-12-22)
 
@@ -306,7 +316,7 @@ The goal: the other mod's spells fit next to ESC's and stay what their authors m
 6. **A patch is one plugin that needs both mods,** so the game refuses to start without them. It has no scripts and no edited files of the other mod (decision 14). *Why:* a small mod must stay easy to maintain.
 7. **Say the implications before building** (Remmy): files, upkeep, risks and what gets lost.
 8. **Search the other mod's scripts and dialogue** for every spell that changes, before it is built. A quest finds a spell by its ID or its effect type, so a patch never changes those.
-9. **Spells that only enemies cast** (Claude): their strengths stay, and damage over time stays over time. Only ESC's durations, burn and chill, slow poison and tags go in. *Why:* the other author tuned the fight as a whole.
+9. **Spells that only enemies cast** (Claude): their strengths stay, and damage over time stays over time. Only ESC's durations, burn and chill, slow poison and tags go in, and only as far as the enemy can still repeat the spell (§9.6). *Why:* the other author tuned the fight as a whole.
 10. **No patch needs the NPC spell script's table** (§1.5), because mods write their spells on the NPCs themselves. The build stops if a patch would take an auto-calculated spell away from NPCs.
 11. **Every patch has its own version,** in its `about.json` and in the plugin's description.
 

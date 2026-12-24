@@ -5,6 +5,7 @@ Every patch has a folder with about.json (its version, its plugin and the mod it
   1. With --design and --data: the patch's private table and the master files -> spells.json and SPELLS.md.
      This is where the rules for patches are checked (docs/DESIGN.md §17): the other mod's effects, reach and area
      stay, only fire and frost may get ESC's burn and chill on top, and no patch needs the NPC spell script's table.
+     A table may also list creatures that can't cast their spell and get another one, or more Intelligence.
   2. Without them: spells.json -> the plugin. Needs no master files, so CI can do it.
 
 Usage:
@@ -31,7 +32,8 @@ from build_esc import MAIN, PLUGIN_NAME, ROOT, canonical, find_converter, run_co
 from gen_npc_spell_data import to_json
 from make_spell_list import effects_and_range
 from sync_spells import (
-    FOR_SALE, SPELL_VALUE_MULT, build_name_index, effect_text, parse_effect, read_economy, same_effect,
+    FOR_SALE, SPELL_VALUE_MULT, build_creatures, build_name_index, effect_text, parse_effect, read_creatures, read_economy,
+    same_effect,
 )
 
 NPC_TABLE = MAIN / "scripts" / "ESC" / "npc_spell_data.lua"
@@ -74,7 +76,8 @@ PATCHES = [
           },
           own_burn=("t_com_des_ignitefoe",)),  # Remmy's: 0-4 for 60 s and 1 for 65 s, so that it burns on for 5 s
     Patch("Beware the Sixth House", "design-btsh.md", "BTSH", "Beware the Sixth House's spells with ESC's numbers",
-          "The {count} spells of the ash creatures, the Ash Vampires and Dagoth Ur"),
+          "The {count} spells of the ash creatures, the Ash Vampires and Dagoth Ur",
+          own_burn=("wrath of endus", "hand of endus")),  # 3 s, like the rest of the spell, so that they can cast it again
     Patch("More Deadly Morrowind Denizens", "design-mdmd.md", "MDMD", "More Deadly Morrowind Denizens' spells with ESC's numbers",
           "The {count} spells of the enemies in More Deadly Morrowind Denizens"),
 ]
@@ -128,12 +131,15 @@ def read_table(path: Path, header: str) -> list[tuple[str, dict]]:
 def sync(patch: Patch, design: Path, data: Path, converter: str) -> None:
     """The private table + master files -> spells.json and SPELLS.md."""
     spells: dict[str, dict] = {}
+    creatures: dict[str, dict] = {}
     base_costs: dict[str, float] = {}
     with tempfile.TemporaryDirectory() as tmp:
         for name, _ in patch.masters[:-1]:
             for rec in to_json(converter, data / name, Path(tmp)):
                 if rec["type"] == "Spell":
                     spells[rec["id"].lower()] = rec
+                elif rec["type"] == "Creature":
+                    creatures[rec["id"].lower()] = rec
                 elif rec["type"] == "MagicEffect":
                     base_costs[rec["effect_id"]] = rec["data"]["base_cost"]
     index = build_name_index(list(base_costs))
@@ -179,23 +185,40 @@ def sync(patch: Patch, design: Path, data: Path, converter: str) -> None:
     if patch.for_sale:
         errors += balance_checks.check([r for r in esc_spells() if r["id"].lower() in sold] + records, base_costs, patch.worse_copies)
     records.sort(key=lambda r: r["id"].lower())
+    count, creature_rows = len(records), read_creatures(design / patch.table)
+    new_creatures = build_creatures(creature_rows, creatures, set(spells), errors)
+    if creature_rows:
+        text += ["", "## Creatures", "", "These creatures don't have the magicka for their spells. Only what is listed here changes.", "",
+                 "| Creature | ID | Change | Why |", "| --- | --- | --- | --- |"]
+        for row in creature_rows:
+            change = f"knows {row['gets']} instead of {row['loses']}" if row["loses"] else ""
+            if row["intelligence"] is not None:
+                change = f"Intelligence {creatures[row['id'].lower()]['data']['intelligence']} to {row['intelligence']}"
+            text.append(f"| {row['name']} | `{row['id']}` | {change} | {row['why']} |")
+    records += new_creatures
     errors += check_records(records)
     if errors:
         sys.exit("\n".join([f"The patch for {patch.folder} was not built:"] + [f"- {e}" for e in errors]))
     patch.source.write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n]\n", encoding="utf-8")
     note = "**Gold** is the base price, before haggling." if patch.for_sale else NOT_SOLD
-    intro = LIST_INTRO.format(title=patch.title, intro=patch.intro.format(count=len(records)), plugin=patch.plugin.name, note=note)
+    intro = LIST_INTRO.format(title=patch.title, intro=patch.intro.format(count=count), plugin=patch.plugin.name, note=note)
     patch.spell_list.write_text(intro + "\n".join(text) + "\n", encoding="utf-8")
-    print(f"{patch.folder}: wrote {patch.source.name} and {patch.spell_list.name}, {len(records)} spells")
+    print(f"{patch.folder}: wrote {patch.source.name} and {patch.spell_list.name}, {count_records(records)}")
 
 
 def esc_spells() -> list[dict]:
     return [r for r in json.loads((ROOT / "ESC.json").read_text(encoding="utf-8")) if r["type"] == "Spell"]
 
 
-def check_records(records: list[dict]) -> list[str]:
+def count_records(records: list[dict]) -> str:
+    creatures = sum(r["type"] == "Creature" for r in records)
+    return f"{len(records) - creatures} spells" + (f" and {creatures} creatures" if creatures else "")
+
+
+def check_records(everything: list[dict]) -> list[str]:
     """What can be checked without the master files. ESC's spells count too: the player sees one list."""
-    errors = [p for r in records for p in check_rules.check_spell(r)]
+    records = [r for r in everything if r["type"] == "Spell"]
+    errors = [p for r in everything for p in (check_rules.check_creature if r["type"] == "Creature" else check_rules.check_spell)(r)]
     ids = [r["id"].lower() for r in records]
     names = [r["name"] for r in esc_spells() if r["id"].lower() not in ids] + [r["name"] for r in records]
     errors += [f"spell ID {i!r} is used twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
@@ -247,7 +270,7 @@ def build(patch: Patch, converter: str, check: bool) -> list[dict]:
             print(f"{patch.plugin.name} matches a fresh build.")
         else:
             shutil.copy2(plugin, patch.plugin)
-            print(f"Built {patch.plugin.name}: {len(records)} spells")
+            print(f"Built {patch.plugin.name}: {count_records(records)}")
     return records
 
 

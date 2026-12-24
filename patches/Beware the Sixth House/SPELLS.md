@@ -8,12 +8,12 @@ The 18 spells of the ash creatures, the Ash Vampires and Dagoth Ur, as they are 
 | --- | --- | --- | --- | --- |
 | [DDaAtrHF] Wrath of Araynys | Damage Health 50 (Target) + Damage Fatigue 40 (Target) + Damage Agility 30 (Target) + Damage Speed 20 (Target) + Dispel 50% (Self) | Mixed | 65 | The same ward as Hand of Araynys. 63 to 65 magicka. Cast by Dagoth Araynys, Dagoth Ur. |
 | [DDaAtrHFT] Hand of Araynys | Damage Health 50 (Touch) + Damage Fatigue 40 (Touch) + Damage Agility 30 (Touch) + Damage Speed 20 (Touch) + Dispel 50% (Self) | Mixed | 70 | The mod's readme calls Dispel his ward against your debuffs, but at 1 it works 1% of the time. 50 is ESC's first step. Cast by Dagoth Araynys. |
-| [DDaHF] Wrath of Gilvoth | Damage Health 40 + Damage Fatigue 60 + Silence for 10 s + Weakness To Normal Weapons 40% for 60 s | Target | 65 | A weakness of 1 s did nothing. ESC's weaknesses last 60 s. 63 to 65 magicka. Cast by Dagoth Gilvoth, Dagoth Ur. |
+| [DDaHF] Wrath of Gilvoth | Damage Health 40 + Damage Fatigue 60 + Silence for 10 s + Weakness To Normal Weapons 40% for 10 s | Target | 65 | A weakness of 1 s did nothing. 10 s, as long as the Silence, so that he can cast it again. 63 to 65 magicka. Cast by Dagoth Gilvoth, Dagoth Ur. |
 | [DDrHA] Dagoth's Desire | Drain Health 15 for 30 s, area 5 | Target | 40 | Drains last 30 s in ESC. It still can't kill unless your health is that low. Cast by Ascended Sleeper, Dagoth Fandril, Dagoth Felmis and 10 more. |
 | [DDrHT] Ash Feast | Drain Health 10-20 for 30 s | Touch | 10 | Drains last 30 s, as in vanilla. The strength is the mod's. 9 to 10 magicka. Cast by Dagoth Aladus, Dagoth Baler, Dagoth Daynil and 19 more. |
 | [DFi] Dagoth's Fury | Burden 100 for 15 s + Fire Damage 10-40 + Fire Damage 1-2 for 5 s | Target | 50 | Burden pins you, so ESC keeps it to 15 s. ESC's burn. Cast by Ascended Sleeper, Dagoth Fandril, Dagoth Felmis and 10 more. |
-| [DFiA] Wrath of Endus | Fire Damage 5-20 for 3 s, area 3 + Fire Damage 1-2 for 5 s, area 3 + Disintegrate Armor 300 for 3 s, area 3 + Disintegrate Weapon 300 for 3 s, area 3 | Target | 80 | ESC's burn. Cast by Dagoth Endus, Dagoth Ur. |
-| [DFiT] Hand of Endus | Fire Damage 10-20 for 3 s + Fire Damage 1-2 for 5 s + Disintegrate Armor 300 for 3 s + Disintegrate Weapon 300 for 3 s | Touch | 80 | ESC's burn. Cast by Dagoth Endus. |
+| [DFiA] Wrath of Endus | Fire Damage 5-20 for 3 s, area 3 + Fire Damage 1-2 for 3 s, area 3 + Disintegrate Armor 300 for 3 s, area 3 + Disintegrate Weapon 300 for 3 s, area 3 | Target | 80 | ESC's burn, as short as the rest of the spell, so that they can cast it again. Cast by Dagoth Endus, Dagoth Ur. |
+| [DFiT] Hand of Endus | Fire Damage 10-20 for 3 s + Fire Damage 1-2 for 3 s + Disintegrate Armor 300 for 3 s + Disintegrate Weapon 300 for 3 s | Touch | 80 | ESC's burn, as short as the rest of the spell, so that he can cast it again. Cast by Dagoth Endus. |
 
 ## Only the tag or the magicka changed
 

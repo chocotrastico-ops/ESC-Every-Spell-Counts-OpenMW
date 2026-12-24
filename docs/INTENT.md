@@ -115,6 +115,8 @@
 
 > "[…] you shouldn't touch it because it's a starting spell." (2026-12-19, about Hearth Heal)
 
+> "All creatures should be able to cast their spells." (2026-12-24)
+
 ## 9. Platform and code
 
 > "OpenMW is the official target now; MWSE is secondary. Ideally, both should be supported, but if it doesn't work in OpenMW, the project is cancelled." (2026-12-17)
