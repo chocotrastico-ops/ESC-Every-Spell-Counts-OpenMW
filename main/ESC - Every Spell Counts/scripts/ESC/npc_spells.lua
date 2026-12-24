@@ -1,17 +1,19 @@
--- ESC - Every Spell Counts: gives auto-stat NPCs the spells vanilla would give them.
+-- ESC - Every Spell Counts: decides which spells NPCs know.
 --
 -- OpenMW only gives auto-stat NPCs spells that carry the auto-calc flag, and ESC
 -- turns that flag off on the spells it changes so it can set its own costs. This
 -- global script re-runs OpenMW 0.51.0's picking rules (mwmechanics/autocalcspell.cpp,
--- autoCalcNpcSpells) with vanilla's baked costs and record order, so each NPC gets
--- every spell ID it gets in vanilla. Those IDs carry ESC's effects.
+-- autoCalcNpcSpells) with vanilla's baked costs and record order, so each NPC who sells
+-- spells gets every spell ID it gets in vanilla. Those IDs carry ESC's effects.
 -- The engine still hands out the spells ESC leaves vanilla (auto-calc on), so some
 -- NPCs know a few more spells than in vanilla (docs/DECISIONS.md, decision 8).
+-- Everyone who doesn't sell spells is a possible enemy and picks from a shorter list (decision 21).
 -- It also gives Bandit's Cure to everyone who knows some Restoration and isn't a vendor (decision 18).
 --
 -- Cost: the picking runs once per NPC record per session (cached), then each
 -- activation is one table lookup and one check per spell. No saved data:
--- added spells are stored in the save by the engine itself.
+-- added spells are stored in the save by the engine itself, and spells that the plugins
+-- give to an NPC come back when a save is loaded, so they are taken away again.
 -- Tested by dev/engine_tests (npcs), which compares every NPC with the engine's own pick.
 
 local core = require('openmw.core')
@@ -50,6 +52,33 @@ local SCHOOL_LIMITS = {
 }
 
 local ATTRIBUTES = { 'strength', 'intelligence', 'willpower', 'agility', 'speed', 'endurance', 'personality', 'luck' }
+
+-- Spells that only people who sell spells keep. Enemies wasted their magicka on them instead of
+-- using their real attacks, poison above all, and most of them only get in the player's way.
+local SELLERS_ONLY = {
+    'wearying touch', 'exhausting touch', 'ordeal of st. olms', 'wild exhaustion',
+    'burden', 'burden touch', 'burden of sin', 'heavy burden', 'heavy burden touch',
+    'great burden of sin', 'crushing burden touch', 'crushing burden of sin',
+    'weary', 'cruel weary', 'dire weary',
+    'dire weakness to fire', 'dire weakness to frost', 'dire weakness to shock',
+    'dire weakness to magicka', 'dire weakness to poison',
+    'fire shield', 'frost shield', 'lightning shield',
+    'strong fire shield', 'strong frost shield', 'strong shock shield',
+}
+-- The one spell of each kind that enemies may keep, if they are good enough at its school.
+local EXPERTS_ONLY = { sleep = 'destruction', ['crushing burden'] = 'alteration' }
+local EXPERT_SKILL = 65
+
+-- The spells that this NPC may not know, as a set of IDs.
+local function forbiddenSpells(actor, record)
+    local forbidden = {}
+    if record.servicesOffered.Spells then return forbidden end
+    for _, id in ipairs(SELLERS_ONLY) do forbidden[id] = true end
+    for id, skill in pairs(EXPERTS_ONLY) do
+        if types.NPC.stats.skills[skill](actor).base < EXPERT_SKILL then forbidden[id] = true end
+    end
+    return forbidden
+end
 
 -- Rounds like the engine: halves go to the even number.
 local function round(x)
@@ -150,7 +179,8 @@ local function weakestSchool(effects, stats)
 end
 
 -- Port of autoCalcNpcSpells. Returns the list of picked spell IDs (may be empty).
-local function pickSpells(actor, record)
+-- Forbidden spells are passed over, so their places go to other spells.
+local function pickSpells(actor, record, forbidden)
     local race, class = getRace(record.race), getClass(record.class)
     if not race or not class then return {} end
     local stats = autoStats(race, class, record.isMale, types.Actor.stats.level(actor).current)
@@ -171,7 +201,7 @@ local function pickSpells(actor, record)
     for i = 1, #DATA do
         local row = DATA[i]
         local cost = row.cost
-        if cost <= maxCost then
+        if cost <= maxCost and not forbidden[row.id] then
             local cap = caps[row.school or weakestSchool(row.effects, stats)]
             if (cost <= cap.maxCost or row.always)
                 and not (cap.reached and cost <= cap.minCost)
@@ -223,22 +253,27 @@ local function getsBanditsCure(actor, record)
         and types.NPC.stats.skills.restoration(actor).base >= BANDITS_CURE_SKILL
 end
 
-local cache = {} -- NPC record ID -> spell IDs to give
+local cache = {} -- NPC record ID -> { give = list of spell IDs, forbidden = set of spell IDs }
 
 local function onActorActive(actor)
     if actor.type ~= types.NPC then return end
-    local ids = cache[actor.recordId]
-    if not ids then
+    local known = cache[actor.recordId]
+    if not known then
         local record = types.NPC.record(actor)
-        ids = record.isAutocalc and pickSpells(actor, record) or {}
-        if getsBanditsCure(actor, record) then ids[#ids + 1] = BANDITS_CURE end
-        cache[actor.recordId] = ids
+        local forbidden = forbiddenSpells(actor, record)
+        local give = record.isAutocalc and pickSpells(actor, record, forbidden) or {}
+        if getsBanditsCure(actor, record) then give[#give + 1] = BANDITS_CURE end
+        known = { give = give, forbidden = forbidden }
+        cache[actor.recordId] = known
     end
-    if #ids == 0 then return end
     local spells = types.Actor.spells(actor)
     -- Every ID is checked: the engine may have given some itself (spells ESC leaves vanilla).
-    for k = 1, #ids do
-        if not spells[ids[k]] then spells:add(ids[k]) end
+    for _, id in ipairs(known.give) do
+        if not spells[id] then spells:add(id) end
+    end
+    -- Hand-written spell lists, the engine's own picks, and people met before this rule existed.
+    for id in pairs(known.forbidden) do
+        if spells[id] then spells:remove(id) end
     end
 end
 

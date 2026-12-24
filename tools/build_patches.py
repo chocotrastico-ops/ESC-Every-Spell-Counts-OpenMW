@@ -51,6 +51,7 @@ class Patch:
     for_sale: bool = False  # the balance checks and the gold column are only for spells that a player can buy
     worse_copies: dict = field(default_factory=dict)  # (worse, better) -> why: the other mod's idea comes first (Remmy)
     own_burn: tuple = ()  # spells with a burn of their own design
+    kept: tuple = ()  # creatures that ESC changes too: the patch holds the other mod's version, so that it wins
 
     def __post_init__(self) -> None:
         self.path = ROOT / "patches" / self.folder
@@ -62,8 +63,8 @@ class Patch:
         self.header = f"| New name | {self.label} name | ID | {self.label} now (magicka) | ESC | Magicka | Why |"
 
 
-NOT_SOLD = ("Nobody sells these spells, so you only meet them in fights. The mod's strengths stay; "
-            "ESC's durations go in where they fit.")
+NOT_SOLD = ("Nobody sells these spells, so you only meet them in fights. The mod's strengths stay, unless a row "
+            "says otherwise; ESC's durations go in where they fit.")
 PATCHES = [
     Patch("Tamriel Rebuilt", "design-tr.md", "TR", "Tamriel Rebuilt's spells with ESC's numbers",
           "The {count} spells that Tamriel Rebuilt's vendors sell", for_sale=True,
@@ -72,12 +73,13 @@ PATCHES = [
               ("medusa's gaze", "tr_m7_baezaparalyze"): "Light that Holds keeps TR's strength",
               ("dispel", "t_com_mys_removeenchantment"): "Remove Enchantment is only Dispel 100, so it is a twin",
               ("t_com_mys_removeenchantment", "dispel"): "the same twin",
-              ("t_com_alt_fuchongentledescent", "slowfall"): "a lower Slow Fall falls faster, which isn't worse",
+              ("slowfall", "t_com_alt_fuchongentledescent"): "a lower Slow Fall falls faster, which isn't worse",
           },
           own_burn=("t_com_des_ignitefoe",)),  # Remmy's: 0-4 for 60 s and 1 for 65 s, so that it burns on for 5 s
     Patch("Beware the Sixth House", "design-btsh.md", "BTSH", "Beware the Sixth House's spells with ESC's numbers",
           "The {count} spells of the ash creatures, the Ash Vampires and Dagoth Ur",
-          own_burn=("wrath of endus", "hand of endus")),  # 3 s, like the rest of the spell, so that they can cast it again
+          own_burn=("wrath of endus", "hand of endus"),  # 3 s, like the rest of the spell, so that they can cast it again
+          kept=("ash_ghoul_ganel", "ash_ghoul_mulyn")),
     Patch("More Deadly Morrowind Denizens", "design-mdmd.md", "MDMD", "More Deadly Morrowind Denizens' spells with ESC's numbers",
           "The {count} spells of the enemies in More Deadly Morrowind Denizens"),
 ]
@@ -186,12 +188,12 @@ def sync(patch: Patch, design: Path, data: Path, converter: str) -> None:
         errors += balance_checks.check([r for r in esc_spells() if r["id"].lower() in sold] + records, base_costs, patch.worse_copies)
     records.sort(key=lambda r: r["id"].lower())
     count, creature_rows = len(records), read_creatures(design / patch.table)
-    new_creatures = build_creatures(creature_rows, creatures, set(spells), errors)
+    new_creatures = build_creatures(creature_rows, creatures, set(spells), errors, patch.kept)
     if creature_rows:
-        text += ["", "## Creatures", "", "These creatures don't have the magicka for their spells. Only what is listed here changes.", "",
+        text += ["", "## Creatures", "", "Only what is listed here changes.", "",
                  "| Creature | ID | Change | Why |", "| --- | --- | --- | --- |"]
         for row in creature_rows:
-            change = f"knows {row['gets']} instead of {row['loses']}" if row["loses"] else ""
+            change = f"knows {row['gets'][0]} instead of {row['loses']}" if row["loses"] else f"also knows {', '.join(row['gets'])}" if row["gets"] else "none"
             if row["intelligence"] is not None:
                 change = f"Intelligence {creatures[row['id'].lower()]['data']['intelligence']} to {row['intelligence']}"
             text.append(f"| {row['name']} | `{row['id']}` | {change} | {row['why']} |")

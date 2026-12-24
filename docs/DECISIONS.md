@@ -30,7 +30,7 @@ Every spell ESC changes has auto-calc turned off and uses a cost set by hand. (U
 
 **Consequence found in OpenMW's code:** auto-stat NPCs only receive spells that keep the auto-calc flag (`apps/openmw/mwmechanics/autocalcspell.cpp`). The check is in the engine's C++ and can't be switched off by a mod. Remmy confirmed it in game with a test ESP.
 
-**Chosen fix:** an OpenMW Lua global script (`npc_spells.lua`) gives auto-stat NPCs their spells, using vanilla's own picking rules with vanilla's baked costs and record order, so the distribution stays exactly vanilla's.
+**Chosen fix:** an OpenMW Lua global script (`npc_spells.lua`) gives auto-stat NPCs their spells, using vanilla's own picking rules with vanilla's baked costs and record order, so the distribution stays exactly vanilla's. (Since decision 21 only for people who sell spells.)
 
 *Why (Remmy):* "The idea, obviously, is for players to be affected by the negative spells." He also asked that the vanilla distribution be kept, so that "spells characteristic of certain enemies are still distributed as they were originally", and that the script be "as optimized and lightweight as possible, without compromising functionality".
 
@@ -79,7 +79,7 @@ The plugin holds only the spells in the tables. The other vanilla auto-calc spel
 
 *Why (Remmy):* "I plan to do it anyway because I'm concerned about compatibility with other mods". Carrying records that changed nothing visible only created conflicts. There is no measurable performance difference either way.
 
-**Consequence:** the engine hands these spells to auto-stat NPCs itself, and with ESC's spells out of its list it has room for more. 504 of 1,939 auto-stat NPCs know extra spells, about 12 each. *Remmy:* "If the problem is simply that the NPCs have more spells, I don't see that as a bad thing." The 3 auto-calc vendors may sell a few extra spells too.
+**Consequence:** the engine hands these spells to auto-stat NPCs itself, and with ESC's spells out of its list it has room for more. 504 of 1,939 auto-stat NPCs know extra spells, about 12 each (about 15 since decision 21). *Remmy:* "If the problem is simply that the NPCs have more spells, I don't see that as a bad thing." The 3 auto-calc vendors may sell a few extra spells too.
 
 **Script change it needed:** the NPC script stopped as soon as an NPC already knew the first spell on its list. With the engine giving spells too, 153 NPCs would have lost the rest, so it now checks every spell. `dev/engine_tests/` tests this in the real engine.
 
@@ -143,6 +143,8 @@ All 134 vanilla scrolls were audited in the game data and in the running engine.
 - *New texts that explain each scroll:* the item's tooltip already lists the effects.
 
 ## 13. Names start with a tag: school, function, target, reach, tier (2026-12-22)
+
+*The idea of a tag stays. Its letters and symbols were replaced by decision 20.*
 
 Every spell and scroll in the plugin starts with a tag like `[DFiA1]`: **D**estruction, **Fi**re, **A**rea, tier **1**. `[RRF2]` is **R**estoration, **R**estore, **F**atigue. After it comes the vanilla name again. The rules are in DESIGN §8 and the letters in [SPELLS.md](SPELLS.md#how-to-read-a-name).
 
@@ -224,7 +226,7 @@ Remmy asked for a FOMOD installer that GitHub builds on every update, with a fol
 
 ## 18. Poison: a threat to prepare for, not something to abuse (2026-12-24)
 
-All numbers are Remmy's, except the ones marked (Claude), which Remmy approved with the list. The reasons are in INTENT §17.
+All numbers are Remmy's, except the ones marked (Claude), which Remmy approved with the list. The reasons are in INTENT §17. *Since 0.12.0 Poison lasts 30 s and Poisonous Touch 60 s again, enemies no longer know Dire Weakness to Poison, and Kwama Poison is 1-2 for 60 s (decisions 21 and 24).*
 
 | What | Before | Now |
 | --- | --- | --- |
@@ -247,13 +249,11 @@ All numbers are Remmy's, except the ones marked (Claude), which Remmy approved w
 
 **Known costs:** Seryn's Gift, the same cure by touch, stays at 3 and is now cheaper than Cure Poison. A character who got Bandit's Cure keeps it in that save. The engine hands ESC's bigger areas to enemies too.
 
-**Kwama Poison is vanilla's again** (0.11.1): 1-3 for 40 s, about 80 damage. Claude had made it 2 for 30 s, about 60, only to fit the pattern. *Why (Remmy):* "I don't like the nerf." It was the only poison of the main game that did less in total than in vanilla; the cost stays 10 (vanilla 12).
-
 **Rejected:** *a cure for everyone* ("a bit broken"); *putting antidotes on enemies by script* (Remmy wants the script small).
 
 ## 19. Every enemy can cast its spells, and repeat them (2026-12-24)
 
-Remmy asked for a check of every spell that enemies cast: "All creatures should be able to cast their spells." Claude's check found two kinds of problems. Remmy approved the list of fixes; the numbers are Claude's.
+Remmy asked for a check of every spell that enemies cast: "All creatures should be able to cast their spells." Claude's check found two kinds of problems. Remmy approved the list of fixes; the numbers are Claude's. *Since 0.12.0 Life Force and the Wraths and Hands of the Ash Vampires are new spells (decision 23), and Poison does 30 damage again (decision 24).*
 
 **Spells that were never cast**
 
@@ -286,11 +286,116 @@ Remmy asked for a check of every spell that enemies cast: "All creatures should 
 
 **Left alone:** the dead Centurion Spider (`centurion_spider_dead`) still knows Poisonbloom.
 
+## 20. New name tags: one letter per effect, and symbols (2026-12-24)
+
+`[DFiA3] Fire Storm` is now `[DF3+] Fire Storm`. The rules are in DESIGN §8, the letters and symbols in [SPELLS.md](SPELLS.md#how-to-read-a-name), and Remmy's words in INTENT §7. This replaces the letters of decision 13.
+
+*Why (Remmy):* a tag must be short enough to read at a glance, and no two effects of a school may look the same. The symbols "add personality" and carry what the letters leave out.
+
+- **Letters:** Remmy's rule, "prioritizing the more useful or common effect". Claude picked the letters, also the ones for skills, which the rule didn't mention: without them two different Wisdoms had the same tag.
+- **Symbols:** `!`, `&`, `^`, `?`, `~`, `+` and their meanings are Remmy's. Claude's readings: `?` only for spells built as a gamble, because a third of all spells have some range, and `^` from 95%.
+- **Better tier numbers:** Regenerate 3 and 4 instead of 1 and 2, Blessed Touch 2, Holy Touch 3, Saintly Touch and Word 4. *Why:* a higher number should mean a stronger spell.
+- **Some names lost letters** to fit 31 characters: Ulms' Juicedaw's Feather and three curses.
+- **Tried on all names first:** 97 effects, no school runs out of letters, no tag has more than 4 characters.
+
+**Known costs:** some letters must be learned by heart (Y for Weakness to Frost). A tag shows only the main effect. Without a letter for the reach you must know the rule. Nobody has seen the symbols in the game's font yet.
+
+**Rejected:** *parentheses around the symbols*; *`%` for a variable strength and `*` for a famous enemy's spell* (too many symbols); *`&` only for helpful spells* ("I made it unnecessarily complicated").
+
+## 21. Enemies choose from a shorter spell list (2026-12-24)
+
+Whoever doesn't sell spells never knows these any more: the Burden and Weary spells, the strong Drain Fatigue spells, the five Dire Weaknesses, and Fire, Frost and Lightning Shield with their Strong versions. Sleep and Crushing Burden stay for Destruction and Alteration 65 or more (Claude's number; it was about 55). Spell sellers and the player lose nothing. The game picks other spells for the free places.
+
+*Why (Remmy):* a poison should be "the very first spell they use", and some spells are only "unnecessary" or "obstructive". Claude had first blamed the nerf of poison. The real cause is how OpenMW chooses (DESIGN §2.16): a long weakness beats every attack, so enemies spent their magicka on it.
+
+| People who can cast… | 0.11.0 | 0.12.0 |
+| --- | --- | --- |
+| a cheap or middling poison, and open with it: main game | 2 of 210 | 62 of 218 |
+| … with Tamriel Rebuilt and the two enemy mods | 121 of 732 | 316 of 746 |
+| a damage spell, but never do in 40 s: main game (vanilla 145) | 245 of 602 | 89 of 601 |
+| … with Tamriel Rebuilt and the two enemy mods (vanilla 349) | 631 of 2,425 | 196 of 2,429 |
+
+Calculated from the engine's rules with the spell lists read in the engine; not played.
+
+- **By script**, like the rest of these lists: about 40 more lines. It also covers the 180 people of the main game with a hand-written list that has one of these spells, and people you already met in a save.
+- **Checked:** no script or dialogue line of the main game or Tamriel Rebuilt needs an enemy who knows one of these spells.
+
+**Known costs:** enemies hit harder and defend themselves less. 57 people of the main game also lose another spell or two, because the game's own rule for full lists swaps differently (Recall, Detect Creature, Shadow Weave and others). **Still open:** 38 poison casters now open with Blood Curse: Fatigue and 16 with Ghost Curse, because the new curses last 300 s.
+
+**Rejected:** *a higher base cost for poison* (homemade poisons would cost eight times as much); *a rule per enemy type* (more script).
+
+## 22. Curses last a fight, and the dead throw frost (2026-12-24)
+
+35 curses, all except the three Ash Curses, follow Remmy's formula now, and 24 creatures got a spell to spend their magicka on. The rules are in DESIGN §9.7, and Remmy's words in INTENT §18.
+
+*Why:* most vanilla curses were a small hit or a weak drain for 30 s, and the dead who cast them had hundreds of magicka and nothing else to do with it.
+
+- **Remmy's:** 300 s, attribute damage on impact with min = max(0, T − 2) and max = T, what each tier does, the frost spells of 1-5, and forgotten creatures too. Blood Curse in tier 3 and the 1 health per second of Dread Curse: Health as well.
+- **Claude's:** the tier of each curse, the exact numbers, the costs, the two stronger frost spells, and which creatures were forgotten.
+- **No script for the end:** Remmy wanted a curse to end with its caster. OpenMW already does that.
+- **A fixed number per second** instead of 0-3, because OpenMW rolls a range again on every frame (DESIGN §2.15).
+
+**Known costs**
+- A tier 4 curse does 300 damage in its full time, a tier 5 curse 600. Killing the caster or Dispel ends it; running away doesn't.
+- People can know curses too: 113 in the main game, 60 of them Blood Curse.
+- **Tamriel Rebuilt casts curses on you by script in two places:** two doors in the Dulandos shrine (2 or 3 health per second, and no caster to kill) and one line of dialogue (Dread Curse: Luck, 2 per second). The old curses hardly hurt there. By calculation the new ones do 600 to 900 damage in 300 s, so you need Dispel or strong healing. A patch doesn't edit another mod's scripts (DESIGN §17.6), so this stays unless Remmy decides otherwise.
+- ESC now replaces 31 creatures. If another mod changes the same one, the one loaded last wins.
+- Tamriel Rebuilt's own undead, about 86 kinds, get the new curses but no frost: a patch doesn't add spells for flavor (DESIGN §17).
+- A Nord is immune to frost.
+
+**Left alone:** Winged Twilight, Ogrim, Scamp and Spriggan have magicka and no spell, but vanilla made them fighters.
+
+## 23. The Ash Vampires and other big enemies (2026-12-24)
+
+The seven Ash Vampires have 14 new spells. *Why (Remmy):* "These are supposed to be mini-bosses, but I didn’t even know they could cast spells—it’s just poor design." In the engine, three of the seven cast nothing at all from a distance.
+
+- **Wrath** is a debuff for the whole fight with at least two effects, **Hand** is immediate damage (Remmy). Gilvoth's poison and weakness are Remmy's; the other themes and numbers are Claude's, with Remmy's full permission.
+- **Hands are thrown** (Claude; they were touch). *Why:* the brothers walk so slowly that they hardly ever reach you.
+
+| Brother | Wrath, 300 s | Hand |
+| --- | --- | --- |
+| Araynys | Blind 25, Sound 25, Drain Willpower 25 | Health 40-60, Magicka 20-40 |
+| Endus | Drain Speed 30, Weakness to Frost 50%, a Frost Atronach | Frost 40-60, then 2 per second for 3 s |
+| Gilvoth | 1-2 health per second, Weakness to Poison 50% | Health 30-40, Absorb Health 15-25, Poison 10-20 |
+| Odros | Drain Health 50, Drain Agility 30 | Health 60-80 |
+| Tureynul | Weakness to Shock 50%, 3 fatigue per second | Shock 40-50 |
+| Uthol | Absorb Luck 40, Absorb Magicka 1-2 and Fatigue 3 per second | Health 10-110 |
+| Vemyn | Armor breaks 2 per second, Weakness to Magicka 50% | Health 35-45, Fatigue 40-60 |
+
+- **Life Force, Ash Feast, Dagoth's Bosom:** Remmy's numbers (DESIGN §9.10). Life Force drained 5-30 for 5 s and cost 315; Ash Feast took 3 health; Dagoth's Bosom cost 90 magicka for "minor inconvenience".
+- **Just enough Intelligence** for the Blighted Shalk (43), Dagoth Ralas (103) and the Plaguebearer Lich (110). Their diseases sometimes left them without the magicka for a spell.
+
+**Known costs:** these fights are much harder, and nobody has played them. Wrath ends when the brother dies, not when you run away. Several Dagoths can each put a Life Force on you. With the Beware the Sixth House patch, the seven brothers keep that mod's own spells; only Ash Feast is the same.
+
+## 24. Quirky spells, knockouts, Levitate and other corrections (2026-12-24)
+
+| Spell | 0.11.0 | 0.12.0 | Who chose it |
+| --- | --- | --- | --- |
+| Weakness to Common Disease | also Weakness to Poison 25%, 15 magicka | only itself, 2 magicka | Remmy |
+| Wearying Touch / Sleep / Exhausting Touch / Wild Exhaustion / Ordeal of St. Olms | 25 / 35 / 50 / 60 / 75 magicka, 30-60 s | 10 / 15 / 20 / 25 / 30 magicka; 10 s, Wearying Touch 50 for 30 s | costs Remmy, the rest Claude ("you balance them out") |
+| Hand of Sleep, Exhaustion (not for sale) | 75, 165 magicka | 5, 10 | Claude, same reason |
+| The six Grey scrolls | Drain Fatigue 100 | 50 | Claude, same reason |
+| Levitate / Strong / Great | 10, 20 for 10 s, 30 for 30 s; 10 / 25 / 60 magicka | 25 / 50 / 100 for 5 s; 10 / 20 / 40 | duration Remmy, the rest Claude, as asked |
+| Slowfall | 100 | 5 | Remmy |
+| Poison / Poisonous Touch | 15 s / 30 s | 30 s / 60 s | Remmy |
+| Kwama Poison | 2 per second for 30 s (0.10.0) | 1-2 for 60 s | Remmy: "same total damage range […] longer duration" |
+| Shalk's Fire Bite | Fire 9-18, then 1 per second | Fire 3-6, then 1 per second | Remmy: "Leave the base damage as it was" |
+
+- **Why Weakness to Common Disease shrank:** Remmy saw an NPC spend its magicka on it. It was meant as a quirky spell. This corrects how Claude read the rule "every spell has a purpose" (INTENT §2, DESIGN §3.4).
+- **Why the knockouts are short:** below 0 fatigue a person is helpless, just like someone pinned by Burden, so they last as long as Burden.
+- **Exhausting Touch is no longer a possible starting spell** (Claude). At 20 magicka almost every Destruction character would have begun with it for free; in vanilla nobody did.
+- **Kwama Poison** has the least damage a whole number allows: 1 per second for 60 s is 60, vanilla's lowest is 40. In the engine a range per second mostly gives its low half, so expect 60-90.
+
+**Known costs:** cheap poisons do twice the damage for the player too. Slowfall no longer lets you glide across a gap. Levitate can leave you in the air when it ends.
+
+**Rejected:** *Slowfall 20* (Claude's idea); *50 gold for the Vitality scroll*, to match VARI's best regeneration potion ("vari is wrong here").
+
 ## Parked
 
+- **Random strengths that hardly vary** (DESIGN §2.15): about 98 effects have a range and vanilla's 1 s. Writing 0 s would make them real gambles, for you and for enemies. Found while testing the curses; not decided.
+- **Curses on people:** should Blood Curse and Ghost Curse join the list of decision 21? Not decided.
 - **Antidotes on enemies** (Remmy likes it, "save the idea for the future"): add antidotes to the game's potion list `l_m_potion`, one in four, without a script. By calculation about 17 of the 77 hostile people who carry that list would have one. Not tested.
 - **Enchanting service, training, travel and merchant gold:** not part of the spell economy yet.
-
 - **An MWSE version:** later (Remmy, 2026-12-19).
 - **Open design questions** are listed in [DESIGN.md](DESIGN.md) §10.
 
@@ -304,3 +409,4 @@ Remmy asked for a check of every spell that enemies cast: "All creatures should 
 | 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. Decision 11 added: the 1.0 plan; it changes the spellmaking price of decision 9. Decision 12 added: scrolls. Decision 13 added: name tags. |
 | 2026-12-23 | Decision 14 added: no patch for Devilish Elemental Spells, and the rule for patches. Decision 15 added: the patch for Tamriel Rebuilt. Decision 16 added: the patches for Beware the Sixth House and More Deadly Morrowind Denizens. Decision 17 added: the installer, and ESC's files moved to `main/`. |
 | 2026-12-24 | Decision 18 added: poison, bigger areas and Bandit's Cure. Decision 16: the patches passed in game (user, no evidence). Decision 19 added: every enemy can cast its spells; it shortens some durations of decision 16. |
+| 2026-12-24 | For 0.12.0: decision 20 (new name tags, replaces the letters of 13), 21 (a shorter spell list for enemies, narrows 4 and 8), 22 (curses and the dead), 23 (Ash Vampires and other big enemies), 24 (quirky spells, knockouts, Levitate; changes parts of 18). |

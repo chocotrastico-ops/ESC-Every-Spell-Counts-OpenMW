@@ -2,11 +2,36 @@
 
 Notable project and release changes are recorded here.
 
-## 0.11.1 — Kwama Poison (2026-12-24)
+## 0.12.0 — Curses, mini-bosses and new name tags (2026-12-24)
 
-ESC and the installer are 0.11.1; the patches don't change.
+Decisions 20 to 24. ESC and the installer are 0.12.0, the three patches 0.11.0. (0.11.1 was never released; its one change is in here.)
 
-- **Kwama Poison** has vanilla's poison again: 1-3 per second for 40 s (was 2 for 30 s). Only Kwama Warriors cast it.
+**Names**
+- **New tags:** one letter per effect, at most four letters and numbers, and symbols: `[DFiA3] Fire Storm` is `[DF3+] Fire Storm`. All spells and scrolls, patches included. [How to read a name](docs/SPELLS.md#how-to-read-a-name).
+- **Tier numbers** follow strength: Regenerate 3, Rapid Regenerate 4, Blessed Touch 2, Holy Touch 3, Saintly Touch and Saintly Word 4.
+
+**Spells you can buy**
+- **Levitate** spells last 5 s: 25, 50 and 100 for 10, 20 and 40 magicka. Wild Levitate still lasts 60 s. Scrolls don't change.
+- **Slowfall** is 5 instead of 100, so you fall quickly and land safely.
+- **Poison** lasts 30 s and **Poisonous Touch** 60 s again.
+- **Drain Fatigue** spells cost 10 to 30 magicka (were 25 to 75). The strong ones last 10 s, Wearying Touch drains 50 for 30 s. The six Grey scrolls drain 50 instead of 100. New characters can't start with Exhausting Touch.
+- **Weakness to Common Disease** costs 2 and does only that.
+
+**Enemies**
+- **A shorter spell list:** people who don't sell spells no longer know the Burden and Weary spells, the strong Drain Fatigue spells, the five Dire Weaknesses, and Fire, Frost and Lightning Shield with their Strong versions. Sleep and Crushing Burden need 65 in their school. So they use poison and other attacks more often. Applies to a running game too.
+- **Curses:** 35 curses damage an attribute once and then last 300 s, or until the caster dies. The three Ash Curses don't change.
+- **The dead throw frost:** Ghostly Chill, Grave Chill and Deathly Chill are new. 24 creatures get them or another spell, also some that had magicka but no spell.
+- **The seven Ash Vampires** have new spells: Wrath is a debuff for the whole fight, Hand is immediate damage from a distance.
+- **Life Force** absorbs 1-2 health, fatigue and magicka for 300 s, for 5 magicka. **Ash Feast** drains 10-50 health, for 5. **Dagoth's Bosom** drains 100 fatigue for 60 s, for 20.
+- **Kwama Poison** is 1-2 for 60 s (was 2 for 30 s). **Shalk's Fire Bite** has vanilla's damage again, plus the burn.
+- **The Blighted Shalk** has enough Intelligence for its spell.
+
+**Patches**
+- **Beware the Sixth House:** the new Ash Feast; Dagoth Ralas has enough Intelligence for his spells; three of its ash ghouls are in the patch, so that ESC doesn't undo them.
+- **Tamriel Rebuilt:** the Plaguebearer Lich has enough Intelligence; its Centurion Spiders' Poison does 30 damage.
+- **More Deadly Morrowind Denizens:** only the new names.
+
+**Tests:** the engine test `npcs` knows the shorter list.
 
 ## 0.11.0 — Every enemy can cast (2026-12-24)
 
