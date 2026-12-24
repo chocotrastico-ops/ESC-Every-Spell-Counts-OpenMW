@@ -190,10 +190,10 @@ Remmy asked for a patch for both mods and gave Claude full authority to finish t
 
 - **Strengths stay.** *Why:* the authors tuned these fights as a whole, and nobody here has played them.
 - **Damage over time stays over time,** although ESC's own Damage Health is instant. *Why:* More Deadly Morrowind Denizens is slow on purpose, "giving you a chance to chug that Cheap Restore Health". And Dagoth Ur's Wrath would take up to 150 health in one moment.
-- **ESC's durations** go in where they don't break an idea: drains and absorbs of attributes and skills at least 30 s, combat buffs 60 s, slow poison with the same total. Summons and bound gear keep their short times, because that is how one mage can call several creatures.
+- **ESC's durations** go in where they don't break an idea: drains and absorbs of attributes and skills at least 30 s, combat buffs 60 s, slow poison with the same total. (Since decision 19 not where that stops the enemy from repeating the spell.) Summons and bound gear keep their short times, because that is how one mage can call several creatures.
 - **Burn and chill** only on a short hit of fire or frost. Fire that already lasts 5 s or has a second part of its own gets nothing extra.
 - **"Always succeeds" stays** on boss spells. ESC removes it only from spells for sale.
-- **Two repairs** in Beware the Sixth House. Its readme calls the Dispel of Dagoth Araynys a ward against debuffs, but at 1 it works 1% of the time; now it is 50, ESC's first step. The weakness of Dagoth Gilvoth's Wrath lasted 1 s; now 60 s.
+- **Two repairs** in Beware the Sixth House. Its readme calls the Dispel of Dagoth Araynys a ward against debuffs, but at 1 it works 1% of the time; now it is 50, ESC's first step. The weakness of Dagoth Gilvoth's Wrath lasted 1 s; now 10 s (60 s until decision 19).
 - **The NPC spell script and its table don't change.** Both mods write their spells on the NPCs themselves. The table is only for spells that the game hands out by itself, and the build now stops if a patch touches one that isn't in it.
 
 **Known costs:** two more mods to follow. If one of them changes a spell, the patch hides that until its table is updated. Remmy tried the patches in game and says they work (2026-12-24): passed (user, no evidence).
@@ -249,6 +249,41 @@ All numbers are Remmy's, except the ones marked (Claude), which Remmy approved w
 
 **Rejected:** *a cure for everyone* ("a bit broken"); *putting antidotes on enemies by script* (Remmy wants the script small).
 
+## 19. Every enemy can cast its spells, and repeat them (2026-12-24)
+
+Remmy asked for a check of every spell that enemies cast: "All creatures should be able to cast their spells." Claude's check found two kinds of problems. Remmy approved the list of fixes; the numbers are Claude's.
+
+**Spells that were never cast**
+
+| Who | Before | Now |
+| --- | --- | --- |
+| Centurion Spiders (5 in vanilla, 3 in Tamriel Rebuilt) | Poisonbloom costs more than their 20 magicka | They know Poison: 10 magicka, 15 damage |
+| Goblin Grunt | Rapid Regenerate costs more than its 10 magicka | It knows Veloth's Grace: 5 magicka |
+| Vermai (Tamriel Rebuilt) | Regenerate costs more than its 20 magicka | It knows Veloth's Grace |
+| 14 Dagoths: Life Force | 0% chance | Always succeeds, for 5 s instead of 30 |
+| Dagoth Odros and Dagoth Endus: their Wrath and Hand | 0% chance | Always succeed |
+| Draugr: Eddard's Wrath | 0% chance for some, 28% for others | Always succeeds |
+| Absorb Magicka [Ranged] | 0 to 2% chance. In vanilla nobody has the magicka; in Tamriel Rebuilt Lord Thelaro and Lord Mhas do | Always succeeds |
+| 5 plaguebearers (Tamriel Rebuilt) | Their own diseases drain their magicka, some to 0 | Intelligence 80 to 110 instead of 50 |
+
+- **Why weaker spells for weak creatures:** a spider that casts Poisonbloom would be a bigger threat than a spider should be.
+- **Why Intelligence:** see DESIGN §9.5. Measured in OpenMW, eight copies of each plaguebearer: 62 to 100 magicka now, never less than their dearest spell. Healthy ones have 100.
+- **Why Life Force is short:** at 30 s, a spell that suddenly works would drain up to 900 health.
+
+**Spells that were cast too rarely.** ESC had given 24 enemy spells a longer side effect, and the enemy didn't cast the spell again until it ended (DESIGN §9.6). Their durations and the matching strengths are the original author's again, or as short as the rest of the spell: 2 in ESC (Gedna's Damage and Gothren's Gout), 3 in the patch for Beware the Sixth House, 12 in the one for More Deadly Morrowind Denizens and 7 in the one for Tamriel Rebuilt. ESC's burn and chill stay.
+
+**Two more:** Rapid Regenerate costs 85 instead of 90, and Purify (Tamriel Rebuilt) has its random Sanctuary back, 10 to 30 for 20 s.
+
+**Known costs**
+- These fights get harder, some of them a lot: a boss that never used its spell now does.
+- ESC now replaces six creatures and the Tamriel Rebuilt patch nine. If another mod changes the same creature, the one loaded last wins.
+- The seven Tamriel Rebuilt spells are also for sale, so the player's version changes too. Most get a shorter side effect.
+- Gothren can paralyze you again and again, as in vanilla. Each cast of ESC's own Gothren's Gout does 10 poison damage instead of 30. It turned up after the list was approved; Remmy chose vanilla's poison (2 per second for 5 s) over a longer pause between casts.
+
+**Checked:** by calculation, every living creature of the main game, Tamriel Rebuilt and the two enemy mods can cast every spell it knows. In OpenMW, the changed creatures have the magicka. **Not tested:** the fights.
+
+**Left alone:** the dead Centurion Spider (`centurion_spider_dead`) still knows Poisonbloom.
+
 ## Parked
 
 - **Antidotes on enemies** (Remmy likes it, "save the idea for the future"): add antidotes to the game's potion list `l_m_potion`, one in four, without a script. By calculation about 17 of the 77 hostile people who carry that list would have one. Not tested.
@@ -266,4 +301,4 @@ All numbers are Remmy's, except the ones marked (Claude), which Remmy approved w
 | 2026-12-21 | Decisions 8 and 9 added; decision 4 narrowed to the spells ESC changes. |
 | 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. Decision 11 added: the 1.0 plan; it changes the spellmaking price of decision 9. Decision 12 added: scrolls. Decision 13 added: name tags. |
 | 2026-12-23 | Decision 14 added: no patch for Devilish Elemental Spells, and the rule for patches. Decision 15 added: the patch for Tamriel Rebuilt. Decision 16 added: the patches for Beware the Sixth House and More Deadly Morrowind Denizens. Decision 17 added: the installer, and ESC's files moved to `main/`. |
-| 2026-12-24 | Decision 18 added: poison, bigger areas and Bandit's Cure. Decision 16: the patches passed in game (user, no evidence). |
+| 2026-12-24 | Decision 18 added: poison, bigger areas and Bandit's Cure. Decision 16: the patches passed in game (user, no evidence). Decision 19 added: every enemy can cast its spells; it shortens some durations of decision 16. |

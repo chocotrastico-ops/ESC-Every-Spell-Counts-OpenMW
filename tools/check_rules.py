@@ -3,7 +3,8 @@
 
 Structure: one Header record first, the declared object count, record IDs, and the
 three masters in load order; only game settings, magic effects (whole records, positive
-values), spells and scrolls (Book and Enchanting records). Spell records: no auto-calc (docs/DECISIONS.md, decision 4),
+values), spells, scrolls (Book and Enchanting records) and whole Creature records.
+Spell records: no auto-calc (docs/DECISIONS.md, decision 4),
 1 to 8 effects, whole non-negative costs, names the game can show (at most 31
 characters, Windows-1252), a tag that fits the effects (spell_tags.py), no name used twice,
 valid effect fields. Scrolls: the same for names, still scrolls, still single-use,
@@ -143,6 +144,8 @@ def check(records: Any) -> tuple[list[str], Counter[str]]:
             if record.get("data", {}).get("enchant_type") != "CastOnce":
                 errors.append(f"Enchanting {record_id!r}: a scroll's enchantment must be CastOnce.")
             errors += check_effects(f"Enchanting {record_id!r}", record.get("effects"))
+        elif record_type == "Creature":
+            errors += check_creature(record)
         elif record_type == "GameSetting":
             value = record.get("value", {}).get("data")
             if not isinstance(value, (int, float)) or isinstance(value, bool) or value <= 0:
@@ -201,6 +204,18 @@ def check_spell(record: dict[str, Any]) -> list[str]:
     if not isinstance(cost, int) or isinstance(cost, bool) or cost < 0:
         errors.append(f"{where}: cost must be a whole number of at least 0; found {cost!r}.")
     return errors + check_effects(where, record.get("effects"))
+
+
+def check_creature(record: dict[str, Any]) -> list[str]:
+    where = f"Creature {record['id']!r}"
+    errors = check_text(where, record)
+    spells = record.get("spells")
+    if not isinstance(spells, list) or not spells or len({str(s).casefold() for s in spells}) != len(spells):
+        errors.append(f"{where}: needs a list of different spells.")
+    for field in ("mesh", "data", "ai_data"):
+        if not record.get(field):
+            errors.append(f"{where}: {field} is empty; the plugin replaces the whole record.")
+    return errors
 
 
 def check_effects(where: str, effects: Any) -> list[str]:

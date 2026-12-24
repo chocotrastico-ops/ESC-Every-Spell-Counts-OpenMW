@@ -2,6 +2,21 @@
 
 Notable project and release changes are recorded here.
 
+## 0.11.0 — Every enemy can cast (2026-12-24)
+
+Some enemies could never cast their spells, and others stopped after the first cast (decision 19). ESC and the installer are 0.11.0, the three patches 0.10.0.
+
+- **Weak creatures get a spell they can pay for:** five Centurion Spiders know Poison instead of Poisonbloom, and the Goblin Grunt knows Veloth's Grace instead of Rapid Regenerate.
+- **These enemy spells always succeed now:** Life Force (also 5 s instead of 30), Wrath and Hand of Odros, Wrath and Hand of Endus, Eddard's Wrath, Absorb Magicka [Ranged]. Nobody sells them.
+- **Gedna's Damage:** its poison is 30 per second for 5 s again (was 3 for 60 s), so it can be cast again soon.
+- **Gothren's Gout:** its poison is 2 per second for 5 s again (was 1 for 30 s), so Gothren can repeat it.
+- **Rapid Regenerate** costs 85 (was 90).
+- **Patch for Tamriel Rebuilt:** three Centurion Spiders and a Vermai get a spell they can pay for, and five plaguebearers enough Intelligence for theirs. Seven spells go back to TR's own durations for their side effects: Poison of Mephala, Poison Sting, Judgement Ordained, Mother's Ire, Power of Oblivion, Light that Engulfs, Sigillah's Mind Blast. Purify has its random Sanctuary back.
+- **Patch for Beware the Sixth House:** shorter side effects for the Wrath of Gilvoth and the Wrath and Hand of Endus.
+- **Patch for More Deadly Morrowind Denizens:** 12 spells go back to the mod's own durations for their poison or drain.
+- **The plugins now also hold creatures:** six in ESC, nine in the Tamriel Rebuilt patch.
+- **Engine tests `spells` and `patches`** also check which spells always succeed, and that the changed creatures have the magicka for their spells.
+
 ## 0.10.0 — Poison (2026-12-24)
 
 Poison should be a threat that you prepare for, not something to abuse (decision 18). ESC and the installer are 0.10.0; the patches don't change.

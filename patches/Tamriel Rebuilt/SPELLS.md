@@ -30,19 +30,19 @@ The 72 spells that Tamriel Rebuilt's vendors sell, as they are in **ESC - Tamrie
 | [DFiA3] Ignite Foe | Fire Damage 0-4 for 60 s, area 1 + Fire Damage 1 for 65 s, area 1 | Target | 70 | 1400 | Remmy's idea: a long fire that ends with a 5 s burn. 185 damage in all (TR: 180), tested in OpenMW. |
 | [DFiA3] Flameblast | Fire Damage 54-134, area 25 + Fire Damage 6-13 for 5 s, area 25 | Target | 55 | 1100 | The burn lasts 5 s like ESC's, with the same total. |
 | [DFiA~] Renesa's Binding Flames | Fire Damage 21-39 for 3 s, area 15 + Fire Damage 10-18 for 5 s, area 15 + Burden 300 for 5 s, area 15 | Target | 75 | 1500 | TR's own burn, in 5 s like ESC's, with the same total. Burden 300 holds people while they burn (150 didn't). Name shortened to fit. |
-| [DFiA~] Power of Oblivion | Weakness To Fire 50% for 60 s, area 5 + Fire Damage 40-60 for 5 s, area 5 + Fire Damage 8-12 for 5 s, area 5 | Target | 120 | 2400 | ESC's burn, and a weakness that lasts 60 s. TR's cost. |
-| [DFiA~] Light that Engulfs | Weakness To Fire 25% for 60 s, area 15 + Fire Damage 7 for 20 s, area 15 + Fire Damage 6 for 5 s, area 15 + Light 50 for 20 s, area 15 | Target | 85 | 1700 | ESC's burn. The fire goes from 5 to 7 to be worth near TR's cost. |
-| [DFi~] Judgement Ordained | Fire Damage 2 for 15 s + Fire Damage 1 for 5 s + Shock Damage 2 for 15 s + Drain Agility 20 for 30 s + Drain Speed 20 for 30 s | Target | 45 | 900 | ESC's burn, and ESC's drains: 20, for 30 s. |
-| [DFi~] Mother's Ire | Damage Health 30 + Fire Damage 2 for 15 s + Fire Damage 1 for 5 s + Damage Fatigue 20 + Drain Strength 20 for 30 s | Target | 45 | 900 | Health damage at once, with the same total. ESC's burn and drain. |
+| [DFiA~] Power of Oblivion | Weakness To Fire 50% for 5 s, area 5 + Fire Damage 40-60 for 5 s, area 5 + Fire Damage 8-12 for 5 s, area 5 | Target | 120 | 2400 | ESC's burn. The weakness is TR's 5 s: a longer one stopped the next cast. |
+| [DFiA~] Light that Engulfs | Weakness To Fire 25% for 20 s, area 15 + Fire Damage 7 for 20 s, area 15 + Fire Damage 6 for 5 s, area 15 + Light 50 for 20 s, area 15 | Target | 85 | 1700 | ESC's burn. The fire goes from 5 to 7 to be worth near TR's cost. The weakness is TR's: a longer one stopped the next cast. |
+| [DFi~] Judgement Ordained | Fire Damage 2 for 15 s + Fire Damage 1 for 5 s + Shock Damage 2 for 15 s + Drain Agility 15 for 10 s + Drain Speed 15 for 10 s | Target | 45 | 900 | ESC's burn. The drains are TR's: longer ones stopped the next cast. |
+| [DFi~] Mother's Ire | Damage Health 30 + Fire Damage 2 for 15 s + Fire Damage 1 for 5 s + Damage Fatigue 20 + Drain Strength 15 for 10 s | Target | 45 | 900 | Health damage at once, with the same total. ESC's burn. The drain is TR's: a longer one stopped the next cast. |
 | [DFrA3] Freezing Gale | Frost Damage 18-46 for 4 s, area 25 + Frost Damage 2-6 for 3 s, area 25 | Target | 45 | 900 | ESC's chill. |
 | [DFrA~] Mountain Wind | Frost Damage 5-10 for 5 s, area 5 + Frost Damage 1-2 for 3 s, area 5 + Paralyze for 5 s, area 5 | Target | 40 | 800 | ESC's chill. Near TR's cost. |
 | [DS4] Lightning | Shock Damage 1-25 for 5 s | Target | 25 | 500 | Same damage, cheaper: Shockbloom does it in an area for 35. |
 | [DSTA6] Conduction | Shock Damage 47-102, area 10 + Shock Damage 23-48, area 20 + Shock Damage 12-25, area 30 | Touch | 45 | 900 | Same damage, cost rounded down like all shock. |
 | [DST~] Light that Burns | Shock Damage 1-10 for 10 s + Light 20 for 10 s | Touch | 20 | 400 | Same, cost rounded down. |
 | [DSTA~] Thunderclap | Shock Damage 35-45 for 2 s, area 10 + Sound 80% for 5 s, area 10 | Touch | 60 | 1200 | Same damage. Sound 80, the top step in ESC. |
-| [DSA~] Sigillah's Mind Blast | Shock Damage 68-124, area 15 + Absorb Health 10-27, area 15 + Absorb Intelligence 20 for 60 s, area 15 | Target | 80 | 1600 | The gimmick is the mind: 20 Intelligence for 60 s, as in ESC (was 40 for 3 s). The rest is TR's. |
-| [DPoT~] Poison Sting | Poison 1 for 30 s + Paralyze for 2 s | Touch | 15 | 300 | Slow, long poison, and a 2 s sting. TR's cost. |
-| [DPoT~] Poison of Mephala | Poison 2 for 30 s + Blind 50% for 30 s | Touch | 35 | 700 | Slow, long poison, and Blind as long as in ESC. Near TR's cost. |
+| [DSA~] Sigillah's Mind Blast | Shock Damage 68-124, area 15 + Absorb Health 10-27, area 15 + Absorb Intelligence 40 for 3 s, area 15 | Target | 80 | 1600 | TR's numbers: a longer absorb stopped the next cast. |
+| [DPoT~] Poison Sting | Poison 6 for 4 s + Paralyze for 2 s | Touch | 15 | 300 | TR's numbers: a slow poison stopped the skyrender's next sting. |
+| [DPoT~] Poison of Mephala | Poison 4 for 10 s + Blind 50% for 5 s | Touch | 35 | 700 | TR's numbers: a longer poison and Blind stopped the next cast. Near TR's cost. |
 | [DDaStrA] Sphere of Weakness | Damage Strength 1-20, area 15 | Target | 10 | 200 | Unchanged, cost rounded. |
 | [DDaStrA] Felms' Punishment | Damage Strength 10, area 15 | Target | 10 | 200 | TR gave it the same numbers as Sphere of Weakness. Now this is the sure one, with the same average, and Sphere of Weakness the gamble. |
 | [DDaAtr] Cause Disease | Weakness To Common Disease 90% for 300 s + Damage Strength 10 + Damage Agility 10 + Damage Speed 10 + Damage Endurance 10 | Target | 70 | 1400 | A real illness: 10 of each until cured, twice ESC's single Damage spells. TR's cost. |
@@ -92,7 +92,7 @@ The 72 spells that Tamriel Rebuilt's vendors sell, as they are in **ESC - Tamrie
 | --- | --- | --- | --- | --- | --- |
 | [RRH1] Heal Wound | Restore Health 18 | Self | 4 | 80 | Raised by 50%, like ESC's heals. At 12 it was weaker than Veloth's Benison. |
 | [RRH2] Heal True | Restore Health 150-200 | Self | 45 | 900 | At once, and near TR's total (125-250). TR's cost. The NPCs who know it already healed that much. |
-| [RRH~] Purify | Restore Health 100 + Cure Poison + Sanctuary 20 for 60 s | Self | 45 | 900 | ESC's Sanctuary: 20 for 60 s. |
+| [RRH~] Purify | Restore Health 100 + Cure Poison + Sanctuary 10-30 for 20 s | Self | 45 | 900 | TR's Sanctuary. ESC's 20 for 60 s made it the hardest part of the spell, so it used Illusion instead of Restoration. |
 | [RRH~] Jucilian's Rejuvenator | Restore Health 15-70 + Cure Common Disease | Self | 20 | 400 | The lowest heal raised by 50%, like all ESC's heals. |
 | [RRHF~] Light that Purifies | Cure Common Disease + Cure Poison + Restore Health 200 + Restore Fatigue 250 + Light 50 for 5 s | Self | 75 | 1500 | TR's totals, at once. TR's cost. |
 | [RRPro] Restore Constitution | Restore Athletics 25 + Restore Unarmored 25 + Restore Hand To Hand 25 + Restore Acrobatics 25 | Self | 5 | 100 | Same total, at once. |
@@ -103,3 +103,19 @@ The 72 spells that Tamriel Rebuilt's vendors sell, as they are in **ESC - Tamrie
 | [RFAtr~] Prestidigitation | Fortify Speed 20 for 60 s + Fortify Agility 20 for 60 s + Fortify Sneak 20 for 60 s + Fortify Security 20 for 60 s | Self | 45 | 900 | A fixed 20 for 60 s, as ESC's fight spells. |
 | [RRsPa~] Freedom of Movement | Resist Paralysis 100% for 20 s | Self | 20 | 400 | Unchanged: the gimmick is being perfect. |
 | [RRsM~] Intercession | Resist Magicka 100% for 10 s | Self | 100 | 2000 | Unchanged: the gimmick is being perfect. |
+
+## Creatures
+
+These creatures don't have the magicka for their spells. Only what is listed here changes.
+
+| Creature | ID | Change | Why |
+| --- | --- | --- | --- |
+| Centurion Spider | `T_Dwe_Cre_Spider_01_s` | knows poison instead of poisonbloom | 20 magicka: 2 casts of 15 damage, as in ESC. |
+| Centurion Spider | `TR_m4_cr_AndoDwemer_02` | knows poison instead of poisonbloom | 20 magicka: 2 casts of 15 damage, as in ESC. |
+| Centurion Spider | `TR_m4_cr_AndoDwemer_03` | knows poison instead of poisonbloom | 20 magicka: 2 casts of 15 damage, as in ESC. |
+| Vermai | `TR_m1_Vermai_PT` | knows veloth's grace instead of regenerate | ESC's Regenerate costs 40 and it has 20 magicka. Now it heals 20, up to 4 times. |
+| Plaguebearer Ghost | `T_Dwe_Und_GhstPl_01` | Intelligence 50 to 100 | Its own diseases drain its Intelligence, so its magicka. |
+| Plaguebearer Bonewalker | `T_Mw_Und_BoneWkPl_01` | Intelligence 50 to 80 | The same. |
+| Greater Plaguebearer Bonewalker | `T_Mw_Und_BoneWkGrPl_01` | Intelligence 50 to 80 | The same. |
+| Plaguebearer Bonewalker | `TR_m1_Aran_BoneW_Plague` | Intelligence 50 to 110 | The same, with one disease more. |
+| Greater Plaguebearer Bonewalker | `TR_m1_Aran_BoneW_G_Pla` | Intelligence 50 to 110 | The same, with one disease more. |

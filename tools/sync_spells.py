@@ -9,8 +9,11 @@ turns those rows into Spell records:
 - Every spell in the tables gets its ESC name, effects and cost, with auto-calc turned
   off. The tag in front of the name is checked against the effects (spell_tags.py).
 - A row with "new" in its Vanilla column is a spell of ESC's own.
+- "always" behind the magicka means that the spell can't fail. Not for spells for sale.
 - Every other vanilla spell is left out of the plugin, so it stays pure vanilla
   (decision 8).
+
+design-creature-spells.md also lists the creatures that get another spell (decision 19).
 
 design-scrolls.md holds the scrolls. A new effect becomes an Enchanting record, a new name or
 price a Book record; what a scroll keeps from vanilla is left out (decision 12).
@@ -51,6 +54,7 @@ OTHER_FILES = ["npc-spells", "creature-spells"]
 SOLD_FILES = [f"design-{school}.md" for school in SCHOOL_FILES]
 FOR_SALE = ROOT / "tools" / "spells_for_sale.json"  # used by make_spell_list.py
 SCROLL_GROUPS = ROOT / "tools" / "scroll_groups.json"  # used by make_spell_list.py
+CREATURE_HEADER = "| Creature | ID | Loses | Gets | Intelligence | Why |"
 SCROLL_HEADER = "| New name | Scroll | ID | Vanilla | ESC | Gold before | Gold | Why |"
 VERSION = json.loads((ROOT / "main" / "ESC - Every Spell Counts" / "about.json").read_text(encoding="utf-8"))["version"]
 DESCRIPTION = (
@@ -192,11 +196,15 @@ def read_tables(folder: Path) -> list[dict]:
             if len(cells) != len(header):
                 raise ValueError(f"{path.name}: row has {len(cells)} cells, header has {len(header)}: {line[:80]}")
             row = dict(zip(header, cells))
+            cost, _, always = row["Magicka"].partition(" ")
+            if always not in ("", "always"):
+                raise ValueError(f"{path.name}: cannot read the magicka of {row['ID']}: {row['Magicka']!r}")
             rows.append({
                 "file": path.name,
                 "id": row["ID"].strip("`"),
                 "name": row["New name"],
-                "cost": int(row["Magicka"]),
+                "cost": int(cost),
+                "always": bool(always),
                 "esc": row["ESC"].split("<br>"),
                 "vanilla": row["Vanilla (magicka)"],
                 "cells": row,
@@ -225,6 +233,45 @@ def read_economy(folder: Path) -> tuple[dict[str, tuple[float, float]], dict[str
     if not settings or not base_costs:
         raise ValueError("economy.md: the game settings or base cost table is missing")
     return settings, base_costs
+
+
+def read_creatures(path: Path) -> list[dict]:
+    """The creatures of a table: id, the spell they lose and the one they get (or None), their Intelligence (or None)."""
+    rows, in_table = [], False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line == CREATURE_HEADER:
+            in_table = True
+        elif not line.startswith("|"):
+            in_table = False
+        elif in_table and not line.startswith("|---"):
+            name, cid, loses, gets, intelligence, why = [c.strip() for c in line.strip().strip("|").split("|")]
+            rows.append({"name": name, "id": cid.strip("`"), "loses": loses.strip("`") or None, "gets": gets.strip("`") or None,
+                         "intelligence": int(intelligence) if intelligence else None, "why": why})
+    return rows
+
+
+def build_creatures(rows: list[dict], creatures: dict[str, dict], spell_ids: set[str], errors: list[str]) -> list[dict]:
+    """The master's whole Creature records, with only the table's changes. Adds problems to errors."""
+    records = []
+    for row in rows:
+        old = creatures.get(row["id"].lower())
+        where = f"creature {row['id']!r}"
+        if old is None or old["name"] != row["name"]:
+            errors.append(f"{where}: no such creature called {row['name']!r}")
+            continue
+        new = dict(old, spells=list(old["spells"]), data=dict(old["data"]))
+        if row["loses"]:
+            at = [i for i, s in enumerate(old["spells"]) if s.lower() == row["loses"].lower()]
+            if len(at) != 1 or (row["gets"] or "").lower() not in spell_ids:
+                errors.append(f"{where}: it doesn't know {row['loses']!r}, or there is no spell {row['gets']!r}")
+                continue
+            new["spells"][at[0]] = row["gets"]
+        if row["intelligence"] is not None:
+            new["data"]["intelligence"] = row["intelligence"]
+        if new == old:
+            errors.append(f"{where}: nothing changes")
+        records.append(new)
+    return sorted(records, key=lambda r: r["id"].lower())
 
 
 def read_scrolls(path: Path) -> list[dict]:
@@ -308,6 +355,7 @@ def main() -> int:
     gmst: dict[str, dict] = {}
     books: dict[str, dict] = {}
     enchantments: dict[str, dict] = {}
+    creatures: dict[str, dict] = {}
     worn: set[str] = set()  # enchantments on anything that is not a book
     with tempfile.TemporaryDirectory() as tmp:
         for esm in args.masters:
@@ -322,6 +370,8 @@ def main() -> int:
                     books[rec["id"].lower()] = rec
                 elif rec["type"] == "Enchanting":
                     enchantments[rec["id"].lower()] = rec
+                elif rec["type"] == "Creature":
+                    creatures[rec["id"].lower()] = rec
                 elif rec.get("enchanting"):
                     worn.add(rec["enchanting"].lower())
     effect_ids = list(mgef)
@@ -375,11 +425,13 @@ def main() -> int:
             if stale:
                 warnings.append(f"{where}: column(s) {', '.join(stale)} do not match magicka {row['cost']}")
         new = {"name": row["name"], "cost": row["cost"], "effects": effects,
-               "sold": row["file"] in SOLD_FILES, "file": row["file"]}
+               "sold": row["file"] in SOLD_FILES, "file": row["file"], "always": row["always"]}
+        if new["sold"] and new["always"]:
+            errors.append(f"{where}: a spell for sale must be able to fail")
         if sid in design:
             # A spell may be listed twice (e.g. under two creatures); both rows must agree.
             old = design[sid]
-            if any(old[k] != new[k] for k in ("cost", "effects", "name")):
+            if any(old[k] != new[k] for k in ("cost", "effects", "name", "always")):
                 errors.append(f"{where}: listed twice with different values")
             continue
         design[sid] = new
@@ -398,6 +450,8 @@ def main() -> int:
         d = design[sid]
         # A spell for sale must be able to fail (docs/DESIGN.md §2.2).
         drop = {"AUTO_CALCULATE", "ALWAYS_SUCCEEDS"} if d["sold"] else {"AUTO_CALCULATE"}
+        if d["always"] and "ALWAYS_SUCCEEDS" not in flags:
+            flags.append("ALWAYS_SUCCEEDS")
         new_flags = " | ".join(f for f in flags if f not in drop)
         records.append(dict(rec, name=d["name"], effects=d["effects"],
                             data=dict(data, cost=d["cost"], flags=new_flags)))
@@ -431,6 +485,7 @@ def main() -> int:
     new_books, new_enchantments = build_scrolls(scroll_rows, books, enchantments, index, default_duration, sold, errors)
     errors += [f"enchantment {r['id']!r} is also on a weapon, armor or clothing"
                for r in new_enchantments if r["id"].lower() in worn]
+    new_creatures = build_creatures(read_creatures(args.design / "design-creature-spells.md"), creatures, set(spells), errors)
     missing = set(design) - {r["id"].lower() for r in records}
     errors += [f"designed spell {m!r} was not written" for m in sorted(missing)]
     for w in warnings:
@@ -443,7 +498,7 @@ def main() -> int:
 
     new_settings.sort(key=lambda r: r["id"])
     new_effects.sort(key=lambda r: effect_ids.index(r["effect_id"]))
-    records = new_settings + new_effects + records + new_enchantments + new_books
+    records = new_settings + new_effects + records + new_creatures + new_enchantments + new_books
 
     header = {
         "type": "Header", "flags": "", "version": 1.3, "file_type": "Esp",
@@ -465,7 +520,7 @@ def main() -> int:
         SCROLL_GROUPS.write_text(json.dumps(groups, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{args.output.name}: {changed} designed spells, {len(new_books)} scroll names and prices, "
           f"{len(new_enchantments)} scroll effects, {len(new_settings)} game settings, "
-          f"{len(new_effects)} effect base costs, {len(records)} records.")
+          f"{len(new_effects)} effect base costs, {len(new_creatures)} creatures, {len(records)} records.")
     return 0
 
 

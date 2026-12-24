@@ -5,8 +5,8 @@
     "version": 1.3,
     "file_type": "Esp",
     "author": "chocotrastico-ops",
-    "description": "ESC - Every Spell Counts 0.10.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too.",
-    "num_objects": 686,
+    "description": "ESC - Every Spell Counts 0.11.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too.",
+    "num_objects": 695,
     "masters": [
       [
         "Morrowind.esm",
@@ -397,9 +397,9 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 1,
-        "max_magnitude": 1
+        "duration": 5,
+        "min_magnitude": 2,
+        "max_magnitude": 2
       }
     ],
     "data": {
@@ -829,7 +829,7 @@
     "data": {
       "spell_type": "Spell",
       "cost": 225,
-      "flags": ""
+      "flags": "ALWAYS_SUCCEEDS"
     }
   },
   {
@@ -1485,6 +1485,39 @@
       "spell_type": "Spell",
       "cost": 10,
       "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "bm_draugr_curse",
+    "name": "[DDiArWeT] Eddard's Wrath",
+    "effects": [
+      {
+        "magic_effect": "DisintegrateArmor",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 15,
+        "min_magnitude": 4,
+        "max_magnitude": 9
+      },
+      {
+        "magic_effect": "DisintegrateWeapon",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 15,
+        "min_magnitude": 4,
+        "max_magnitude": 9
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 200,
+      "flags": "ALWAYS_SUCCEEDS"
     }
   },
   {
@@ -3584,7 +3617,7 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
+        "duration": 5,
         "min_magnitude": 5,
         "max_magnitude": 30
       },
@@ -3594,7 +3627,7 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
+        "duration": 5,
         "min_magnitude": 5,
         "max_magnitude": 30
       }
@@ -3602,7 +3635,7 @@
     "data": {
       "spell_type": "Spell",
       "cost": 315,
-      "flags": ""
+      "flags": "ALWAYS_SUCCEEDS"
     }
   },
   {
@@ -5903,6 +5936,59 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "hand of endus",
+    "name": "[CS] Hand of Endus",
+    "effects": [
+      {
+        "magic_effect": "SummonFlameAtronach",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 90,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "SummonStormAtronach",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 90,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "DisintegrateArmor",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
+      {
+        "magic_effect": "DisintegrateWeapon",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 468,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "hand of gilvoth",
     "name": "[DDaAtrHFT] Hand of Gilvoth",
     "effects": [
@@ -5993,7 +6079,7 @@
     "data": {
       "spell_type": "Spell",
       "cost": 340,
-      "flags": ""
+      "flags": "ALWAYS_SUCCEEDS"
     }
   },
   {
@@ -7621,7 +7707,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 90,
+      "cost": 85,
       "flags": ""
     }
   },
@@ -7706,9 +7792,9 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 8,
-        "duration": 60,
-        "min_magnitude": 3,
-        "max_magnitude": 3
+        "duration": 5,
+        "min_magnitude": 30,
+        "max_magnitude": 30
       },
       {
         "magic_effect": "FireDamage",
@@ -11733,6 +11819,59 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "wrath of endus",
+    "name": "[CS] Wrath of Endus",
+    "effects": [
+      {
+        "magic_effect": "SummonFlameAtronach",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 90,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "SummonStormAtronach",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 90,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "DisintegrateArmor",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 10,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "DisintegrateWeapon",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 20,
+        "max_magnitude": 30
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 468,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "wrath of gilvoth",
     "name": "[DDaAtrHF] Wrath of Gilvoth",
     "effects": [
@@ -11823,7 +11962,7 @@
     "data": {
       "spell_type": "Spell",
       "cost": 330,
-      "flags": ""
+      "flags": "ALWAYS_SUCCEEDS"
     }
   },
   {
@@ -12036,6 +12175,487 @@
       "spell_type": "Spell",
       "cost": 95,
       "flags": ""
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "centurion_spider",
+    "name": "Centurion Spider",
+    "script": "",
+    "mesh": "r\\G_CenturionSpider.NIF",
+    "inventory": [
+      [
+        1,
+        "random_scrap_metal"
+      ]
+    ],
+    "spells": [
+      "poison",
+      "immune to poison"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 2,
+    "data": {
+      "creature_type": "Normal",
+      "level": 3,
+      "strength": 25,
+      "intelligence": 25,
+      "willpower": 60,
+      "agility": 75,
+      "speed": 7,
+      "endurance": 50,
+      "personality": 25,
+      "luck": 50,
+      "health": 38,
+      "magicka": 20,
+      "fatigue": 400,
+      "soul": 0,
+      "combat": 30,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        1,
+        9
+      ],
+      "attack2": [
+        1,
+        9
+      ],
+      "attack3": [
+        1,
+        9
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "centurion_spider_bbot1",
+    "name": "Centurion Spider",
+    "script": "BattleBot1Script",
+    "mesh": "r\\G_CenturionSpider.NIF",
+    "inventory": [
+      [
+        1,
+        "random_scrap_metal"
+      ]
+    ],
+    "spells": [
+      "poison",
+      "immune to poison"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 0,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "centurion_spider",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 2,
+    "data": {
+      "creature_type": "Normal",
+      "level": 3,
+      "strength": 25,
+      "intelligence": 25,
+      "willpower": 60,
+      "agility": 75,
+      "speed": 7,
+      "endurance": 50,
+      "personality": 25,
+      "luck": 50,
+      "health": 38,
+      "magicka": 20,
+      "fatigue": 400,
+      "soul": 0,
+      "combat": 30,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        1,
+        9
+      ],
+      "attack2": [
+        1,
+        9
+      ],
+      "attack3": [
+        1,
+        9
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "centurion_spider_bbot3",
+    "name": "Centurion Spider",
+    "script": "",
+    "mesh": "r\\G_CenturionSpider.NIF",
+    "inventory": [
+      [
+        1,
+        "random_scrap_metal"
+      ]
+    ],
+    "spells": [
+      "poison",
+      "immune to poison"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "centurion_spider",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 2,
+    "data": {
+      "creature_type": "Normal",
+      "level": 3,
+      "strength": 25,
+      "intelligence": 25,
+      "willpower": 60,
+      "agility": 75,
+      "speed": 7,
+      "endurance": 50,
+      "personality": 25,
+      "luck": 50,
+      "health": 38,
+      "magicka": 20,
+      "fatigue": 400,
+      "soul": 0,
+      "combat": 30,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        1,
+        9
+      ],
+      "attack2": [
+        1,
+        9
+      ],
+      "attack3": [
+        1,
+        9
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "centurion_spider_bbot7",
+    "name": "Centurion Spider",
+    "script": "",
+    "mesh": "r\\G_CenturionSpider.NIF",
+    "inventory": [
+      [
+        1,
+        "random_scrap_metal"
+      ]
+    ],
+    "spells": [
+      "poison",
+      "immune to poison"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "centurion_spider",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 2,
+    "data": {
+      "creature_type": "Normal",
+      "level": 3,
+      "strength": 25,
+      "intelligence": 25,
+      "willpower": 60,
+      "agility": 75,
+      "speed": 7,
+      "endurance": 50,
+      "personality": 25,
+      "luck": 50,
+      "health": 38,
+      "magicka": 20,
+      "fatigue": 400,
+      "soul": 0,
+      "combat": 30,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        1,
+        9
+      ],
+      "attack2": [
+        1,
+        9
+      ],
+      "attack3": [
+        1,
+        9
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "centurion_spider_nchur",
+    "name": "Centurion Spider",
+    "script": "BILL_FG_Nchurdamz_Centurions",
+    "mesh": "r\\G_CenturionSpider.NIF",
+    "inventory": [
+      [
+        1,
+        "random_scrap_metal"
+      ]
+    ],
+    "spells": [
+      "poison",
+      "immune to poison"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 20,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 50,
+        "idle6": 20,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "centurion_spider",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 2,
+    "data": {
+      "creature_type": "Normal",
+      "level": 3,
+      "strength": 25,
+      "intelligence": 25,
+      "willpower": 60,
+      "agility": 75,
+      "speed": 7,
+      "endurance": 50,
+      "personality": 25,
+      "luck": 50,
+      "health": 38,
+      "magicka": 20,
+      "fatigue": 400,
+      "soul": 0,
+      "combat": 50,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        3,
+        9
+      ],
+      "attack2": [
+        3,
+        9
+      ],
+      "attack3": [
+        3,
+        9
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "goblin_grunt",
+    "name": "Goblin",
+    "script": "",
+    "mesh": "r\\Goblin01.NIF",
+    "inventory": [
+      [
+        1,
+        "goblin_shield"
+      ],
+      [
+        1,
+        "goblin_weapons_random"
+      ],
+      [
+        1,
+        "random_bandit_6-10"
+      ],
+      [
+        1,
+        "goblin_health"
+      ]
+    ],
+    "spells": [
+      "veloth's grace",
+      "resist fire_100"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 30,
+      "alarm": 0,
+      "services": "0xa00000"
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 20,
+        "idle4": 30,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "scale": 1.2,
+    "creature_flags": "RESPAWN | WEAPON_AND_SHIELD | IS_BASE | SWIMS | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 7,
+      "strength": 100,
+      "intelligence": 20,
+      "willpower": 70,
+      "agility": 70,
+      "speed": 18,
+      "endurance": 255,
+      "personality": 60,
+      "luck": 20,
+      "health": 80,
+      "magicka": 10,
+      "fatigue": 500,
+      "soul": 100,
+      "combat": 90,
+      "magic": 50,
+      "stealth": 10,
+      "attack1": [
+        6,
+        18
+      ],
+      "attack2": [
+        6,
+        18
+      ],
+      "attack3": [
+        6,
+        18
+      ],
+      "gold": 0
     }
   },
   {
