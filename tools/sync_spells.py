@@ -8,6 +8,7 @@ turns those rows into Spell records:
 
 - Every spell in the tables gets its ESC name, effects and cost, with auto-calc turned
   off. The tag in front of the name is checked against the effects (spell_tags.py).
+- A row with "new" in its Vanilla column is a spell of ESC's own.
 - Every other vanilla spell is left out of the plugin, so it stays pure vanilla
   (decision 8).
 
@@ -341,15 +342,19 @@ def main() -> int:
     for row in read_tables(args.design):
         sid = row["id"].lower()
         where = f"{row['file']}: {row['id']!r}"
-        rec = spells.get(sid)
-        if rec is None:
-            errors.append(f"{row['file']}: unknown spell ID {row['id']!r}")
+        is_new = row["vanilla"] == "new"  # ESC's own spell, not in the masters
+        if is_new and sid not in spells:
+            spells[sid] = {"type": "Spell", "flags": "", "id": row["id"], "name": "", "effects": [],
+                           "data": {"spell_type": "Spell", "cost": 0, "flags": ""}}
+        elif is_new or sid not in spells:
+            errors.append(f"{row['file']}: spell ID {row['id']!r} is {'already in the game' if is_new else 'unknown'}")
             continue
+        rec = spells[sid]
         try:
             # The "Vanilla" column must describe the masters' record: proves the table and this
             # parser read effects the way the game data stores them.
-            text, cost = re.fullmatch(r"(.+) \((\d+)\)", row["vanilla"]).groups()
-            vanilla = [parse_effect(t, index, default_duration) for t in text.split("<br>")]
+            text, cost = ("", "0") if is_new else re.fullmatch(r"(.+) \((\d+)\)", row["vanilla"]).groups()
+            vanilla = [parse_effect(t, index, default_duration) for t in text.split("<br>") if t]
             effects = [parse_effect(t, index, default_duration) for t in row["esc"]]
         except (ValueError, AttributeError) as exc:
             errors.append(f"{where}: {exc}")

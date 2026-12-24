@@ -7,9 +7,10 @@
 -- every spell ID it gets in vanilla. Those IDs carry ESC's effects.
 -- The engine still hands out the spells ESC leaves vanilla (auto-calc on), so some
 -- NPCs know a few more spells than in vanilla (docs/DECISIONS.md, decision 8).
+-- It also gives Bandit's Cure to everyone who knows some Restoration and isn't a vendor (decision 18).
 --
 -- Cost: the picking runs once per NPC record per session (cached), then each
--- activation is one table lookup and one check per picked spell. No saved data:
+-- activation is one table lookup and one check per spell. No saved data:
 -- added spells are stored in the save by the engine itself.
 -- Tested by dev/engine_tests (npcs), which compares every NPC with the engine's own pick.
 
@@ -212,7 +213,17 @@ local function pickSpells(actor, record)
     return ids
 end
 
-local cache = {} -- NPC record ID -> picked spell IDs
+local BANDITS_CURE = 'esc_bandits_cure'
+local BANDITS_CURE_SKILL = 20 -- Restoration
+
+-- Every NPC, not only the auto-stat ones. Vendors are left out so that nobody sells it.
+local function getsBanditsCure(actor, record)
+    local offers = record.servicesOffered
+    return not offers.Barter and not offers.Spells
+        and types.NPC.stats.skills.restoration(actor).base >= BANDITS_CURE_SKILL
+end
+
+local cache = {} -- NPC record ID -> spell IDs to give
 
 local function onActorActive(actor)
     if actor.type ~= types.NPC then return end
@@ -220,6 +231,7 @@ local function onActorActive(actor)
     if not ids then
         local record = types.NPC.record(actor)
         ids = record.isAutocalc and pickSpells(actor, record) or {}
+        if getsBanditsCure(actor, record) then ids[#ids + 1] = BANDITS_CURE end
         cache[actor.recordId] = ids
     end
     if #ids == 0 then return end

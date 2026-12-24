@@ -196,7 +196,7 @@ Remmy asked for a patch for both mods and gave Claude full authority to finish t
 - **Two repairs** in Beware the Sixth House. Its readme calls the Dispel of Dagoth Araynys a ward against debuffs, but at 1 it works 1% of the time; now it is 50, ESC's first step. The weakness of Dagoth Gilvoth's Wrath lasted 1 s; now 60 s.
 - **The NPC spell script and its table don't change.** Both mods write their spells on the NPCs themselves. The table is only for spells that the game hands out by itself, and the build now stops if a patch touches one that isn't in it.
 
-**Known costs:** two more mods to follow. If one of them changes a spell, the patch hides that until its table is updated. The fights are not tested in play.
+**Known costs:** two more mods to follow. If one of them changes a spell, the patch hides that until its table is updated. Remmy tried the patches in game and says they work (2026-12-24): passed (user, no evidence).
 
 **Permission:** neither readme says whether others may reuse its files. The patches hold only changed spell records, and the README names both mods. Ask the authors before a release on Nexus.
 
@@ -222,8 +222,36 @@ Remmy asked for a FOMOD installer that GitHub builds on every update, with a fol
 
 **Rejected:** *writing the installer's XML by hand* (it goes out of date with the first new patch); *committing the zip* (every update would add a copy to the repository for good).
 
+## 18. Poison: a threat to prepare for, not something to abuse (2026-12-24)
+
+All numbers are Remmy's, except the ones marked (Claude), which Remmy approved with the list. The reasons are in INTENT §17.
+
+| What | Before | Now |
+| --- | --- | --- |
+| Poison | 1/s for 30 s | 1/s for 15 s |
+| Poisonous Touch | 1/s for 60 s | 1/s for 30 s |
+| Dire Weakness to Poison | 50%, 35 magicka | 200%, 20 magicka (Claude: half of 35, rounded up) |
+| Poisonbloom | tier 2, 40 magicka, area 10 | tier 3, 45, area 20 (Claude: the area) |
+| Viperbolt | 45, area 10 | 50, area 5 |
+| Deadly Poison / Toxic Cloud / Potent Poison | 45 / 60 / 70 | 50 / 65 / 75 |
+| Cure Poison | 3 | 5 |
+| Strong / Greater Resist Poison, Poisonguard | 15 / 25 / 40 | 10 (Claude: half, rounded up) / 20 / 25 |
+| Bandit's Cure | didn't exist | cures the caster's own poison, 3 magicka, not for sale |
+
+- **Why cheap poisons are weaker:** Remmy doesn't want poison to be abused; at 10 magicka it was the cheapest damage in the game (Claude's reading). A first draft of Claude kept their total damage and was rejected, because the point was the nerf.
+- **Why Weakness 200% beats Resist Poison:** killing with poison should be possible, for two casts instead of one. **Known cost:** enemies know this spell too. 83 hostile people of the main game know it and a poison.
+- **Why Bandit's Cure:** poison lasts long, so a player could poison an enemy and wait on a rock. Now many can cure themselves, about every 2 s if they have the magicka. A first idea with some resistance, and one that cured an area, were dropped: it "just" cures poison (Remmy).
+- **Who gets it:** Restoration 20 or more (Remmy: "20 it is!"), no vendors (Claude: the script can't see who wanders, only who sells). That is 810 of the 3,040 people of the main game, about 270 of them hostile. At 20 the spell works at least 60% of the time.
+- **Why by script:** the game has no other way to give a spell to many people without editing each of them. The script grew by a few lines; Remmy accepts it because it is needed.
+- **Bigger areas** for spells of tier 3 and up (DESIGN §7). Remmy chose the Storms (35), God's Fire and God's Frost (40), Toxic Cloud (35) and Viperbolt (5); the rest is Claude's: Shockball, Greater Shockball, Lightning Bolt and Dire Noise 15, Shockbloom 20, Crushing Burden of Sin 25, Dire Earwig 30, Lightning Storm 35.
+
+**Known costs:** Seryn's Gift, the same cure by touch, stays at 3 and is now cheaper than Cure Poison. A character who got Bandit's Cure keeps it in that save. The engine hands ESC's bigger areas to enemies too.
+
+**Rejected:** *a cure for everyone* ("a bit broken"); *putting antidotes on enemies by script* (Remmy wants the script small).
+
 ## Parked
 
+- **Antidotes on enemies** (Remmy likes it, "save the idea for the future"): add antidotes to the game's potion list `l_m_potion`, one in four, without a script. By calculation about 17 of the 77 hostile people who carry that list would have one. Not tested.
 - **Enchanting service, training, travel and merchant gold:** not part of the spell economy yet.
 
 - **An MWSE version:** later (Remmy, 2026-12-19).
@@ -238,3 +266,4 @@ Remmy asked for a FOMOD installer that GitHub builds on every update, with a fol
 | 2026-12-21 | Decisions 8 and 9 added; decision 4 narrowed to the spells ESC changes. |
 | 2026-12-22 | Decision 10 added: vampire spell fix and engine tests. Decision 11 added: the 1.0 plan; it changes the spellmaking price of decision 9. Decision 12 added: scrolls. Decision 13 added: name tags. |
 | 2026-12-23 | Decision 14 added: no patch for Devilish Elemental Spells, and the rule for patches. Decision 15 added: the patch for Tamriel Rebuilt. Decision 16 added: the patches for Beware the Sixth House and More Deadly Morrowind Denizens. Decision 17 added: the installer, and ESC's files moved to `main/`. |
+| 2026-12-24 | Decision 18 added: poison, bigger areas and Bandit's Cure. Decision 16: the patches passed in game (user, no evidence). |
