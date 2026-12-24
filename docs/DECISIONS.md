@@ -247,6 +247,8 @@ All numbers are Remmy's, except the ones marked (Claude), which Remmy approved w
 
 **Known costs:** Seryn's Gift, the same cure by touch, stays at 3 and is now cheaper than Cure Poison. A character who got Bandit's Cure keeps it in that save. The engine hands ESC's bigger areas to enemies too.
 
+**Kwama Poison is vanilla's again** (0.11.1): 1-3 for 40 s, about 80 damage. Claude had made it 2 for 30 s, about 60, only to fit the pattern. *Why (Remmy):* "I don't like the nerf." It was the only poison of the main game that did less in total than in vanilla; the cost stays 10 (vanilla 12).
+
 **Rejected:** *a cure for everyone* ("a bit broken"); *putting antidotes on enemies by script* (Remmy wants the script small).
 
 ## 19. Every enemy can cast its spells, and repeat them (2026-12-24)

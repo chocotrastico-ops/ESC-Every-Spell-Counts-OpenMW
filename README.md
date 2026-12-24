@@ -7,7 +7,7 @@
 In vanilla Morrowind most spells for sale are too weak or too short to matter (the best Resist Common Disease spell gave 30% for 10 seconds), so players go straight to spellmaking. ESC keeps vanilla where it works and fixes what doesn't:
 
 - **Every spell earns its place.** Buffs last long enough to use (most 300 s), harmful spells hit hard enough to beat casting damage twice, and no spell is matched or beaten by another for the same magicka.
-- **Spells have a personality.** Fire burns on after the hit, frost lingers, shock is cheaper, poison is weak but long, and worth preparing for. Vanilla's identical twins became creative variants.
+- **Spells have a personality.** Fire burns on after the hit, frost lingers, shock is cheaper, poison is slow and long, a threat worth preparing for. Vanilla's identical twins became creative variants.
 - **Magicka stays scarce, and spells can fail.** Costs are set by hand (auto-calc is off), mostly near vanilla. Cost is still the skill gate.
 - **Names that sort themselves.** `[DFiA1] Fireball` is Destruction, Fire, Area, tier 1. Your spell list groups by school, then by what a spell does. [How to read a name](docs/SPELLS.md#how-to-read-a-name).
 - **Strong spells are earned.** Spells cost twice as much gold, making your own costs even more, and Paralyze, Absorb Health and Invisibility cost more magicka to put in your own spells.
@@ -24,8 +24,8 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 | Part | Version |
 | --- | --- |
-| Installer (FOMOD) | 0.11.0 |
-| ESC - Every Spell Counts | 0.11.0 |
+| Installer (FOMOD) | 0.11.1 |
+| ESC - Every Spell Counts | 0.11.1 |
 
 The patches have their own versions, [below](#patches-for-other-mods). Everything becomes 1.0.0 after Remmy has played it.
 

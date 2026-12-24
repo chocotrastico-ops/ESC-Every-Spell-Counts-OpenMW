@@ -2,6 +2,12 @@
 
 Notable project and release changes are recorded here.
 
+## 0.11.1 — Kwama Poison (2026-12-24)
+
+ESC and the installer are 0.11.1; the patches don't change.
+
+- **Kwama Poison** has vanilla's poison again: 1-3 per second for 40 s (was 2 for 30 s). Only Kwama Warriors cast it.
+
 ## 0.11.0 — Every enemy can cast (2026-12-24)
 
 Some enemies could never cast their spells, and others stopped after the first cast (decision 19). ESC and the installer are 0.11.0, the three patches 0.10.0.

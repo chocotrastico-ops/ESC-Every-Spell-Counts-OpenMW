@@ -213,6 +213,8 @@
 
 > "It's weak, but it's not the 'right kind of weak.'" (2026-12-24)
 
+> "I never said that I intended for the poison to be weak—those were never my words. I don’t like the nerf." (2026-12-24, about Claude's sentence "Poison has one character in ESC: weak" and the nerf of Kwama Poison)
+
 > "[…] the idea is also for the player to kill things using poison." (2026-12-24, about Weakness to Poison beating Resist Poison)
 
 > "I don't want a player to simply apply the poison and then climb to an inaccessible spot, effectively "cheesing" the fight." (2026-12-24, about Bandit's Cure)

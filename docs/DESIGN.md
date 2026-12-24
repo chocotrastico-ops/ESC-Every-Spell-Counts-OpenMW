@@ -85,7 +85,7 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
    - **Frost:** the vanilla hit, plus 10% of it over 3 s.
    - **Shock:** same damage, with the cost rounded *down* to a multiple of 5.
    - **Damage Health, Fatigue and Magicka:** instant.
-   - **Poison:** 1-3 per second for a long time (15-300 s). This gives antidotes and cure spells a reason to exist. The two cheap ones for sale are short on purpose, 15 and 30 s. *Why (Remmy):* poison must be a threat that you prepare for, without being something to abuse (INTENT §17).
+   - **Poison:** 1-3 per second for a long time (15-300 s). This gives antidotes and cure spells a reason to exist. The two cheap ones for sale are short on purpose, 15 and 30 s. *Why (Remmy):* poison must be a threat that you prepare for, without being something to abuse (INTENT §17). "1-3" is the damage per second; it doesn't mean that poison is meant to be weak (Remmy, 2026-12-24).
 4. **Variants (~)** are "oh, and you can also have this", not steps:
    - random ranges (Variable, Wild: the gamble),
    - wards (-guard: 95% for 30 s),
@@ -309,7 +309,7 @@ The goal: the other mod's spells fit next to ESC's and stay what their authors m
 
 1. **The other mod's design comes first** (Remmy). *Why:* "since it is a patch, it should respect the original mod". ESC's numbers go in wherever they fit.
 2. **No effect is added, removed or moved,** and its reach and area stay. Only magnitude, duration, magicka and the tag on the name change. The build stops if a patch breaks this.
-3. **Exception: damage** (Remmy). A fire or frost spell may get ESC's burn or chill (§6.3) as an extra effect. *Why:* it is the signature of ESC's fire and frost. If the original has a burn of its own, that one is kept. Poison only gets longer and weaker.
+3. **Exception: damage** (Remmy). A fire or frost spell may get ESC's burn or chill (§6.3) as an extra effect. *Why:* it is the signature of ESC's fire and frost. If the original has a burn of its own, that one is kept. Poison only gets slower and longer: less per second for more seconds.
 4. **A gimmick is kept, and made clearer** (Remmy). A spell that is perfect stays perfect: the 95% cap (§4.6) is only for ESC's own spells. The price floor (§15.4) and the rule against worse copies (§3.4) also give way. The build lists those exceptions in the patch's script, each with a reason.
 5. **Costs stay near the original's** (Remmy), "even if it means slightly nerfing the spell's raw power". *Claude's reading of "slightly":* about a quarter of the total at most, and about 15 magicka.
 6. **A patch is one plugin that needs both mods,** so the game refuses to start without them. It has no scripts and no edited files of the other mod (decision 14). *Why:* a small mod must stay easy to maintain.
