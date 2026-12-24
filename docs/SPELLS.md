@@ -41,7 +41,7 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [AB3] Crushing Burden | Burden 400 for 15 s | Target | 45 | 49 | 900 |
 | [AB3] Dire Weary | Burden 400 for 10 s + Damage Fatigue 15 for 30 s | Target | 65 | 59 | 1,300 |
 | [ABA2] Great Burden of Sin | Burden 400 for 10 s, area 10 | Target | 70 | 61 | 1,400 |
-| [ABA3] Crushing Burden of Sin | Burden 500 for 15 s, area 15 | Target | 100 | 76 | 2,000 |
+| [ABA3] Crushing Burden of Sin | Burden 500 for 15 s, area 25 | Target | 100 | 76 | 2,000 |
 | [ABT2] Heavy Burden Touch | Burden 400 for 10 s | Touch | 25 | 39 | 500 |
 | [ABT3] Crushing Burden Touch | Burden 600 for 15 s | Touch | 45 | 49 | 900 |
 | [ABTA1] Burden of Sin | Burden 300 for 10 s, area 10 | Touch | 40 | 46 | 800 |
@@ -177,33 +177,33 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [DFiA1] Cruel Firebloom | Fire Damage 14-20, area 10 + Fire Damage 1 for 5 s, area 10 | Target | 10 | 31 | 200 |
 | [DFiA1] Fireball | Fire Damage 2-20, area 5 + Fire Damage 1 for 5 s, area 5 | Target | 5 | 29 | 100 |
 | [DFiA2] Greater Fireball | Fire Damage 2-40, area 10 + Fire Damage 1-2 for 5 s, area 10 | Target | 10 | 31 | 200 |
-| [DFiA3] Fire Storm | Fire Damage 1-10 for 10 s, area 10 + Fire Damage 1-4 for 5 s, area 10 | Target | 25 | 39 | 500 |
-| [DFiA4] God's Fire | Fire Damage 11-60 for 10 s, area 10 + Fire Damage 4-24 for 5 s, area 10 | Target | 135 | 94 | 2,700 |
+| [DFiA3] Fire Storm | Fire Damage 1-10 for 10 s, area 35 + Fire Damage 1-4 for 5 s, area 35 | Target | 25 | 39 | 500 |
+| [DFiA4] God's Fire | Fire Damage 11-60 for 10 s, area 40 + Fire Damage 4-24 for 5 s, area 40 | Target | 135 | 94 | 2,700 |
 | [DFiT1] Fire Bite | Fire Damage 15-30 + Fire Damage 1 for 5 s | Touch | 5 | 29 | 100 |
 | [DFrA2] Greater Frostball | Frost Damage 2-40, area 10 + Frost Damage 1 for 3 s, area 10 | Target | 10 | 31 | 200 |
-| [DFrA3] Frost Storm | Frost Damage 1-10 for 10 s, area 10 + Frost Damage 1-3 for 3 s, area 10 | Target | 25 | 39 | 500 |
-| [DFrA4] God's Frost | Frost Damage 11-60 for 10 s, area 10 + Frost Damage 4-20 for 3 s, area 10 | Target | 135 | 94 | 2,700 |
+| [DFrA3] Frost Storm | Frost Damage 1-10 for 10 s, area 35 + Frost Damage 1-3 for 3 s, area 35 | Target | 25 | 39 | 500 |
+| [DFrA4] God's Frost | Frost Damage 11-60 for 10 s, area 40 + Frost Damage 4-20 for 3 s, area 40 | Target | 135 | 94 | 2,700 |
 | [DFrT1] Frostbite | Frost Damage 15-30 + Frost Damage 1 for 3 s | Touch | 5 | 29 | 100 |
-| [DPoA1] Poison | Poison 1 for 30 s, area 5 | Target | 10 | 31 | 200 |
-| [DPoA2] Poisonbloom | Poison 1 for 120 s, area 10 | Target | 40 | 46 | 800 |
-| [DPoA3] Viperbolt | Poison 2 for 60 s, area 10 | Target | 45 | 49 | 900 |
-| [DPoA4] Toxic Cloud | Poison 2 for 180 s, area 10 | Target | 60 | 56 | 1,200 |
-| [DPoT1] Poisonous Touch | Poison 1 for 60 s | Touch | 10 | 31 | 200 |
-| [DPoT3] Deadly Poison | Poison 2 for 120 s | Touch | 45 | 49 | 900 |
-| [DPoT5] Potent Poison | Poison 3 for 300 s | Touch | 70 | 61 | 1,400 |
+| [DPoA1] Poison | Poison 1 for 15 s, area 5 | Target | 10 | 31 | 200 |
+| [DPoA3] Poisonbloom | Poison 1 for 120 s, area 20 | Target | 45 | 49 | 900 |
+| [DPoA3] Viperbolt | Poison 2 for 60 s, area 5 | Target | 50 | 51 | 1,000 |
+| [DPoA4] Toxic Cloud | Poison 2 for 180 s, area 35 | Target | 65 | 59 | 1,300 |
+| [DPoT1] Poisonous Touch | Poison 1 for 30 s | Touch | 10 | 31 | 200 |
+| [DPoT3] Deadly Poison | Poison 2 for 120 s | Touch | 50 | 51 | 1,000 |
+| [DPoT5] Potent Poison | Poison 3 for 300 s | Touch | 75 | 64 | 1,500 |
 | [DSA2] Spark | Shock Damage 2-20, area 5 | Target | 5 | 29 | 100 |
-| [DSA3] Shockball | Shock Damage 2-40, area 10 | Target | 10 | 31 | 200 |
-| [DSA4] Greater Shockball | Shock Damage 2-60, area 10 | Target | 15 | 34 | 300 |
-| [DSA5] Lightning Bolt | Shock Damage 10-50 for 2 s, area 10 | Target | 30 | 41 | 600 |
-| [DSA5] Lightning Storm | Shock Damage 2-10 for 10 s, area 20 | Target | 30 | 41 | 600 |
-| [DSA6] Shockbloom | Shock Damage 1-25 for 5 s, area 10 | Target | 35 | 44 | 700 |
+| [DSA3] Shockball | Shock Damage 2-40, area 15 | Target | 10 | 31 | 200 |
+| [DSA4] Greater Shockball | Shock Damage 2-60, area 15 | Target | 15 | 34 | 300 |
+| [DSA5] Lightning Bolt | Shock Damage 10-50 for 2 s, area 15 | Target | 30 | 41 | 600 |
+| [DSA5] Lightning Storm | Shock Damage 2-10 for 10 s, area 35 | Target | 30 | 41 | 600 |
+| [DSA6] Shockbloom | Shock Damage 1-25 for 5 s, area 20 | Target | 35 | 44 | 700 |
 | [DST1] Shock | Shock Damage 1-15 | Touch | 3 | 28 | 60 |
 | [DST2] Stormhand | Damage Health 5-12 + Shock Damage 5-12 | Touch | 5 | 29 | 100 |
 | [DWFi1] Weakness to Fire | Weakness To Fire 25% for 60 s | Target | 25 | 39 | 500 |
 | [DWFi2] Dire Weakness to Fire | Weakness To Fire 50% for 60 s | Target | 35 | 44 | 700 |
 | [DWFr] Dire Weakness to Frost | Weakness To Frost 50% for 60 s | Target | 35 | 44 | 700 |
 | [DWM] Dire Weakness to Magicka | Weakness To Magicka 50% for 60 s | Target | 35 | 44 | 700 |
-| [DWPo] Dire Weakness to Poison | Weakness To Poison 50% for 60 s | Target | 35 | 44 | 700 |
+| [DWPo] Dire Weakness to Poison | Weakness To Poison 200% for 60 s | Target | 20 | 36 | 400 |
 | [DWPoD] Weakness to Disease | Weakness To Common Disease 90% for 300 s + Weakness To Poison 25% for 60 s | Target | 15 | 34 | 300 |
 | [DWS] Dire Weakness to Shock | Weakness To Shock 50% for 60 s | Target | 35 | 44 | 700 |
 
@@ -250,8 +250,8 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [ISoA1] Noise | Sound 5-15% for 30 s, area 10 + Sound 20% for 5 s, area 10 | Target | 5 | 29 | 100 |
 | [ISoA2] Cruel Earwig | Sound 10-30% for 30 s, area 20 + Sound 40% for 5 s, area 20 | Target | 25 | 39 | 500 |
 | [ISoA2] Cruel Noise | Sound 10-30% for 30 s, area 10 + Sound 40% for 5 s, area 10 | Target | 20 | 36 | 400 |
-| [ISoA3] Dire Earwig | Sound 20-60% for 30 s, area 20 + Sound 80% for 5 s, area 20 | Target | 40 | 46 | 800 |
-| [ISoA3] Dire Noise | Sound 20-60% for 30 s, area 10 + Sound 80% for 5 s, area 10 | Target | 30 | 41 | 600 |
+| [ISoA3] Dire Earwig | Sound 20-60% for 30 s, area 30 + Sound 80% for 5 s, area 30 | Target | 40 | 46 | 800 |
+| [ISoA3] Dire Noise | Sound 20-60% for 30 s, area 15 + Sound 80% for 5 s, area 15 | Target | 30 | 41 | 600 |
 | [ISoA~] Wild Earwig | Sound 5-60% for 30 s, area 20 + Sound 20-80% for 5 s, area 20 | Target | 30 | 41 | 600 |
 
 ## Mysticism (44)
@@ -314,7 +314,7 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [RCDBT3] Rilm's Gift | Cure Common Disease + Cure Blight Disease | Touch | 60 | 56 | 1,200 |
 | [RCDR2] Cure Disease Victim | Cure Common Disease | Target | 15 | 34 | 300 |
 | [RCDT1] Cure Disease on Other | Cure Common Disease | Touch | 10 | 31 | 200 |
-| [RCPo1] Cure Poison | Cure Poison | Self | 3 | 28 | 60 |
+| [RCPo1] Cure Poison | Cure Poison | Self | 5 | 29 | 100 |
 | [RCPo2] Balyna's Antidote | Cure Poison + Resist Poison 50% for 60 s | Self | 10 | 31 | 200 |
 | [RCPoDB3] Panacea | Cure Poison + Cure Common Disease + Cure Blight Disease | Self | 70 | 61 | 1,400 |
 | [RCPoT1] Seryn's Gift | Cure Poison | Touch | 3 | 28 | 60 |
@@ -409,9 +409,9 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [RRsPa1] Free Action | Resist Paralysis 50% for 60 s | Self | 15 | 34 | 300 |
 | [RRsPa2] Resist Paralysis | Resist Paralysis 95% for 60 s | Self | 35 | 44 | 700 |
 | [RRsPo1] Resist Poison | Resist Poison 50% for 600 s | Self | 5 | 29 | 100 |
-| [RRsPo2] Strong Resist Poison | Resist Poison 70% for 600 s | Self | 15 | 34 | 300 |
-| [RRsPo3] Greater Resist Poison | Resist Poison 90% for 600 s | Self | 25 | 39 | 500 |
-| [RRsPo4] Poisonguard | Resist Poison 95% for 600 s | Self | 40 | 46 | 800 |
+| [RRsPo2] Strong Resist Poison | Resist Poison 70% for 600 s | Self | 10 | 31 | 200 |
+| [RRsPo3] Greater Resist Poison | Resist Poison 90% for 600 s | Self | 20 | 36 | 400 |
+| [RRsPo4] Poisonguard | Resist Poison 95% for 600 s | Self | 25 | 39 | 500 |
 | [RRsPo~] Variable Resist Poison | Resist Poison 25-95% for 30 s | Self | 10 | 31 | 200 |
 | [RRsS1] Resist Shock | Resist Shock 20% for 300 s | Self | 20 | 36 | 400 |
 | [RRsS2] Strong Resist Shock | Resist Shock 50% for 300 s | Self | 60 | 56 | 1,200 |

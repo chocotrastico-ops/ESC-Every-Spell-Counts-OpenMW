@@ -2,6 +2,18 @@
 
 Notable project and release changes are recorded here.
 
+## 0.10.0 — Poison (2026-12-24)
+
+Poison should be a threat that you prepare for, not something to abuse (decision 18). ESC and the installer are 0.10.0; the patches don't change.
+
+- **Weaker cheap poisons:** Poison lasts 15 s (was 30), Poisonous Touch 30 s (was 60).
+- **Dearer strong poisons:** Poisonbloom 45, Viperbolt 50, Deadly Poison 50, Toxic Cloud 65, Potent Poison 75, each 5 more. Poisonbloom is tier 3 now: `[DPoA3] Poisonbloom`.
+- **Dire Weakness to Poison:** 200% (was 50%) for 20 magicka (was 35). Poison then does three times its damage, even through some resistance.
+- **Bandit's Cure:** a new spell that cures the caster's own poison for 3 magicka. Nobody sells it. ESC's script gives it to people with Restoration 20 or more who aren't vendors.
+- **Preparing for poison is cheaper:** Strong Resist Poison 10 (was 15), Greater Resist Poison 20 (was 25), Poisonguard 25 (was 40). Cure Poison costs 5 (was 3).
+- **Bigger areas:** Fire Storm, Frost Storm, Lightning Storm and Toxic Cloud 35, God's Fire and God's Frost 40, Dire Earwig 30, Crushing Burden of Sin 25, Poisonbloom and Shockbloom 20, Shockball, Greater Shockball, Lightning Bolt and Dire Noise 15. Viperbolt is smaller: 5.
+- **Engine test `npcs`** also checks who knows Bandit's Cure.
+
 ## 0.9.0 — First test version (2026-12-23)
 
 The first version with a number: ESC itself, three patches (all 0.9.0) and an installer. Nobody has played it yet. It becomes 1.0.0 after Remmy has. The sections below are the steps that led to it, newest first.

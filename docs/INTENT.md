@@ -204,3 +204,21 @@
 > "These have the gimmick of being perfect […] TR's design surpasses that of my mod […] we’ll fit our numbers in wherever we can, but the original design takes priority." (2026-12-23, about Etherealness and Dravayn's Obscured Visage)
 
 > "you're in charge until this is finished. You have full authority to do whatever is needed […] The only thing I ask is that you keep things organized for when I eventually take a look." (2026-12-23, about the patches for Beware the Sixth House and More Deadly Morrowind Denizens, and the installer)
+
+## 17. Poison
+
+> "My intention is for it to be a threat to the player, meaning the player takes it seriously, buys potions, and prepares for poison. But I don't want the player to abuse it excessively." (2026-12-24)
+
+> "It's weak, but it's not the 'right kind of weak.'" (2026-12-24)
+
+> "[…] the idea is also for the player to kill things using poison." (2026-12-24, about Weakness to Poison beating Resist Poison)
+
+> "I don't want a player to simply apply the poison and then climb to an inaccessible spot, effectively "cheesing" the fight." (2026-12-24, about Bandit's Cure)
+
+> "Having everyone possess it sounds a bit broken and suboptimal" (2026-12-24, about Bandit's Cure)
+
+> "a spell not intended for sale (though it's fine if it happens to appear for sale due to random chance)" (2026-12-24, about Bandit's Cure)
+
+> "I didn't want to include a script in the first place, but since it's necessary, I accept it" (2026-12-24)
+
+*Claude: so the NPC script stays small. A new feature that needs more script needs a new yes.*

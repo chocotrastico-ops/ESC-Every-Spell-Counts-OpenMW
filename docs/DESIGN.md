@@ -2,7 +2,7 @@
 
 **Sibling document:** [INTENT.md](INTENT.md) holds Remmy's intent: what he wants and why, in his own words. This document holds the *how*: every rule, number and naming convention that turns that intent into spells. **Authority:** the intent document carries slightly more authority than this one: "the rules serve the cause, not the other way around" (Remmy, 2026-12-19). If the two disagree, lean toward the intent, and raise the conflict with Remmy instead of settling it silently.
 
-This is the single source of truth for ESC's design (updated 2026-12-22: scrolls, decision 12). It holds rules, not copies of the values: those are in [SPELLS.md](SPELLS.md) and [SCROLLS.md](SCROLLS.md), made from the plugin, and in the spell tables (§12). Project decisions and their whys are in [DECISIONS.md](DECISIONS.md). Where a point is Claude's reading rather than Remmy's decision, it says so.
+This is the single source of truth for ESC's design (updated 2026-12-24: poison, decision 18). It holds rules, not copies of the values: those are in [SPELLS.md](SPELLS.md) and [SCROLLS.md](SCROLLS.md), made from the plugin, and in the spell tables (§12). Project decisions and their whys are in [DECISIONS.md](DECISIONS.md). Where a point is Claude's reading rather than Remmy's decision, it says so.
 
 ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is usable, useful and has a personality of its own, and so that a base spell is a real alternative to spellmaking. VARI (Vanilla Alchemy Re-Implemented) is its foundation.
 
@@ -15,7 +15,7 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
 2. **Out of scope for now:** enchanted items other than scrolls, potions, powers, abilities, diseases, and an MWSE version.
 3. **Platform:** OpenMW 0.51+ is the official target. MWSE is secondary. If it doesn't work in OpenMW, the project is cancelled.
 4. **Auto-calc is off** on every spell ESC changes, so costs are set by hand. Spells ESC doesn't change aren't in the plugin and stay pure vanilla (decision 8). Spellmaking works as in vanilla, but costs more gold, and three effects cost more magicka (§15).
-5. **NPC spell script** (merged in PR 1): turning auto-calc off strips auto-calc NPCs of their spells (engine C++). A global Lua script re-runs vanilla's picking rules with the vanilla costs and the engine's load order baked in, so NPCs know every spell they know in vanilla and cast the ESC versions. The engine still hands out the unchanged spells itself, so 504 auto-stat NPCs also know extra ones (about 12 each, mostly buffs, Dispel, Weakness to diseases and attribute drains). Remmy accepted that. It also covers the 3 auto-calc spell vendors (Crito Olcinius, Laurina Maria, Bronrod the Roarer).
+5. **NPC spell script** (merged in PR 1): turning auto-calc off strips auto-calc NPCs of their spells (engine C++). A global Lua script re-runs vanilla's picking rules with the vanilla costs and the engine's load order baked in, so NPCs know every spell they know in vanilla and cast the ESC versions. The engine still hands out the unchanged spells itself, so 504 auto-stat NPCs also know extra ones (about 12 each, mostly buffs, Dispel, Weakness to diseases and attribute drains). Remmy accepted that. It also covers the 3 auto-calc spell vendors (Crito Olcinius, Laurina Maria, Bronrod the Roarer). The same script hands out Bandit's Cure (§9.4).
 
 ## 2. Engine facts and premises
 
@@ -40,7 +40,9 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
 9. **Jump height grows as encumbrance drops** (OpenMW `npc.cpp`), so Feather and Jump help each other.
 10. **Fear and anger are switches** (OpenMW `aicombataction.cpp`, seen in the engine). A foe can only flee when its Flee reaches 100, and only if fleeing then beats its best attack. A person attacks when Fight, distance and dislike add up to 100. Most people start at Flee 30 and Fight 30, undead at Flee 0 or 20. Below the line nothing happens at all, so the magnitude decides *whom* the spell works on, and duration and cost decide how strong it is.
 11. **An overloaded actor can't move at all** (engine). Burden is a pin, not a slow.
-12. **Use UESP formulas** (and the Russian guide) for vanilla mechanics. Read the engine source only for what the wiki doesn't cover.
+12. **Weakness is subtracted from resistance** (OpenMW `spellresistance.cpp`): damage × (1 − resistance% + weakness%), fixed at the moment the harm lands. So Weakness 200% means three times the damage, and it beats a resistance. Seen in the engine: Poison took 14 health, 42 after Dire Weakness to Poison, and 28 when the target also had Resist Poison 90%.
+13. **Poisoned enemies cure themselves first** (OpenMW `spellpriority.cpp`, seen in the engine): an enemy that knows a cure tries it before it attacks, about every 2 s, also when it can't reach you. It never cures a friend.
+14. **Use UESP formulas** (and the Russian guide) for vanilla mechanics. Read the engine source only for what the wiki doesn't cover.
 
 ## 3. How a spell is judged
 
@@ -83,7 +85,7 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
    - **Frost:** the vanilla hit, plus 10% of it over 3 s.
    - **Shock:** same damage, with the cost rounded *down* to a multiple of 5.
    - **Damage Health, Fatigue and Magicka:** instant.
-   - **Poison:** 1-3 per second for a long time (30-300 s). This gives antidotes and cure spells a reason to exist.
+   - **Poison:** 1-3 per second for a long time (15-300 s). This gives antidotes and cure spells a reason to exist. The two cheap ones for sale are short on purpose, 15 and 30 s. *Why (Remmy):* poison must be a threat that you prepare for, without being something to abuse (INTENT §17).
 4. **Variants (~)** are "oh, and you can also have this", not steps:
    - random ranges (Variable, Wild: the gamble),
    - wards (-guard: 95% for 30 s),
@@ -110,6 +112,7 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 - **Fortify attributes and skills** are 300 s ladders. Speed gives more points at the same cost. Assured is the long, weak variant.
 - **Fortify Health and Powerwell** are loans (§4.7).
 - **Resist Fire, Frost and Shock** are priced against the elemental shields, which do part of the same job.
+- **Resist poison** is cheap (5-25 magicka) and **Cure Poison** costs 5. *Why:* preparing for poison is what Remmy wants players to do.
 - **Resist poison and disease** follow VARI: 600 s. Cures are instant, and vanilla's twins get a second effect (a Resist).
 
 **Illusion**
@@ -121,6 +124,9 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 
 **Destruction**
 - Fire, Frost, Shock and Poison follow §6.3.
+- **Areas grow with the price** (Remmy): the Storms hit 35, God's Fire and God's Frost 40, Toxic Cloud 35; the other area spells from tier 3 up 15-30, also in other schools. Viperbolt is the exception with 5, a nerf. Allies and bystanders in the area are hit too.
+- **Strong poisons cost 5 more** than their damage asks (Remmy).
+- **Dire Weakness to Poison** is 200% for 20 magicka, against 50% for 35 for the other elements. *Why (Remmy):* "the idea is also for the player to kill things using poison." It beats Resist Poison on purpose.
 - **Weakness** to an element has a cheap first step. Weakness to Common Disease also adds Weakness to Poison, because the disease part does nothing in a fight.
 - **Drain attributes** are strong and last a minute, because Damage does the same until cured for 5 magicka. Strength Leech and Blood Despair drain harder.
 - **Damage attributes** last until cured.
@@ -146,7 +152,7 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
    - The eight Restore attribute spells also have Atr, and their name says the attribute. With [RRSpd] and [RRStr], the game's list would put those two in the middle of the Resist spells (Rs).
    - A summon and an Intervention have no target letters: the name always says it.
 5. **Reach:** T is touch, A is an area. **No T means not touch:** ranged for a spell on others, yourself for a spell that helps you (Remmy's idea, applied to every school). R is only written where you would expect yourself: a ranged cure or Dispel.
-6. **Tiers are cost levels.** Spells of the same cost share a tier (1, 2, 3…), ordered by magicka. A Touch or Ranged copy shares the tier of the spell it copies. The instant heals are tiered by hand. No number means there is no ladder. A **scroll** only has a number if there is a weaker or stronger version of it; the Barriers use the numbers of the spells.
+6. **Tiers are cost levels.** Spells of the same cost share a tier (1, 2, 3…), ordered by magicka. A Touch or Ranged copy shares the tier of the spell it copies. The instant heals are tiered by hand. Poisonbloom (45) shares tier 3 with Viperbolt and Deadly Poison (50) (Remmy), so there is no poison of tier 2. No number means there is no ladder. A **scroll** only has a number if there is a weaker or stronger version of it; the Barriers use the numbers of the spells.
 7. **~ marks a variant**, not a step. **! marks a curse** that only enemies cast (the vanilla name contains "Curse"). OpenMW sorts names alphabetically, ignoring case, and "~" sorts after every letter and digit, so variants come after the ladder.
 8. **The name after the tag** is the vanilla name.
    - If it is too long, it gets shorter with the same meaning ("Great Resist Disease", "Fortify Alchemy"), and the tier replaces "Surpassing" and "Masterful". Proper nouns stay (Veloth, Balyna, Vivec, St. Olms…).
@@ -167,6 +173,7 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 2. **NPC spells nobody sells** (Remmy, 2026-12-20): only the harmful combat ones are changed: Fire, Frost, Shock, Poison; Damage, Drain and Absorb of Health, Fatigue and Magicka; Paralyze, Silence, Blind, Sound, Burden, Disintegrate; Weakness to an element, Magicka or Poison. They are treated like sold spells: a tier borrowed from the sold ladder, a new name, and the cost rounded down to a multiple of 5 (under 5 stays). Damage effects use the personalities of §6.3; other effects stay vanilla, except Sound. Drains and damage of attributes and skills stay vanilla ("overreaching").
    **Creature spells:** only their damage effects change. Their vanilla name gets a tag. Self-cast damage is left alone.
 3. **They are never weaker per magicka than the sold spells.** For a Touch spell, the floor is Fire/Frost/Shock 4.5, Poison 6 (total), Fatigue 5, Health 3 and Magicka 1.33 damage per magicka. Divide by 1.5 for Target, and by (1 + area/20) for area. A spell more than 10% below the floor has its magnitudes raised, at most ×3. Claude fitted these rates on a handful of sold spells.
+4. **Bandit's Cure** (`esc_bandits_cure`, decision 18) is ESC's only new spell: Cure Poison on yourself for 3 magicka, not for sale. The NPC script gives it to everyone with Restoration 20 or more who isn't a vendor (sells no goods and no spells), also in other mods. *Why (Remmy):* otherwise a player poisons someone and climbs out of reach. Not everyone may have it: that would be "a bit broken".
 
 ## 10. Known exceptions and open questions
 
@@ -218,6 +225,8 @@ python3 tools/make_spell_list.py
 `sync_spells.py` stops with an error if a row's ID is unknown, an effect can't be read, or the Vanilla column (or a vanilla value in `economy.md`) no longer matches the master files, or a tag doesn't fit its spell (§8), or a spell for sale breaks a rule of §3.3 or §3.4, and warns when the derived columns are out of date. The old generators (`tools/design_<school>.py`, `rebuild.sh` in the project folder) rewrite the tables from scratch, so **running them would erase hand edits**; they are kept for reference only.
 
 **How to change a scroll:** edit its New name, its ESC cell ("unchanged" keeps the vanilla effect) or its Gold cell in `design-scrolls.md`, then run the same four commands.
+
+**How to add a spell of ESC's own:** a row with a new ID and "new" in the Vanilla column. Bandit's Cure is the only one.
 
 **What the plugin holds:** every spell in the tables, with its ESC name, effects and cost, auto-calc off; the scrolls except nine special ones (§16.7); two game settings; and three magic effects (whole vanilla records with a new base cost). Spells not in the tables are not in the plugin (decision 8 in DECISIONS.md). Abilities, powers, diseases and blights are not in the plugin.
 
