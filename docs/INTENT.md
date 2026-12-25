@@ -145,6 +145,8 @@
 
 > "I like it; try to ensure that those with a single-effect debuff have two or more (they currently seem a bit weak)." (2026-12-24, about the first draft of the Wraths)
 
+> "The "Wrath" spells act as a 300-second curse, cast once at the start of the fight. The "Hand" spells serve as their primary damage-dealing spells. […] logically, the "Hand" spells should be "on touch," while the "Wrath" spells should be "on target."" (2026-12-25, about the Ash Vampires)
+
 > "Increases the magnitude to 300 Fatigue Drainage for this intentionally dangerous high-level enemy" (2026-12-24, about Dagoth's Bosom; later the same day: "ok make it 100 pts for 60 sgs")
 
 > "[…] remove any "unnecessary" or "obstructive" ones from the pool. For instance, with *Burden*, we really only need the most annoying tier, right? And it should only be available to mages proficient in Alteration." (2026-12-24, about the spells that enemies get)

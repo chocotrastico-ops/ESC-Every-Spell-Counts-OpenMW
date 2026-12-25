@@ -2,6 +2,13 @@
 
 Notable project and release changes are recorded here.
 
+## 0.12.1 — Hands on touch (2026-12-25)
+
+Decision 25. ESC and the installer are 0.12.1; the patches don't change.
+
+- **The Hands of the seven Ash Vampires are touch spells again,** as in vanilla. Their damage and costs stay. Every Wrath was already ranged and stays so.
+- **Known problem:** the brothers are very slow (Speed 4), so whoever keeps away from them only meets their Wrath.
+
 ## 0.12.0 — Curses, mini-bosses and new name tags (2026-12-24)
 
 Decisions 20 to 24. ESC and the installer are 0.12.0, the three patches 0.11.0. (0.11.1 was never released; its one change is in here.)
