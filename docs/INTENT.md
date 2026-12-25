@@ -241,6 +241,10 @@
 
 > "you're in charge until this is finished. You have full authority to do whatever is needed […] The only thing I ask is that you keep things organized for when I eventually take a look." (2026-12-23, about the patches for Beware the Sixth House and More Deadly Morrowind Denizens, and the installer)
 
+> "I want the design spirit of ESC to supersede that of these two mods in the patch." (2026-12-25, about Beware the Sixth House and More Deadly Morrowind Denizens; for these two it replaces "their design takes precedence over ours")
+
+> "My mod (ESC) features a slight rework of the Sixth House mini-bosses. I want this to supersede the original mod—or perhaps create a hybrid that incorporates my own rules alongside some elements from "Beware the Sixth House."" (2026-12-25)
+
 ## 17. Poison
 
 > "My intention is for it to be a threat to the player, meaning the player takes it seriously, buys potions, and prepares for poison. But I don't want the player to abuse it excessively." (2026-12-24)
