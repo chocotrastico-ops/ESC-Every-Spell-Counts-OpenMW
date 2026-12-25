@@ -38,6 +38,12 @@
 
 > "[…] instead of just an upgrade, why not turn it into an imaginative, creative variable (~)? And I don't mean just a "random magnitude." (It would also be great if you did the same for the rest of those items that are just "exact copies with different names.")" (2026-12-19)
 
+> "You’ve conflated the idea that "every spell has a purpose" with the notion that "every spell must be useful." Don’t fall into the trap of thinking "every spell must be useful"—sometimes, a spell's very point is its uselessness." (2026-12-24)
+
+> "[…] my intention was for it to be a quirky spell, not a useful one." (2026-12-24, about Weakness to Common Disease, after an NPC spent its magicka on it)
+
+*Claude: these two correct how Claude read the older quotes above. "Useful at every level" is about giving each kind of spell a cheap first step, not a promise for every single spell.*
+
 ## 3. Vanilla is the starting point
 
 > "Additionally: the vanilla magic costs are generally appropriate." (2026-12-18)
@@ -82,6 +88,8 @@
 
 > "I feared this, but it's not as serious a problem as you think (it's a trade-off; in practice, many would call it balanced)." (2026-12-19, about Levitate)
 
+> "[…] spells (not scrolls) for *levitate* now last 5 seconds across all tiers—the variable version lasts 60 seconds; my initial intuition was correct." (2026-12-24, about Levitate again: this one counts)
+
 ## 7. Names the player can read at a glance
 
 > "[…] let's decide whether to rename the spells in a logical way—a feature found in other similar mods. Players who don't use HUD mods will appreciate this, and it simply looks better to have clear, well-thought-out labels or names. They should be sorted alphabetically for the sake of quality of life (QoL)." (2026-12-19)
@@ -105,6 +113,20 @@
 > restore fatigue [RRF]
 > There are other instances where this isn’t the case, where the functionality of the tag is compromised just to save a character or two." (2026-12-22)
 
+> "**here is the important part**: Each school and the specific magical effect within that school must be represented by a unique character." (2026-12-24, the start of the new tags)
+
+> "The only problem arises when two effects from the same school start with the same letter; in that case, you should use a different letter, prioritizing the more useful or common effect." (2026-12-24)
+
+> "[…] the tag should be 4 characters or **fewer**. […] let’s assume that all beneficial spells are "on self"—which can be omitted—and all harmful spells are "ranged"—which can also be omitted." (2026-12-24)
+
+> "You can certainly create other symbol identifiers—in fact, I encourage it, as it adds personality to the tag—but please be conservative; if everything is "special," then nothing is." (2026-12-24)
+
+> "I realize it’s necessary, as the current tags don’t cover spells with a wide variety of distinct effects." (2026-12-24, about the symbol &)
+
+> "[…] the tag ([LLLANS]) is only for the main effect." (2026-12-24)
+
+*Claude: the 2026-12-24 quotes replace the 2026-12-22 ones where they differ: a tag may be short again, because symbols now carry the extra information.*
+
 ## 8. NPCs and creatures
 
 > "The idea, obviously, is for players to be affected by the negative spells." (2026-12-17, when turning auto-calc off stripped NPCs of their spells)
@@ -116,6 +138,16 @@
 > "[…] you shouldn't touch it because it's a starting spell." (2026-12-19, about Hearth Heal)
 
 > "All creatures should be able to cast their spells." (2026-12-24)
+
+> "These are supposed to be mini-bosses, but I didn’t even know they could cast spells—it’s just poor design. […] redesign all these spells and give each one a creative gimmick (or at least something unique—the whole point is that "every spell should count," and right now, these clearly don’t)." (2026-12-24, about the seven Ash Vampires)
+
+> "[…] "Wrath" needs to be a debuff that lasts for the entire fight" (2026-12-24)
+
+> "I like it; try to ensure that those with a single-effect debuff have two or more (they currently seem a bit weak)." (2026-12-24, about the first draft of the Wraths)
+
+> "Increases the magnitude to 300 Fatigue Drainage for this intentionally dangerous high-level enemy" (2026-12-24, about Dagoth's Bosom; later the same day: "ok make it 100 pts for 60 sgs")
+
+> "[…] remove any "unnecessary" or "obstructive" ones from the pool. For instance, with *Burden*, we really only need the most annoying tier, right? And it should only be available to mages proficient in Alteration." (2026-12-24, about the spells that enemies get)
 
 ## 9. Platform and code
 
@@ -213,6 +245,8 @@
 
 > "It's weak, but it's not the 'right kind of weak.'" (2026-12-24)
 
+> "I never said that I intended for the poison to be weak—those were never my words. I don’t like the nerf." (2026-12-24, about Claude's sentence "Poison has one character in ESC: weak" and the nerf of Kwama Poison)
+
 > "[…] the idea is also for the player to kill things using poison." (2026-12-24, about Weakness to Poison beating Resist Poison)
 
 > "I don't want a player to simply apply the poison and then climb to an inaccessible spot, effectively "cheesing" the fight." (2026-12-24, about Bandit's Cure)
@@ -224,3 +258,19 @@
 > "I didn't want to include a script in the first place, but since it's necessary, I accept it" (2026-12-24)
 
 *Claude: so the NPC script stays small. A new feature that needs more script needs a new yes.*
+
+> "Regarding those who have poison spells (low-to-mid tier): how many of them actually cast these first? The intention is for it to be the very first spell they use, ahead of other types of damage." (2026-12-24)
+
+> "(Perhaps it’s my fault—I might have gone a bit too far with the nerf to poison.)" (2026-12-24)
+
+> "same total damage range […] longer duration" (2026-12-24, about Kwama Poison)
+
+## 18. Curses and the dead
+
+> "With the exception of "Ash Curse," you should redesign all curses to be long-duration effects (300 seconds). […] Each one would also deal a one-time attribute-damage effect upon impact (ranging from minor to severe)" (2026-12-24)
+
+> "It would also be a nice touch to give ghosts and undead—who currently only have a single curse spell—an additional, relatively weak ice-damage spell, so they have a way to spend their magicka." (2026-12-24)
+
+> "Tier 4: Cold damage or health damage; magnitude varies from 0 to 3, depending on the creature's danger level." (2026-12-24, part of the formula in DESIGN §9.7)
+
+> "Open to inclusion for other creatures (provided they haven't been forgotten/overlooked)." (2026-12-24, about the new frost spells)

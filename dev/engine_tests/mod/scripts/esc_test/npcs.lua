@@ -1,5 +1,5 @@
--- Spawns NPCs in groups and prints the spells each one knows, its Restoration and whether it is a vendor.
--- Without ESC only the auto-stat NPCs, with it all of them, because Bandit's Cure is for the others too.
+-- Spawns NPCs in groups and prints the spells each one knows, three of its skills and what it sells.
+-- Without ESC only the auto-stat NPCs, with it all of them, because ESC's rules are for the others too.
 -- PART and PARTS split the list, so several copies of the game can share the work.
 local world = require('openmw.world')
 local core = require('openmw.core')
@@ -46,10 +46,11 @@ local function report(npc)
         if spell.type == core.magic.SPELL_TYPE.Spell then spells[#spells + 1] = spell.id end
     end
     table.sort(spells)
-    local offers = types.NPC.record(npc).servicesOffered
+    local offers, skills = types.NPC.record(npc).servicesOffered, types.NPC.stats.skills
     print('[ESC test] NPC ' .. table.concat({
-        npc.recordId, table.concat(spells, ','), types.NPC.stats.skills.restoration(npc).base,
-        (offers.Barter or offers.Spells) and 'vendor' or '',
+        npc.recordId, table.concat(spells, ','),
+        skills.restoration(npc).base, skills.destruction(npc).base, skills.alteration(npc).base,
+        offers.Spells and 'spells' or offers.Barter and 'goods' or '',
     }, '|'))
 end
 

@@ -10,10 +10,12 @@ turns those rows into Spell records:
   off. The tag in front of the name is checked against the effects (spell_tags.py).
 - A row with "new" in its Vanilla column is a spell of ESC's own.
 - "always" behind the magicka means that the spell can't fail. Not for spells for sale.
+- "no start" behind it means that no new character gets the spell for free. Needed when a spell
+  that vanilla made too dear for that gets cheap.
 - Every other vanilla spell is left out of the plugin, so it stays pure vanilla
   (decision 8).
 
-design-creature-spells.md also lists the creatures that get another spell (decision 19).
+design-creature-spells.md also lists the creatures that get another spell (decisions 19 and 22).
 
 design-scrolls.md holds the scrolls. A new effect becomes an Enchanting record, a new name or
 price a Book record; what a scroll keeps from vanilla is left out (decision 12).
@@ -106,8 +108,8 @@ def effect_text(effect: dict) -> str:
     if not flags & NO_MAGNITUDE:
         a, b = effect["min_magnitude"], effect["max_magnitude"]
         text += f" {a}" + (f"-{b}" if b != a else "")
-    if effect["duration"] > 1:
-        text += f" {effect['duration']}s"
+    if effect["duration"] > 1 or (effect["duration"] == 0 and not flags & NO_DURATION):
+        text += f" {effect['duration']}s"  # 0s: the game rolls the magnitude once (docs/DESIGN.md §2)
     if effect["area"]:
         text += f" area {effect['area']}"
     return text + " " + RANGE_NAMES[effect["range"]]
@@ -196,15 +198,16 @@ def read_tables(folder: Path) -> list[dict]:
             if len(cells) != len(header):
                 raise ValueError(f"{path.name}: row has {len(cells)} cells, header has {len(header)}: {line[:80]}")
             row = dict(zip(header, cells))
-            cost, _, always = row["Magicka"].partition(" ")
-            if always not in ("", "always"):
+            cost, _, note = row["Magicka"].partition(" ")
+            if note not in ("", "always", "no start"):
                 raise ValueError(f"{path.name}: cannot read the magicka of {row['ID']}: {row['Magicka']!r}")
             rows.append({
                 "file": path.name,
                 "id": row["ID"].strip("`"),
                 "name": row["New name"],
                 "cost": int(cost),
-                "always": bool(always),
+                "always": note == "always",
+                "no_start": note == "no start",
                 "esc": row["ESC"].split("<br>"),
                 "vanilla": row["Vanilla (magicka)"],
                 "cells": row,
@@ -236,7 +239,7 @@ def read_economy(folder: Path) -> tuple[dict[str, tuple[float, float]], dict[str
 
 
 def read_creatures(path: Path) -> list[dict]:
-    """The creatures of a table: id, the spell they lose and the one they get (or None), their Intelligence (or None)."""
+    """The creatures of a table: id, the spell they lose (or None), those they get, their Intelligence (or None)."""
     rows, in_table = [], False
     for line in path.read_text(encoding="utf-8").splitlines():
         if line == CREATURE_HEADER:
@@ -245,13 +248,15 @@ def read_creatures(path: Path) -> list[dict]:
             in_table = False
         elif in_table and not line.startswith("|---"):
             name, cid, loses, gets, intelligence, why = [c.strip() for c in line.strip().strip("|").split("|")]
-            rows.append({"name": name, "id": cid.strip("`"), "loses": loses.strip("`") or None, "gets": gets.strip("`") or None,
+            rows.append({"name": name, "id": cid.strip("`"), "loses": loses.strip("`") or None, "gets": re.findall(r"`([^`]+)`", gets),
                          "intelligence": int(intelligence) if intelligence else None, "why": why})
     return rows
 
 
-def build_creatures(rows: list[dict], creatures: dict[str, dict], spell_ids: set[str], errors: list[str]) -> list[dict]:
-    """The master's whole Creature records, with only the table's changes. Adds problems to errors."""
+def build_creatures(rows: list[dict], creatures: dict[str, dict], spell_ids: set[str], errors: list[str],
+                    kept: tuple[str, ...] = ()) -> list[dict]:
+    """The master's whole Creature records, with only the table's changes. Adds problems to errors.
+    kept: creatures that a patch holds unchanged, because ESC changes them too and the other mod's version must win."""
     records = []
     for row in rows:
         old = creatures.get(row["id"].lower())
@@ -260,18 +265,24 @@ def build_creatures(rows: list[dict], creatures: dict[str, dict], spell_ids: set
             errors.append(f"{where}: no such creature called {row['name']!r}")
             continue
         new = dict(old, spells=list(old["spells"]), data=dict(old["data"]))
+        known = [s.lower() for s in old["spells"]]
+        unknown = [s for s in row["gets"] if s.lower() not in spell_ids or s.lower() in known]
+        if unknown:
+            errors.append(f"{where}: there is no spell {unknown[0]!r}, or it already knows it")
+            continue
         if row["loses"]:
-            at = [i for i, s in enumerate(old["spells"]) if s.lower() == row["loses"].lower()]
-            if len(at) != 1 or (row["gets"] or "").lower() not in spell_ids:
-                errors.append(f"{where}: it doesn't know {row['loses']!r}, or there is no spell {row['gets']!r}")
+            if known.count(row["loses"].lower()) != 1 or len(row["gets"]) != 1:
+                errors.append(f"{where}: it doesn't know {row['loses']!r}, or doesn't get one spell for it")
                 continue
-            new["spells"][at[0]] = row["gets"]
+            new["spells"][known.index(row["loses"].lower())] = row["gets"][0]
+        else:
+            new["spells"] += row["gets"]
         if row["intelligence"] is not None:
             new["data"]["intelligence"] = row["intelligence"]
-        if new == old:
-            errors.append(f"{where}: nothing changes")
+        if (new == old) != (row["id"].lower() in kept):
+            errors.append(f"{where}: {'nothing changes' if new == old else 'it must stay as the other mod has it'}")
         records.append(new)
-    return sorted(records, key=lambda r: r["id"].lower())
+    return sorted(records, key=lambda r: r["id"])  # tes3conv's own order
 
 
 def read_scrolls(path: Path) -> list[dict]:
@@ -425,13 +436,13 @@ def main() -> int:
             if stale:
                 warnings.append(f"{where}: column(s) {', '.join(stale)} do not match magicka {row['cost']}")
         new = {"name": row["name"], "cost": row["cost"], "effects": effects,
-               "sold": row["file"] in SOLD_FILES, "file": row["file"], "always": row["always"]}
+               "sold": row["file"] in SOLD_FILES, "file": row["file"], "always": row["always"], "no_start": row["no_start"]}
         if new["sold"] and new["always"]:
             errors.append(f"{where}: a spell for sale must be able to fail")
         if sid in design:
             # A spell may be listed twice (e.g. under two creatures); both rows must agree.
             old = design[sid]
-            if any(old[k] != new[k] for k in ("cost", "effects", "name", "always")):
+            if any(old[k] != new[k] for k in ("cost", "effects", "name", "always", "no_start")):
                 errors.append(f"{where}: listed twice with different values")
             continue
         design[sid] = new
@@ -450,6 +461,8 @@ def main() -> int:
         d = design[sid]
         # A spell for sale must be able to fail (docs/DESIGN.md §2.2).
         drop = {"AUTO_CALCULATE", "ALWAYS_SUCCEEDS"} if d["sold"] else {"AUTO_CALCULATE"}
+        if d["no_start"]:
+            drop.add("PC_START_SPELL")
         if d["always"] and "ALWAYS_SUCCEEDS" not in flags:
             flags.append("ALWAYS_SUCCEEDS")
         new_flags = " | ".join(f for f in flags if f not in drop)
