@@ -2,6 +2,24 @@
 
 Notable project and release changes are recorded here.
 
+## 0.13.0 — The Sixth House (2026-12-25)
+
+Decision 26. ESC and the installer are 0.13.0, the patch for Beware the Sixth House is 0.12.0. The other two patches don't change.
+
+**ESC and the patch: the seven Ash Vampires**
+- **Speed 50** (was 4, and 15 with Beware the Sixth House), so that their Hands reach you when you walk. You can still run away.
+- **Uthol:** his Wrath absorbs 1-100 Luck (was 40) and 1-3 fatigue per second (was 3). His Hand is a Weakness to Magicka of 1-100% for 2 s, Damage Health 1-50, and Absorb Health, Absorb Magicka and Damage Fatigue 1-20 (was Damage Health 10-110).
+- **Vemyn:** Wrath and Hand also paralyze for 2 s. His Hand takes 80-120 fatigue (was 40-60).
+- **Tureynul:** his Wrath gives Weakness to Shock 100% (was 50%). His Hand also damages Strength by 1-5.
+- **Odros:** his Wrath also takes 1-3 fatigue per second, his Hand 40-60 fatigue.
+- **Araynys:** his Hand has a Dispel of 50% on himself. **Gilvoth:** his Hand also silences for 5 s.
+
+**Patch for Beware the Sixth House**
+- **ESC's design comes first now.** The Ash Vampires have the same 14 spells as in ESC, instead of the mod's.
+- **Wrath of Dagoth** hits at once: 40-80 health, 30-60 fatigue, 30-90 magicka, and 1-5 of five attributes.
+- **Dagoth's Desire** drains 40 health and 40 Willpower for 60 s (was 15 health for 30 s). **Dagoth's Fury** burdens with 200 for 5 s (was 100 for 15 s), with 10-40 fire. Both cost 20 magicka (were 40 and 50).
+- **Eleven ash ghouls** throw Flamebolt, Greater Frostball or Lightning Bolt. Before, they knew only Ash Feast, or nothing.
+
 ## 0.12.1 — Hands on touch (2026-12-25)
 
 Decision 25. ESC and the installer are 0.12.1; the patches don't change.

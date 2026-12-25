@@ -5,8 +5,8 @@
     "version": 1.3,
     "file_type": "Esp",
     "author": "chocotrastico-ops",
-    "description": "ESC - Every Spell Counts 0.12.1: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too.",
-    "num_objects": 747,
+    "description": "ESC - Every Spell Counts 0.13.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too.",
+    "num_objects": 754,
     "masters": [
       [
         "Morrowind.esm",
@@ -6863,6 +6863,16 @@
         "duration": 0,
         "min_magnitude": 20,
         "max_magnitude": 40
+      },
+      {
+        "magic_effect": "Dispel",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 50,
+        "max_magnitude": 50
       }
     ],
     "data": {
@@ -6962,6 +6972,16 @@
         "duration": 0,
         "min_magnitude": 10,
         "max_magnitude": 20
+      },
+      {
+        "magic_effect": "Silence",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 1,
+        "max_magnitude": 1
       }
     ],
     "data": {
@@ -6974,7 +6994,7 @@
     "type": "Spell",
     "flags": "",
     "id": "hand of odros",
-    "name": "[DDT] Hand of Odros",
+    "name": "[DDT&] Hand of Odros",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -6985,6 +7005,16 @@
         "duration": 0,
         "min_magnitude": 60,
         "max_magnitude": 80
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 40,
+        "max_magnitude": 60
       }
     ],
     "data": {
@@ -7020,7 +7050,7 @@
     "type": "Spell",
     "flags": "",
     "id": "hand of tureynul",
-    "name": "[DST] Hand of Tureynul",
+    "name": "[DST&] Hand of Tureynul",
     "effects": [
       {
         "magic_effect": "ShockDamage",
@@ -7031,6 +7061,16 @@
         "duration": 0,
         "min_magnitude": 40,
         "max_magnitude": 50
+      },
+      {
+        "magic_effect": "DamageAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 5
       }
     ],
     "data": {
@@ -7043,8 +7083,18 @@
     "type": "Spell",
     "flags": "",
     "id": "hand of uthol",
-    "name": "[DDT?] Hand of Uthol",
+    "name": "[DDT&] Hand of Uthol",
     "effects": [
+      {
+        "magic_effect": "WeaknessToMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 2,
+        "min_magnitude": 1,
+        "max_magnitude": 100
+      },
       {
         "magic_effect": "DamageHealth",
         "skill": "None",
@@ -7052,8 +7102,38 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 0,
-        "min_magnitude": 10,
-        "max_magnitude": 110
+        "min_magnitude": 1,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "AbsorbMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 20
       }
     ],
     "data": {
@@ -7085,8 +7165,18 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 0,
-        "min_magnitude": 40,
-        "max_magnitude": 60
+        "min_magnitude": 80,
+        "max_magnitude": 120
+      },
+      {
+        "magic_effect": "Paralyze",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 2,
+        "min_magnitude": 1,
+        "max_magnitude": 1
       }
     ],
     "data": {
@@ -12768,6 +12858,16 @@
         "duration": 300,
         "min_magnitude": 30,
         "max_magnitude": 30
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 1,
+        "max_magnitude": 3
       }
     ],
     "data": {
@@ -12789,8 +12889,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "min_magnitude": 100,
+        "max_magnitude": 100
       },
       {
         "magic_effect": "DamageFatigue",
@@ -12822,8 +12922,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 40,
-        "max_magnitude": 40
+        "min_magnitude": 1,
+        "max_magnitude": 100
       },
       {
         "magic_effect": "AbsorbMagicka",
@@ -12842,7 +12942,7 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 3,
+        "min_magnitude": 1,
         "max_magnitude": 3
       }
     ],
@@ -12858,6 +12958,16 @@
     "id": "wrath of vemyn",
     "name": "[DB!] Wrath of Vemyn",
     "effects": [
+      {
+        "magic_effect": "Paralyze",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 2,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
       {
         "magic_effect": "DisintegrateArmor",
         "skill": "None",
@@ -14716,6 +14826,588 @@
       "attack3": [
         3,
         9
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "dagoth araynys",
+    "name": "Dagoth Araynys",
+    "script": "ashvampire",
+    "mesh": "r\\AshVampire.NIF",
+    "inventory": [
+      [
+        1,
+        "amulet of 6th house"
+      ],
+      [
+        1,
+        "soul ring"
+      ],
+      [
+        1,
+        "ingred_ash_salts_01"
+      ]
+    ],
+    "spells": [
+      "wrath of araynys",
+      "hand of araynys"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "dagoth endus",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Humanoid",
+      "level": 30,
+      "strength": 60,
+      "intelligence": 100,
+      "willpower": 100,
+      "agility": 100,
+      "speed": 50,
+      "endurance": 60,
+      "personality": 80,
+      "luck": 100,
+      "health": 400,
+      "magicka": 500,
+      "fatigue": 600,
+      "soul": 360,
+      "combat": 80,
+      "magic": 100,
+      "stealth": 100,
+      "attack1": [
+        1,
+        100
+      ],
+      "attack2": [
+        10,
+        50
+      ],
+      "attack3": [
+        15,
+        15
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "dagoth endus",
+    "name": "Dagoth Endus",
+    "script": "ashvampire",
+    "mesh": "r\\AshVampire.NIF",
+    "inventory": [
+      [
+        1,
+        "artifact_amulet of heartrime"
+      ],
+      [
+        1,
+        "amulet of 6th house"
+      ],
+      [
+        1,
+        "ingred_ash_salts_01"
+      ]
+    ],
+    "spells": [
+      "hand of endus",
+      "wrath of endus"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Humanoid",
+      "level": 30,
+      "strength": 60,
+      "intelligence": 100,
+      "willpower": 100,
+      "agility": 60,
+      "speed": 50,
+      "endurance": 60,
+      "personality": 80,
+      "luck": 80,
+      "health": 300,
+      "magicka": 500,
+      "fatigue": 600,
+      "soul": 360,
+      "combat": 80,
+      "magic": 100,
+      "stealth": 80,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        20,
+        50
+      ],
+      "attack3": [
+        5,
+        15
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "dagoth gilvoth",
+    "name": "Dagoth Gilvoth",
+    "script": "ashvampire",
+    "mesh": "r\\AshVampire.NIF",
+    "inventory": [
+      [
+        1,
+        "amulet of 6th house"
+      ],
+      [
+        1,
+        "blood ring"
+      ],
+      [
+        1,
+        "ingred_ash_salts_01"
+      ]
+    ],
+    "spells": [
+      "wrath of gilvoth",
+      "hand of gilvoth"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "dagoth endus",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Humanoid",
+      "level": 30,
+      "strength": 100,
+      "intelligence": 100,
+      "willpower": 100,
+      "agility": 60,
+      "speed": 50,
+      "endurance": 100,
+      "personality": 80,
+      "luck": 80,
+      "health": 400,
+      "magicka": 500,
+      "fatigue": 600,
+      "soul": 360,
+      "combat": 100,
+      "magic": 100,
+      "stealth": 80,
+      "attack1": [
+        15,
+        15
+      ],
+      "attack2": [
+        10,
+        50
+      ],
+      "attack3": [
+        5,
+        75
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "dagoth odros",
+    "name": "Dagoth Odros",
+    "script": "ashvampire",
+    "mesh": "r\\AshVampire.NIF",
+    "inventory": [
+      [
+        1,
+        "artifact_amulet of heartfire"
+      ],
+      [
+        1,
+        "amulet of 6th house"
+      ],
+      [
+        1,
+        "ingred_ash_salts_01"
+      ],
+      [
+        1,
+        "key_odros"
+      ]
+    ],
+    "spells": [
+      "wrath of odros",
+      "hand of odros"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "dagoth endus",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Humanoid",
+      "level": 30,
+      "strength": 80,
+      "intelligence": 80,
+      "willpower": 100,
+      "agility": 100,
+      "speed": 50,
+      "endurance": 80,
+      "personality": 80,
+      "luck": 100,
+      "health": 440,
+      "magicka": 360,
+      "fatigue": 600,
+      "soul": 360,
+      "combat": 90,
+      "magic": 90,
+      "stealth": 100,
+      "attack1": [
+        3,
+        34
+      ],
+      "attack2": [
+        1,
+        100
+      ],
+      "attack3": [
+        2,
+        20
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "dagoth tureynul",
+    "name": "Dagoth Tureynul",
+    "script": "ashvampire",
+    "mesh": "r\\AshVampire.NIF",
+    "inventory": [
+      [
+        1,
+        "artifact_amulet of heartthrum"
+      ],
+      [
+        1,
+        "amulet of 6th house"
+      ],
+      [
+        1,
+        "ingred_ash_salts_01"
+      ],
+      [
+        1,
+        "key_tureynul"
+      ]
+    ],
+    "spells": [
+      "wrath of tureynul",
+      "hand of tureynul"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [],
+    "travel_destinations": [],
+    "sound": "dagoth endus",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Humanoid",
+      "level": 30,
+      "strength": 60,
+      "intelligence": 100,
+      "willpower": 100,
+      "agility": 60,
+      "speed": 50,
+      "endurance": 60,
+      "personality": 80,
+      "luck": 100,
+      "health": 300,
+      "magicka": 500,
+      "fatigue": 900,
+      "soul": 360,
+      "combat": 80,
+      "magic": 100,
+      "stealth": 80,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        20,
+        50
+      ],
+      "attack3": [
+        5,
+        15
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "dagoth uthol",
+    "name": "Dagoth Uthol",
+    "script": "ashvampire",
+    "mesh": "r\\AshVampire.NIF",
+    "inventory": [
+      [
+        1,
+        "amulet of 6th house"
+      ],
+      [
+        1,
+        "belt of heartfire"
+      ],
+      [
+        1,
+        "ingred_ash_salts_01"
+      ]
+    ],
+    "spells": [
+      "wrath of uthol",
+      "hand of uthol"
+    ],
+    "ai_data": {
+      "hello": 100,
+      "fight": 90,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [],
+    "travel_destinations": [],
+    "sound": "dagoth endus",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Humanoid",
+      "level": 30,
+      "strength": 100,
+      "intelligence": 75,
+      "willpower": 50,
+      "agility": 100,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 100,
+      "luck": 255,
+      "health": 300,
+      "magicka": 350,
+      "fatigue": 900,
+      "soul": 340,
+      "combat": 90,
+      "magic": 100,
+      "stealth": 60,
+      "attack1": [
+        10,
+        15
+      ],
+      "attack2": [
+        10,
+        50
+      ],
+      "attack3": [
+        5,
+        15
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "dagoth vemyn",
+    "name": "Dagoth Vemyn",
+    "script": "ashvampire",
+    "mesh": "r\\AshVampire.NIF",
+    "inventory": [
+      [
+        1,
+        "sunder"
+      ],
+      [
+        1,
+        "artifact_amulet of heartheal"
+      ],
+      [
+        1,
+        "amulet of 6th house"
+      ],
+      [
+        1,
+        "ingred_ash_salts_01"
+      ]
+    ],
+    "spells": [
+      "hand of vemyn",
+      "wrath of vemyn"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "dagoth endus",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Humanoid",
+      "level": 30,
+      "strength": 100,
+      "intelligence": 60,
+      "willpower": 80,
+      "agility": 80,
+      "speed": 50,
+      "endurance": 100,
+      "personality": 80,
+      "luck": 80,
+      "health": 300,
+      "magicka": 360,
+      "fatigue": 900,
+      "soul": 360,
+      "combat": 100,
+      "magic": 80,
+      "stealth": 80,
+      "attack1": [
+        9,
+        20
+      ],
+      "attack2": [
+        20,
+        50
+      ],
+      "attack3": [
+        15,
+        15
       ],
       "gold": 0
     }

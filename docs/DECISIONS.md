@@ -397,8 +397,22 @@ The seven Ash Vampires have 14 new spells. *Why (Remmy):* "These are supposed to
 The seven Hands of the Ash Vampires go back from ranged to touch, in ESC 0.12.1. *Why (Remmy):* "logically, the "Hand" spells should be "on touch," while the "Wrath" spells should be "on target."" Wrath is a curse of 300 s, "cast once at the start of the fight", and Hand is "their primary damage-dealing" spell. Throwing them was Claude's choice in decision 23, not Remmy's.
 
 - **Only the reach and the name tags change.** Damage and costs stay. All Wraths were already on target.
-- **Known cost:** the brothers have Speed 4. Whoever keeps away from them only meets their Wrath, so archers and mages have it easier again. Claude suggested Speed 50 for all seven (about as fast as a player walks); not decided.
-- **The patch for Beware the Sixth House** doesn't change: its own Hands are already on touch.
+- **Known cost:** the brothers have Speed 4. Whoever keeps away from them only meets their Wrath, so archers and mages have it easier again. Claude suggested Speed 50 for all seven (about as fast as a player walks); done in decision 26.
+- **The patch for Beware the Sixth House** doesn't change: its own Hands are already on touch. (Decision 26 replaces them.)
+
+## 26. The Sixth House: ESC's design comes first (2026-12-25)
+
+*Remmy:* "I want the design spirit of ESC to supersede that of these two mods in the patch", about Beware the Sixth House and More Deadly Morrowind Denizens. And about the first: "I want this to supersede the original mod—or perhaps create a hybrid that incorporates my own rules alongside some elements from "Beware the Sixth House."" Remmy went through every spell and approved all changes, and chose to build them in the patch and in ESC. This replaces decision 16 for Beware the Sixth House. More Deadly Morrowind Denizens follows after its own review; until then its patch stays as it is. Tamriel Rebuilt keeps the old rule.
+
+- **The Ash Vampires have the same 14 spells and the same Speed with and without the mod.** Wrath and Hand keep the roles of decision 25.
+- **Remmy's numbers:** everything in Hand of Uthol; Luck 1-100 and fatigue 1-3 in his Wrath; 2 s of paralysis for Vemyn's Wrath and Hand; fatigue 1-3 in Wrath of Odros; Weakness to Shock 100 and Strength 1-5 for Tureynul; Burden 200 for 5 s in Dagoth's Fury.
+- **Claude's suggestions, approved by Remmy:** the ideas taken from the mod (Araynys's Dispel, Gilvoth's Silence, the fatigue of Odros and Vemyn), the numbers of Wrath of Dagoth and Dagoth's Desire, the ghouls' new spells, and Speed 50.
+- **Speed 50.** *Why:* with Speed 4 (17 units per second, by calculation) a touch spell hardly ever reaches a player, who walks about 150 and runs about 340. At 50 the brothers do about 153. So you can't walk away, but you can run.
+- **Dagoth Ur keeps all seven Wraths** that the mod gives him in the last fight. If that is too much in play: only those of Araynys, Uthol and Vemyn.
+- **Eleven ash ghouls** get a ranged spell that the mod's other ghouls already use. *Why:* they had 300 to 500 magicka and only Ash Feast, a touch spell that works for 30 s.
+- **One-time damage is written as 0 s** in these spells, so the game really rolls it (DESIGN §2.15).
+
+**Known costs:** ESC now changes the seven brothers themselves, and the patch 19 creatures. Another mod that changes one of them conflicts: the last one loaded wins. Whoever keeps running is still safe from every Hand. After his Wrath, Tureynul's Hand does 80 to 100 health. Dagoth's Fury can be repeated about every 7 s (by calculation), so a Dagoth can pin you for most of a fight. The vampire Kjeld also casts Wrath of Uthol. Nothing of this has been played.
 
 ## Parked
 
@@ -419,4 +433,4 @@ The seven Hands of the Ash Vampires go back from ranged to touch, in ESC 0.12.1.
 | 2026-12-23 | Decision 14 added: no patch for Devilish Elemental Spells, and the rule for patches. Decision 15 added: the patch for Tamriel Rebuilt. Decision 16 added: the patches for Beware the Sixth House and More Deadly Morrowind Denizens. Decision 17 added: the installer, and ESC's files moved to `main/`. |
 | 2026-12-24 | Decision 18 added: poison, bigger areas and Bandit's Cure. Decision 16: the patches passed in game (user, no evidence). Decision 19 added: every enemy can cast its spells; it shortens some durations of decision 16. |
 | 2026-12-24 | For 0.12.0: decision 20 (new name tags, replaces the letters of 13), 21 (a shorter spell list for enemies, narrows 4 and 8), 22 (curses and the dead), 23 (Ash Vampires and other big enemies), 24 (quirky spells, knockouts, Levitate; changes parts of 18). |
-| 2026-12-25 | Decision 25 added: Wrath on target, Hand on touch; replaces "Hands are thrown" of 23. |
+| 2026-12-25 | Decision 25 added: Wrath on target, Hand on touch; replaces "Hands are thrown" of 23. Decision 26 added: ESC's design comes first in the Sixth House; replaces 16 for that mod. |

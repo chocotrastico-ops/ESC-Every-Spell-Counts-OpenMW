@@ -1,8 +1,8 @@
 {
   "name": "Beware the Sixth House",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "plugin": "ESC - Beware the Sixth House patch.ESP",
-  "summary": "ESC's name tags and durations for the 18 spells of the Sixth House, and 4 of its creatures. The mod's own strengths stay, except Ash Feast's.",
+  "summary": "ESC's design for the 18 spells of the Sixth House, with some ideas of the mod, and 19 of its creatures: faster Ash Vampires, and ash ghouls that throw a spell.",
   "made_for": "Beware the Sixth House 3.0.2 by mort",
   "needs": [
     [

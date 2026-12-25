@@ -18,14 +18,14 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 ## Status
 
-**Testing phase.** The plugin holds 487 spells (four of them new), 125 scrolls, 31 creatures, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
+**Testing phase.** The plugin holds 487 spells (four of them new), 125 scrolls, 38 creatures, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
 
 ## Versions
 
 | Part | Version |
 | --- | --- |
-| Installer (FOMOD) | 0.12.1 |
-| ESC - Every Spell Counts | 0.12.1 |
+| Installer (FOMOD) | 0.13.0 |
+| ESC - Every Spell Counts | 0.13.0 |
 
 The patches have their own versions, [below](#patches-for-other-mods). Everything becomes 1.0.0 after Remmy has played it.
 
@@ -46,16 +46,16 @@ Each folder in `patches/` is a small separate mod. Install it only if you use th
 | Patch | Version | Made for | Needs, besides ESC | Spells |
 | --- | --- | --- | --- | --- |
 | [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | 0.11.0 | TR_Mainland 26.11a, Tamriel_Data 26.08 | `TR_Mainland.esm`, `Tamriel_Data.esm` | [72, sold by its vendors, and 10 creatures](patches/Tamriel%20Rebuilt/SPELLS.md) |
-| [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | 0.11.0 | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies, and 4 creatures](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
+| [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | 0.12.0 | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies, and 19 creatures](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
 | [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.11.0 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [147, cast by its enemies](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
 
 To install one by hand, add its folder as a data directory and enable its ESP **below** ESC and the mod it is for. The game doesn't start with a patch if one of the plugins it needs is missing. You can use all three together.
 
 Good to know:
 
-- **The other mod's design comes first.** No spell loses an effect, and "perfect" spells stay at 100%. So a few of Tamriel Rebuilt's spells are better than ESC's own.
+- **The other mod's design comes first,** except in the patch for Beware the Sixth House, where ESC's does: its Ash Vampires fight as in ESC. In the other two, no spell loses an effect, and "perfect" spells stay at 100%. So a few of Tamriel Rebuilt's spells are better than ESC's own.
 - **The other mod's people cast the changed spells too,** so some fights change.
-- **Another mod that edits the same creature** conflicts with ESC or a patch: the last one loaded wins. ESC changes 31: most ghosts, bonewalkers, Dwarven Spectres and bonelords, five Centurion Spiders, three ash ghouls, the Goblin, the Blighted Shalk and a few unique ones ([who gets what](docs/DESIGN.md#9-npcs-and-creatures)). The Tamriel Rebuilt patch changes ten more.
+- **Another mod that edits the same creature** conflicts with ESC or a patch: the last one loaded wins. ESC changes 38: the seven Ash Vampires, most ghosts, bonewalkers, Dwarven Spectres and bonelords, five Centurion Spiders, three ash ghouls, the Goblin, the Blighted Shalk and a few unique ones ([who gets what](docs/DESIGN.md#9-npcs-and-creatures)). The Tamriel Rebuilt patch changes ten more, and the one for Beware the Sixth House 19.
 - **Not covered:** scrolls and unsold spells of Tamriel Rebuilt, the creature add-on of More Deadly Morrowind Denizens, and the modular files of Beware the Sixth House.
 
 ### Mods that need no patch

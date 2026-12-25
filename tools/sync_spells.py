@@ -15,7 +15,7 @@ turns those rows into Spell records:
 - Every other vanilla spell is left out of the plugin, so it stays pure vanilla
   (decision 8).
 
-design-creature-spells.md also lists the creatures that get another spell (decisions 19 and 22).
+design-creature-spells.md also lists the creatures that get another spell or more Speed (decisions 19, 22 and 26).
 
 design-scrolls.md holds the scrolls. A new effect becomes an Enchanting record, a new name or
 price a Book record; what a scroll keeps from vanilla is left out (decision 12).
@@ -56,7 +56,8 @@ OTHER_FILES = ["npc-spells", "creature-spells"]
 SOLD_FILES = [f"design-{school}.md" for school in SCHOOL_FILES]
 FOR_SALE = ROOT / "tools" / "spells_for_sale.json"  # used by make_spell_list.py
 SCROLL_GROUPS = ROOT / "tools" / "scroll_groups.json"  # used by make_spell_list.py
-CREATURE_HEADER = "| Creature | ID | Loses | Gets | Intelligence | Why |"
+CREATURE_HEADERS = ["| Creature | ID | Loses | Gets | Intelligence | Why |", "| Creature | ID | Loses | Gets | Intelligence | Speed | Why |"]
+CREATURE_STATS = ["intelligence", "speed"]  # what a creature table may change
 SCROLL_HEADER = "| New name | Scroll | ID | Vanilla | ESC | Gold before | Gold | Why |"
 VERSION = json.loads((ROOT / "main" / "ESC - Every Spell Counts" / "about.json").read_text(encoding="utf-8"))["version"]
 DESCRIPTION = (
@@ -239,24 +240,26 @@ def read_economy(folder: Path) -> tuple[dict[str, tuple[float, float]], dict[str
 
 
 def read_creatures(path: Path) -> list[dict]:
-    """The creatures of a table: id, the spell they lose (or None), those they get, their Intelligence (or None)."""
-    rows, in_table = [], False
+    """The creatures of a table: id, the spell they lose (or None), those they get, their Intelligence and Speed (or None)."""
+    rows, columns = [], None
     for line in path.read_text(encoding="utf-8").splitlines():
-        if line == CREATURE_HEADER:
-            in_table = True
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if line in CREATURE_HEADERS:
+            columns = cells
         elif not line.startswith("|"):
-            in_table = False
-        elif in_table and not line.startswith("|---"):
-            name, cid, loses, gets, intelligence, why = [c.strip() for c in line.strip().strip("|").split("|")]
-            rows.append({"name": name, "id": cid.strip("`"), "loses": loses.strip("`") or None, "gets": re.findall(r"`([^`]+)`", gets),
-                         "intelligence": int(intelligence) if intelligence else None, "why": why})
+            columns = None
+        elif columns and not line.startswith("|---"):
+            if len(cells) != len(columns):
+                raise ValueError(f"{path.name}: row has {len(cells)} cells instead of {len(columns)}: {line[:80]}")
+            row = dict(zip(columns, cells))
+            rows.append({"name": row["Creature"], "id": row["ID"].strip("`"), "loses": row["Loses"].strip("`") or None,
+                         "gets": re.findall(r"`([^`]+)`", row["Gets"]), "why": row["Why"],
+                         **{stat: int(row.get(stat.title()) or 0) or None for stat in CREATURE_STATS}})
     return rows
 
 
-def build_creatures(rows: list[dict], creatures: dict[str, dict], spell_ids: set[str], errors: list[str],
-                    kept: tuple[str, ...] = ()) -> list[dict]:
-    """The master's whole Creature records, with only the table's changes. Adds problems to errors.
-    kept: creatures that a patch holds unchanged, because ESC changes them too and the other mod's version must win."""
+def build_creatures(rows: list[dict], creatures: dict[str, dict], spell_ids: set[str], errors: list[str]) -> list[dict]:
+    """The master's whole Creature records, with only the table's changes. Adds problems to errors."""
     records = []
     for row in rows:
         old = creatures.get(row["id"].lower())
@@ -277,10 +280,9 @@ def build_creatures(rows: list[dict], creatures: dict[str, dict], spell_ids: set
             new["spells"][known.index(row["loses"].lower())] = row["gets"][0]
         else:
             new["spells"] += row["gets"]
-        if row["intelligence"] is not None:
-            new["data"]["intelligence"] = row["intelligence"]
-        if (new == old) != (row["id"].lower() in kept):
-            errors.append(f"{where}: {'nothing changes' if new == old else 'it must stay as the other mod has it'}")
+        new["data"].update({stat: row[stat] for stat in CREATURE_STATS if row[stat] is not None})
+        if new == old:
+            errors.append(f"{where}: nothing changes")
         records.append(new)
     return sorted(records, key=lambda r: r["id"])  # tes3conv's own order
 
