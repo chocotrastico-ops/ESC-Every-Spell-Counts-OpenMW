@@ -199,12 +199,13 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 
      | Tier | Attribute | For 300 s | Magicka | Example |
      |---|---|---|---|---|
-     | 1 | 0-1 | Drain Fatigue 25 | 10 | Ghost Curse |
+     | 1 | 0-1 | Drain Fatigue 25 | 10 | none now, see below |
      | 2 | 0-2 | Drain Fatigue 50 or Drain Health 15 | 15 | Bonewalkers' curses |
-     | 3 | 1-3 | Damage Fatigue 2 or 3 per second | 20 | Blood Curse: Fatigue |
+     | 3 | 1-3 | Damage Fatigue 2 or 3 per second | 20 | Grave Curse: Fatigue |
      | 4 | 2-4 | Damage Health or Magicka 1 per second | 25 | Curse Endurance |
      | 5 | 3-5 | Frost Damage or Damage Health 2 per second (Dread Curse: Health: 1) | 30 | Dread Curse: Speed |
 
+   - **Two exceptions** (Remmy, 2026-12-25): **Ghost Curse** (tier 1) drains 50 fatigue for 20 magicka, and **Blood Curse: Fatigue** (tier 3) damages Agility by 0-2 and fatigue by 1-2 per second, for 20 magicka. In the engine 1-2 per second takes 1 to 1.5 (§2.15).
    - The tier follows who casts the curse and how dangerous they are. The dead use frost, the living damage health (Claude).
    - **New frost spells for the dead,** ranged: Ghostly Chill 1-5 for 5 magicka, Grave Chill 3-10 for 10, Deathly Chill 10-25 for 20. *Why (Remmy):* "so they have a way to spend their magicka". They are the one exception to §6.3: no extra chill, because at 1-5 it would double the damage.
    - **Who gets them:** ghosts, bonewalkers, Dwarven Spectres and bonelords, Barilzar, and creatures that vanilla seems to have forgotten: Ancestor Guardian, Gateway Haunt, Kanit Ashurnisammis, the Skeleton War-Wizard, Nomeg Gwai (Frostbloom), and Dagoth Velos, Ganel and Mulyn (Ash Feast).

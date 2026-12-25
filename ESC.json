@@ -305,13 +305,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 25,
-        "max_magnitude": 25
+        "min_magnitude": 50,
+        "max_magnitude": 50
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -1398,8 +1398,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 0,
-        "min_magnitude": 1,
-        "max_magnitude": 3
+        "min_magnitude": 0,
+        "max_magnitude": 2
       },
       {
         "magic_effect": "DamageFatigue",
@@ -1408,8 +1408,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 3,
-        "max_magnitude": 3
+        "min_magnitude": 1,
+        "max_magnitude": 2
       }
     ],
     "data": {

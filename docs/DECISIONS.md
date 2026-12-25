@@ -320,7 +320,7 @@ Calculated from the engine's rules with the spell lists read in the engine; not 
 - **By script**, like the rest of these lists: about 40 more lines. It also covers the 180 people of the main game with a hand-written list that has one of these spells, and people you already met in a save.
 - **Checked:** no script or dialogue line of the main game or Tamriel Rebuilt needs an enemy who knows one of these spells.
 
-**Known costs:** enemies hit harder and defend themselves less. 57 people of the main game also lose another spell or two, because the game's own rule for full lists swaps differently (Recall, Detect Creature, Shadow Weave and others). **Still open:** 38 poison casters now open with Blood Curse: Fatigue and 16 with Ghost Curse, because the new curses last 300 s.
+**Known costs:** enemies hit harder and defend themselves less. 57 people of the main game also lose another spell or two, because the game's own rule for full lists swaps differently (Recall, Detect Creature, Shadow Weave and others). Many poison casters open with Blood Curse: Fatigue or Ghost Curse, because the new curses last 300 s; see decision 22.
 
 **Rejected:** *a higher base cost for poison* (homemade poisons would cost eight times as much); *a rule per enemy type* (more script).
 
@@ -332,6 +332,8 @@ Calculated from the engine's rules with the spell lists read in the engine; not 
 
 - **Remmy's:** 300 s, attribute damage on impact with min = max(0, T − 2) and max = T, what each tier does, the frost spells of 1-5, and forgotten creatures too. Blood Curse in tier 3 and the 1 health per second of Dread Curse: Health as well.
 - **Claude's:** the tier of each curse, the exact numbers, the costs, the two stronger frost spells, and which creatures were forgotten.
+- **Blood Curse: Fatigue and Ghost Curse** got their own numbers from Remmy on 2026-12-25 (DESIGN §9.7).
+- **People keep both.** *Why (Remmy):* "It’s not a problem that they have them, but it *is* a problem if they cast them and then run out of mana." They don't: each is cast once per target, and by calculation one takes at most a fifth of the caster's magicka. Every creature that knows Ghost Curse can pay 20.
 - **No script for the end:** Remmy wanted a curse to end with its caster. OpenMW already does that.
 - **A fixed number per second** instead of 0-3, because OpenMW rolls a range again on every frame (DESIGN §2.15).
 
@@ -393,7 +395,6 @@ The seven Ash Vampires have 14 new spells. *Why (Remmy):* "These are supposed to
 ## Parked
 
 - **Random strengths that hardly vary** (DESIGN §2.15): about 98 effects have a range and vanilla's 1 s. Writing 0 s would make them real gambles, for you and for enemies. Found while testing the curses; not decided.
-- **Curses on people:** should Blood Curse and Ghost Curse join the list of decision 21? Not decided.
 - **Antidotes on enemies** (Remmy likes it, "save the idea for the future"): add antidotes to the game's potion list `l_m_potion`, one in four, without a script. By calculation about 17 of the 77 hostile people who carry that list would have one. Not tested.
 - **Enchanting service, training, travel and merchant gold:** not part of the spell economy yet.
 - **An MWSE version:** later (Remmy, 2026-12-19).

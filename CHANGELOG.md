@@ -19,7 +19,7 @@ Decisions 20 to 24. ESC and the installer are 0.12.0, the three patches 0.11.0. 
 
 **Enemies**
 - **A shorter spell list:** people who don't sell spells no longer know the Burden and Weary spells, the strong Drain Fatigue spells, the five Dire Weaknesses, and Fire, Frost and Lightning Shield with their Strong versions. Sleep and Crushing Burden need 65 in their school. So they use poison and other attacks more often. Applies to a running game too.
-- **Curses:** 35 curses damage an attribute once and then last 300 s, or until the caster dies. The three Ash Curses don't change.
+- **Curses:** 35 curses damage an attribute once and then last 300 s, or until the caster dies. The three Ash Curses don't change. People can still know Blood Curse and Ghost Curse.
 - **The dead throw frost:** Ghostly Chill, Grave Chill and Deathly Chill are new. 24 creatures get them or another spell, also some that had magicka but no spell.
 - **The seven Ash Vampires** have new spells: Wrath is a debuff for the whole fight, Hand is immediate damage from a distance.
 - **Life Force** absorbs 1-2 health, fatigue and magicka for 300 s, for 5 magicka. **Ash Feast** drains 10-50 health, for 5. **Dagoth's Bosom** drains 100 fatigue for 60 s, for 20.
