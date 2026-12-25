@@ -352,7 +352,7 @@ Calculated from the engine's rules with the spell lists read in the engine; not 
 The seven Ash Vampires have 14 new spells. *Why (Remmy):* "These are supposed to be mini-bosses, but I didn’t even know they could cast spells—it’s just poor design." In the engine, three of the seven cast nothing at all from a distance.
 
 - **Wrath** is a debuff for the whole fight with at least two effects, **Hand** is immediate damage (Remmy). Gilvoth's poison and weakness are Remmy's; the other themes and numbers are Claude's, with Remmy's full permission.
-- **Hands are thrown** (Claude; they were touch). *Why:* the brothers walk so slowly that they hardly ever reach you.
+- **Hands are thrown** (Claude; they were touch). *Replaced by decision 25: they are on touch again.* *Why:* the brothers walk so slowly that they hardly ever reach you.
 
 | Brother | Wrath, 300 s | Hand |
 | --- | --- | --- |
@@ -392,6 +392,14 @@ The seven Ash Vampires have 14 new spells. *Why (Remmy):* "These are supposed to
 
 **Rejected:** *Slowfall 20* (Claude's idea); *50 gold for the Vitality scroll*, to match VARI's best regeneration potion ("vari is wrong here").
 
+## 25. Wrath on target, Hand on touch (2026-12-25)
+
+The seven Hands of the Ash Vampires go back from ranged to touch, in ESC 0.12.1. *Why (Remmy):* "logically, the "Hand" spells should be "on touch," while the "Wrath" spells should be "on target."" Wrath is a curse of 300 s, "cast once at the start of the fight", and Hand is "their primary damage-dealing" spell. Throwing them was Claude's choice in decision 23, not Remmy's.
+
+- **Only the reach and the name tags change.** Damage and costs stay. All Wraths were already on target.
+- **Known cost:** the brothers have Speed 4. Whoever keeps away from them only meets their Wrath, so archers and mages have it easier again. Claude suggested Speed 50 for all seven (about as fast as a player walks); not decided.
+- **The patch for Beware the Sixth House** doesn't change: its own Hands are already on touch.
+
 ## Parked
 
 - **Random strengths that hardly vary** (DESIGN §2.15): about 98 effects have a range and vanilla's 1 s. Writing 0 s would make them real gambles, for you and for enemies. Found while testing the curses; not decided.
@@ -411,3 +419,4 @@ The seven Ash Vampires have 14 new spells. *Why (Remmy):* "These are supposed to
 | 2026-12-23 | Decision 14 added: no patch for Devilish Elemental Spells, and the rule for patches. Decision 15 added: the patch for Tamriel Rebuilt. Decision 16 added: the patches for Beware the Sixth House and More Deadly Morrowind Denizens. Decision 17 added: the installer, and ESC's files moved to `main/`. |
 | 2026-12-24 | Decision 18 added: poison, bigger areas and Bandit's Cure. Decision 16: the patches passed in game (user, no evidence). Decision 19 added: every enemy can cast its spells; it shortens some durations of decision 16. |
 | 2026-12-24 | For 0.12.0: decision 20 (new name tags, replaces the letters of 13), 21 (a shorter spell list for enemies, narrows 4 and 8), 22 (curses and the dead), 23 (Ash Vampires and other big enemies), 24 (quirky spells, knockouts, Levitate; changes parts of 18). |
+| 2026-12-25 | Decision 25 added: Wrath on target, Hand on touch; replaces "Hands are thrown" of 23. |
