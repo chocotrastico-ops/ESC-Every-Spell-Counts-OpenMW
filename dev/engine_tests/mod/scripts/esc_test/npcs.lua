@@ -10,8 +10,8 @@ local part = require('scripts.esc_test.part')
 
 local GROUP = 60
 local ids = {}
+local withEsc = core.magic.spells.records.esc_bandits_cure ~= nil
 do
-    local withEsc = core.magic.spells.records.esc_bandits_cure ~= nil
     local n = 0
     for _, record in ipairs(types.NPC.records) do
         if (record.isAutocalc or withEsc) and record.id ~= 'player' then
@@ -29,6 +29,8 @@ local function spawnGroup()
     for i = nextId, math.min(nextId + GROUP - 1, #ids) do
         local ok, npc = pcall(world.createObject, ids[i], 1)
         if ok then
+            -- Like a person from an older save, who still has a curse from the script: ESC must take it away.
+            if withEsc and types.NPC.record(npc).isAutocalc then types.Actor.spells(npc):add('blood curse: fatigue') end
             local angle, distance = (i - nextId) * 0.6, 400 + i - nextId
             npc:teleport(player.cell, player.position
                 + util.vector3(math.cos(angle) * distance, math.sin(angle) * distance, 200))

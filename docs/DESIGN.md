@@ -227,16 +227,29 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
    - **On impact, once:** damage to the attribute in the name, from max(0, T − 2) to T, where T is the curse's tier. Curses named after Health, Fatigue or Magicka damage Endurance, Agility or Intelligence (Claude).
    - **For 300 s, or until the caster dies** (§2.14):
 
-     | Tier | Attribute | For 300 s | Magicka | Example |
-     |---|---|---|---|---|
-     | 1 | 0-1 | Drain Fatigue 25 | 10 | none now, see below |
-     | 2 | 0-2 | Drain Fatigue 50 or Drain Health 15 | 15 | Bonewalkers' curses |
-     | 3 | 1-3 | Damage Fatigue 2 or 3 per second | 20 | Grave Curse: Fatigue |
-     | 4 | 2-4 | Damage Health or Magicka 1 per second | 25 | Curse Endurance |
-     | 5 | 3-5 | Frost Damage or Damage Health 2 per second (Dread Curse: Health: 1) | 30 | Dread Curse: Speed |
+     | Tier | Attribute | For 300 s | Dread Curses, for 300 s | Magicka | Example |
+     |---|---|---|---|---|---|
+     | 1 | 0-1 or 0-2 | see below | none | see below | Ghost Curse, Blood Curse: Fatigue |
+     | 2 | 0-2 | Drain Fatigue 50 or Drain Health 15 | none | 15 | Bonewalkers' curses |
+     | 3 | 1-3 | Damage Fatigue or Magicka 1 per second | Damage Fatigue 2 per second | 20 | Grave Curse: Agility |
+     | 4 | 2-4 | Damage Fatigue 1-2, Magicka 1 or Health 1 per second | Damage Fatigue 2-4 per second | 25 | Curse Luck |
+     | 5 | 3-5 | Damage Health 2 per second | Frost Damage 2, Damage Magicka 2 or Health 1 per second | 30 | Dread Curse: Speed |
 
-   - **Two exceptions** (Remmy, 2026-12-25): **Ghost Curse** (tier 1) drains 50 fatigue for 20 magicka, and **Blood Curse: Fatigue** (tier 3) damages Agility by 0-2 and fatigue by 1-2 per second, for 20 magicka. In the engine 1-2 per second takes 1 to 1.5 (§2.15).
-   - The tier follows who casts the curse and how dangerous they are. The dead use frost, the living damage health (Claude).
+     *Why:* Remmy set the numbers of Grave Curse: Agility, Curse Fatigue and Dread Curse: Fatigue, and wanted the rest balanced "logicaly per tier" (2026-12-26). So the drain comes first, then fatigue, then health, and a Dread Curse is the strongest of its tier. Grave Curse: Fatigue also drains 50 fatigue, Grave Curse: Health 20 health (Claude).
+   - **Magicka curses take your magicka** (Remmy, 2026-12-26), not your fatigue.
+   - **Two exceptions, both tier 1** (Remmy): **Ghost Curse** drains 50 fatigue for 20 magicka, and **Blood Curse: Fatigue** damages Agility by 0-2 and fatigue by 1 per second, for 5 magicka.
+   - **Fatigue comes back by itself,** 2.5 + 0.02 × Endurance per second in OpenMW 0.51. So 1 per second only slows it by about a third. Two or three curses together empty it.
+   - **Who has curses** (Remmy, decision 29): the undead and the Daedra, not people. The NPC script gives nobody a curse and takes them from people met in an older save. 14 kinds of people have one in the game's own files and keep it, such as the Ordinators. In Tamriel Rebuilt more do.
+
+     | Family | Who got one more curse in 0.16.0 |
+     |---|---|
+     | Grave Curses | Ancestor Guardian, Gateway Haunt, Galos Heleran (Personality), Kanit Ashurnisammis (Intellect), Greater Ancestor Ghost (Magicka), Skeleton Champion (Agility) |
+     | Dread Curses | Beldoh (Agility), Greater Skeleton Champion and Skeleton Pirate Captain (Fatigue), Lich (Magicka), Profane Acolyte (Willpower), Skeleton War-Wizard (Intellect), Barilzar (Luck), Gedna Relvel (Personality) |
+     | Curses | Dremora Lord (Endurance), Khash-Ti Dhrur (Magicka), Dregas Volar (Health), Hunger (Fatigue), Winged Twilight (Luck), Molag Grunda (Personality), Golden Saint (Intelligence), Menta Na (Willpower), Hircine's Aspects (Agility, Speed, Strength) |
+     | Blood Curse | Dremora |
+
+     No curse for ordinary skeletons, Scamps, Clannfears, Atronachs, Ogrims and Daedroths: they are fighters, too weak for it, or already have enough spells.
+   - The tier follows who casts the curse and how dangerous they are. The dead use frost, the Daedra damage health (Claude).
    - **Spells for the dead,** all ranged. Each kind has its own, and the strong ones a stronger version. *Why (Remmy):* "so they have a way to spend their magicka"; "the spells should be more powerful than their physical attacks", with "a mana cost so they can't just spam them"; and more damage "exept on low level creatures".
 
      | Spell | Who | Per second | Time | Magicka |
@@ -319,7 +332,7 @@ python3 tools/make_spell_list.py
 
 **How to add a spell of ESC's own:** a row with a new ID and "new" in the Vanilla column. There are nine.
 
-**What the plugin holds:** every spell in the tables, with its ESC name, effects and cost, auto-calc off; the scrolls except nine special ones (§16.7); 38 creatures (whole vanilla records with other spells, more Intelligence or more Speed); two game settings; three magic effects (whole vanilla records with a new base cost); and three antidotes (whole vanilla records with a new price and weight). Spells not in the tables are not in the plugin (decision 8 in DECISIONS.md). Abilities, powers, diseases and blights are not in the plugin.
+**What the plugin holds:** every spell in the tables, with its ESC name, effects and cost, auto-calc off; the scrolls except nine special ones (§16.7); 71 creatures (whole vanilla records with other spells, more Intelligence or more Speed); two game settings; three magic effects (whole vanilla records with a new base cost); and three antidotes (whole vanilla records with a new price and weight). Spells not in the tables are not in the plugin (decision 8 in DECISIONS.md). Abilities, powers, diseases and blights are not in the plugin.
 
 ## 13. Repository
 
@@ -408,6 +421,6 @@ The goal: the other mod's spells fit next to ESC's and stay what their authors m
 
 1. **A folder per download.** `main/<name>/` is a complete version of the mod, and the player gets one. `patches/<name>/` is an extra for another mod, and the player picks any number.
 2. **`about.json` in each folder** gives the name, version, description and files. The installer's pages come from it, so nobody edits the installer by hand.
-3. **The installer suggests, it never decides** (decision 17). Its first page asks for separate patches or one merged patch, so that nobody installs both.
+3. **The installer suggests, it never decides** (decision 17). It has one page, with all patches, separate and merged (Remmy, decision 29).
 4. **File names** (Remmy, decision 28): `[ESC] - [Every Spell Counts]` for the mod, `[ESC] - [patch name]` for a patch, with the brackets.
 5. **Versions** have three numbers. Everything below 1.0.0 is a test version. A change of ESC, a patch or the installer raises its own number, and `VERSION` with it. How to release is in the [README](../README.md#building).

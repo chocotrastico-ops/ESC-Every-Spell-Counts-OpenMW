@@ -217,7 +217,7 @@ Remmy asked for a FOMOD installer that GitHub builds on every update, with a fol
 - **`main/` and `patches/`.** One folder per version and per patch; the installer's pages come from the folders. *Why:* a new patch then needs no work on the installer. **Known cost:** ESC's files are no longer at the root, so everyone who uses the repository as a data directory has to change the path once.
 - **No question while there is one main version.** A page with one answer only costs a click.
 - **It suggests, it never decides.** A patch is ticked beforehand when the mod manager sees the other mod. No patch is blocked or installed silently, because managers don't always see every plugin.
-- **The last page says to enable the `.omwscripts` file.** *Why:* it is the easiest mistake to make, and then about 520 NPCs lose their spells.
+- **The last page says to enable the `.omwscripts` file** (gone since decision 29)**.** *Why:* it is the easiest mistake to make, and then about 520 NPCs lose their spells.
 - **Every part has its own version:** the installer (`VERSION`), ESC and each patch (`about.json`). *Why:* a patch can change without a new ESC. The build stops if the README, the changelog or a plugin says something else.
 - **Two downloads.** "Latest test build" is replaced after every merge, for Remmy's tests. A new number in `VERSION` makes a release that stays. **Known cost:** the repository is public, so every merge is public too. Before 1.0.0 both are marked as pre-releases.
 - **0.9.0 for everything,** and 1.0.0 after Remmy has played it. *Why:* a test in the engine isn't a played game.
@@ -336,7 +336,7 @@ Calculated from the engine's rules with the spell lists read in the engine; not 
 - **Remmy's:** 300 s, attribute damage on impact with min = max(0, T − 2) and max = T, what each tier does, the frost spells of 1-5, and forgotten creatures too. Blood Curse in tier 3 and the 1 health per second of Dread Curse: Health as well.
 - **Claude's:** the tier of each curse, the exact numbers, the costs, the two stronger frost spells, and which creatures were forgotten.
 - **Blood Curse: Fatigue and Ghost Curse** got their own numbers from Remmy on 2026-12-25 (DESIGN §9.7).
-- **People keep both.** *Why (Remmy):* "It’s not a problem that they have them, but it *is* a problem if they cast them and then run out of mana." They don't: each is cast once per target, and by calculation one takes at most a fifth of the caster's magicka. Every creature that knows Ghost Curse can pay 20.
+- **People keep both** (until decision 29)**.** *Why (Remmy):* "It’s not a problem that they have them, but it *is* a problem if they cast them and then run out of mana." They don't: each is cast once per target, and by calculation one takes at most a fifth of the caster's magicka. Every creature that knows Ghost Curse can pay 20.
 - **No script for the end:** Remmy wanted a curse to end with its caster. OpenMW already does that.
 - **A fixed number per second** instead of 0-3, because OpenMW rolls a range again on every frame (DESIGN §2.15).
 
@@ -465,6 +465,30 @@ For ESC 0.15.0. Remmy asked for these three things, read the implications and sa
 
 **Tested:** the game loads the new names, and shows the new prices and every spell of the merged patches (OpenMW 0.51, engine tests). **Not tested:** the installer's new page in a real mod manager.
 
+## 29. Curses for the dead and the Daedra, and a shorter installer (2026-12-26)
+
+For ESC 0.16.0. Remmy: "A problem I've detected: curses", after seeing that 113 kinds of people cast them. Remmy went through a draft, changed five numbers and said "ok go". The words are in INTENT §18 and §20, the rules in DESIGN §9.7.
+
+**People get no curses** (Remmy: "take out all curses from the script table"). The 38 curses, with the three Ash Curses, are gone from `npc_spell_data.lua`. The tool that makes the file leaves them out, so they don't come back. This replaces "people keep both" of decision 22.
+- **99 of the 113 lose them all.** Their places go to other spells, mostly damage: Frost Storm, Greater Shockball, Strength Leech. No spell seller changes in the main game.
+- **14 keep theirs,** because the game's own files give them the curse: the Ordinators, Melvure Rindu, Seanwen and others.
+- **People met in an older save lose theirs too** (Claude proposed it before the go). The game stores the spells that the script gave, so `npc_spells.lua` takes them away, only from auto-stat people. None of those has a curse of their own, also in Tamriel Rebuilt.
+
+**The undead and the Daedra get them** (Remmy: "Distribute the curses appropriately"). 40 creatures get one more. The choice of who gets which is Claude's, approved. Every curse has a caster now.
+
+**The numbers** (Remmy: "fix the numbres balance nerf/buff logicaly per tier"). Remmy's: Blood Curse 5 magicka and 1 per second, Grave Curse: Agility 1, Curse Fatigue 1-2, Dread Curse: Fatigue 2-4, and Magicka curses take magicka. Claude's, approved: Grave Curse Speed, Intellect, Health and Fatigue at 1 per second, Curse Endurance at fatigue 1-2, Dread Curse Intellect and Magicka in tier 5.
+
+**Known costs**
+- **Daedra are harder.** Most plain Curses take 1 health per second, up to 300. The curses of two enemies add up.
+- **Summoned Daedra curse too,** the player's and the enemy's.
+- **ESC changes 71 creatures** (was 38). If another mod changes the same one, the one loaded last wins. No clash with the three mods that have a patch.
+- **Tamriel Rebuilt:** 58 of its people and creatures have Blood Curse in their own list and cast the weaker version. Its own undead and Daedra get no new curse. The people who get their spells from the script lose their curses.
+- Fatigue 1 per second is gentle, because fatigue comes back faster than that.
+
+**The installer has one page** (Remmy: "add al patch options on the first page and no "do this" page as is not necesary"). It replaces the first question of decision 28 and the last page of decision 17. **Known costs:** nothing stops you from ticking a merged patch and its separate ones together. By design that is harmless, because they hold the same records, but it wastes two plugins; the merged ones say so. The reminder to enable the `.omwscripts` file is now only in the README and in `Read me first.txt`.
+
+**Tested** in OpenMW 0.51: nobody gets a curse from the script, people who already had one lose it (a stand-in for an older save), and all 71 creatures have the magicka for every spell they know. **Not tested:** real fights, a real old save, and the installer in a real mod manager.
+
 ## Parked
 
 - **Random strengths that hardly vary** (DESIGN §2.15): about 98 effects have a range and vanilla's 1 s. Writing 0 s would make them real gambles, for you and for enemies. Found while testing the curses; not decided.
@@ -487,3 +511,4 @@ For ESC 0.15.0. Remmy asked for these three things, read the implications and sa
 | 2026-12-25 | Decision 25 added: Wrath on target, Hand on touch; replaces "Hands are thrown" of 23. Decision 26 added: ESC's design comes first in the Sixth House; replaces 16 for that mod. |
 | 2026-12-26 | Decision 27 added: Remmy's damage and cost rules, spells for the dead, ESC's design first in the Denizens patch; replaces the rest of 16, the frost spells of 22 and the burns of 15. |
 | 2026-12-26 | Decision 28 added: antidotes, file names (replaces the name in 6) and merged patches. |
+| 2026-12-26 | Decision 29 added: curses for the undead and the Daedra, not for people (replaces part of 22), and one page in the installer (replaces parts of 17 and 28). |
