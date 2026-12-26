@@ -5,7 +5,7 @@ Every patch has a folder with about.json (its version, its plugin and the mod it
   1. With --design and --data: the patch's private table and the master files -> spells.json and SPELLS.md.
      This is where the rules for patches are checked (docs/DESIGN.md §17): the other mod's effects, reach and area
      stay, and no patch needs the NPC spell script's table. Beware the Sixth House and More Deadly Morrowind Denizens
-     are exceptions: there ESC's design comes first (decisions 26 and 27).
+     are exceptions: there ESC changes the effects of some spells (decisions 26 and 33).
      A table may also list creatures that get another spell, more Intelligence or more Speed.
   2. Without them: spells.json -> the plugin. Needs no master files, so CI can do it.
 A folder whose about.json has "merges" is a merged patch: one plugin with the records of the patches it names. It has no
@@ -59,7 +59,7 @@ class Patch:
     intro: str
     for_sale: bool = False  # the balance checks and the gold column are only for spells that a player can buy
     worse_copies: dict = field(default_factory=dict)  # (worse, better) -> why: the other mod's idea comes first (Remmy)
-    esc_first: bool = False  # ESC's design comes first, so the other mod's effects may change (Remmy, decisions 26 and 27)
+    esc_first: bool = False  # ESC's design comes first, so the other mod's effects may change (Remmy, decisions 26 and 33)
 
     def __post_init__(self) -> None:
         self.path = ROOT / "patches" / self.folder
@@ -70,13 +70,12 @@ class Patch:
         self.header = f"| New name | {self.label} name | ID | {self.label} now (magicka) | ESC | Magicka | Why |"
 
 
-NOT_SOLD = "Nobody sells these spells, so you only meet them in fights. ESC's design comes first, with some ideas of the mod."
+NOT_SOLD = "Nobody sells these spells, so you only meet them in fights."
 PATCHES = [
     Patch("Tamriel Rebuilt", "design-tr.md", "TR", "Tamriel Rebuilt's spells with ESC's numbers",
           "The {count} spells that Tamriel Rebuilt's vendors sell", for_sale=True,
           worse_copies={
               ("concealment", "tr_m4_tj_spiderinvis"): "Spider's Crawl takes 40 Speed from you",
-              ("medusa's gaze", "tr_m7_baezaparalyze"): "Light that Holds keeps TR's strength",
               ("dispel", "t_com_mys_removeenchantment"): "Remove Enchantment is only Dispel 100, so it is a twin",
               ("t_com_mys_removeenchantment", "dispel"): "the same twin",
               ("slowfall", "t_com_alt_fuchongentledescent"): "a lower Slow Fall falls faster, which isn't worse",

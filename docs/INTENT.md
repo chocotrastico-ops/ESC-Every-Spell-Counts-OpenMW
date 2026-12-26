@@ -197,6 +197,14 @@
 
 > "[…] don't nerf Sanctuary too hard." (2026-12-21)
 
+> "all harmful spells from the Illusion school—as well as Invisibility and Sanctuary (which didn't actually need a nerf; I just freaked out)—will follow this Magicka cost formula" (2026-12-26, about the formula in DESIGN §4.4)
+
+> "Paralysis will have vanilla costs but reduced duration." (2026-12-26)
+
+> "I feel it's only a problem if it was intentional for those NPCs to cast those spells and they can no longer do so because of ESC." (2026-12-26, about people who fail their spells)
+
+> "make them last 5 sg insted. also 95% all of them [...] now the funtion of the spell is or stop a especific spell or pass a especific obsta like a lava river o a trap" (2026-12-26, about the wards)
+
 ## 13. Sound
 
 > "I like the idea of variable sound; it adds flavor to the "noise is preventing you from thinking" or "it interrupts your casting" scenario." (2026-12-21)
@@ -269,6 +277,12 @@
 
 > "YES TO EVERYTHING; I approve your changes, and I trust your judgment—make whatever changes you deem necessary." (2026-12-26, about the whole list of changes for 0.14.0)
 
+> "That goes directly against the principle of "respecting the original mod's design"—a point I made very clear. If an NPC has a paralysis effect, it's because the mod author intended for it to paralyze the player every 5 seconds, and that's perfectly fine. Don't confuse "every spell has a purpose" with "every spell is unique," because a "purpose" encompasses more than just utility." (2026-12-26, about More Deadly Morrowind Denizens)
+
+> "It's a combination of both; it's a complex, intellectual, and creative design process. First, we apply my rules for magic cost wherever possible—especially when it comes to buffs. Next, we apply the balance guide for spells that deal damage or have harmful effects […]. Then, I identify all spells that feature a "poison" gimmick and apply the poison treatment: damage over time (DoT) for extended periods, with secondary effects—such as dealing double damage—applied accordingly. Finally, for any spells whose mechanics I personally reworked—to make them unique or special, to give them a distinct personality, or to reimagine their purpose or specialty—those changes take precedence over the modifications from the mod we are currently patching." (2026-12-26)
+
+> "based on the name, cost, and effect, does it give off the vibe of being a poisonous, acidic, or putrid spell?" (2026-12-26, about which spells get the poison treatment)
+
 ## 17. Poison
 
 > "My intention is for it to be a threat to the player, meaning the player takes it seriously, buys potions, and prepares for poison. But I don't want the player to abuse it excessively." (2026-12-24)
@@ -340,12 +354,6 @@
 > "Do not confuse this with the "potent poison" gimmick" (2026-12-25, about spells with several kinds of damage, which get no damage over time)
 
 *Claude: the formulas that came out of this are in DESIGN §4.4 and §6.3. Remmy approved the poison rules by themselves and the rest with the whole list.*
-
-> "Look for more rare interactions where the NPC cannot cast the spell Bethesda gave them." (2026-12-26)
-
-> "ignore that and just do it according to the list of NPCs that can't afford the spells Bethesda gave them" (2026-12-26, "that" is the cost rule for every spell)
-
-> "Paralysis will have vanilla costs but reduced duration." (2026-12-26)
 
 ## 20. Files and downloads
 

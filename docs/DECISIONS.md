@@ -563,35 +563,69 @@ For ESC 0.18.0. While playing 0.17.0, Remmy met Melar Baram, who failed Earwig a
 
 **Tested** in OpenMW 0.51: every spell and scroll can be cast, and the spells that people know didn't change. **Not tested:** real play, and enemies who cast these spells in a fight.
 
-## 32. Lower costs so that owners can cast their spells (2026-12-26)
+## 32. Illusion at vanilla's costs, and wards for one moment (2026-12-26)
 
-For ESC 0.19.0. Remmy asked for a list of people who can't cast the spells that Bethesda gave them, and then: "just do it according to the list of NPCs that can't afford the spells Bethesda gave them". This replaces an idea to use the cost rule (DESIGN §4.4) for every spell. The rule is DESIGN §4.6.
+For ESC 0.19.0. It began with a list of people who can't cast the spells that Bethesda gave them. Remmy: "I feel it's only a problem if it was intentional for those NPCs to cast those spells and they can no longer do so because of ESC." By that rule almost all of it was Bethesda's own doing. What ESC had caused was mostly dear Illusion spells: "which didn't actually need a nerf; I just freaked out".
 
-"Can't cast" means a chance under 50%, calculated at full fatigue for people in the main game who don't sell spells and have a hand-written spell list.
+| Spell | Until 0.18.0 | Now | Cost in vanilla |
+| --- | --- | --- | --- |
+| Brevusa's Averted Eyes | 20 | 10 | 10 |
+| Invisibility | 60 | 30 | 30 |
+| Concealment | 120 | 80 | 90 |
+| Hide | 80 | 40 | 30 |
+| Sotha's Grace | Sanctuary 1-20, cost 10 | 10, cost 3 | 3 |
+| Sanctuary | 20, cost 25 | 25, cost 15 | 15 |
+| Father's Hand | 5-40 for 30 s, cost 20 | 5-25 for 60 s, cost 5 | 5 |
+| Crying Eye | Blind 20 at range, cost 5 | 25 by touch, cost 2 | 2 |
+| Alad's Caliginy | 50, cost 25 | 50, cost 30 | 30 |
+| Erelvam's Wild Sty | 20-60, cost 15 | 5-75, cost 10 | 10 |
+| Paralysis | 5 s, cost 25 | 3 s, cost 10 | 10, for 5 s |
+| Medusa's Gaze | 15 s, cost 75 | 8 s, cost 40 | 45, for 15 s |
+| Flameguard, Frostguard, Shockguard | 95% for 30 s, cost 75 | 95% for 5 s, cost 7 | 90 |
+| Poisonguard | 95% for 600 s, cost 25 | 95% for 5 s, cost 3 | 90 |
+| Magickguard | 50% for 300 s, cost 45 | 95% for 5 s, cost 4 | 30 |
 
-| Spell | Cost before | Now | Owners under 50% before | Now |
-| --- | --- | --- | --- | --- |
-| Fifth Barrier | 70 | 60 | 15 of 20 | 0 |
-| Sixth Barrier | 100 | 70 | 19 of 21 | 0 |
-| Medusa's Gaze | 75, 15 s | 45, 8 s | 3 of 10 | 1 (45%) |
-| Sanctuary | 25 | 20 | 2 of 3 | 0 |
-| Absorb Willpower by touch | 35 | 30 | 4 of 11 | 0 |
+- **Who chose what:** the rule for the costs, Sanctuary, the sold Blind spells and the wards are Remmy's. Hide at 40, and the 3 and 8 s of the paralysis, are Claude's, approved by Remmy.
+- **Not changed:** Silence (the rule gives the same cost), Sound ("i made a mini rework of the families"), Demoralize and Frenzy (the rule would sell them for 3 or 4), the enemies' own Blind, the curses, and the base costs for spellmaking.
+- *Why the wards changed:* "nobody use them". "now the funtion of the spell is or stop a especific spell or pass a especific obsta like a lava river o a trap". It can't help with lava: that is a script that takes 20 health per second (seen in OpenMW's code). An idea of 200% for Poisonguard was replaced by 95%, so §4.6 holds.
+- **Scrolls:** Flameguard, Frostguard and Shockguard keep 30 s, because a nerfed spell isn't a nerfed scroll. Elevram's Sty follows its spell (5-75), and Baleful Suffering's Blind goes from 20 to 25, the strength that the spells have now (Claude).
 
-- **Who chose what:** Remmy chose to follow the list, and "Paralysis will have vanilla costs but reduced duration". The new costs and the 8 s are Claude's.
-- **All eight Absorb Attribute spells by touch** cost 30, so that they stay equal.
-- **Paralysis (touch) stays** 5 s for 25: nobody on the list fails it because of its cost.
-
-**Left alone, on purpose**
-- *No cost helps, because the owner's skill is too low:* Ghost Snake, Earwig, Righteousness, Bound Helm, and Absorb Strength, Speed and Agility for some owners. Bethesda's own numbers.
-- *Dear on Remmy's wish:* Absorb Health and the curses.
-- *Dear poison:* Deadly Poison and Potent Poison [Ranged] fail for four people who aren't hostile. Remmy's poison rule sets their costs.
-- *Big spells for few people:* God's Spark, God's Frost, Absorb Magicka, Absorb Fatigue, Energy Leech and some summons would have to lose a third of their cost or more.
+**Dropped on the way**
+- *The cost rule for all spells* that aren't for creatures. Remmy: "ignore that".
+- *Cheaper Barriers and Absorb Attribute spells.* The people who fail these failed them even more in vanilla.
+- *200% resistance, or 75% for 20 s,* for the wards.
 
 **Known costs**
-- **You buy and cast these cheaper too.** Sixth Barrier drops from 2000 to 1400 gold and takes 15 points less Alteration.
-- **Enemies get tougher:** by calculation, Sixth Barrier works 62% of the time for its owners instead of 20%.
+- **Strong effects are cheap to buy now.** The gate of 25 magicka (DESIGN §15.4) has more exceptions.
+- **Homemade copies stay dear:** a homemade 30 s of Invisibility costs about twice the sold one.
+- **Enemies profit too.** By calculation, nobody in the main game fails Medusa's Gaze or Sanctuary more than half the time (seven people did).
 
-**Tested** in OpenMW 0.51: every spell and scroll can be cast, and the spells that people know didn't change. **Not tested:** real fights.
+## 33. The Denizens keep their author's design (2026-12-26)
+
+For patch 0.14.0. It replaces the rule of decision 27 that ESC's design comes first in the patch for More Deadly Morrowind Denizens.
+
+Claude had given the paralysis spells a small drain of 30 s, so that an enemy waits before repeating them. Two things were wrong with that. A drain belongs to Destruction, and a spell counts as the school its caster is worst at, so Paralysis failed far more often than in the mod (Bodean: 94%, then 49%). And it went against the mod. Remmy: "That goes directly against the principle of "respecting the original mod's design" [...] If an NPC has a paralysis effect, it's because the mod author intended for it to paralyze the player every 5 seconds, and that's perfectly fine."
+
+Remmy's order of steps, "a complex, intellectual, and creative design process", is now DESIGN §17.9. What it gave for the 147 spells:
+
+| Group | Spells |
+| --- | --- |
+| Remmy's own reworks, no change | 4 |
+| The poison treatment: Corruption, Brainrot | 2 |
+| The mod's effects with a small repair: Regency (ranged), Storm Armor, Repast | 3 |
+| The mod's effects again, cost by the rule | 63 |
+| Buffs and summons: the mod's effects again, cheaper where the patch was | 36 |
+| Had the mod's effects already; one is cheaper | 39 |
+
+- **Corruption** is Weakness to Poison 100 and Poison 1 for 150 s, 300 damage in all. **Brainrot** is Poison 1 and Damage Magicka 1 for 75 s. Remmy let Claude judge which spells feel "poisonous, acidic, or putrid".
+- **Slough** sounds like rotting skin, but has no poison, so it stays.
+- **"Every spell has a purpose" doesn't mean "every spell is unique"** (Remmy). So Witch's Hex and Malacath's Condemnation are the same spell again, as in the mod.
+
+**Known costs**
+- **Fights are more dangerous.** Paralysis lasts up to 10 s and can come again at once, and many damage spells do about twice as much per cast as in patch 0.13.0. Most of those cost more, so they come fewer times.
+- **Enemies never cast Buoyant Curse** in OpenMW with the mod's effects.
+
+**Tested** in OpenMW 0.51 for both decisions: every spell and scroll works, the spells that people know didn't change, and all patches load and match their tables. By calculation, no Denizen fails a spell of the mod more often than without the patch. **Not tested:** real play, and any fight.
 
 ## Parked
 
@@ -618,4 +652,5 @@ For ESC 0.19.0. Remmy asked for a list of people who can't cast the spells that 
 | 2026-12-26 | Decision 29 added: curses for the undead and the Daedra, not for people (replaces part of 22), and one page in the installer (replaces parts of 17 and 28). |
 | 2026-12-26 | Decision 30 added: enemies lose the odd spells that the game adds (replaces part of 8), and Blind is a threat. |
 | 2026-12-26 | Decision 31 added: Sound and Silence at vanilla's costs, one Sound effect per spell. |
-| 2026-12-26 | Decision 32 added: lower costs where ESC's price stopped the owners from casting. |
+| 2026-12-26 | Decision 32 added: Invisibility, Sanctuary, Blind and Paralyze at vanilla's costs, and wards for 5 s. Replaces the dearer costs of decision 9 for them. |
+| 2026-12-26 | Decision 33 added: the Denizens keep their author's design (replaces part of 27). |

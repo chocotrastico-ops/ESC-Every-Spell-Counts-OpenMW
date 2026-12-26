@@ -90,8 +90,8 @@ The 125 scrolls in the plugin, with the new values. This list is made by `tools/
 | [IQ] Nerusi's Lockjaw | vanilla | vanilla | 112 |
 | [MN] Manarape | Absorb Magicka 100 | Target | 120 |
 | [AB] Fader's Leaden Flesh | Burden 400 for 10 s | Target | 60 |
-| [IB] Elevram's Sty | Blind 20-60% for 30 s | Target | 40 |
-| [IB&] Baleful Suffering | Blind 20% for 30 s, area 10 + Burden 200 for 10 s, area 10 + Demoralize Creature 85 for 10 s, area 10 + Demoralize Humanoid 85 for 10 s, area 10 + Disintegrate Armor 10-30, area 10 + Disintegrate Weapon 6-25, area 10 | Target | 150 |
+| [IB] Elevram's Sty | Blind 5-75% for 30 s | Target | 40 |
+| [IB&] Baleful Suffering | Blind 25% for 30 s, area 10 + Burden 200 for 10 s, area 10 + Demoralize Creature 85 for 10 s, area 10 + Demoralize Humanoid 85 for 10 s, area 10 + Disintegrate Armor 10-30, area 10 + Disintegrate Weapon 6-25, area 10 | Target | 150 |
 | [MDR] Alvusia's Warping | Dispel 100% | Target | 60 |
 | [MDR&] Corrupt Arcanix | Dispel 100%, area 10 + Damage Magicka 20, area 10 | Target | 100 |
 

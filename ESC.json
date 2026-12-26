@@ -499,7 +499,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -522,7 +522,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -637,7 +637,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -660,7 +660,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -683,7 +683,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -729,7 +729,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -821,7 +821,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -867,7 +867,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -890,7 +890,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -1785,7 +1785,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -2252,7 +2252,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 120,
+      "cost": 80,
       "flags": ""
     }
   },
@@ -2464,22 +2464,22 @@
     "type": "Spell",
     "flags": "",
     "id": "crying eye",
-    "name": "[IB1] Crying Eye",
+    "name": "[IBT1] Crying Eye",
     "effects": [
       {
         "magic_effect": "Blind",
         "skill": "None",
         "attribute": "None",
-        "range": "OnTarget",
+        "range": "OnTouch",
         "area": 0,
         "duration": 30,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 25,
+        "max_magnitude": 25
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -4455,13 +4455,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 30,
-        "min_magnitude": 20,
-        "max_magnitude": 60
+        "min_magnitude": 5,
+        "max_magnitude": 75
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -4916,14 +4916,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 60,
         "min_magnitude": 5,
-        "max_magnitude": 40
+        "max_magnitude": 25
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -5015,7 +5015,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 60,
+      "cost": 70,
       "flags": ""
     }
   },
@@ -5397,14 +5397,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 5,
         "min_magnitude": 95,
         "max_magnitude": 95
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 75,
+      "cost": 7,
       "flags": ""
     }
   },
@@ -6078,14 +6078,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 5,
         "min_magnitude": 95,
         "max_magnitude": 95
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 75,
+      "cost": 7,
       "flags": ""
     }
   },
@@ -7483,7 +7483,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 80,
+      "cost": 40,
       "flags": ""
     }
   },
@@ -7575,7 +7575,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 60,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -7836,7 +7836,7 @@
     "type": "Spell",
     "flags": "",
     "id": "magickguard",
-    "name": "[RM4] Magickguard",
+    "name": "[RM^] Magickguard",
     "effects": [
       {
         "magic_effect": "ResistMagicka",
@@ -7844,14 +7844,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 300,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "duration": 5,
+        "min_magnitude": 95,
+        "max_magnitude": 95
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 45,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -8104,7 +8104,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 45,
+      "cost": 40,
       "flags": ""
     }
   },
@@ -8324,14 +8324,14 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 5,
+        "duration": 3,
         "min_magnitude": 1,
         "max_magnitude": 1
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -8431,7 +8431,7 @@
     "type": "Spell",
     "flags": "",
     "id": "poisonguard",
-    "name": "[RO4^] Poisonguard",
+    "name": "[RO^] Poisonguard",
     "effects": [
       {
         "magic_effect": "ResistPoison",
@@ -8439,14 +8439,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 600,
+        "duration": 5,
         "min_magnitude": 95,
         "max_magnitude": 95
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -9348,13 +9348,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 25,
+        "max_magnitude": 25
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
       "flags": "PC_START_SPELL"
     }
   },
@@ -9814,14 +9814,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 5,
         "min_magnitude": 95,
         "max_magnitude": 95
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 75,
+      "cost": 7,
       "flags": ""
     }
   },
@@ -9923,7 +9923,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 70,
+      "cost": 100,
       "flags": ""
     }
   },
@@ -10009,13 +10009,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 1,
-        "max_magnitude": 20
+        "min_magnitude": 10,
+        "max_magnitude": 10
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -19133,8 +19133,8 @@
         "range": "OnTarget",
         "area": 10,
         "duration": 30,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 25,
+        "max_magnitude": 25
       },
       {
         "magic_effect": "Burden",
@@ -19889,8 +19889,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 30,
-        "min_magnitude": 20,
-        "max_magnitude": 60
+        "min_magnitude": 5,
+        "max_magnitude": 75
       }
     ],
     "data": {

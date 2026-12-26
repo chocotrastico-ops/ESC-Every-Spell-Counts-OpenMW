@@ -50,15 +50,15 @@ Each folder in `patches/` is a small separate mod. Install it only if you use th
 | --- | --- | --- | --- | --- |
 | [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | 0.13.0 | TR_Mainland 26.11a, Tamriel_Data 26.08 | `TR_Mainland.esm`, `Tamriel_Data.esm` | [72, sold by its vendors, and 10 creatures](patches/Tamriel%20Rebuilt/SPELLS.md) |
 | [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | 0.13.0 | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies, and 19 creatures](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
-| [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.13.0 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [147, cast by its enemies](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
-| [More Deadly Morrowind Denizens + Beware the Sixth House](patches/More%20Deadly%20Morrowind%20Denizens%20%2B%20Beware%20the%20Sixth%20House/) | 0.13.0 | both mods, same versions | both of their plugins | the same 165, and 19 creatures |
-| [All Patches](patches/All%20Patches/) | 0.13.0 | all three mods, same versions | all four of their plugins | the same 237, and 29 creatures |
+| [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.14.0 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [147, cast by its enemies](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
+| [More Deadly Morrowind Denizens + Beware the Sixth House](patches/More%20Deadly%20Morrowind%20Denizens%20%2B%20Beware%20the%20Sixth%20House/) | 0.14.0 | both mods, same versions | both of their plugins | the same 165, and 19 creatures |
+| [All Patches](patches/All%20Patches/) | 0.14.0 | all three mods, same versions | all four of their plugins | the same 237, and 29 creatures |
 
 To install one by hand, add its folder as a data directory and enable its ESP **below** ESC and the mod it is for. The game doesn't start with a patch if one of the plugins it needs is missing. You can use all three together, or a merged patch **instead of** the separate ones that are in it.
 
 Good to know:
 
-- **Tamriel Rebuilt's design comes first in its patch:** no spell loses an effect, and "perfect" spells stay at 100%. So a few of them are better than ESC's own. In the other two patches ESC's design comes first, with the ideas of the mod.
+- **Tamriel Rebuilt's design comes first in its patch:** no spell loses an effect, and "perfect" spells stay at 100%. So a few of them are better than ESC's own. In the patch for Beware the Sixth House ESC's design comes first, with the ideas of the mod. The Denizens keep their author's effects, except for six spells.
 - **The other mod's people cast the changed spells too,** so some fights change.
 - **Another mod that edits the same creature** conflicts with ESC or a patch: the last one loaded wins. ESC changes 71: the seven Ash Vampires, most undead except ordinary skeletons, Dremora, Hungers, Winged Twilights, Golden Saints, Hircine's Aspects, five Centurion Spiders, three ash ghouls, the Goblin, the Blighted Shalk and a few unique ones ([who gets what](docs/DESIGN.md#9-npcs-and-creatures)). The Tamriel Rebuilt patch changes ten more, and the one for Beware the Sixth House 19.
 - **Not covered:** scrolls and unsold spells of Tamriel Rebuilt, the creature add-on of More Deadly Morrowind Denizens, and the modular files of Beware the Sixth House.
