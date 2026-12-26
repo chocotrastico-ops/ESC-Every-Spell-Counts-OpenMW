@@ -85,7 +85,7 @@ The plugin holds only the spells in the tables. The other vanilla auto-calc spel
 
 **Script change it needed:** the NPC script stopped as soon as an NPC already knew the first spell on its list. With the engine giving spells too, 153 NPCs would have lost the rest, so it now checks every spell. `dev/engine_tests/` tests this in the real engine.
 
-**Rejected:** *removing the extra spells by script* (more work per NPC, for something Remmy doesn't mind).
+**Rejected then:** *removing the extra spells by script* (more work per NPC, for something Remmy doesn't mind). Decision 30 does it after all, because of which spells they are.
 
 ## 9. Economy by game settings and base costs, no scripts (2026-12-21)
 
@@ -489,6 +489,51 @@ For ESC 0.16.0. Remmy: "A problem I've detected: curses", after seeing that 113 
 
 **Tested** in OpenMW 0.51: nobody gets a curse from the script, people who already had one lose it (a stand-in for an older save), and all 71 creatures have the magicka for every spell they know. **Not tested:** real fights, a real old save, and the installer in a real mod manager.
 
+## 30. No odd spells for enemies, and a Blind that threatens (2026-12-26)
+
+For ESC 0.17.0. Remmy asked to review the spells that enemies get, for "any unusual ones that probably shouldn't be there", then chose this rule and asked for care: "Make no mistakes." The words are in INTENT §8, the rules in DESIGN §7 and §9.8.
+
+**The cause:** the odd spells hardly come from the script. The game itself hands out the 273 spells that ESC leaves vanilla (decision 8), and without ESC's own spells to compete with, it reaches for the worst. In vanilla 2 enemies know Slave Belt (Dispel 5%), with 0.16.0 it was 297.
+
+*Why it matters:* the number of spells is no problem (Remmy, decision 8), but OpenMW rates many of these above a real attack (DESIGN §2.16). A drain of a skill outranks Greater Fireball, and Red Despair, which takes 6 Willpower for 5 s, was, by calculation, cast by half of those who knew it.
+
+**The rule:** auto-stat enemies keep what the script picks by vanilla's rules. What the game adds goes, with four exceptions. Claude judged each of the 103 kinds of extras:
+
+| Extra | How many had it | Verdict |
+| --- | --- | --- |
+| Troll's Blood, Strong Heal Companion | 179, 43 | **stay**: they heal the caster, and for 130 enemies they are the only healing |
+| Shard, Ghost Guard | 86, 176 | **stay**: a cheap ranged attack, and a ghost for 30 s |
+| Bone Guard | 153 | goes: a skeleton for 10 s, and 151 of the 153 have a better summon |
+| Ironhand, Red Despair | 151, 170 | go: they were cast instead of real damage. Remmy had already kept such fatigue spells for sellers (decision 21) |
+| Fierce Fire, Frost and Shock Shield, Shock Shield | 249 to 281 | go: the small versions of the shields that decision 21 took away |
+| Dispel 5% (Slave Belt, Self Dispel, Touch Dispel) | 258 to 297 | go: they nearly always fail |
+| Weakness to Blight, Corprus and "Corpus" Disease | 235 to 268 | go: never cast |
+| Weak drains of attributes and skills | 1 to 138 | go: long and weak, so they come before damage |
+| Great Open, Great Heal Companion, Frenzy, Calm, Resist, Fortify and the rest | 1 to 285 | go: never cast in a fight |
+
+- **Thirteen go even if vanilla's rules pick them:** Test Spell, the three Dispels, the four small shields, the three weaknesses, and Absorb Luck and Absorb Willpower [Ranged], which both absorb Agility by Bethesda's mistake. They leave after the picking, so no other spell loses its place.
+- **Cures by touch** (Seryn's Gift, Cure Poison on Touch) are for sellers only. *Seen in the engine:* a poisoned enemy with only one of these casts it again and again, on its opponent, and stays poisoned. An enemy who also knows Bandit's Cure uses that.
+- **Never taken away:** a spell that ESC changed and another mod's script teaches (Krieps in Tamriel Rebuilt learns Poisonous Touch), and the spells of a race.
+
+**Blind** (Remmy: "a genuine threat to the player"). Two vanilla spells have this name. One blinds the caster, by 10% for 10 s; the other hits by touch, 20% for 10 s. Both are 40% for 30 s now, for 15 magicka, and the first is thrown at you. The numbers are Claude's. *Why:*
+- **40:** by the engine's formula, a player with weapon skill 50 and full fatigue hits an enemy with 15 evasion about 65% of the time, and 25% when blinded. With skill 90 it falls from 100% to 75% (Agility 50, Luck 40). The sold ones by touch are 50 for 25 magicka and 20-60 for 15.
+- **30 s**, like ESC's other Blinds, so an enemy casts it once per half minute. *Seen in the engine:* six of six cast it on the player first, then went on with other spells.
+- **Ranged,** because a mage who has to touch you walks into your sword.
+- **Who:** auto-stat enemies with Illusion 40 or more who aren't vendors, 149 in the main game, vampires among them. The game had given the useless one to 174. Without this rule nobody would get it, because the game doesn't hand out a spell that ESC changed.
+
+**Known costs**
+- 510 kinds of people in the main game lose about 10 spells each, also in an older save.
+- **Tamriel Rebuilt:** 1,545 kinds of its and the main game's people lose about 9 each, 382 know Blind, and 81 with a hand-written list lose a cure by touch. Five of its people end up without a spell, because all they had was the three Dispels of 5%. In the main game nobody does.
+- **Harder enemies:** Blind hurts warriors and archers; a mage only sees less. Cure: Dispel, or kill the caster. It can be resisted in part, and a thrown spell can miss.
+- By calculation, enemies cast damage spells about as often as before: the odd spells go, and Blind takes some of the time. Poison still comes first for 187 of the 196 who know a cheap one.
+- 17 people with a hand-written list lose Seryn's Gift. Five others with a hand-written list keep Blind, which now hits you.
+- Arara Uvulas teaches the player the Blind by touch, so that reward is better too.
+- In an older save, about 37 people below Illusion 40 keep the Blind that the game gave them.
+
+**Rejected:** *a list of all odd names* (about 45 more names, and others would take their places); *Blind left to the game* (it would cost 60 magicka or more); *a Blind for everybody*.
+
+**Tested** in OpenMW 0.51, with all 3,040 people of the main game and 12,784 with Tamriel Rebuilt: nobody loses a normal spell of vanilla's by this rule, except a few that do nothing in a fight, such as Great Open. Enemies cast Blind on a player with a weapon in hand. The test had to put the Blind on the player itself, because bolts hit nothing without the game's models. **Not tested:** real play, a real old save, how dark the screen looks.
+
 ## Parked
 
 - **Random strengths that hardly vary** (DESIGN §2.15): about 98 effects have a range and vanilla's 1 s. Writing 0 s would make them real gambles, for you and for enemies. Found while testing the curses; not decided.
@@ -512,3 +557,4 @@ For ESC 0.16.0. Remmy: "A problem I've detected: curses", after seeing that 113 
 | 2026-12-26 | Decision 27 added: Remmy's damage and cost rules, spells for the dead, ESC's design first in the Denizens patch; replaces the rest of 16, the frost spells of 22 and the burns of 15. |
 | 2026-12-26 | Decision 28 added: antidotes, file names (replaces the name in 6) and merged patches. |
 | 2026-12-26 | Decision 29 added: curses for the undead and the Daedra, not for people (replaces part of 22), and one page in the installer (replaces parts of 17 and 28). |
+| 2026-12-26 | Decision 30 added: enemies lose the odd spells that the game adds (replaces part of 8), and Blind is a threat. |

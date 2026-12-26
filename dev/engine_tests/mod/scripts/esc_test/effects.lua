@@ -17,6 +17,9 @@ local CALM = {
     'naspis apinia', 'mevil molor', 'arvama rathri', 'agrippina herennia', 'urene arvel', 'telis salvani',
 }
 
+-- Enemies who know Blind and, by calculation, cast it first or second.
+local BLINDERS = { 'arvela falas', 'felsa hleran', 'orval llaren', 'ranor dralas', 'bronosa nedalor', 'galar baren' }
+
 local packages = {}
 
 local function check(ok, name, detail)
@@ -122,6 +125,36 @@ local function testBurden(player)
     remove({ guard })
 end
 
+-- In a fight, enemies who know Blind must cast it once on a player with a weapon in hand, then do something else.
+-- Without the game's own models a bolt hits nothing, so the test applies Blind when an enemy pays for it.
+local function testBlind(player)
+    player:sendEvent('EscTestDraw')
+    local blinders, blinded, again = 0, 0, 0
+    for _, id in ipairs(BLINDERS) do
+        local npc = spawn(id, 600, 0)
+        wait(0.5)
+        npc:sendEvent('EscTestFight', { target = player })
+        local magicka, casts = Actor.stats.dynamic.magicka(npc), 0
+        local before, stop = magicka.current, core.getSimulationTime() + 15
+        while core.getSimulationTime() < stop do
+            coroutine.yield()
+            local spell = Actor.getSelectedSpell(npc)
+            if magicka.current < before - 0.5 and spell and spell.id == 'blindself' then
+                casts = casts + 1
+                cast(player, spell.id, npc)
+            end
+            before = magicka.current
+        end
+        if casts > 0 then blinders = blinders + 1 end
+        if Actor.activeEffects(player):getEffect('blind').magnitude >= 40 then blinded = blinded + 1 end
+        if casts > 1 then again = again + 1 end
+        remove({ npc })
+    end
+    -- Like most harmful magic, it can be resisted in part, so not every cast blinds by the full 40.
+    check(blinders == #BLINDERS and again == 0 and blinded >= #BLINDERS / 3, 'Enemies cast Blind on the player, once',
+        string.format('%d of %d did within 15 s, %d hit with full strength, %d repeated it too soon', blinders, #BLINDERS, blinded, again))
+end
+
 local function testLoans()
     local health = spawn('fargoth', 300, 0)
     local magicka = spawn('fargoth', -300, 0)
@@ -153,6 +186,7 @@ local run = coroutine.create(function()
     testFear(player)
     testFrenzy(player)
     testBurden(player)
+    testBlind(player)
     testLoans()
     print('[ESC test] DONE')
     core.quit()

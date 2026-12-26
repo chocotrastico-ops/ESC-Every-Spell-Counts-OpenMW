@@ -151,6 +151,12 @@
 
 > "[…] remove any "unnecessary" or "obstructive" ones from the pool. For instance, with *Burden*, we really only need the most annoying tier, right? And it should only be available to mages proficient in Alteration." (2026-12-24, about the spells that enemies get)
 
+> "It would be a good idea to review all the spells in the table to see if there are any unusual ones that probably shouldn't be there." (2026-12-26, about the spells that enemies get)
+
+> "How do we know that this won’t break essential vanilla behavior—for example, an NPC missing a spell they ought to have, or a creature that ends up with no spells at all?" (2026-12-26)
+
+> "[…] take the time to reflect and carefully determine which spells to keep and which to discard. Make no mistakes. Additionally, adjust the "blind" spell to make it a genuine threat to the player (if possible)." (2026-12-26)
+
 *Claude: "it's better to buff them (without overdoing it)" is about leaning, not a rule that enemy spells need more damage. Claude had read it that way, and Remmy removed that rule in §19.*
 
 ## 9. Platform and code
