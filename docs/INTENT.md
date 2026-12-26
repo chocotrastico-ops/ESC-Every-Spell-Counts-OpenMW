@@ -283,6 +283,8 @@
 
 > "same total damage range […] longer duration" (2026-12-24, about Kwama Poison)
 
+> "In [ESC], you should reduce the gold cost of antidotes (poison-curing potions) to 3 gold, and also reduce their weight to 0.1. If you can find an in-game icon that looks good—perhaps a special bottle—that would be great; if not, that’s fine too (only if you happen to find an appropriate icon)." (2026-12-26)
+
 ## 18. Curses and the dead
 
 > "With the exception of "Ash Curse," you should redesign all curses to be long-duration effects (300 seconds). […] Each one would also deal a one-time attribute-damage effect upon impact (ranging from minor to severe)" (2026-12-24)
@@ -318,3 +320,11 @@
 > "Do not confuse this with the "potent poison" gimmick" (2026-12-25, about spells with several kinds of damage, which get no damage over time)
 
 *Claude: the formulas that came out of this are in DESIGN §4.4 and §6.3. Remmy approved the poison rules by themselves and the rest with the whole list.*
+
+## 20. Files and downloads
+
+> "Rename the .esp file to "[ESC] - [Every Spell Counts]" (including the brackets), and rename the patches to "[ESC] - [*patch name*]"." (2026-12-26)
+
+> "Create two additional versions of the patch: one that merges MDMD and BWO6, and another that merges all three patches, including the patch for TR." (2026-12-26)
+
+*Claude: "BWO6" is read as Beware the Sixth House.*

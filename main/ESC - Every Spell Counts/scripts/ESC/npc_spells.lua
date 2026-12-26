@@ -34,7 +34,7 @@ do
     end
 end
 if not needed then
-    print("[ESC] The plugin 'ESC - Every Spell Counts.ESP' is not loaded, so the NPC spell script does nothing.")
+    print("[ESC] The plugin '[ESC] - [Every Spell Counts].ESP' is not loaded, so the NPC spell script does nothing.")
     return {}
 end
 

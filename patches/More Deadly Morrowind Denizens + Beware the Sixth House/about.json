@@ -1,0 +1,10 @@
+{
+  "name": "More Deadly Morrowind Denizens + Beware the Sixth House",
+  "version": "0.13.0",
+  "plugin": "[ESC] - [More Deadly Morrowind Denizens + Beware the Sixth House].ESP",
+  "summary": "Two patches in one file. It plays the same as the two separate ones.",
+  "merges": [
+    "Beware the Sixth House",
+    "More Deadly Morrowind Denizens"
+  ]
+}

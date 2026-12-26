@@ -21,7 +21,7 @@ design-scrolls.md holds the scrolls. A new effect becomes an Enchanting record, 
 price a Book record; what a scroll keeps from vanilla is left out (decision 12).
 
 economy.md in the same folder adds the game settings and the effect base costs whose
-ESC value differs from vanilla (decision 9).
+ESC value differs from vanilla (decision 9), and the price and weight of the antidotes (decision 28).
 
 Before writing, every table row's "Vanilla" column is re-created from the masters and
 compared, so a table that no longer matches the game data is caught.
@@ -58,11 +58,12 @@ FOR_SALE = ROOT / "tools" / "spells_for_sale.json"  # used by make_spell_list.py
 SCROLL_GROUPS = ROOT / "tools" / "scroll_groups.json"  # used by make_spell_list.py
 CREATURE_HEADERS = ["| Creature | ID | Loses | Gets | Intelligence | Why |", "| Creature | ID | Loses | Gets | Intelligence | Speed | Why |"]
 CREATURE_STATS = ["intelligence", "speed"]  # what a creature table may change
+POTION_HEADER = "| Potion | ID | Gold before | Gold | Weight before | Weight | Why |"
 SCROLL_HEADER = "| New name | Scroll | ID | Vanilla | ESC | Gold before | Gold | Why |"
 VERSION = json.loads((ROOT / "main" / "ESC - Every Spell Counts" / "about.json").read_text(encoding="utf-8"))["version"]
 DESCRIPTION = (
     f"ESC - Every Spell Counts {VERSION}: every vanilla spell and scroll reworked so it is usable, useful and worth casting. "
-    "OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too."
+    "OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too."
 )
 
 SPELL_VALUE_MULT = 20  # fSpellValueMult in economy.md; main() checks that they agree
@@ -239,6 +240,26 @@ def read_economy(folder: Path) -> tuple[dict[str, tuple[float, float]], dict[str
     return settings, base_costs
 
 
+def build_potions(path: Path, potions: dict[str, dict], errors: list[str]) -> list[dict]:
+    """economy.md's potions: the master's whole record with another price and weight. Adds problems to errors."""
+    records, in_table = [], False
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line == POTION_HEADER:
+            in_table = True
+        elif not line.startswith("|"):
+            in_table = False
+        elif in_table and not line.startswith("|---"):
+            name, pid, gold_before, gold, weight_before, weight, _ = [c.strip() for c in line.strip().strip("|").split("|")]
+            old = potions.get(pid.strip("`").lower())
+            if old is None or (old["name"], old["data"]["value"], old["data"]["weight"]) != (name, int(gold_before), float(weight_before)):
+                errors.append(f"economy.md: potion {pid} is not {name!r}, {gold_before} gold, weight {weight_before} in the masters")
+                continue
+            records.append(dict(old, data=dict(old["data"], value=int(gold), weight=float(weight))))
+    if not records:
+        errors.append("economy.md: the table of potions is missing")
+    return sorted(records, key=lambda r: r["id"])
+
+
 def read_creatures(path: Path) -> list[dict]:
     """The creatures of a table: id, the spell they lose (or None), those they get, their Intelligence and Speed (or None)."""
     rows, columns = [], None
@@ -369,6 +390,7 @@ def main() -> int:
     books: dict[str, dict] = {}
     enchantments: dict[str, dict] = {}
     creatures: dict[str, dict] = {}
+    potions: dict[str, dict] = {}
     worn: set[str] = set()  # enchantments on anything that is not a book
     with tempfile.TemporaryDirectory() as tmp:
         for esm in args.masters:
@@ -385,6 +407,8 @@ def main() -> int:
                     enchantments[rec["id"].lower()] = rec
                 elif rec["type"] == "Creature":
                     creatures[rec["id"].lower()] = rec
+                elif rec["type"] == "Alchemy":
+                    potions[rec["id"].lower()] = rec
                 elif rec.get("enchanting"):
                     worn.add(rec["enchanting"].lower())
     effect_ids = list(mgef)
@@ -501,6 +525,7 @@ def main() -> int:
     errors += [f"enchantment {r['id']!r} is also on a weapon, armor or clothing"
                for r in new_enchantments if r["id"].lower() in worn]
     new_creatures = build_creatures(read_creatures(args.design / "design-creature-spells.md"), creatures, set(spells), errors)
+    new_potions = build_potions(args.design / "economy.md", potions, errors)
     missing = set(design) - {r["id"].lower() for r in records}
     errors += [f"designed spell {m!r} was not written" for m in sorted(missing)]
     for w in warnings:
@@ -513,7 +538,7 @@ def main() -> int:
 
     new_settings.sort(key=lambda r: r["id"])
     new_effects.sort(key=lambda r: effect_ids.index(r["effect_id"]))
-    records = new_settings + new_effects + records + new_creatures + new_enchantments + new_books
+    records = new_settings + new_effects + records + new_creatures + new_enchantments + new_books + new_potions
 
     header = {
         "type": "Header", "flags": "", "version": 1.3, "file_type": "Esp",
@@ -535,7 +560,7 @@ def main() -> int:
         SCROLL_GROUPS.write_text(json.dumps(groups, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{args.output.name}: {changed} designed spells, {len(new_books)} scroll names and prices, "
           f"{len(new_enchantments)} scroll effects, {len(new_settings)} game settings, "
-          f"{len(new_effects)} effect base costs, {len(new_creatures)} creatures, {len(records)} records.")
+          f"{len(new_effects)} effect base costs, {len(new_creatures)} creatures, {len(new_potions)} potions, {len(records)} records.")
     return 0
 
 

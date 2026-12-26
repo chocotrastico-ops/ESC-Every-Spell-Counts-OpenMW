@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build "ESC - Every Spell Counts.ESP" from the canonical ESC.json source.
+"""Build "[ESC] - [Every Spell Counts].ESP" from the canonical ESC.json source.
 
 Requires Greatness7/tes3conv (v0.4.1 or compatible) on PATH.
 The checked-in ESC.json is the source of truth (tools/sync_spells.py writes it
@@ -25,7 +25,7 @@ from typing import Any
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "ESC.json"
 MAIN = ROOT / "main" / "ESC - Every Spell Counts"  # what a player installs
-PLUGIN_NAME = "ESC - Every Spell Counts.ESP"
+PLUGIN_NAME = "[ESC] - [Every Spell Counts].ESP"
 DEFAULT_OUTPUT = MAIN / PLUGIN_NAME
 
 

@@ -67,6 +67,8 @@ The whole mod is one ESP, named in full "ESC - Every Spell Counts.ESP", with Mor
 
 **Masters:** all three, because the tables cover Tribunal and Bloodmoon spells too.
 
+*Since 0.15.0 the files are called "[ESC] - [Every Spell Counts]" (decision 28).*
+
 ## 7. Git-only workflow (2026-12-19)
 
 Everything is edited through this repository, by branch and pull request; ESP files are never handed over in chat, and no new ESP is made until Remmy asks.
@@ -445,6 +447,24 @@ For ESC 0.14.0 and two patches. The rules are in DESIGN §4.4, §6.3, §9.3, §9
 
 **Not decided:** spells for the undead that Tamriel Rebuilt adds, ranged spells for ESC's own ash ghouls, and the cost rule for the other spells of the Tamriel Rebuilt patch. **Not tested:** the fights.
 
+## 28. Antidotes, file names and merged patches (2026-12-26)
+
+For ESC 0.15.0. Remmy asked for these three things, read the implications and said "ok go". Remmy's words are in INTENT §17 and §20.
+
+**Antidotes: 3 gold, weight 0.1** (Remmy's numbers). Remmy gave no reason; *Claude's reading:* it fits the older wish that the player "buys potions, and prepares for poison".
+- **The two Spoiled antidotes cost 1** (Claude, approved): at vanilla's 10 they would be dearer than the good one. They get the weight of 0.1 as well, because they cure poison too.
+- **The picture stays vanilla's for now.** Remmy wants "perhaps a special bottle" if one fits. Claude's candidate is the Telvanni Bug Musk bottle, which no other vanilla item uses, but Claude can't see the game's pictures. Remmy decides after looking at it.
+
+**Known costs:** poison is a smaller threat when its cure costs 3 gold, and the Cure Poison spell (100 gold) is less worth buying. **VARI changes the same three potions** (50, 5 and 5 gold, weight 1): the last one loaded wins, so ESC has to come after VARI. VARI itself doesn't change. The spoiled antidotes that Tamriel_Data adds stay at 10 gold.
+
+**File names** (Remmy): "[ESC] - [Every Spell Counts]" and "[ESC] - [*patch name*]", with the brackets. The `.omwscripts` file follows (Claude, approved), so that both stand together in the launcher. The folders in `main/` and `patches/` keep their names, so data paths stay right.
+
+**Known costs:** everyone has to remove the old files and enable the new ones once, and patches of 0.12.0 and older don't work with the renamed ESC. By OpenMW's code, an old save asks whether to load without the old file name; not tried.
+
+**Merged patches** (Remmy): one for More Deadly Morrowind Denizens and Beware the Sixth House, one for all three. They are built from the separate patches, which stay, and hold the same records. *Why built and not written:* a second source would drift apart from the first. **Known cost:** the game doesn't start if one of the mods is missing. The installer asks first: separate or merged.
+
+**Tested:** the game loads the new names, and shows the new prices and every spell of the merged patches (OpenMW 0.51, engine tests). **Not tested:** the installer's new page in a real mod manager.
+
 ## Parked
 
 - **Random strengths that hardly vary** (DESIGN §2.15): about 98 effects have a range and vanilla's 1 s. Writing 0 s would make them real gambles, for you and for enemies. Found while testing the curses; not decided.
@@ -466,3 +486,4 @@ For ESC 0.14.0 and two patches. The rules are in DESIGN §4.4, §6.3, §9.3, §9
 | 2026-12-24 | For 0.12.0: decision 20 (new name tags, replaces the letters of 13), 21 (a shorter spell list for enemies, narrows 4 and 8), 22 (curses and the dead), 23 (Ash Vampires and other big enemies), 24 (quirky spells, knockouts, Levitate; changes parts of 18). |
 | 2026-12-25 | Decision 25 added: Wrath on target, Hand on touch; replaces "Hands are thrown" of 23. Decision 26 added: ESC's design comes first in the Sixth House; replaces 16 for that mod. |
 | 2026-12-26 | Decision 27 added: Remmy's damage and cost rules, spells for the dead, ESC's design first in the Denizens patch; replaces the rest of 16, the frost spells of 22 and the burns of 15. |
+| 2026-12-26 | Decision 28 added: antidotes, file names (replaces the name in 6) and merged patches. |

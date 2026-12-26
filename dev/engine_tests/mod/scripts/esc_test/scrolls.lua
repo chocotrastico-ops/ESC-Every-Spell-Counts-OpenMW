@@ -94,6 +94,12 @@ local function testRecords()
     remove({ target })
 end
 
+local function printPotions()
+    for _, p in ipairs(types.Potion.records) do
+        print(string.format('[ESC test] POTION %s|%s|%d|%.3f', p.id, p.name, p.value, p.weight))
+    end
+end
+
 local function testHealing()
     local npc = spawn('imperial guard', 300, 0)
     wait(0.3)
@@ -228,6 +234,7 @@ local run = coroutine.create(function()
     local player = world.players[1]
     player:sendEvent('EscTestSetHealth', { base = 1e6, current = 1e6 })
     testRecords()
+    printPotions()
     world.setSimulationTimeScale(2)
     testHealing()
     testGreyDeath(player)

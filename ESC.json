@@ -5,8 +5,8 @@
     "version": 1.3,
     "file_type": "Esp",
     "author": "chocotrastico-ops",
-    "description": "ESC - Every Spell Counts 0.14.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too.",
-    "num_objects": 759,
+    "description": "ESC - Every Spell Counts 0.15.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
+    "num_objects": 762,
     "masters": [
       [
         "Morrowind.esm",
@@ -21529,6 +21529,104 @@
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
+    }
+  },
+  {
+    "type": "Alchemy",
+    "flags": "",
+    "id": "p_cure_poison_s",
+    "name": "Potion of Cure Poison",
+    "script": "",
+    "mesh": "m\\Misc_Potion_Fresh_01.nif",
+    "icon": "m\\Tx_potion_fresh_01.tga",
+    "effects": [
+      {
+        "magic_effect": "CurePoison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "weight": 0.1,
+      "value": 3,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Alchemy",
+    "flags": "",
+    "id": "p_drain_magicka_q",
+    "name": "Spoiled Cure Poison Potion",
+    "script": "",
+    "mesh": "m\\Misc_Potion_Quality_01.nif",
+    "icon": "m\\Tx_potion_quality_01.tga",
+    "effects": [
+      {
+        "magic_effect": "DrainMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 40,
+        "min_magnitude": 15,
+        "max_magnitude": 15
+      },
+      {
+        "magic_effect": "CurePoison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "weight": 0.1,
+      "value": 1,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Alchemy",
+    "flags": "",
+    "id": "p_drain_speed_q",
+    "name": "Spoiled Cure Poison Potion",
+    "script": "",
+    "mesh": "m\\Misc_Potion_Quality_01.nif",
+    "icon": "m\\Tx_potion_quality_01.tga",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 40,
+        "min_magnitude": 15,
+        "max_magnitude": 15
+      },
+      {
+        "magic_effect": "CurePoison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "weight": 0.1,
+      "value": 1,
+      "flags": ""
     }
   }
 ]
