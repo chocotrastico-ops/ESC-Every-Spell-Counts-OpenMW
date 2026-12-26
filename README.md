@@ -25,8 +25,8 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 | Part | Version |
 | --- | --- |
-| Installer (FOMOD) | 0.17.0 |
-| ESC - Every Spell Counts | 0.17.0 |
+| Installer (FOMOD) | 0.18.0 |
+| ESC - Every Spell Counts | 0.18.0 |
 
 The patches have their own versions, [below](#patches-for-other-mods). Everything becomes 1.0.0 after Remmy has played it.
 

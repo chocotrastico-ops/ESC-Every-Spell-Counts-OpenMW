@@ -249,17 +249,17 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [IN] Night-Eye | Night Eye 20 for 300 s | Self | 10 | 31 | 200 |
 | [IP2] Medusa's Gaze | Paralyze for 15 s | Target | 75 | 64 | 1,500 |
 | [IPT1] Paralysis | Paralyze for 5 s | Touch | 25 | 39 | 500 |
-| [IQ1] Silence | Silence for 10 s | Target | 25 | 39 | 500 |
-| [IQ2] Far Silence | Silence for 20 s | Target | 50 | 51 | 1,000 |
+| [IQ1] Silence | Silence for 10 s | Target | 15 | 34 | 300 |
+| [IQ2] Far Silence | Silence for 20 s | Target | 30 | 41 | 600 |
 | [IR&] Rally Humanoid | Rally Humanoid 85 for 30 s + Restore Fatigue 5 for 30 s | Target | 10 | 31 | 200 |
 | [IRT&] Rallying Touch | Rally Humanoid 85 for 30 s + Restore Fatigue 5 for 30 s | Touch | 5 | 29 | 100 |
-| [IS1+] Earwig | Sound 5-15% for 30 s, area 20 + Sound 20% for 5 s, area 20 | Target | 10 | 31 | 200 |
-| [IS1] Noise | Sound 5-15% for 30 s, area 10 + Sound 20% for 5 s, area 10 | Target | 5 | 29 | 100 |
-| [IS2+] Cruel Earwig | Sound 10-30% for 30 s, area 20 + Sound 40% for 5 s, area 20 | Target | 25 | 39 | 500 |
-| [IS2] Cruel Noise | Sound 10-30% for 30 s, area 10 + Sound 40% for 5 s, area 10 | Target | 20 | 36 | 400 |
-| [IS3+] Dire Earwig | Sound 20-60% for 30 s, area 30 + Sound 80% for 5 s, area 30 | Target | 40 | 46 | 800 |
-| [IS3] Dire Noise | Sound 20-60% for 30 s, area 15 + Sound 80% for 5 s, area 15 | Target | 30 | 41 | 600 |
-| [IS?+] Wild Earwig | Sound 5-60% for 30 s, area 20 + Sound 20-80% for 5 s, area 20 | Target | 30 | 41 | 600 |
+| [IS1+] Earwig | Sound 10-15% for 30 s, area 25 | Target | 5 | 29 | 100 |
+| [IS1] Noise | Sound 15-20% for 30 s | Target | 5 | 29 | 100 |
+| [IS2+] Cruel Earwig | Sound 20-25% for 30 s, area 30 | Target | 10 | 31 | 200 |
+| [IS2] Cruel Noise | Sound 25-30% for 30 s | Target | 10 | 31 | 200 |
+| [IS3+] Dire Earwig | Sound 30-35% for 30 s, area 35 | Target | 15 | 34 | 300 |
+| [IS3] Dire Noise | Sound 35-40% for 30 s | Target | 15 | 34 | 300 |
+| [IS?+] Wild Earwig | Sound 5-50% for 30 s, area 27 | Target | 15 | 34 | 300 |
 | [IY&] Rally Beast | Rally Creature 85 for 30 s, area 10 + Restore Fatigue 5 for 30 s, area 10 | Target | 15 | 34 | 300 |
 | [IY&] Rally Creature | Rally Creature 85 for 30 s + Restore Fatigue 5 for 30 s | Target | 10 | 31 | 200 |
 
