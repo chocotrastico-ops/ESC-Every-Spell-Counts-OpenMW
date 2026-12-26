@@ -8,6 +8,8 @@ Every patch has a folder with about.json (its version, its plugin and the mod it
      are exceptions: there ESC's design comes first (decisions 26 and 27).
      A table may also list creatures that get another spell, more Intelligence or more Speed.
   2. Without them: spells.json -> the plugin. Needs no master files, so CI can do it.
+A folder whose about.json has "merges" is a merged patch: one plugin with the records of the patches it names. It has no
+source of its own, so it always says the same as they do.
 
 Usage:
     python3 tools/build_patches.py [--design /path/to/spells --data DIR] [--converter tes3conv]
@@ -29,6 +31,7 @@ from pathlib import Path
 import balance_checks
 import check_rules
 import spell_tags
+from build_fomod import read_about
 from build_esc import MAIN, PLUGIN_NAME, ROOT, canonical, find_converter, run_converter
 from gen_npc_spell_data import to_json
 from make_spell_list import effects_and_range
@@ -39,6 +42,11 @@ from sync_spells import (
 
 NPC_TABLE = MAIN / "scripts" / "ESC" / "npc_spell_data.lua"
 GAME = [["Morrowind.esm", 79837557], ["Tribunal.esm", 4565686], ["Bloodmoon.esm", 9631798]]
+
+
+def masters(about: dict) -> list[list]:
+    """In load order. The game doesn't start if one of them is missing. OpenMW ignores the sizes."""
+    return [*GAME, *about["needs"], [PLUGIN_NAME, 0]]
 
 
 @dataclass
@@ -55,11 +63,10 @@ class Patch:
 
     def __post_init__(self) -> None:
         self.path = ROOT / "patches" / self.folder
-        self.about = json.loads((self.path / "about.json").read_text(encoding="utf-8"))
+        self.about = read_about(self.path)
         self.source, self.spell_list = self.path / "spells.json", self.path / "SPELLS.md"
         self.plugin = self.path / self.about["plugin"]
-        # Load order: the game doesn't start if one of these is missing. OpenMW ignores the sizes.
-        self.masters = [*GAME, *self.about["needs"], [PLUGIN_NAME, 0]]
+        self.masters = masters(self.about)
         self.header = f"| New name | {self.label} name | ID | {self.label} now (magicka) | ESC | Magicka | Why |"
 
 
@@ -210,6 +217,8 @@ def check_records(everything: list[dict]) -> list[str]:
     ids = [r["id"].lower() for r in records]
     names = [r["name"] for r in esc_spells() if r["id"].lower() not in ids] + [r["name"] for r in records]
     errors += [f"spell ID {i!r} is used twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    creatures = [r["id"].lower() for r in everything if r["type"] == "Creature"]
+    errors += [f"creature {i!r} is changed twice" for i in sorted({i for i in creatures if creatures.count(i) > 1})]
     return errors + spell_tags.check_unique(names, "spells") + (errors or spell_tags.check_groups(names))
 
 
@@ -227,23 +236,29 @@ def main() -> int:
     for patch in PATCHES:
         if args.design:
             sync(patch, args.design, args.data, converter)
-        together += build(patch, converter, args.check)
+        together += build(patch.about, patch.plugin, json.loads(patch.source.read_text(encoding="utf-8")), converter, args.check)
     errors = check_records(together)  # a player can use all the patches at once
     if errors:
         sys.exit("\n".join(["The patches don't fit together:"] + errors))
+    for folder, about in merged_patches():
+        parts = [json.loads((folder.parent / name / "spells.json").read_text(encoding="utf-8")) for name in about["merges"]]
+        build(about, folder / about["plugin"], [r for part in parts for r in part], converter, args.check)
     return 0
 
 
-def build(patch: Patch, converter: str, check: bool) -> list[dict]:
-    """spells.json -> the plugin. Returns its spells."""
-    records = json.loads(patch.source.read_text(encoding="utf-8"))
+def merged_patches() -> list[tuple[Path, dict]]:
+    folders = sorted(p for p in (ROOT / "patches").iterdir() if p.is_dir())
+    return [(folder, about) for folder in folders if "merges" in (about := read_about(folder))]
+
+
+def build(about: dict, target: Path, records: list[dict], converter: str, check: bool) -> list[dict]:
+    """The records -> the plugin. Returns them."""
     errors = check_records(records)
     if errors:
         sys.exit("\n".join(errors))
-    about = patch.about
     source = [{"type": "Header", "flags": "", "version": 1.3, "file_type": "Esp", "author": "chocotrastico-ops",
                "description": f"{about['summary']} Version {about['version']}, for {about['made_for']}. Load it last.",
-               "num_objects": len(records), "masters": patch.masters}, *records]
+               "num_objects": len(records), "masters": masters(about)}, *records]
     with tempfile.TemporaryDirectory(prefix="esc-patch-") as folder:
         made, back, plugin = Path(folder) / "patch.json", Path(folder) / "back.json", Path(folder) / "patch.esp"
         made.write_text(json.dumps(source), encoding="utf-8")
@@ -251,14 +266,14 @@ def build(patch: Patch, converter: str, check: bool) -> list[dict]:
         run_converter(converter, plugin, back)
         by_id = lambda r: r.get("id", "").lower()  # the converter sorts the records its own way
         if canonical(sorted(source, key=by_id)) != canonical(sorted(json.loads(back.read_text(encoding="utf-8")), key=by_id)):
-            sys.exit(f"{patch.plugin.name} doesn't hold the same data after a round trip.")
+            sys.exit(f"{target.name} doesn't hold the same data after a round trip.")
         if check:
-            if not patch.plugin.is_file() or patch.plugin.read_bytes() != plugin.read_bytes():
-                sys.exit(f"{patch.plugin.name} is out of date: run tools/build_patches.py")
-            print(f"{patch.plugin.name} matches a fresh build.")
+            if not target.is_file() or target.read_bytes() != plugin.read_bytes():
+                sys.exit(f"{target.name} is out of date: run tools/build_patches.py")
+            print(f"{target.name} matches a fresh build.")
         else:
-            shutil.copy2(plugin, patch.plugin)
-            print(f"Built {patch.plugin.name}: {count_records(records)}")
+            shutil.copy2(plugin, target)
+            print(f"Built {target.name}: {count_records(records)}")
     return records
 
 

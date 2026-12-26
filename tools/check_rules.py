@@ -3,12 +3,13 @@
 
 Structure: one Header record first, the declared object count, record IDs, and the
 three masters in load order; only game settings, magic effects (whole records, positive
-values), spells, scrolls (Book and Enchanting records) and whole Creature records.
+values), spells, scrolls (Book and Enchanting records), potions and whole Creature records.
 Spell records: no auto-calc (docs/DECISIONS.md, decision 4),
 1 to 8 effects, whole non-negative costs, names the game can show (at most 31
 characters, Windows-1252), a tag that fits the effects (spell_tags.py), no name used twice,
 valid effect fields. Scrolls: the same for names, still scrolls, still single-use,
-a price of at least 1, valid effect fields. Balance itself is not checked here:
+a price of at least 1, valid effect fields. Potions: a price of at least 1, a weight above 0,
+valid effect fields. Balance itself is not checked here:
 it lives in the spell tables (docs/DESIGN.md) that tools/sync_spells.py reads.
 
 Exit code 0: no structural errors.
@@ -144,6 +145,14 @@ def check(records: Any) -> tuple[list[str], Counter[str]]:
             if record.get("data", {}).get("enchant_type") != "CastOnce":
                 errors.append(f"Enchanting {record_id!r}: a scroll's enchantment must be CastOnce.")
             errors += check_effects(f"Enchanting {record_id!r}", record.get("effects"))
+        elif record_type == "Alchemy":
+            data = record.get("data", {})
+            errors += check_text(f"Potion {record_id!r}", record) + check_effects(f"Potion {record_id!r}", record.get("effects"))
+            if not isinstance(data.get("value"), int) or data["value"] < 1 or not data.get("weight", 0) > 0 or "AUTO_CALCULATE" in str(data.get("flags")):
+                errors.append(f"Potion {record_id!r}: needs a price of at least 1 set by hand, and a weight above 0; found {data}.")
+            for field in ("name", "mesh", "icon"):
+                if not record.get(field):
+                    errors.append(f"Potion {record_id!r}: {field} is empty; the plugin replaces the whole record.")
         elif record_type == "Creature":
             errors += check_creature(record)
         elif record_type == "GameSetting":

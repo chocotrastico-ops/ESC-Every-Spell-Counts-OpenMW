@@ -2,6 +2,15 @@
 
 Notable project and release changes are recorded here.
 
+## 0.15.0 — Antidotes, new file names and merged patches (2026-12-26)
+
+Decision 28. ESC and the installer are 0.15.0, all patches 0.13.0. No spell, scroll or creature changes.
+
+- **Antidotes:** Potion of Cure Poison costs 3 gold (was 20) and weighs 0.1 (was 1). The two Spoiled Cure Poison Potions cost 1 (were 10) and weigh 0.1 too. VARI changes the same potions, so load ESC after VARI.
+- **New file names:** `[ESC] - [Every Spell Counts].ESP` and `.omwscripts`, and `[ESC] - [Tamriel Rebuilt].ESP` and so on for the patches. **Remove the old files** and enable the new ones.
+- **Two merged patches:** More Deadly Morrowind Denizens + Beware the Sixth House, and All Patches. They play the same as the separate ones. Each needs all of its mods.
+- **Installer:** a first page asks whether you want a merged patch or separate ones.
+
 ## 0.14.0 — Damage, costs and the dead (2026-12-26)
 
 Decision 27. ESC and the installer are 0.14.0, the patches for Tamriel Rebuilt and More Deadly Morrowind Denizens 0.12.0. The patch for Beware the Sixth House doesn't change.

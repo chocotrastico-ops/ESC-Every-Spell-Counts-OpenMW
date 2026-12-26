@@ -1,6 +1,6 @@
 # More Deadly Morrowind Denizens' spells with ESC's numbers
 
-The 147 spells of the enemies in More Deadly Morrowind Denizens, as they are in **ESC - More Deadly Morrowind Denizens patch.ESP**. This list is made by `tools/build_patches.py`, so don't edit it by hand. The letters in front of each name are explained in [ESC's spell list](../../docs/SPELLS.md#how-to-read-a-name). Nobody sells these spells, so you only meet them in fights. ESC's design comes first, with some ideas of the mod.
+The 147 spells of the enemies in More Deadly Morrowind Denizens, as they are in **[ESC] - [More Deadly Morrowind Denizens].ESP**. This list is made by `tools/build_patches.py`, so don't edit it by hand. The letters in front of each name are explained in [ESC's spell list](../../docs/SPELLS.md#how-to-read-a-name). Nobody sells these spells, so you only meet them in fights. ESC's design comes first, with some ideas of the mod.
 
 ## Effects or numbers changed
 

@@ -11,8 +11,8 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
 ## 1. Scope
 
 1. **In scope:** every Spell record of type "spell" in Morrowind, Tribunal and Bloodmoon. That covers the 359 spells for sale (including what the 3 auto-calc vendors pick at runtime) and the NPC-only and creature-only spells, but for those only part of them (§9).
-   Also the creatures that can't cast their own spell, or had none (§9.5), three effect base costs and two game settings (§15), and the 134 scrolls (§16).
-2. **Out of scope for now:** enchanted items other than scrolls, potions, powers, abilities, diseases, and an MWSE version.
+   Also the creatures that can't cast their own spell, or had none (§9.5), three effect base costs and two game settings (§15), the antidotes (§15.7), and the 134 scrolls (§16).
+2. **Out of scope for now:** enchanted items other than scrolls, potions other than the antidotes (§15.7), powers, abilities, diseases, and an MWSE version.
 3. **Platform:** OpenMW 0.51+ is the official target. MWSE is secondary. If it doesn't work in OpenMW, the project is cancelled.
 4. **Auto-calc is off** on every spell ESC changes, so costs are set by hand. Spells ESC doesn't change aren't in the plugin and stay pure vanilla (decision 8). Spellmaking works as in vanilla, but costs more gold, and three effects cost more magicka (§15).
 5. **NPC spell script** (merged in PR 1): turning auto-calc off strips auto-calc NPCs of their spells (engine C++). A global Lua script re-runs vanilla's picking rules with the vanilla costs and the engine's load order baked in, so NPCs who sell spells know every spell they know in vanilla, in ESC's version. Everybody else picks from a shorter list (§9.8). The engine still hands out the unchanged spells itself, so 504 auto-stat NPCs also know extra ones (about 15 each, mostly buffs, Dispel, Weakness to diseases and attribute drains). Remmy accepted that. It also covers the 3 auto-calc spell vendors (Crito Olcinius, Laurina Maria, Bronrod the Roarer). The same script hands out Bandit's Cure (§9.4).
@@ -294,7 +294,7 @@ What each file of this repository is for is in the [README](../README.md#reposit
 | `spells/design-scrolls.md` | All 134 scrolls, vanilla vs ESC, with the reason for each. **The source of every scroll's name, effects and price** (§16) |
 | `spells/design-tr.md` | The Tamriel Rebuilt patch: TR vs ESC, with the reason for each. **The source of that patch** (§17); `tools/build_patches.py` reads it |
 | `spells/design-btsh.md`, `spells/design-mdmd.md` | The same for Beware the Sixth House and More Deadly Morrowind Denizens. The rows whose numbers changed come first |
-| `spells/economy.md` | Game settings and effect base costs (§15), with the reasons. The build reads its two tables |
+| `spells/economy.md` | Game settings, effect base costs and antidotes (§15), with the reasons. The build reads its three tables |
 | `reference/` | Vanilla tables: all 924 vanilla spells with sellers and casters, and the inputs for the NPC and creature files |
 | `tools/` | The generators that drafted the tables, with a spells-only extract of the three ESMs |
 
@@ -319,7 +319,7 @@ python3 tools/make_spell_list.py
 
 **How to add a spell of ESC's own:** a row with a new ID and "new" in the Vanilla column. There are nine.
 
-**What the plugin holds:** every spell in the tables, with its ESC name, effects and cost, auto-calc off; the scrolls except nine special ones (§16.7); 38 creatures (whole vanilla records with other spells, more Intelligence or more Speed); two game settings; and three magic effects (whole vanilla records with a new base cost). Spells not in the tables are not in the plugin (decision 8 in DECISIONS.md). Abilities, powers, diseases and blights are not in the plugin.
+**What the plugin holds:** every spell in the tables, with its ESC name, effects and cost, auto-calc off; the scrolls except nine special ones (§16.7); 38 creatures (whole vanilla records with other spells, more Intelligence or more Speed); two game settings; three magic effects (whole vanilla records with a new base cost); and three antidotes (whole vanilla records with a new price and weight). Spells not in the tables are not in the plugin (decision 8 in DECISIONS.md). Abilities, powers, diseases and blights are not in the plugin.
 
 ## 13. Repository
 
@@ -346,6 +346,7 @@ The goal is progression (INTENT §12): strong spells stay strong, but the player
    | Invisibility | 20 | 40 | Doubles together with the sold spells |
 
 6. **Side effects of a base cost:** new enchantments with these effects cost more. About 30 existing vanilla items with auto-calculated enchantments keep their number of uses but take 2-3 times longer to recharge. "Life Force" (14 Dagoth creatures, 340 magicka) cost 315 in vanilla. Until 2026-12-24 this section said that they could cast it, which was wrong: their chance was 0%. Now it always succeeds, and costs 5 (§9.10). A magic effect record is replaced whole, so another mod that edits the same three effects conflicts, and the last one loaded wins.
+7. **Antidotes** (Remmy, decision 28): Potion of Cure Poison costs 3 gold and weighs 0.1 (vanilla 20 and 1), so everyone can carry a few. The two Spoiled ones, which also drain you, cost 1 (10) and weigh 0.1, because the bad ones must not be dearer than the good one. Effects, names and pictures stay vanilla. **ESC loads after VARI,** which changes the same three potions.
 
 ## 16. Scrolls (2026-12-22)
 
@@ -401,10 +402,12 @@ The goal: the other mod's spells fit next to ESC's and stay what their authors m
 10. **No patch needs the NPC spell script's table** (§1.5), because mods write their spells on the NPCs themselves. The build stops if a patch would take an auto-calculated spell away from NPCs.
 11. **A creature that ESC changes too** has to be in the patch, or ESC's plugin would undo the other mod's version. The seven Ash Vampires and three ash ghouls are in the patch for Beware the Sixth House, built from that mod's version.
 12. **Every patch has its own version,** in its `about.json` and in the plugin's description.
+13. **A merged patch** (decision 28) is one plugin with the records of several patches. Its `about.json` names the parts and nothing else is written for it, so it can't differ from them. Two parts may never change the same record; the build stops if they do.
 
 ## 18. Installer and versions (2026-12-23)
 
 1. **A folder per download.** `main/<name>/` is a complete version of the mod, and the player gets one. `patches/<name>/` is an extra for another mod, and the player picks any number.
 2. **`about.json` in each folder** gives the name, version, description and files. The installer's pages come from it, so nobody edits the installer by hand.
-3. **The installer suggests, it never decides** (decision 17).
-4. **Versions** have three numbers. Everything below 1.0.0 is a test version. A change of ESC, a patch or the installer raises its own number, and `VERSION` with it. How to release is in the [README](../README.md#building).
+3. **The installer suggests, it never decides** (decision 17). Its first page asks for separate patches or one merged patch, so that nobody installs both.
+4. **File names** (Remmy, decision 28): `[ESC] - [Every Spell Counts]` for the mod, `[ESC] - [patch name]` for a patch, with the brackets.
+5. **Versions** have three numbers. Everything below 1.0.0 is a test version. A change of ESC, a patch or the installer raises its own number, and `VERSION` with it. How to release is in the [README](../README.md#building).

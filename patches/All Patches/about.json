@@ -1,0 +1,11 @@
+{
+  "name": "All Patches",
+  "version": "0.13.0",
+  "plugin": "[ESC] - [All Patches].ESP",
+  "summary": "All three patches in one file. It plays the same as the three separate ones.",
+  "merges": [
+    "Tamriel Rebuilt",
+    "Beware the Sixth House",
+    "More Deadly Morrowind Denizens"
+  ]
+}

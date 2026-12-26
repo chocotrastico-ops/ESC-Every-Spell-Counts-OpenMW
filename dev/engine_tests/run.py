@@ -40,9 +40,11 @@ from typing import NamedTuple
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
+sys.path.insert(0, str(ROOT / "tools"))
+from build_fomod import read_about  # noqa: E402
 MAIN = ROOT / "main" / "ESC - Every Spell Counts"
 MASTERS = ("Morrowind.esm", "Tribunal.esm", "Bloodmoon.esm")
-ESC = ("ESC - Every Spell Counts.ESP", "ESC - Every Spell Counts.omwscripts")
+ESC = ("[ESC] - [Every Spell Counts].ESP", "[ESC] - [Every Spell Counts].omwscripts")
 TAG = "[ESC test] "
 BANDITS_CURE = "esc_bandits_cure"
 
@@ -226,6 +228,12 @@ def test_scrolls(args, work: Path) -> bool:
                 wrong.append(f"{r['id']}: effects differ in the game: {effects}")
     results.append(f"{'FAIL' if wrong or not in_game else 'PASS'} The game shows ESC.json's names, prices and effects: "
                    f"{len(in_game)} scrolls read, {len(wrong)} differences")
+    potions = {p: (name, int(gold), round(float(weight), 3)) for p, name, gold, weight in
+               (line[7:].split("|") for line in lines if line.startswith("POTION "))}
+    ours = {r["id"].lower(): (r["name"], r["data"]["value"], r["data"]["weight"]) for r in records if r["type"] == "Alchemy"}
+    bad = [f"{i}: the game shows {potions.get(i)}, not {want}" for i, want in ours.items() if potions.get(i) != want]
+    wrong += bad
+    results.append(f"{'FAIL' if bad or not ours else 'PASS'} The game shows ESC.json's price and weight for {len(ours)} potions")
     print("\n".join("  " + line for line in wrong[:10] + results))
     failed = [line for line in results if line.startswith("FAIL")]
     print(f"scrolls: {'FAILED' if failed else 'ok'}, {len(results) - len(failed)} of {len(results)} checks passed")
@@ -258,10 +266,11 @@ def wrong_numbers(records: list[dict], lines: list[str]) -> list[str]:
 def test_patches(args, work: Path) -> bool:
     patches = []  # (folder, plugin, the other mod's plugins, records)
     for about in sorted((ROOT / "patches").glob("*/about.json")):
-        data = json.loads(about.read_text(encoding="utf-8"))
+        data = read_about(about.parent)
         needs = tuple(name for name, _ in data["needs"])
         if args.mods and all((args.mods / name).is_file() for name in needs):
-            records = json.loads((about.parent / "spells.json").read_text(encoding="utf-8"))
+            sources = [about.parent.parent / name for name in data["merges"]] if "merges" in data else [about.parent]
+            records = [r for s in sources for r in json.loads((s / "spells.json").read_text(encoding="utf-8"))]
             patches.append((about.parent, data["plugin"], needs, records))
         else:
             print(f"patches: {data['name']} skipped, it needs --mods with {' and '.join(needs)}")
@@ -286,8 +295,9 @@ def test_patches(args, work: Path) -> bool:
 
     runs = [((p,), missing) for p in patches for missing in ("", *p[2], ESC[0])]
     runs += [((p,), CREATURES) for p in patches if any(r["type"] == "Creature" for r in p[3])]
-    if len(patches) > 1:
-        runs.append((tuple(patches), ""))
+    separate = tuple(p for p in patches if (p[0] / "spells.json").is_file())
+    if len(separate) > 1:
+        runs.append((separate, ""))
     results = []
     with ThreadPoolExecutor(args.jobs) as pool:
         for (chosen, missing), lines in zip(runs, pool.map(start, runs)):

@@ -1,6 +1,6 @@
 # Beware the Sixth House's spells with ESC's numbers
 
-The 18 spells of the ash creatures, the Ash Vampires and Dagoth Ur, as they are in **ESC - Beware the Sixth House patch.ESP**. This list is made by `tools/build_patches.py`, so don't edit it by hand. The letters in front of each name are explained in [ESC's spell list](../../docs/SPELLS.md#how-to-read-a-name). Nobody sells these spells, so you only meet them in fights. ESC's design comes first, with some ideas of the mod.
+The 18 spells of the ash creatures, the Ash Vampires and Dagoth Ur, as they are in **[ESC] - [Beware the Sixth House].ESP**. This list is made by `tools/build_patches.py`, so don't edit it by hand. The letters in front of each name are explained in [ESC's spell list](../../docs/SPELLS.md#how-to-read-a-name). Nobody sells these spells, so you only meet them in fights. ESC's design comes first, with some ideas of the mod.
 
 ## Ash Vampires
 
