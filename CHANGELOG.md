@@ -2,6 +2,32 @@
 
 Notable project and release changes are recorded here.
 
+## 0.14.0 — Damage, costs and the dead (2026-12-26)
+
+Decision 27. ESC and the installer are 0.14.0, the patches for Tamriel Rebuilt and More Deadly Morrowind Denizens 0.12.0. The patch for Beware the Sixth House doesn't change.
+
+**Spells you can buy**
+- **Cheaper from 31 magicka on,** and so are their prices: Summon Golden Saint 145 (was 165), Winged Twilight 135, Storm Atronach 95, Daedroth 85, Hunger 75, Dremora and Frost Atronach 70, Bonelord 65, Clannfear and Flame Atronach 55, Greater Bonewalker 40, Least Bonewalker, Skeletal Minion and Scamp 30. Bound items cost 5 (were 6).
+- **Shock** hits a bit harder: Shock 1-20, Spark 2-25, Shockball 2-45 (15 magicka), Lightning Bolt 10-60 (25). Greater Shockball costs 20, Lightning Storm 25, Shockbloom 30.
+- **Fire Storm, Frost Storm, God's Fire and God's Frost** have no burn or chill any more, because they already last. The Storms cost 20, the God spells 120. **Cruel Firebloom** is vanilla's 10-16 again, for 5.
+- **Poison:** Poison 1 for 25 s and Poisonous Touch 1 for 45 s, both 5 magicka. Poisonbloom 1-2 for 90 s (40), Viperbolt 1-2 for 120 s (45), Deadly Poison 1-2 for 300 s (45), Toxic Cloud 1-3 for 150 s (60), Potent Poison 2-4 for 300 s (70). Black Hand costs 5.
+- **Absorb Health** is 5-40 for 30 magicka (was 5-52 for 35).
+
+**Enemies**
+- **No more hidden damage bonus:** 18 spells that only enemies cast were stronger than Remmy's rules allow. They follow the same rules as the others now. Hand of Vivec is vanilla's 50 of each for 3 s, for 90 magicka.
+- **Vivec's Wrath:** 10-20 fire, frost, shock and health, 20% more over 2 s, area 25, 30 magicka.
+- **New spells for the dead,** ranged, with an element, health and fatigue: Ghostly Chill, Ancestral Chill, Dwemer Chill, Greater Dwemer Chill, Grave Fire (bonewalkers), Greater Grave Fire and Grave Lightning (bonelords). Deathly Chill is 40-70 frost now. Grave Chill is gone. Their magicka lasts for 2 to 4 casts, by calculation.
+- **One real roll again** for Dire Shockball, Wild Shockbloom, Gedna's Damage and the attributes in Wrath of Dagoth.
+
+**Patch for Tamriel Rebuilt**
+- **TR's own damage:** no burn, no chill, and lower costs for most damage spells. Ignite Foe is TR's 1-5 for 60 s again. Lifesteal costs 60 (was 35).
+- **Poison of Mephala** is Poison 1 and Blind 25, both for 120 s, for 25 magicka.
+- **Flameblast, Conduction and Sigillah's Mind Blast** roll their damage once, as in TR. The patch had lost that by mistake.
+
+**Patch for More Deadly Morrowind Denizens**
+- **ESC's design comes first now:** 124 of the 147 spells change. Costs follow strength (5 to 40 magicka), fire and frost are a hit with a burn or chill, shock is one cheap hit, poison is slow, curses last 300 s, most summons 60 s. Paralysis is shorter and has a side effect of about 30 s that keeps the enemy from repeating it at once.
+- **28 spells** roll their damage once, as in the mod. The patch had lost that by mistake.
+
 ## 0.13.0 — The Sixth House (2026-12-25)
 
 Decision 26. ESC and the installer are 0.13.0, the patch for Beware the Sixth House is 0.12.0. The other two patches don't change.

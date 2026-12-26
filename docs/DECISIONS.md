@@ -172,10 +172,10 @@ A patch for this mod was built, merged (PR 11) and taken out again the same day.
 One plugin changes the 72 spells that Tamriel Rebuilt's vendors sell: 48 in `Tamriel_Data.esm` and 24 in `TR_Mainland.esm`. It has no scripts and replaces none of TR's files. The rules for this and later patches are in DESIGN §17, and Remmy's words in INTENT §16.
 
 - **The original design comes first** (Remmy). The first draft gave weak spells and twins new effects, and capped the "perfect" spells at 95%. Remmy rejected both: "TR's design surpasses that of my mod". So ESC's caps, its price floor for strong effects and its rule against copies don't bind TR's spells.
-- **Damage spells are the exception** (Remmy): fire and frost may get ESC's burn and chill as an extra effect.
+- **Damage spells are the exception** (Remmy): fire and frost may get ESC's burn and chill as an extra effect. (Ended by decision 27.)
 - **Only the spells for sale** (Remmy). They are the ones a player compares with ESC's.
 - **One plugin instead of two.** *Why:* TR always needs Tamriel Data, so one file is simpler to install and to maintain. *Downside:* people who use Tamriel Data for another mod, without Tamriel Rebuilt, can't use the patch.
-- **Ignite Foe is Remmy's:** 0-4 for 60 s plus 1 for 65 s, so that the fire burns on for 5 s after the long hit. In the engine it dealt 185 damage, against 181 for TR's version.
+- **Ignite Foe is Remmy's:** 0-4 for 60 s plus 1 for 65 s, so that the fire burns on for 5 s after the long hit. In the engine it dealt 185 damage, against 181 for TR's version. (On 2026-12-26 Remmy chose TR's own 1-5 for 60 s again: "leave this vanilla".)
 - **A lower Slow Fall falls faster.** Seen in the engine: 10 falls about 2.8 m per second, 20 about 1.3 and 100 only 0.15. Any strength prevents the damage. That is why Slowfalling is 10 and Fuchon's Gentle Descent 20.
 
 **Known costs:** a few TR spells are now better than ESC's own (Light that Holds against Medusa's Gaze, Spider's Crawl against Concealment), and Remove Enchantment is a twin of Dispel. TR's own people cast the new versions too. If a TR update changes one of these spells, the patch hides that change until the table is updated.
@@ -330,6 +330,7 @@ Calculated from the engine's rules with the spell lists read in the engine; not 
 
 *Why:* most vanilla curses were a small hit or a weak drain for 30 s, and the dead who cast them had hundreds of magicka and nothing else to do with it.
 
+- **The frost spells of the dead** were replaced in decision 27.
 - **Remmy's:** 300 s, attribute damage on impact with min = max(0, T − 2) and max = T, what each tier does, the frost spells of 1-5, and forgotten creatures too. Blood Curse in tier 3 and the 1 health per second of Dread Curse: Health as well.
 - **Claude's:** the tier of each curse, the exact numbers, the costs, the two stronger frost spells, and which creatures were forgotten.
 - **Blood Curse: Fatigue and Ghost Curse** got their own numbers from Remmy on 2026-12-25 (DESIGN §9.7).
@@ -402,7 +403,7 @@ The seven Hands of the Ash Vampires go back from ranged to touch, in ESC 0.12.1.
 
 ## 26. The Sixth House: ESC's design comes first (2026-12-25)
 
-*Remmy:* "I want the design spirit of ESC to supersede that of these two mods in the patch", about Beware the Sixth House and More Deadly Morrowind Denizens. And about the first: "I want this to supersede the original mod—or perhaps create a hybrid that incorporates my own rules alongside some elements from "Beware the Sixth House."" Remmy went through every spell and approved all changes, and chose to build them in the patch and in ESC. This replaces decision 16 for Beware the Sixth House. More Deadly Morrowind Denizens follows after its own review; until then its patch stays as it is. Tamriel Rebuilt keeps the old rule.
+*Remmy:* "I want the design spirit of ESC to supersede that of these two mods in the patch", about Beware the Sixth House and More Deadly Morrowind Denizens. And about the first: "I want this to supersede the original mod—or perhaps create a hybrid that incorporates my own rules alongside some elements from "Beware the Sixth House."" Remmy went through every spell and approved all changes, and chose to build them in the patch and in ESC. This replaces decision 16 for Beware the Sixth House. More Deadly Morrowind Denizens followed in decision 27. Tamriel Rebuilt keeps the old rule.
 
 - **The Ash Vampires have the same 14 spells and the same Speed with and without the mod.** Wrath and Hand keep the roles of decision 25.
 - **Remmy's numbers:** everything in Hand of Uthol; Luck 1-100 and fatigue 1-3 in his Wrath; 2 s of paralysis for Vemyn's Wrath and Hand; fatigue 1-3 in Wrath of Odros; Weakness to Shock 100 and Strength 1-5 for Tureynul; Burden 200 for 5 s in Dagoth's Fury.
@@ -413,6 +414,36 @@ The seven Hands of the Ash Vampires go back from ranged to touch, in ESC 0.12.1.
 - **One-time damage is written as 0 s** in these spells, so the game really rolls it (DESIGN §2.15).
 
 **Known costs:** ESC now changes the seven brothers themselves, and the patch 19 creatures. Another mod that changes one of them conflicts: the last one loaded wins. Whoever keeps running is still safe from every Hand. After his Wrath, Tureynul's Hand does 80 to 100 health. Dagoth's Fury can be repeated about every 7 s (by calculation), so a Dagoth can pin you for most of a fight. The vampire Kjeld also casts Wrath of Uthol. Nothing of this has been played.
+
+## 27. Remmy's damage and cost rules, and spells for the dead (2026-12-26)
+
+For ESC 0.14.0 and two patches. The rules are in DESIGN §4.4, §6.3, §9.3, §9.7 and §17, Remmy's words in INTENT §18 and §19. Remmy read one list of all changes and answered "YES TO EVERYTHING; I approve your changes, and I trust your judgment—make whatever changes you deem necessary."
+
+**What went wrong before.** Claude had added a rule of its own, "enemy spells are never weaker per magicka than the sold ones". It raised 18 enemy spells by up to 60%, Remmy saw odd numbers in the game files and asked why. That rule is removed, and those spells follow the same rules as all others. The lesson: a rule that changes numbers needs Remmy's yes, even inside a rule that Remmy approved.
+
+- **Damage** (Remmy): vanilla's numbers with a small buff per element, nothing for spells that already last or that deal several kinds of damage. Poison is a rework with its own formula. Absorb Health is weaker and dearer.
+- **Cost** (Remmy): lower above 30 magicka, for every spell that ESC didn't redesign. Also 33 spells that don't deal damage, mostly summons and bound items.
+- **Remmy's own numbers:** Poison and Poisonous Touch for 5, Hand of Vivec (vanilla's numbers for 90), Vivec's Wrath, Bitter Coast, True Destruction, Ash Burn, Poison of Mephala, and the weakest spells of the ghosts and bonewalkers. Remmy left Ignite Foe as Tamriel Rebuilt made it.
+- **Claude's choices, approved with the list:** Greater Shockball 20 and Black Hand 5 magicka, Lifesteal 60, one real roll for Wild Shockbloom, health 10-20 in Vivec's Wrath, the numbers of the stronger spells for the dead, their magicka and names, and nearly all numbers in the Denizens patch.
+- **More Deadly Morrowind Denizens: ESC's design comes first** (DESIGN §17.9). This replaces decision 16 for that mod.
+- **Tamriel Rebuilt keeps its own damage.** Remmy's buffs are "for vanilla damage spells only", so the burns and chills of decision 15 are gone.
+
+**Changed while building** (Claude)
+- **The base cost of Absorb Health stays 24.** The list said 27, so that a homemade copy wouldn't be cheaper. That was a mistake in Claude's calculation: OpenMW's spellmaker charges 54 for a copy of the 30-magicka spell. 27 would only have slowed down the recharging of enchanted items.
+- **Archmage Wardrobe has no Bound Gloves.** With the new Shield it had nine effects, and the game allows eight.
+- **Summon Skeleton 30** (Denizens) is called Summon Skeleton, because the 30 was its old time.
+
+**Known costs**
+- Many enemies hit less hard than in 0.13.0: Hand of Vivec 806 to 600, Wrath of Vivec 267 to 200, Shockbite 126 to 85.
+- Deadly Poison by touch goes from 240 to 450 damage in all.
+- Undead of level 5 and up are clearly more dangerous until their magicka is gone.
+- Deadly Poison and Potent Poison at range, which only enemies cast, are the same spell now, for 70 and 100 magicka.
+- Shockbloom (30 magicka) is a bit worse than Lightning Bolt (25). 25 for both was tried: then Tamriel Rebuilt's Lightning would be a worse copy of it.
+- Skeletal Minion and Least Bonewalker cost as much as a scamp now, 30.
+- A Poison of Mephala is cast once in 120 s, because an enemy waits for its spell to end.
+- The Denizens' curses of 300 s add up if you fight several of them.
+
+**Not decided:** spells for the undead that Tamriel Rebuilt adds, ranged spells for ESC's own ash ghouls, and the cost rule for the other spells of the Tamriel Rebuilt patch. **Not tested:** the fights.
 
 ## Parked
 
@@ -434,3 +465,4 @@ The seven Hands of the Ash Vampires go back from ranged to touch, in ESC 0.12.1.
 | 2026-12-24 | Decision 18 added: poison, bigger areas and Bandit's Cure. Decision 16: the patches passed in game (user, no evidence). Decision 19 added: every enemy can cast its spells; it shortens some durations of decision 16. |
 | 2026-12-24 | For 0.12.0: decision 20 (new name tags, replaces the letters of 13), 21 (a shorter spell list for enemies, narrows 4 and 8), 22 (curses and the dead), 23 (Ash Vampires and other big enemies), 24 (quirky spells, knockouts, Levitate; changes parts of 18). |
 | 2026-12-25 | Decision 25 added: Wrath on target, Hand on touch; replaces "Hands are thrown" of 23. Decision 26 added: ESC's design comes first in the Sixth House; replaces 16 for that mod. |
+| 2026-12-26 | Decision 27 added: Remmy's damage and cost rules, spells for the dead, ESC's design first in the Denizens patch; replaces the rest of 16, the frost spells of 22 and the burns of 15. |

@@ -151,6 +151,8 @@
 
 > "[…] remove any "unnecessary" or "obstructive" ones from the pool. For instance, with *Burden*, we really only need the most annoying tier, right? And it should only be available to mages proficient in Alteration." (2026-12-24, about the spells that enemies get)
 
+*Claude: "it's better to buff them (without overdoing it)" is about leaning, not a rule that enemy spells need more damage. Claude had read it that way, and Remmy removed that rule in §19.*
+
 ## 9. Platform and code
 
 > "OpenMW is the official target now; MWSE is secondary. Ideally, both should be supported, but if it doesn't work in OpenMW, the project is cancelled." (2026-12-17)
@@ -245,6 +247,16 @@
 
 > "My mod (ESC) features a slight rework of the Sixth House mini-bosses. I want this to supersede the original mod—or perhaps create a hybrid that incorporates my own rules alongside some elements from "Beware the Sixth House."" (2026-12-25)
 
+> "This is obviously a gimmick spell; it doesn't adhere to the standard ESC rules if they conflict with its intended function." (2026-12-25, about True Destruction in More Deadly Morrowind Denizens)
+
+> "make this poison+" (2026-12-26, about Bitter Coast); "this is also poison+" (about Poison of Mephala); "the gimick is poison so poison+ now" (about Corruptive Brush)
+
+> "leave this vanilla" (2026-12-26, about Tamriel Rebuilt's Ignite Foe)
+
+*Claude: "poison+" is read as a potent poison, like Black Hand: a poison next to another effect that also lasts.*
+
+> "YES TO EVERYTHING; I approve your changes, and I trust your judgment—make whatever changes you deem necessary." (2026-12-26, about the whole list of changes for 0.14.0)
+
 ## 17. Poison
 
 > "My intention is for it to be a threat to the player, meaning the player takes it seriously, buys potions, and prepares for poison. But I don't want the player to abuse it excessively." (2026-12-24)
@@ -280,3 +292,29 @@
 > "Tier 4: Cold damage or health damage; magnitude varies from 0 to 3, depending on the creature's danger level." (2026-12-24, part of the formula in DESIGN §9.7)
 
 > "Open to inclusion for other creatures (provided they haven't been forgotten/overlooked)." (2026-12-24, about the new frost spells)
+
+> "Create variants based on level, try to balance them" (2026-12-26, about the spells of ghosts, bonewalkers and bonelords)
+
+> "assign a mana cost so they can't just spam them; the spells should be more powerful than their physical attacks." (2026-12-26)
+
+> "make a overall buff on damage, exept on low level creatures" (2026-12-26)
+
+## 19. Damage and cost
+
+> "Fire damage: +20% of the original damage, applied as an additional effect over 5 seconds." "Frost damage: +10% of the original damage, applied as an additional effect over 3 seconds." "Poison damage: Disregard the vanilla damage values; instead, apply 1–3 points (depending on the tier) over a long duration" (2026-12-25, "for vanilla damage spells only")
+
+> "Absorb Health: Needs a NERF to both damage and Magicka cost, as it is currently far too cost-efficient and inexpensive." (2026-12-25)
+
+> "the vanilla damage values are already well-balanced" (2026-12-25, about why the buffs are small)
+
+> "the damage balance in the vanilla game is decent; we are simply adjusting the numbers to align with the mod's theme—making base spells more attractive than custom-created ones, while also increasing enemy difficulty." (2026-12-25)
+
+> "This effect is already powerful; the damage value is rounded up to the nearest multiple of 5 or 10 (depending on the tier)—a very slight damage buff." (2026-12-25, about shock)
+
+> "u know what? nothing dh get nothing" (2026-12-26, about Damage Health)
+
+> "should alos apply as the magika reduction is universal outside of magika exepcions" (2026-12-26, about the cost rule)
+
+> "Do not confuse this with the "potent poison" gimmick" (2026-12-25, about spells with several kinds of damage, which get no damage over time)
+
+*Claude: the formulas that came out of this are in DESIGN §4.4 and §6.3. Remmy approved the poison rules by themselves and the rest with the whole list.*

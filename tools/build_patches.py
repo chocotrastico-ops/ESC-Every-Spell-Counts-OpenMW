@@ -4,8 +4,8 @@
 Every patch has a folder with about.json (its version, its plugin and the mod it is for).
   1. With --design and --data: the patch's private table and the master files -> spells.json and SPELLS.md.
      This is where the rules for patches are checked (docs/DESIGN.md §17): the other mod's effects, reach and area
-     stay, only fire and frost may get ESC's burn and chill on top, and no patch needs the NPC spell script's table.
-     Beware the Sixth House is the exception: there ESC's design comes first (decision 26).
+     stay, and no patch needs the NPC spell script's table. Beware the Sixth House and More Deadly Morrowind Denizens
+     are exceptions: there ESC's design comes first (decisions 26 and 27).
      A table may also list creatures that get another spell, more Intelligence or more Speed.
   2. Without them: spells.json -> the plugin. Needs no master files, so CI can do it.
 
@@ -51,8 +51,7 @@ class Patch:
     intro: str
     for_sale: bool = False  # the balance checks and the gold column are only for spells that a player can buy
     worse_copies: dict = field(default_factory=dict)  # (worse, better) -> why: the other mod's idea comes first (Remmy)
-    own_burn: tuple = ()  # spells with a burn of their own design
-    esc_first: bool = False  # ESC's design comes first, so the other mod's effects may change (Remmy, decision 26)
+    esc_first: bool = False  # ESC's design comes first, so the other mod's effects may change (Remmy, decisions 26 and 27)
 
     def __post_init__(self) -> None:
         self.path = ROOT / "patches" / self.folder
@@ -64,9 +63,7 @@ class Patch:
         self.header = f"| New name | {self.label} name | ID | {self.label} now (magicka) | ESC | Magicka | Why |"
 
 
-NOT_SOLD = ("Nobody sells these spells, so you only meet them in fights. The mod's strengths stay, unless a row "
-            "says otherwise; ESC's durations go in where they fit.")
-NOT_SOLD_ESC = "Nobody sells these spells, so you only meet them in fights. ESC's design comes first, with some ideas of the mod."
+NOT_SOLD = "Nobody sells these spells, so you only meet them in fights. ESC's design comes first, with some ideas of the mod."
 PATCHES = [
     Patch("Tamriel Rebuilt", "design-tr.md", "TR", "Tamriel Rebuilt's spells with ESC's numbers",
           "The {count} spells that Tamriel Rebuilt's vendors sell", for_sale=True,
@@ -76,15 +73,14 @@ PATCHES = [
               ("dispel", "t_com_mys_removeenchantment"): "Remove Enchantment is only Dispel 100, so it is a twin",
               ("t_com_mys_removeenchantment", "dispel"): "the same twin",
               ("slowfall", "t_com_alt_fuchongentledescent"): "a lower Slow Fall falls faster, which isn't worse",
-          },
-          own_burn=("t_com_des_ignitefoe",)),  # Remmy's: 0-4 for 60 s and 1 for 65 s, so that it burns on for 5 s
+          }),
     Patch("Beware the Sixth House", "design-btsh.md", "BTSH", "Beware the Sixth House's spells with ESC's numbers",
           "The {count} spells of the ash creatures, the Ash Vampires and Dagoth Ur",
           esc_first=True),
     Patch("More Deadly Morrowind Denizens", "design-mdmd.md", "MDMD", "More Deadly Morrowind Denizens' spells with ESC's numbers",
-          "The {count} spells of the enemies in More Deadly Morrowind Denizens"),
+          "The {count} spells of the enemies in More Deadly Morrowind Denizens",
+          esc_first=True),
 ]
-SIGNATURES = {"FireDamage": (0.20, 5), "FrostDamage": (0.10, 3)}  # part of the hit, seconds
 LIST_INTRO = """# {title}
 
 {intro}, as they are in **{plugin}**. This list is made by `tools/build_patches.py`, so don't edit it by hand. The letters in front of each name are explained in [ESC's spell list](../../docs/SPELLS.md#how-to-read-a-name). {note}
@@ -96,23 +92,10 @@ def shape(effect: dict) -> tuple:
     return tuple(effect[k] for k in ("magic_effect", "skill", "attribute", "range", "area"))
 
 
-def check_design(spell: dict, original: dict, own_burn: tuple = ()) -> list[str]:
-    """The other mod's effects stay, in order, with their reach and area. Fire and frost may get a second effect."""
-    errors, left, last = [], list(original["effects"]), None
-    for e in spell["effects"]:
-        if left and shape(e) == shape(left[0]):
-            left.pop(0)
-            last = e
-            continue
-        if last is None or shape(e) != shape(last) or e["magic_effect"] not in SIGNATURES:
-            errors.append(f"{effect_text(e)!r} is not in the original")
-            continue
-        part, wait = SIGNATURES[e["magic_effect"]]
-        want = tuple(max(1, int(last[k] * max(1, last["duration"]) * part / wait + 0.5))
-                     for k in ("min_magnitude", "max_magnitude"))
-        if spell["id"].lower() not in own_burn and (*want, wait) != (e["min_magnitude"], e["max_magnitude"], e["duration"]):
-            errors.append(f"the burn or chill must be {want[0]}-{want[1]} for {wait} s")
-    return errors + [f"lost the original's {effect_text(e)!r}" for e in left]
+def check_design(spell: dict, original: dict) -> list[str]:
+    """The other mod's effects stay, in order, with their reach and area, and none is added."""
+    want, have = [shape(e) for e in original["effects"]], [shape(e) for e in spell["effects"]]
+    return [] if want == have else [f"its effects must be the original's: {', '.join(map(effect_text, original['effects']))}"]
 
 
 def read_table(path: Path, header: str) -> list[tuple[str, dict]]:
@@ -176,7 +159,7 @@ def sync(patch: Patch, design: Path, data: Path, converter: str) -> None:
         spell = dict(original, name=row["New name"], effects=effects,
                      data=dict(original["data"], cost=int(row["Magicka"]), flags=flags))
         if not patch.esc_first:
-            errors += [f"{sid!r}: {p}" for p in check_design(spell, original, patch.own_burn)]
+            errors += [f"{sid!r}: {p}" for p in check_design(spell, original)]
         records.append(spell)
         if school != last_school:
             text += ["", f"## {school}", "", *columns]
@@ -205,7 +188,7 @@ def sync(patch: Patch, design: Path, data: Path, converter: str) -> None:
     if errors:
         sys.exit("\n".join([f"The patch for {patch.folder} was not built:"] + [f"- {e}" for e in errors]))
     patch.source.write_text("[\n" + ",\n".join(json.dumps(r, ensure_ascii=False) for r in records) + "\n]\n", encoding="utf-8")
-    note = "**Gold** is the base price, before haggling." if patch.for_sale else NOT_SOLD_ESC if patch.esc_first else NOT_SOLD
+    note = "**Gold** is the base price, before haggling." if patch.for_sale else NOT_SOLD
     intro = LIST_INTRO.format(title=patch.title, intro=patch.intro.format(count=count), plugin=patch.plugin.name, note=note)
     patch.spell_list.write_text(intro + "\n".join(text) + "\n", encoding="utf-8")
     print(f"{patch.folder}: wrote {patch.source.name} and {patch.spell_list.name}, {count_records(records)}")

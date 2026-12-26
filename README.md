@@ -7,25 +7,25 @@
 In vanilla Morrowind most spells for sale are too weak or too short to matter (the best Resist Common Disease spell gave 30% for 10 seconds), so players go straight to spellmaking. ESC keeps vanilla where it works and fixes what doesn't:
 
 - **Every spell has a purpose.** Buffs last long enough to use (most 300 s), harmful spells hit hard enough to beat casting damage twice, and no spell is matched or beaten by another for the same magicka. A few are odd or useless on purpose, and cost next to nothing.
-- **Spells have a personality.** Fire burns on after the hit, frost lingers, shock is cheaper, poison is slow and long, a threat worth preparing for. Curses last a whole fight. Vanilla's identical twins became creative variants.
+- **Spells have a personality.** Fire burns on after the hit, frost lingers, shock hits a little harder, poison is slow and long, a threat worth preparing for. Curses last a whole fight. Vanilla's identical twins became creative variants.
 - **Magicka stays scarce, and spells can fail.** Costs are set by hand (auto-calc is off), mostly near vanilla. Cost is still the skill gate.
 - **Names that sort themselves.** `[DF1] Fireball` is Destruction, Fire, tier 1, and `[DF3+] Fire Storm` has a large area. Your spell list groups by school, then by what a spell does. [How to read a name](docs/SPELLS.md#how-to-read-a-name).
 - **Strong spells are earned.** Spells cost twice as much gold, making your own costs even more, and Paralyze, Absorb Health and Invisibility cost more magicka to put in your own spells.
 - **Scrolls are for using.** Most cost 40-120 gold and do one clear job; a few very powerful ones stay expensive.
-- **Enemies are worth fighting.** They cast the new versions, and their damage spells are never weaker than the ones you can buy. People who don't sell spells no longer know the ones that only waste their magicka, so they use their real attacks. The seven Ash Vampires have spells that fit a mini-boss. Creatures that couldn't cast, or had nothing to cast, get a spell.
+- **Enemies are worth fighting.** They cast the new versions, and their damage spells follow the same rules as the ones you can buy. Ghosts, bonewalkers and bonelords have a damage spell of their own. People who don't sell spells no longer know the ones that only waste their magicka, so they use their real attacks. The seven Ash Vampires have spells that fit a mini-boss. Creatures that couldn't cast, or had nothing to cast, get a spell.
 
 ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.com/chocotrastico-ops/VARI-Vanilla-Alchemy-Re-Implemented-Morrowind), its foundation.
 
 ## Status
 
-**Testing phase.** The plugin holds 487 spells (four of them new), 125 scrolls, 38 creatures, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
+**Testing phase.** The plugin holds 492 spells (nine of them new), 125 scrolls, 38 creatures, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
 
 ## Versions
 
 | Part | Version |
 | --- | --- |
-| Installer (FOMOD) | 0.13.0 |
-| ESC - Every Spell Counts | 0.13.0 |
+| Installer (FOMOD) | 0.14.0 |
+| ESC - Every Spell Counts | 0.14.0 |
 
 The patches have their own versions, [below](#patches-for-other-mods). Everything becomes 1.0.0 after Remmy has played it.
 
@@ -45,15 +45,15 @@ Each folder in `patches/` is a small separate mod. Install it only if you use th
 
 | Patch | Version | Made for | Needs, besides ESC | Spells |
 | --- | --- | --- | --- | --- |
-| [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | 0.11.0 | TR_Mainland 26.11a, Tamriel_Data 26.08 | `TR_Mainland.esm`, `Tamriel_Data.esm` | [72, sold by its vendors, and 10 creatures](patches/Tamriel%20Rebuilt/SPELLS.md) |
+| [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | 0.12.0 | TR_Mainland 26.11a, Tamriel_Data 26.08 | `TR_Mainland.esm`, `Tamriel_Data.esm` | [72, sold by its vendors, and 10 creatures](patches/Tamriel%20Rebuilt/SPELLS.md) |
 | [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | 0.12.0 | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies, and 19 creatures](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
-| [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.11.0 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [147, cast by its enemies](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
+| [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.12.0 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [147, cast by its enemies](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
 
 To install one by hand, add its folder as a data directory and enable its ESP **below** ESC and the mod it is for. The game doesn't start with a patch if one of the plugins it needs is missing. You can use all three together.
 
 Good to know:
 
-- **The other mod's design comes first,** except in the patch for Beware the Sixth House, where ESC's does: its Ash Vampires fight as in ESC. In the other two, no spell loses an effect, and "perfect" spells stay at 100%. So a few of Tamriel Rebuilt's spells are better than ESC's own.
+- **Tamriel Rebuilt's design comes first in its patch:** no spell loses an effect, and "perfect" spells stay at 100%. So a few of them are better than ESC's own. In the other two patches ESC's design comes first, with the ideas of the mod.
 - **The other mod's people cast the changed spells too,** so some fights change.
 - **Another mod that edits the same creature** conflicts with ESC or a patch: the last one loaded wins. ESC changes 38: the seven Ash Vampires, most ghosts, bonewalkers, Dwarven Spectres and bonelords, five Centurion Spiders, three ash ghouls, the Goblin, the Blighted Shalk and a few unique ones ([who gets what](docs/DESIGN.md#9-npcs-and-creatures)). The Tamriel Rebuilt patch changes ten more, and the one for Beware the Sixth House 19.
 - **Not covered:** scrolls and unsold spells of Tamriel Rebuilt, the creature add-on of More Deadly Morrowind Denizens, and the modular files of Beware the Sixth House.

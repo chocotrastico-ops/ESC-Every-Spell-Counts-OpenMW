@@ -5,8 +5,8 @@
     "version": 1.3,
     "file_type": "Esp",
     "author": "chocotrastico-ops",
-    "description": "ESC - Every Spell Counts 0.13.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too.",
-    "num_objects": 754,
+    "description": "ESC - Every Spell Counts 0.14.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable 'ESC - Every Spell Counts.omwscripts' too.",
+    "num_objects": 759,
     "masters": [
       [
         "Morrowind.esm",
@@ -205,14 +205,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 1,
-        "min_magnitude": 60,
-        "max_magnitude": 120
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 10
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 60,
+      "cost": 50,
       "flags": ""
     }
   },
@@ -342,16 +342,6 @@
         "max_magnitude": 2
       },
       {
-        "magic_effect": "FireDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTouch",
-        "area": 0,
-        "duration": 5,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      },
-      {
         "magic_effect": "FrostDamage",
         "skill": "None",
         "attribute": "None",
@@ -362,24 +352,14 @@
         "max_magnitude": 2
       },
       {
-        "magic_effect": "FrostDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTouch",
-        "area": 0,
-        "duration": 3,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      },
-      {
         "magic_effect": "ShockDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
         "duration": 5,
-        "min_magnitude": 3,
-        "max_magnitude": 3
+        "min_magnitude": 2,
+        "max_magnitude": 2
       },
       {
         "magic_effect": "Poison",
@@ -394,7 +374,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -606,12 +586,12 @@
         "area": 0,
         "duration": 1,
         "min_magnitude": 5,
-        "max_magnitude": 52
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -629,12 +609,12 @@
         "area": 0,
         "duration": 1,
         "min_magnitude": 5,
-        "max_magnitude": 20
+        "max_magnitude": 15
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -795,7 +775,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 150,
+      "cost": 130,
       "flags": ""
     }
   },
@@ -818,7 +798,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 225,
+      "cost": 200,
       "flags": "ALWAYS_SUCCEEDS"
     }
   },
@@ -987,16 +967,6 @@
         "max_magnitude": 100
       },
       {
-        "magic_effect": "FireDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 40,
-        "duration": 5,
-        "min_magnitude": 4,
-        "max_magnitude": 4
-      },
-      {
         "magic_effect": "WeaknessToFire",
         "skill": "None",
         "attribute": "None",
@@ -1009,7 +979,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 150,
+      "cost": 130,
       "flags": "ALWAYS_SUCCEEDS"
     }
   },
@@ -1088,7 +1058,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 125,
+      "cost": 110,
       "flags": ""
     }
   },
@@ -1121,7 +1091,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 130,
+      "cost": 115,
       "flags": ""
     }
   },
@@ -1154,7 +1124,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 130,
+      "cost": 115,
       "flags": ""
     }
   },
@@ -1310,7 +1280,7 @@
     "type": "Spell",
     "flags": "",
     "id": "black hand",
-    "name": "[DDT2&] Black Hand",
+    "name": "[DDT1&] Black Hand",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -1335,7 +1305,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -1477,8 +1447,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 12,
-        "max_magnitude": 48
+        "min_magnitude": 10,
+        "max_magnitude": 40
       }
     ],
     "data": {
@@ -1516,7 +1486,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 200,
+      "cost": 175,
       "flags": "ALWAYS_SUCCEEDS"
     }
   },
@@ -1539,7 +1509,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 6,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -1562,7 +1532,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 6,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -1585,7 +1555,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 6,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -1608,7 +1578,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 6,
+      "cost": 5,
       "flags": "PC_START_SPELL"
     }
   },
@@ -1631,7 +1601,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 6,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -1654,7 +1624,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 6,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -1677,7 +1647,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 6,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -1700,7 +1670,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 6,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -1723,7 +1693,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 6,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -1746,7 +1716,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 6,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -1769,7 +1739,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 6,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -1813,16 +1783,6 @@
         "max_magnitude": 10
       },
       {
-        "magic_effect": "FrostDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 10,
-        "duration": 3,
-        "min_magnitude": 3,
-        "max_magnitude": 3
-      },
-      {
         "magic_effect": "DisintegrateArmor",
         "skill": "None",
         "attribute": "None",
@@ -1845,7 +1805,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 220,
+      "cost": 195,
       "flags": "ALWAYS_SUCCEEDS"
     }
   },
@@ -2342,8 +2302,8 @@
         "range": "OnTarget",
         "area": 10,
         "duration": 1,
-        "min_magnitude": 14,
-        "max_magnitude": 20
+        "min_magnitude": 10,
+        "max_magnitude": 16
       },
       {
         "magic_effect": "FireDamage",
@@ -2358,7 +2318,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -3102,14 +3062,14 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 120,
-        "min_magnitude": 2,
+        "duration": 300,
+        "min_magnitude": 1,
         "max_magnitude": 2
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 50,
+      "cost": 45,
       "flags": ""
     }
   },
@@ -3117,7 +3077,7 @@
     "type": "Spell",
     "flags": "",
     "id": "deadly poison [ranged]",
-    "name": "[DP3] Deadly Poison",
+    "name": "[DP3!] Deadly Poison",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -3125,9 +3085,9 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 90,
-        "min_magnitude": 3,
-        "max_magnitude": 3
+        "duration": 150,
+        "min_magnitude": 1,
+        "max_magnitude": 2
       }
     ],
     "data": {
@@ -3367,7 +3327,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dire shockball",
-    "name": "[DS4] Dire Shockball",
+    "name": "[DS5] Dire Shockball",
     "effects": [
       {
         "magic_effect": "ShockDamage",
@@ -3375,14 +3335,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 1,
-        "min_magnitude": 64,
-        "max_magnitude": 80
+        "duration": 0,
+        "min_magnitude": 40,
+        "max_magnitude": 55
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -4535,6 +4495,49 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "esc_ancestral_chill",
+    "name": "[DC&] Ancestral Chill",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 5,
+        "max_magnitude": 12
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 3,
+        "max_magnitude": 3
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 6,
+        "max_magnitude": 18
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 80,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "esc_bandits_cure",
     "name": "[RP1] Bandit's Cure",
     "effects": [
@@ -4568,8 +4571,94 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 0,
+        "min_magnitude": 40,
+        "max_magnitude": 70
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 110,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dwemer_chill",
+    "name": "[DC&] Dwemer Chill",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 3,
+        "max_magnitude": 7
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 2,
+        "max_magnitude": 2
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 5,
+        "max_magnitude": 10
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 20,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dwemer_chill_greater",
+    "name": "[DC&] Greater Dwemer Chill",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 7,
+        "max_magnitude": 15
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 3,
+        "max_magnitude": 3
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 3,
         "min_magnitude": 10,
-        "max_magnitude": 25
+        "max_magnitude": 20
       }
     ],
     "data": {
@@ -4582,7 +4671,7 @@
     "type": "Spell",
     "flags": "",
     "id": "esc_ghostly_chill",
-    "name": "[DC] Ghostly Chill",
+    "name": "[DC&] Ghostly Chill",
     "effects": [
       {
         "magic_effect": "FrostDamage",
@@ -4590,37 +4679,163 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 0,
+        "duration": 3,
         "min_magnitude": 1,
+        "max_magnitude": 3
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 2,
         "max_magnitude": 5
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 80,
       "flags": ""
     }
   },
   {
     "type": "Spell",
     "flags": "",
-    "id": "esc_grave_chill",
-    "name": "[DC] Grave Chill",
+    "id": "esc_grave_fire",
+    "name": "[DF&] Grave Fire",
     "effects": [
       {
-        "magic_effect": "FrostDamage",
+        "magic_effect": "FireDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 0,
-        "min_magnitude": 3,
-        "max_magnitude": 10
+        "duration": 5,
+        "min_magnitude": 1,
+        "max_magnitude": 3
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 2,
+        "max_magnitude": 5
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_grave_fire_greater",
+    "name": "[DF&] Greater Grave Fire",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 3,
+        "max_magnitude": 7
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 2,
+        "max_magnitude": 2
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 5,
+        "max_magnitude": 15
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_grave_lightning",
+    "name": "[DS&] Grave Lightning",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 2,
+        "min_magnitude": 8,
+        "max_magnitude": 16
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 2,
+        "min_magnitude": 4,
+        "max_magnitude": 4
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 2,
+        "min_magnitude": 10,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 90,
       "flags": ""
     }
   },
@@ -4925,21 +5140,11 @@
         "duration": 10,
         "min_magnitude": 1,
         "max_magnitude": 10
-      },
-      {
-        "magic_effect": "FireDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 35,
-        "duration": 5,
-        "min_magnitude": 1,
-        "max_magnitude": 4
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -4991,16 +5196,6 @@
         "duration": 30,
         "min_magnitude": 50,
         "max_magnitude": 50
-      },
-      {
-        "magic_effect": "FireDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 25,
-        "duration": 5,
-        "min_magnitude": 60,
-        "max_magnitude": 60
       }
     ],
     "data": {
@@ -5024,16 +5219,6 @@
         "duration": 5,
         "min_magnitude": 1,
         "max_magnitude": 25
-      },
-      {
-        "magic_effect": "FireDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 10,
-        "duration": 5,
-        "min_magnitude": 1,
-        "max_magnitude": 5
       }
     ],
     "data": {
@@ -5055,8 +5240,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 12,
-        "max_magnitude": 29
+        "min_magnitude": 10,
+        "max_magnitude": 24
       },
       {
         "magic_effect": "FireDamage",
@@ -5065,18 +5250,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 11,
-        "max_magnitude": 27
-      },
-      {
-        "magic_effect": "FireDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTouch",
-        "area": 0,
-        "duration": 5,
-        "min_magnitude": 1,
-        "max_magnitude": 1
+        "min_magnitude": 10,
+        "max_magnitude": 24
       }
     ],
     "data": {
@@ -5122,30 +5297,10 @@
         "area": 0,
         "duration": 1,
         "min_magnitude": 3,
-        "max_magnitude": 6
-      },
-      {
-        "magic_effect": "FireDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTouch",
-        "area": 0,
-        "duration": 1,
-        "min_magnitude": 3,
         "max_magnitude": 5
       },
       {
         "magic_effect": "FireDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTouch",
-        "area": 0,
-        "duration": 5,
-        "min_magnitude": 1,
-        "max_magnitude": 1
-      },
-      {
-        "magic_effect": "FrostDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTouch",
@@ -5160,9 +5315,9 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 3,
-        "min_magnitude": 1,
-        "max_magnitude": 1
+        "duration": 1,
+        "min_magnitude": 3,
+        "max_magnitude": 5
       },
       {
         "magic_effect": "ShockDamage",
@@ -5171,8 +5326,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 5,
-        "max_magnitude": 8
+        "min_magnitude": 3,
+        "max_magnitude": 5
       },
       {
         "magic_effect": "DemoralizeHumanoid",
@@ -5205,7 +5360,7 @@
         "area": 0,
         "duration": 1,
         "min_magnitude": 1,
-        "max_magnitude": 17
+        "max_magnitude": 15
       },
       {
         "magic_effect": "FireDamage",
@@ -5228,7 +5383,7 @@
     "type": "Spell",
     "flags": "",
     "id": "flamebolt",
-    "name": "[DF2] Flamebolt",
+    "name": "[DF3] Flamebolt",
     "effects": [
       {
         "magic_effect": "FireDamage",
@@ -5253,7 +5408,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -5322,7 +5477,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 225,
+      "cost": 200,
       "flags": ""
     }
   },
@@ -5378,7 +5533,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 125,
+      "cost": 110,
       "flags": ""
     }
   },
@@ -5602,8 +5757,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 18,
-        "max_magnitude": 36
+        "min_magnitude": 15,
+        "max_magnitude": 30
       },
       {
         "magic_effect": "FrostDamage",
@@ -5718,7 +5873,7 @@
     "type": "Spell",
     "flags": "",
     "id": "frost bolt",
-    "name": "[DC2] Frost Bolt",
+    "name": "[DC3] Frost Bolt",
     "effects": [
       {
         "magic_effect": "FrostDamage",
@@ -5743,7 +5898,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -5785,21 +5940,11 @@
         "duration": 10,
         "min_magnitude": 1,
         "max_magnitude": 10
-      },
-      {
-        "magic_effect": "FrostDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 35,
-        "duration": 3,
-        "min_magnitude": 1,
-        "max_magnitude": 3
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -5907,16 +6052,6 @@
         "duration": 5,
         "min_magnitude": 1,
         "max_magnitude": 25
-      },
-      {
-        "magic_effect": "FrostDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 10,
-        "duration": 3,
-        "min_magnitude": 1,
-        "max_magnitude": 4
       }
     ],
     "data": {
@@ -5938,8 +6073,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 12,
-        "max_magnitude": 29
+        "min_magnitude": 10,
+        "max_magnitude": 24
       },
       {
         "magic_effect": "FrostDamage",
@@ -5948,18 +6083,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 11,
-        "max_magnitude": 27
-      },
-      {
-        "magic_effect": "FrostDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTouch",
-        "area": 0,
-        "duration": 3,
-        "min_magnitude": 1,
-        "max_magnitude": 1
+        "min_magnitude": 10,
+        "max_magnitude": 24
       }
     ],
     "data": {
@@ -6128,21 +6253,11 @@
         "duration": 10,
         "min_magnitude": 11,
         "max_magnitude": 60
-      },
-      {
-        "magic_effect": "FireDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 40,
-        "duration": 5,
-        "min_magnitude": 4,
-        "max_magnitude": 24
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 135,
+      "cost": 120,
       "flags": ""
     }
   },
@@ -6161,21 +6276,11 @@
         "duration": 10,
         "min_magnitude": 11,
         "max_magnitude": 60
-      },
-      {
-        "magic_effect": "FrostDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 40,
-        "duration": 3,
-        "min_magnitude": 4,
-        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 135,
+      "cost": 120,
       "flags": ""
     }
   },
@@ -6198,7 +6303,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 145,
+      "cost": 130,
       "flags": ""
     }
   },
@@ -7197,9 +7302,9 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 1,
-        "min_magnitude": 180,
-        "max_magnitude": 180
+        "duration": 3,
+        "min_magnitude": 50,
+        "max_magnitude": 50
       },
       {
         "magic_effect": "FireDamage",
@@ -7208,18 +7313,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 3,
-        "min_magnitude": 56,
-        "max_magnitude": 56
-      },
-      {
-        "magic_effect": "FireDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTouch",
-        "area": 0,
-        "duration": 5,
-        "min_magnitude": 7,
-        "max_magnitude": 7
+        "min_magnitude": 50,
+        "max_magnitude": 50
       },
       {
         "magic_effect": "FrostDamage",
@@ -7228,18 +7323,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 3,
-        "min_magnitude": 56,
-        "max_magnitude": 56
-      },
-      {
-        "magic_effect": "FrostDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTouch",
-        "area": 0,
-        "duration": 3,
-        "min_magnitude": 6,
-        "max_magnitude": 6
+        "min_magnitude": 50,
+        "max_magnitude": 50
       },
       {
         "magic_effect": "ShockDamage",
@@ -7248,13 +7333,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 3,
-        "min_magnitude": 79,
-        "max_magnitude": 79
+        "min_magnitude": 50,
+        "max_magnitude": 50
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 190,
+      "cost": 90,
       "flags": ""
     }
   },
@@ -7673,12 +7758,12 @@
         "area": 15,
         "duration": 2,
         "min_magnitude": 10,
-        "max_magnitude": 50
+        "max_magnitude": 60
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -7724,7 +7809,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -8322,14 +8407,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 5,
-        "duration": 30,
+        "duration": 25,
         "min_magnitude": 1,
         "max_magnitude": 1
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -8345,14 +8430,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 35,
-        "duration": 180,
-        "min_magnitude": 2,
-        "max_magnitude": 2
+        "duration": 150,
+        "min_magnitude": 1,
+        "max_magnitude": 3
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 65,
+      "cost": 60,
       "flags": ""
     }
   },
@@ -8360,7 +8445,7 @@
     "type": "Spell",
     "flags": "",
     "id": "poisonbloom",
-    "name": "[DP3!+] Poisonbloom",
+    "name": "[DP3+] Poisonbloom",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -8368,14 +8453,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 20,
-        "duration": 120,
+        "duration": 90,
         "min_magnitude": 1,
-        "max_magnitude": 1
+        "max_magnitude": 2
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 45,
+      "cost": 40,
       "flags": ""
     }
   },
@@ -8414,14 +8499,14 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 60,
+        "duration": 45,
         "min_magnitude": 1,
         "max_magnitude": 1
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -8438,13 +8523,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 3,
-        "max_magnitude": 3
+        "min_magnitude": 2,
+        "max_magnitude": 4
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 75,
+      "cost": 70,
       "flags": ""
     }
   },
@@ -8460,9 +8545,9 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 120,
-        "min_magnitude": 3,
-        "max_magnitude": 3
+        "duration": 150,
+        "min_magnitude": 1,
+        "max_magnitude": 2
       }
     ],
     "data": {
@@ -8753,17 +8838,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 8,
-        "duration": 5,
-        "min_magnitude": 30,
-        "max_magnitude": 30
-      },
-      {
-        "magic_effect": "FireDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 8,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 100,
         "max_magnitude": 200
       },
@@ -8773,17 +8848,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 8,
-        "duration": 5,
-        "min_magnitude": 4,
-        "max_magnitude": 8
-      },
-      {
-        "magic_effect": "FrostDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 8,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 100,
         "max_magnitude": 200
       },
@@ -8793,9 +8858,9 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 8,
-        "duration": 3,
-        "min_magnitude": 3,
-        "max_magnitude": 7
+        "duration": 0,
+        "min_magnitude": 100,
+        "max_magnitude": 200
       }
     ],
     "data": {
@@ -9650,7 +9715,7 @@
         "area": 0,
         "duration": 1,
         "min_magnitude": 1,
-        "max_magnitude": 15
+        "max_magnitude": 20
       }
     ],
     "data": {
@@ -9696,12 +9761,12 @@
         "area": 15,
         "duration": 1,
         "min_magnitude": 2,
-        "max_magnitude": 40
+        "max_magnitude": 45
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -9724,7 +9789,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -9732,7 +9797,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shockbite",
-    "name": "[DST4] Shockbite",
+    "name": "[DST5] Shockbite",
     "effects": [
       {
         "magic_effect": "ShockDamage",
@@ -9741,13 +9806,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 2,
-        "min_magnitude": 55,
-        "max_magnitude": 71
+        "min_magnitude": 35,
+        "max_magnitude": 50
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -9770,7 +9835,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -9811,7 +9876,7 @@
         "area": 50,
         "duration": 1,
         "min_magnitude": 60,
-        "max_magnitude": 100
+        "max_magnitude": 110
       },
       {
         "magic_effect": "WeaknessToShock",
@@ -9826,7 +9891,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 100,
+      "cost": 85,
       "flags": ""
     }
   },
@@ -9843,8 +9908,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 5,
-        "max_magnitude": 49
+        "min_magnitude": 3,
+        "max_magnitude": 35
       }
     ],
     "data": {
@@ -9958,13 +10023,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 2,
-        "max_magnitude": 76
+        "min_magnitude": 1,
+        "max_magnitude": 55
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -10074,7 +10139,7 @@
         "area": 5,
         "duration": 1,
         "min_magnitude": 2,
-        "max_magnitude": 20
+        "max_magnitude": 25
       }
     ],
     "data": {
@@ -10234,8 +10299,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 30,
-        "min_magnitude": 2,
-        "max_magnitude": 2
+        "min_magnitude": 1,
+        "max_magnitude": 1
       }
     ],
     "data": {
@@ -10687,7 +10752,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 75,
+      "cost": 65,
       "flags": ""
     }
   },
@@ -10710,7 +10775,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 65,
+      "cost": 55,
       "flags": ""
     }
   },
@@ -10733,7 +10798,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 95,
+      "cost": 85,
       "flags": ""
     }
   },
@@ -10756,7 +10821,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 85,
+      "cost": 70,
       "flags": ""
     }
   },
@@ -10779,7 +10844,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 70,
+      "cost": 55,
       "flags": ""
     }
   },
@@ -10802,7 +10867,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 80,
+      "cost": 70,
       "flags": ""
     }
   },
@@ -10825,7 +10890,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 165,
+      "cost": 145,
       "flags": ""
     }
   },
@@ -10848,7 +10913,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 45,
+      "cost": 40,
       "flags": ""
     }
   },
@@ -10871,7 +10936,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 85,
+      "cost": 75,
       "flags": ""
     }
   },
@@ -10894,7 +10959,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -10917,7 +10982,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -10940,7 +11005,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -10963,7 +11028,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 115,
+      "cost": 95,
       "flags": ""
     }
   },
@@ -10986,7 +11051,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 155,
+      "cost": 135,
       "flags": ""
     }
   },
@@ -11187,8 +11252,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 24,
-        "max_magnitude": 24
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
@@ -11316,7 +11381,7 @@
     "type": "Spell",
     "flags": "",
     "id": "trap_poison00",
-    "name": "[DPT1] Poison Trap",
+    "name": "[DPT1!] Poison Trap",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -11324,9 +11389,9 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 1,
-        "duration": 60,
-        "min_magnitude": 3,
-        "max_magnitude": 3
+        "duration": 300,
+        "min_magnitude": 1,
+        "max_magnitude": 1
       }
     ],
     "data": {
@@ -11680,8 +11745,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 30,
-        "min_magnitude": 2,
-        "max_magnitude": 2
+        "min_magnitude": 1,
+        "max_magnitude": 1
       }
     ],
     "data": {
@@ -11694,7 +11759,7 @@
     "type": "Spell",
     "flags": "",
     "id": "viperbolt",
-    "name": "[DP3] Viperbolt",
+    "name": "[DP3!] Viperbolt",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -11702,14 +11767,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 5,
-        "duration": 60,
-        "min_magnitude": 2,
+        "duration": 120,
+        "min_magnitude": 1,
         "max_magnitude": 2
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 50,
+      "cost": 45,
       "flags": ""
     }
   },
@@ -11842,72 +11907,82 @@
     "type": "Spell",
     "flags": "",
     "id": "vivec's_wrath",
-    "name": "[DD2&] Vivec's Wrath",
+    "name": "[DD3&+] Vivec's Wrath",
     "effects": [
       {
         "magic_effect": "DamageHealth",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 0,
-        "duration": 1,
-        "min_magnitude": 12,
-        "max_magnitude": 24
+        "area": 25,
+        "duration": 0,
+        "min_magnitude": 10,
+        "max_magnitude": 20
       },
       {
         "magic_effect": "FireDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 0,
-        "duration": 1,
-        "min_magnitude": 11,
-        "max_magnitude": 22
+        "area": 25,
+        "duration": 0,
+        "min_magnitude": 10,
+        "max_magnitude": 20
       },
       {
         "magic_effect": "FireDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 0,
-        "duration": 5,
+        "area": 25,
+        "duration": 2,
         "min_magnitude": 1,
-        "max_magnitude": 1
+        "max_magnitude": 2
       },
       {
         "magic_effect": "FrostDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 0,
-        "duration": 1,
-        "min_magnitude": 11,
-        "max_magnitude": 22
+        "area": 25,
+        "duration": 0,
+        "min_magnitude": 10,
+        "max_magnitude": 20
       },
       {
         "magic_effect": "FrostDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 0,
-        "duration": 3,
+        "area": 25,
+        "duration": 2,
         "min_magnitude": 1,
-        "max_magnitude": 1
+        "max_magnitude": 2
       },
       {
         "magic_effect": "ShockDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 0,
-        "duration": 1,
-        "min_magnitude": 16,
-        "max_magnitude": 31
+        "area": 25,
+        "duration": 0,
+        "min_magnitude": 10,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 25,
+        "duration": 2,
+        "min_magnitude": 1,
+        "max_magnitude": 2
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -12426,14 +12501,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 10,
-        "duration": 1,
-        "min_magnitude": 3,
-        "max_magnitude": 53
+        "duration": 0,
+        "min_magnitude": 2,
+        "max_magnitude": 45
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -12535,7 +12610,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -12686,9 +12761,9 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 1,
-        "min_magnitude": 24,
-        "max_magnitude": 234
+        "duration": 3,
+        "min_magnitude": 5,
+        "max_magnitude": 50
       },
       {
         "magic_effect": "DamageAttribute",
@@ -12696,7 +12771,7 @@
         "attribute": "Strength",
         "range": "OnTarget",
         "area": 0,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 1,
         "max_magnitude": 3
       },
@@ -12706,7 +12781,7 @@
         "attribute": "Speed",
         "range": "OnTarget",
         "area": 0,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 1,
         "max_magnitude": 3
       },
@@ -12716,7 +12791,7 @@
         "attribute": "Endurance",
         "range": "OnTarget",
         "area": 0,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 1,
         "max_magnitude": 3
       },
@@ -12726,7 +12801,7 @@
         "attribute": "Agility",
         "range": "OnTarget",
         "area": 0,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 1,
         "max_magnitude": 3
       },
@@ -12736,7 +12811,7 @@
         "attribute": "Willpower",
         "range": "OnTarget",
         "area": 0,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 1,
         "max_magnitude": 3
       },
@@ -12746,14 +12821,14 @@
         "attribute": "Luck",
         "range": "OnTarget",
         "area": 0,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 1,
         "max_magnitude": 3
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 75,
+      "cost": 60,
       "flags": ""
     }
   },
@@ -13008,8 +13083,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 60,
-        "max_magnitude": 60
+        "min_magnitude": 50,
+        "max_magnitude": 50
       },
       {
         "magic_effect": "FireDamage",
@@ -13018,18 +13093,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 56,
-        "max_magnitude": 56
-      },
-      {
-        "magic_effect": "FireDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 0,
-        "duration": 5,
-        "min_magnitude": 2,
-        "max_magnitude": 2
+        "min_magnitude": 50,
+        "max_magnitude": 50
       },
       {
         "magic_effect": "ShockDamage",
@@ -13038,8 +13103,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 79,
-        "max_magnitude": 79
+        "min_magnitude": 50,
+        "max_magnitude": 50
       },
       {
         "magic_effect": "FrostDamage",
@@ -13048,23 +13113,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 56,
-        "max_magnitude": 56
-      },
-      {
-        "magic_effect": "FrostDamage",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 0,
-        "duration": 3,
-        "min_magnitude": 2,
-        "max_magnitude": 2
+        "min_magnitude": 50,
+        "max_magnitude": 50
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 95,
+      "cost": 80,
       "flags": ""
     }
   },
@@ -13092,7 +13147,7 @@
       "resist poison_75",
       "dread curse: endurance",
       "dread curse: strength",
-      "esc_grave_chill"
+      "esc_grave_fire_greater"
     ],
     "ai_data": {
       "hello": 0,
@@ -13179,7 +13234,7 @@
       "resist poison_75",
       "dread curse: endurance",
       "dread curse: strength",
-      "esc_grave_chill"
+      "esc_grave_fire_greater"
     ],
     "ai_data": {
       "hello": 0,
@@ -13346,7 +13401,7 @@
       "immune to normal weapons",
       "immune to fire",
       "Ghost Curse",
-      "esc_grave_chill"
+      "esc_ancestral_chill"
     ],
     "ai_data": {
       "hello": 0,
@@ -13654,7 +13709,7 @@
     ],
     "spells": [
       "ghost curse",
-      "esc_grave_chill"
+      "esc_ancestral_chill"
     ],
     "ai_data": {
       "hello": 0,
@@ -14047,7 +14102,7 @@
       "second barrier",
       "grave curse: speed",
       "immune to normal weapons",
-      "esc_grave_chill"
+      "esc_grave_lightning"
     ],
     "ai_data": {
       "hello": 0,
@@ -14125,7 +14180,7 @@
       "second barrier",
       "grave curse: speed",
       "immune to normal weapons",
-      "esc_grave_chill"
+      "esc_grave_lightning"
     ],
     "ai_data": {
       "hello": 0,
@@ -14212,7 +14267,7 @@
       "resist poison_75",
       "grave curse: strength",
       "grave curse: endurance",
-      "esc_ghostly_chill"
+      "esc_grave_fire"
     ],
     "ai_data": {
       "hello": 0,
@@ -14290,7 +14345,7 @@
       "resist poison_75",
       "grave curse: strength",
       "grave curse: endurance",
-      "esc_ghostly_chill"
+      "esc_grave_fire"
     ],
     "ai_data": {
       "hello": 0,
@@ -14377,7 +14432,7 @@
       "resist poison_75",
       "grave curse: strength",
       "grave curse: endurance",
-      "esc_ghostly_chill"
+      "esc_grave_fire"
     ],
     "ai_data": {
       "hello": 0,
@@ -15431,7 +15486,7 @@
       "immune to normal weapons",
       "chameleon_60",
       "reflect_20",
-      "esc_ghostly_chill"
+      "esc_dwemer_chill"
     ],
     "ai_data": {
       "hello": 0,
@@ -15513,7 +15568,7 @@
       "immune to normal weapons",
       "chameleon_60",
       "reflect_20",
-      "esc_ghostly_chill"
+      "esc_dwemer_chill"
     ],
     "ai_data": {
       "hello": 0,
@@ -15595,7 +15650,7 @@
       "immune to normal weapons",
       "chameleon_60",
       "reflect_20",
-      "esc_deathly_chill"
+      "esc_dwemer_chill_greater"
     ],
     "ai_data": {
       "hello": 0,
@@ -16116,7 +16171,7 @@
       "immune to frost",
       "immune to poison",
       "immune to shock",
-      "esc_grave_chill"
+      "esc_ancestral_chill"
     ],
     "ai_data": {
       "hello": 0,
