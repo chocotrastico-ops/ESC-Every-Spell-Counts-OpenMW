@@ -341,6 +341,12 @@
 
 *Claude: the formulas that came out of this are in DESIGN §4.4 and §6.3. Remmy approved the poison rules by themselves and the rest with the whole list.*
 
+> "Look for more rare interactions where the NPC cannot cast the spell Bethesda gave them." (2026-12-26)
+
+> "ignore that and just do it according to the list of NPCs that can't afford the spells Bethesda gave them" (2026-12-26, "that" is the cost rule for every spell)
+
+> "Paralysis will have vanilla costs but reduced duration." (2026-12-26)
+
 ## 20. Files and downloads
 
 > "Rename the .esp file to "[ESC] - [Every Spell Counts]" (including the brackets), and rename the patches to "[ESC] - [*patch name*]"." (2026-12-26)

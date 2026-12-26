@@ -2,6 +2,17 @@
 
 Notable project and release changes are recorded here.
 
+## 0.19.0 — Spells their owners can cast (2026-12-26)
+
+Decision 32. ESC and the installer are 0.19.0. The patches don't change.
+
+Bethesda gave some people spells that ESC had made too dear for them, so they failed most of the time. These cost less now:
+
+- **Fifth Barrier** 60 (was 70) and **Sixth Barrier** 70 (was 100).
+- **Medusa's Gaze** 45 as in vanilla (was 75), but it paralyzes for 8 s instead of 15.
+- **Sanctuary** 20 (was 25).
+- **Absorb Attribute by touch** (all eight) 30 (was 35).
+
 ## 0.18.0 — Fair Sound and cheaper Silence (2026-12-26)
 
 Decision 31. ESC and the installer are 0.18.0. The patches don't change.

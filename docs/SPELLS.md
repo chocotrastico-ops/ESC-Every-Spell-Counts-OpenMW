@@ -83,8 +83,8 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [AS3] Second Barrier | Shield 20 for 60 s | Self | 20 | 36 | 400 |
 | [AS4] Third Barrier | Shield 30 for 60 s | Self | 35 | 44 | 700 |
 | [AS5] Fourth Barrier | Shield 40 for 60 s | Self | 50 | 51 | 1,000 |
-| [AS6] Fifth Barrier | Shield 50 for 60 s | Self | 70 | 61 | 1,400 |
-| [AS7] Sixth Barrier | Shield 60 for 60 s | Self | 100 | 76 | 2,000 |
+| [AS6] Fifth Barrier | Shield 50 for 60 s | Self | 60 | 56 | 1,200 |
+| [AS7] Sixth Barrier | Shield 60 for 60 s | Self | 70 | 61 | 1,400 |
 | [AW1] Vivec's Kiss | Water Breathing for 60 s | Self | 5 | 29 | 100 |
 | [AW2] Water Breathing | Water Breathing for 300 s | Self | 10 | 31 | 200 |
 | [AZ1] Shock Barrier | Lightning Shield 10 for 60 s | Self | 5 | 29 | 100 |
@@ -221,7 +221,7 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | Spell | Effect | Range | Magicka | Skill | Gold |
 | --- | --- | --- | --- | --- | --- |
 | [IA1] Sotha's Grace | Sanctuary 1-20 for 60 s | Self | 10 | 31 | 200 |
-| [IA2] Sanctuary | Sanctuary 20 for 60 s | Self | 25 | 39 | 500 |
+| [IA2] Sanctuary | Sanctuary 20 for 60 s | Self | 20 | 36 | 400 |
 | [IA?] Father's Hand | Sanctuary 5-40 for 30 s | Self | 20 | 36 | 400 |
 | [IB1] Crying Eye | Blind 20% for 30 s | Target | 5 | 29 | 100 |
 | [IBT2] Alad's Caliginy | Blind 50% for 30 s | Touch | 25 | 39 | 500 |
@@ -247,7 +247,7 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [IM1] Charm Mortal | Charm 10 for 5 s | Target | 20 | 36 | 400 |
 | [IMT2] Charming Touch | Charm 20 for 5 s | Touch | 30 | 41 | 600 |
 | [IN] Night-Eye | Night Eye 20 for 300 s | Self | 10 | 31 | 200 |
-| [IP2] Medusa's Gaze | Paralyze for 15 s | Target | 75 | 64 | 1,500 |
+| [IP2] Medusa's Gaze | Paralyze for 8 s | Target | 45 | 49 | 900 |
 | [IPT1] Paralysis | Paralyze for 5 s | Touch | 25 | 39 | 500 |
 | [IQ1] Silence | Silence for 10 s | Target | 15 | 34 | 300 |
 | [IQ2] Far Silence | Silence for 20 s | Target | 30 | 41 | 600 |
@@ -267,18 +267,18 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 
 | Spell | Effect | Range | Magicka | Skill | Gold |
 | --- | --- | --- | --- | --- | --- |
-| [MAAT] Absorb Agility | Absorb Agility 20 for 60 s | Touch | 35 | 44 | 700 |
+| [MAAT] Absorb Agility | Absorb Agility 20 for 60 s | Touch | 30 | 41 | 600 |
 | [MAD] Absorb Speed | Absorb Speed 20 for 60 s | Target | 45 | 49 | 900 |
-| [MADT] Absorb Speed | Absorb Speed 20 for 60 s | Touch | 35 | 44 | 700 |
-| [MAET] Absorb Endurance | Absorb Endurance 20 for 60 s | Touch | 35 | 44 | 700 |
-| [MAIT] Absorb Intelligence | Absorb Intelligence 20 for 60 s | Touch | 35 | 44 | 700 |
-| [MALT] Absorb Luck | Absorb Luck 20 for 60 s | Touch | 35 | 44 | 700 |
+| [MADT] Absorb Speed | Absorb Speed 20 for 60 s | Touch | 30 | 41 | 600 |
+| [MAET] Absorb Endurance | Absorb Endurance 20 for 60 s | Touch | 30 | 41 | 600 |
+| [MAIT] Absorb Intelligence | Absorb Intelligence 20 for 60 s | Touch | 30 | 41 | 600 |
+| [MALT] Absorb Luck | Absorb Luck 20 for 60 s | Touch | 30 | 41 | 600 |
 | [MAP] Absorb Personality | Absorb Personality 20 for 60 s | Target | 45 | 49 | 900 |
-| [MAPT] Absorb Personality | Absorb Personality 20 for 60 s | Touch | 35 | 44 | 700 |
+| [MAPT] Absorb Personality | Absorb Personality 20 for 60 s | Touch | 30 | 41 | 600 |
 | [MAS] Absorb Strength | Absorb Strength 20 for 60 s | Target | 45 | 49 | 900 |
-| [MAST] Absorb Strength | Absorb Strength 20 for 60 s | Touch | 35 | 44 | 700 |
+| [MAST] Absorb Strength | Absorb Strength 20 for 60 s | Touch | 30 | 41 | 600 |
 | [MAW] Crimson Despair | Absorb Willpower 30 for 60 s | Target | 65 | 59 | 1,300 |
-| [MAWT] Absorb Willpower | Absorb Willpower 20 for 60 s | Touch | 35 | 44 | 700 |
+| [MAWT] Absorb Willpower | Absorb Willpower 20 for 60 s | Touch | 30 | 41 | 600 |
 | [MC] Detect Creature | Detect Animal 150 for 5 s | Self | 20 | 36 | 400 |
 | [MD1] Almalexia's Grace | Dispel 50% | Self | 5 | 29 | 100 |
 | [MD2] Dispel | Dispel 100% | Self | 10 | 31 | 200 |

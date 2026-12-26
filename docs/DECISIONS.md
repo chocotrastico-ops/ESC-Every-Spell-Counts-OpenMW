@@ -563,6 +563,36 @@ For ESC 0.18.0. While playing 0.17.0, Remmy met Melar Baram, who failed Earwig a
 
 **Tested** in OpenMW 0.51: every spell and scroll can be cast, and the spells that people know didn't change. **Not tested:** real play, and enemies who cast these spells in a fight.
 
+## 32. Lower costs so that owners can cast their spells (2026-12-26)
+
+For ESC 0.19.0. Remmy asked for a list of people who can't cast the spells that Bethesda gave them, and then: "just do it according to the list of NPCs that can't afford the spells Bethesda gave them". This replaces an idea to use the cost rule (DESIGN §4.4) for every spell. The rule is DESIGN §4.6.
+
+"Can't cast" means a chance under 50%, calculated at full fatigue for people in the main game who don't sell spells and have a hand-written spell list.
+
+| Spell | Cost before | Now | Owners under 50% before | Now |
+| --- | --- | --- | --- | --- |
+| Fifth Barrier | 70 | 60 | 15 of 20 | 0 |
+| Sixth Barrier | 100 | 70 | 19 of 21 | 0 |
+| Medusa's Gaze | 75, 15 s | 45, 8 s | 3 of 10 | 1 (45%) |
+| Sanctuary | 25 | 20 | 2 of 3 | 0 |
+| Absorb Willpower by touch | 35 | 30 | 4 of 11 | 0 |
+
+- **Who chose what:** Remmy chose to follow the list, and "Paralysis will have vanilla costs but reduced duration". The new costs and the 8 s are Claude's.
+- **All eight Absorb Attribute spells by touch** cost 30, so that they stay equal.
+- **Paralysis (touch) stays** 5 s for 25: nobody on the list fails it because of its cost.
+
+**Left alone, on purpose**
+- *No cost helps, because the owner's skill is too low:* Ghost Snake, Earwig, Righteousness, Bound Helm, and Absorb Strength, Speed and Agility for some owners. Bethesda's own numbers.
+- *Dear on Remmy's wish:* Absorb Health and the curses.
+- *Dear poison:* Deadly Poison and Potent Poison [Ranged] fail for four people who aren't hostile. Remmy's poison rule sets their costs.
+- *Big spells for few people:* God's Spark, God's Frost, Absorb Magicka, Absorb Fatigue, Energy Leech and some summons would have to lose a third of their cost or more.
+
+**Known costs**
+- **You buy and cast these cheaper too.** Sixth Barrier drops from 2000 to 1400 gold and takes 15 points less Alteration.
+- **Enemies get tougher:** by calculation, Sixth Barrier works 62% of the time for its owners instead of 20%.
+
+**Tested** in OpenMW 0.51: every spell and scroll can be cast, and the spells that people know didn't change. **Not tested:** real fights.
+
 ## Parked
 
 - **Random strengths that hardly vary** (DESIGN §2.15): about 98 effects have a range and vanilla's 1 s. Writing 0 s would make them real gambles, for you and for enemies. Found while testing the curses; not decided.
@@ -588,3 +618,4 @@ For ESC 0.18.0. While playing 0.17.0, Remmy met Melar Baram, who failed Earwig a
 | 2026-12-26 | Decision 29 added: curses for the undead and the Daedra, not for people (replaces part of 22), and one page in the installer (replaces parts of 17 and 28). |
 | 2026-12-26 | Decision 30 added: enemies lose the odd spells that the game adds (replaces part of 8), and Blind is a threat. |
 | 2026-12-26 | Decision 31 added: Sound and Silence at vanilla's costs, one Sound effect per spell. |
+| 2026-12-26 | Decision 32 added: lower costs where ESC's price stopped the owners from casting. |

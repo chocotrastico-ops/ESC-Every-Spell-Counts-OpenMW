@@ -75,9 +75,10 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
    - *Known bump:* 31 to 34 become 25, less than the 30 of 28 to 30. Only Lightning Bolt and Lightning Storm profit.
    - Magnitudes go in clean steps.
 5. **Cheap entry spells exist** (cost 3-5).
-6. **No immunities:** resistances cap at 95%.
-7. **Loans must be safe to take:** Fortify Health, Magicka and Fatigue are taken back when they end. So the health loans are small and long (300 s, time to heal), and Powerwell costs less than it lends (25 for 50).
-8. **Gold price = cost × 20** (vanilla × 10), before haggling (§15).
+6. **The people who own a spell should be able to cast it** (Remmy, 2026-12-26; decision 32). If ESC's price is what stops the people Bethesda gave a spell to, lower the price, as long as the ladder stays in order. *Why:* an enemy who fails its spells wastes its magicka and is no threat. No price helps someone whose skill is far too low, and those stay as Bethesda made them.
+7. **No immunities:** resistances cap at 95%.
+8. **Loans must be safe to take:** Fortify Health, Magicka and Fatigue are taken back when they end. So the health loans are small and long (300 s, time to heal), and Powerwell costs less than it lends (25 for 50).
+9. **Gold price = cost × 20** (vanilla × 10), before haggling (§15).
 
 ## 5. Durations
 
@@ -148,15 +149,15 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 - **Instant heals:** vanilla, with the minimum raised by 50%, at vanilla costs. All are Heal I, and Hearth Heal is Heal II. A bigger ladder was tried and **reverted**: about 70 NPCs cast these heals, so enemy healers would restore hundreds of HP.
 - **Hearth Heal** is a starting spell: **don't touch**. Veloth's Grace and Turn of the Wheel keep their vanilla strength; Veloth's Grace gives its 20 health at once.
 - **Fortify attributes and skills** are 300 s ladders. Speed gives more points at the same cost. Assured is the long, weak variant.
-- **Fortify Health and Powerwell** are loans (§4.7).
+- **Fortify Health and Powerwell** are loans (§4.8).
 - **Resist Fire, Frost and Shock** are priced against the elemental shields, which do part of the same job.
 - **Resist poison** is cheap (5-25 magicka) and **Cure Poison** costs 5. *Why:* preparing for poison is what Remmy wants players to do.
 - **Resist poison and disease** follow VARI: 600 s. Cures are instant, and vanilla's twins get a second effect (a Resist).
 
 **Illusion**
-- **Kept vanilla:** Calm, and the effects of the Invisibility family and Paralyze, at higher costs. Concealment (90 s) costs 120 instead of a doubled 180, which was almost uncastable. Paralyze costs 5 magicka per second.
+- **Kept vanilla:** Calm, and the effects of the Invisibility family and Paralyze, at higher costs. Concealment (90 s) costs 120 instead of a doubled 180, which was almost uncastable. Paralysis is 5 s for 25. Medusa's Gaze has vanilla's cost, 45, for 8 s instead of 15 (decision 32).
 - **Mind spells** are switches (§2.10). Demoralize is 85, Frenzy 55, and Rally 85 to cancel fear, plus Fatigue. Remmy asked for "70-85% usefulness". In the engine, Demoralize scared 27 of 58 charging fighters, against 33 with a spell that can't get any stronger (82%), and Frenzy made 55 of 64 calm people attack (86%).
-- **Sanctuary** has a sure version and random ones, at gently raised costs.
+- **Sanctuary** has a sure version and random ones, at gently raised costs. The sure one costs 20, so that its owners can cast it (decision 32).
 - **Blind** lowers the chance to hit by its strength, and on the player it also darkens the screen by as much (OpenMW `combat.cpp`, `player.cpp`). It does nothing to spells. Enemies cast it only on someone with a weapon in hand (`spellpriority.cpp`). The sold ones are 20, 50 and 20-60 for 30 s. The two that enemies know, both called Blind, are 40 for 30 s and 15 magicka, one ranged and one by touch (decision 30). *Why (Remmy):* "a genuine threat to the player".
 - **Charm** lasts 5 s, with the most magnitude spellmaking gives for its cost.
 - **Sound:** every spell is Ranged and lasts 30 s, with one effect. Noise is stronger and hits one target (15-20, 25-30, 35-40), Earwig is weaker and hits an area (10-15, 20-25, 30-35 in 25, 30 and 35 ft). Both cost 5, 10 and 15, near vanilla's costs, so you choose strength or area. Wild Earwig is the gamble: 5-50 in 27 ft for 15. *Why (Remmy):* the old costs were an "unjustified" nerf, and the strength should be "between useful and fair" (decision 31).
@@ -409,7 +410,7 @@ The goal: the other mod's spells fit next to ESC's and stay what their authors m
 1. **The other mod's design comes first** (Remmy). *Why:* "since it is a patch, it should respect the original mod". ESC's numbers go in wherever they fit.
 2. **No effect is added, removed or moved,** and its reach and area stay. Only magnitude, duration, magicka and the tag on the name change. The build stops if a patch breaks this.
 3. **Damage stays the other mod's too.** Remmy's damage rules are "for vanilla damage spells only", so a spell that a mod invented gets no burn, no chill and no higher number, only ESC's cost. (Until 0.11.0 of the Tamriel Rebuilt patch, seven fire and frost spells had a burn or a chill.) Poison may get slower and longer. **"Poison+"** (Remmy): a spell that Remmy names becomes a potent poison: its poison and its other effect both last. So far Poison of Mephala (Tamriel Rebuilt), Bitter Coast and Corruptive Brush (Denizens).
-4. **A gimmick is kept, and made clearer** (Remmy). A spell that is perfect stays perfect: the 95% cap (§4.6) is only for ESC's own spells. The price floor (§15.4) and the rule against worse copies (§3.4) also give way. The build lists those exceptions in the patch's script, each with a reason.
+4. **A gimmick is kept, and made clearer** (Remmy). A spell that is perfect stays perfect: the 95% cap (§4.7) is only for ESC's own spells. The price floor (§15.4) and the rule against worse copies (§3.4) also give way. The build lists those exceptions in the patch's script, each with a reason.
 5. **Costs stay near the original's** (Remmy), "even if it means slightly nerfing the spell's raw power". *Claude's reading of "slightly":* about a quarter of the total at most, and about 15 magicka. Damage spells take the cost rule of §4.4 instead; Lifesteal costs 60 (24 in TR), because absorbing health is dear in ESC.
 6. **A patch is one plugin that needs both mods,** so the game refuses to start without them. It has no scripts and no edited files of the other mod (decision 14). *Why:* a small mod must stay easy to maintain.
 7. **Say the implications before building** (Remmy): files, upkeep, risks and what gets lost.
