@@ -4,12 +4,13 @@
   npcs    Spawns every auto-stat NPC twice, once without ESC and once with it, and
           fails if an NPC who sells spells loses one it has in vanilla. With ESC it spawns the other
           NPCs too. Whoever doesn't sell spells must not know the ones that npc_spells.lua keeps for
-          sellers and experts. Bandit's Cure must go to everyone with Restoration 20 or more who isn't
-          a vendor, and to nobody else.
+          sellers and experts, nor the odd ones and the extras that the game adds (decision 30), and
+          whoever has spells in vanilla must keep some. Bandit's Cure must go to everyone with Restoration
+          20 or more who isn't a vendor, and Blind to auto-stat people with Illusion 40 or more.
   spells  Applies every spell with a hand-set cost (all of ESC's, plus vanilla's own)
           to an NPC and fails on any error.
           It also spawns the creatures that ESC changes: they must have the magicka for every spell they know.
-  effects Casts Demoralize, Frenzy, Burden, Vitality and Powerwell on people and checks
+  effects Casts Demoralize, Frenzy, Burden, Blind, Vitality and Powerwell on people and checks
           that they do what they should.
   scrolls Compares every scroll's price and effects in the game with ESC.json, applies each
           one, and casts the riskier ones on people.
@@ -47,6 +48,8 @@ MASTERS = ("Morrowind.esm", "Tribunal.esm", "Bloodmoon.esm")
 ESC = ("[ESC] - [Every Spell Counts].ESP", "[ESC] - [Every Spell Counts].omwscripts")
 TAG = "[ESC test] "
 BANDITS_CURE = "esc_bandits_cure"
+BLIND = "blindself"
+EXTRA = "touchdrain alteration"  # the test gives it to every auto-stat person; the script picks it for nobody
 
 
 def run_game(args, work: Path, name: str, scripts: str, with_esc: bool, part: int = 0, parts: int = 1,
@@ -107,9 +110,9 @@ def npc_spells(args, work: Path, with_esc: bool) -> dict[str, Npc]:
     result = {}
     for line in lines:
         if line.startswith("NPC "):
-            npc, spells, restoration, destruction, alteration, sells = line[4:].split("|")
+            npc, spells, restoration, destruction, alteration, illusion, sells = line[4:].split("|")
             result[npc] = Npc({s for s in spells.split(",") if s}, float(restoration),
-                              {"destruction": float(destruction), "alteration": float(alteration)}, sells)
+                              {"destruction": float(destruction), "alteration": float(alteration), "illusion": float(illusion)}, sells)
     return result
 
 
@@ -122,6 +125,14 @@ def limited_spells() -> tuple[set[str], dict[str, str], int]:
     return sellers, experts, int(re.search(r"EXPERT_SKILL = (\d+)", script)[1])
 
 
+def odd_spells() -> tuple[set[str], set[str]]:
+    """From npc_spells.lua: the spells no auto-stat enemy keeps, and the cures by touch that only sellers keep."""
+    script = (MAIN / "scripts/ESC/npc_spells.lua").read_text(encoding="utf-8")
+    ids = lambda block: {a or b for a, b in re.findall(r"\"([^\"]+)\"|'([^']+)'", re.sub(r"--.*", "", block))}
+    return (ids(re.search(r"ODD = \{\}\nfor _, id in ipairs\(\{(.*?)\n\}\)", script, re.S)[1]),
+            ids(re.search(r"TOUCH_CURES = \{(.*?)\}", script)[1]))
+
+
 def test_npcs(args, work: Path) -> bool:
     vanilla = npc_spells(args, work, False)
     esc = npc_spells(args, work, True)
@@ -132,9 +143,11 @@ def test_npcs(args, work: Path) -> bool:
     sellers_only, experts, needed = limited_spells()
     records = json.loads((ROOT / "ESC.json").read_text(encoding="utf-8"))
     known = {r["id"].lower() for r in records if r["type"] == "Spell"}.union(*(npc.spells for npc in vanilla.values()))
-    unknown = (sellers_only | experts.keys()) - known
+    known |= set(re.findall(r'id = "([^"]+)"', (MAIN / "scripts/ESC/npc_spell_data.lua").read_text(encoding="utf-8")))
+    odd, touch_cures = odd_spells()
+    unknown = (sellers_only | experts.keys() | odd | touch_cures) - known
     curses = {s for npc in vanilla.values() for s in npc.spells if "curse" in s}
-    lost, forbidden, swapped, extra, wrong_cure = {}, {}, {}, {}, []
+    lost, forbidden, swapped, extra, wrong_cure, wrong_blind, empty = {}, {}, {}, {}, [], [], []
     for name, npc in esc.items():
         should_cure = npc.restoration >= 20 and not npc.sells
         if (BANDITS_CURE in npc.spells) != should_cure:
@@ -145,7 +158,13 @@ def test_npcs(args, work: Path) -> bool:
             lost[name] = before - npc.spells
         else:
             limits = sellers_only | {i for i, skill in experts.items() if npc.skills[skill] < needed}
-            limits |= curses if name in vanilla else set()  # auto-stat people; a hand-written curse stays
+            limits |= touch_cures
+            if name in vanilla:  # auto-stat people; whoever has one of these by hand keeps it
+                limits |= curses | odd | {EXTRA}
+                if before and not npc.spells:
+                    empty.append(name)
+                if not npc.sells and npc.skills["illusion"] >= 40 and BLIND not in npc.spells:
+                    wrong_blind.append(name)
             forbidden[name] = npc.spells & limits
             swapped[name] = before - npc.spells - limits
     lost, forbidden, swapped, extra = ({n: s for n, s in d.items() if s} for d in (lost, forbidden, swapped, extra))
@@ -157,13 +176,16 @@ def test_npcs(args, work: Path) -> bool:
     total = lambda found: f"{len(found)} NPCs ({sum(map(len, found.values()))} spells)"
     sellers = sum(npc.sells == "spells" for npc in esc.values())
     print(f"npcs: {'FAILED' if lost else 'ok'}, {sellers} of {len(esc)} NPCs sell spells, and {total(lost)} of them lost any")
-    print(f"npcs: {'FAILED' if forbidden or unknown else 'ok'}, {total(forbidden)} know spells that only sellers or experts may know, or a curse"
+    print(f"npcs: {'FAILED' if forbidden or unknown else 'ok'}, {total(forbidden)} know spells that only sellers or experts may know, a curse, or an odd or extra spell"
           + (f"; no such spell: {', '.join(sorted(unknown))}" if unknown else ""))
-    print(f"npcs: for information, {total(extra)} know extra ones (decisions 8 and 21); "
+    print(f"npcs: for information, {total(extra)} know other ones than in vanilla (decisions 8, 21 and 30); "
           f"{total(swapped)} lost others when the places were filled again")
     print(f"npcs: {'FAILED' if wrong_cure else 'ok'}, {sum(BANDITS_CURE in npc.spells for npc in esc.values())} NPCs know Bandit's Cure, "
           f"{len(wrong_cure)} wrong")
-    return not (lost or forbidden or unknown or wrong_cure)
+    print(f"npcs: {'FAILED' if wrong_blind else 'ok'}, {sum(BLIND in npc.spells for npc in esc.values())} NPCs know Blind, "
+          f"{len(wrong_blind)} should but don't {wrong_blind[:10] or ''}")
+    print(f"npcs: {'FAILED' if empty else 'ok'}, {len(empty)} NPCs have spells in vanilla and none with ESC {empty[:10] or ''}")
+    return not (lost or forbidden or unknown or wrong_cure or wrong_blind or empty)
 
 
 def weak_creatures(records: list[dict], lines: list[str]) -> tuple[int, list[str]]:

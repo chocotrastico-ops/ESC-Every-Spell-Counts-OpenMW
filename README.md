@@ -19,14 +19,14 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 ## Status
 
-**Testing phase.** The plugin holds 492 spells (nine of them new), 125 scrolls, 71 creatures, three antidotes, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
+**Testing phase.** The plugin holds 493 spells (nine of them new), 125 scrolls, 71 creatures, three antidotes, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
 
 ## Versions
 
 | Part | Version |
 | --- | --- |
-| Installer (FOMOD) | 0.16.0 |
-| ESC - Every Spell Counts | 0.16.0 |
+| Installer (FOMOD) | 0.17.0 |
+| ESC - Every Spell Counts | 0.17.0 |
 
 The patches have their own versions, [below](#patches-for-other-mods). Everything becomes 1.0.0 after Remmy has played it.
 
@@ -130,12 +130,13 @@ python3 tools/build_fomod.py
 
 ESC turns auto-calc off on the spells it changes so it can set its own costs. OpenMW only gives NPCs with auto-calculated stats ("auto-stat" NPCs) spells that keep the auto-calc flag, so without help the 523 vanilla NPCs that get spells this way (of 1,939 auto-stat NPCs) would lose them. NPCs with hand-made spell lists, creatures and spell vendors would not lose anything.
 
-`npc_spells.lua` fixes this. When an auto-stat NPC loads, it runs OpenMW 0.51's own spell-picking rules with vanilla's spell costs and load order (baked into `npc_spell_data.lua`), so an auto-stat NPC who sells spells gets every spell ID it gets in vanilla, except curses. Those spells carry ESC's effects. The engine still hands out the spells ESC leaves vanilla, so about 500 NPCs know some extra ones.
+`npc_spells.lua` fixes this. When an auto-stat NPC loads, it runs OpenMW 0.51's own spell-picking rules with vanilla's spell costs and load order (baked into `npc_spell_data.lua`), so an auto-stat NPC who sells spells gets every spell ID it gets in vanilla, except curses. Those spells carry ESC's effects. The engine still hands out the spells ESC leaves vanilla, and with fewer spells to choose from it adds about 11 odd ones to 500 NPCs. The script takes those away again.
 
 - Works out each NPC's stats from its race, class and level, like the engine does, instead of reading them. The vampires' own scripts raise their stats after the engine has picked, so reading them gave 17 vampires the wrong spells.
 - **Everybody who doesn't sell spells picks from a shorter list.** They never know the Burden and Weary spells, the strong Drain Fatigue spells, the Dire Weaknesses and most elemental shields; Sleep and Crushing Burden need 65 in their school. Enemies wasted their magicka on these instead of attacking. This also covers NPCs with hand-made lists, and people you met before you installed this version.
-- Also gives **Bandit's Cure**, a new spell, to every NPC with Restoration 20 or more who isn't a vendor (810 people in the main game). It cures their own poison, so you can't poison someone and wait out of reach.
-- Runs once per NPC type per session; after that, each NPC load is one table lookup and one check per spell. Stores nothing in the save itself; the game remembers which spells each NPC knows.
+- **Enemies with auto-stats keep only what the script picked,** plus Troll's Blood, Strong Heal Companion, Shard and Ghost Guard, which help them in a fight. Thirteen odd spells, such as Test Spell, go in any case.
+- Also gives **Blind** to every auto-stat NPC with Illusion 40 or more who isn't a vendor (149 people in the main game), and **Bandit's Cure**, a new spell, to every NPC with Restoration 20 or more who isn't a vendor (810 people in the main game). It cures their own poison, so you can't poison someone and wait out of reach.
+- Runs once per NPC type per session; after that, each NPC load is one table lookup and one check per spell that the NPC knows or gets. Stores nothing in the save itself; the game remembers which spells each NPC knows.
 - If `[ESC] - [Every Spell Counts].ESP` is not loaded, the script says so once in the log (`openmw.log`) and does nothing.
 - Known difference: OpenMW gives auto-calc spells only to the first copy of an auto-stat NPC loaded at the same time; the script gives every copy its spells.
 

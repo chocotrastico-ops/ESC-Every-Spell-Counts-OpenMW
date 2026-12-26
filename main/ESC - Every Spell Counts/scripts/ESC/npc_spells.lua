@@ -5,13 +5,14 @@
 -- global script re-runs OpenMW 0.51.0's picking rules (mwmechanics/autocalcspell.cpp,
 -- autoCalcNpcSpells) with vanilla's baked costs and record order, so each NPC who sells
 -- spells gets every spell ID it gets in vanilla, except curses. Those IDs carry ESC's effects.
--- The engine still hands out the spells ESC leaves vanilla (auto-calc on), so some
--- NPCs know a few more spells than in vanilla (docs/DECISIONS.md, decision 8).
+-- The engine still hands out the spells ESC leaves vanilla (auto-calc on), and has room for more of
+-- them than in vanilla. Enemies keep only the useful ones (docs/DECISIONS.md, decision 30).
 -- Everyone who doesn't sell spells is a possible enemy and picks from a shorter list (decision 21).
--- It also gives Bandit's Cure to everyone who knows some Restoration and isn't a vendor (decision 18).
+-- It also gives Bandit's Cure to everyone who knows some Restoration and isn't a vendor (decision 18),
+-- and Blind to auto-stat enemies who are good at Illusion (decision 30).
 --
 -- Cost: the picking runs once per NPC record per session (cached), then each
--- activation is one table lookup and one check per spell. No saved data:
+-- activation is one table lookup and one check per spell that the NPC knows or should know. No saved data:
 -- added spells are stored in the save by the engine itself, and spells that the plugins
 -- give to an NPC come back when a save is loaded, so they are taken away again.
 -- Tested by dev/engine_tests (npcs), which compares every NPC with the engine's own pick.
@@ -22,6 +23,7 @@ local types = require('openmw.types')
 -- Spells that aren't in the game can't be picked. If every one still has auto-calc on,
 -- ESC's plugin isn't loaded: the engine hands them all out itself and there is nothing to do.
 local DATA = {}
+local GIVEN_BY_GAME = {} -- the spells that still have auto-calc on, as a set of IDs
 local needed = false
 do
     local records = core.magic.spells.records
@@ -29,7 +31,7 @@ do
         local spell = records[row.id]
         if spell then
             DATA[#DATA + 1] = row
-            needed = needed or not spell.isAutocalc
+            if spell.isAutocalc then GIVEN_BY_GAME[row.id] = true else needed = true end
         end
     end
 end
@@ -80,6 +82,22 @@ for _, target in ipairs({
 }) do
     for _, kind in ipairs({ 'curse ', 'grave curse: ', 'dread curse: ' }) do CURSES[#CURSES + 1] = kind .. target end
 end
+
+-- What the engine adds on top of the picks is taken away from auto-stat enemies (decision 30): lockpicking,
+-- 5% Dispels, short shields, weak drains. Many of these outrank a fireball in OpenMW's combat AI.
+-- These four stay, because an enemy can use them: two heal the caster, one is a cheap attack, one a summon.
+for _, id in ipairs({ "troll's blood", 'strong heal companion', 'shard', 'ghost guard' }) do GIVEN_BY_GAME[id] = nil end
+-- These go even if vanilla's rules pick them. They leave after the picking, so no other spell loses its place.
+local ODD = {}
+for _, id in ipairs({
+    'test_spell', -- a leftover of the developers
+    'slave belt', 'self dispel', 'touch dispel', -- Dispel 5%
+    'fierce fire shield', 'fierce frost shield', 'fierce shock shield', 'shock shield', -- like the bigger shields above
+    'weakness to blight disease', 'weakness to corprus disease', 'weakness to corpus disease', -- never cast
+    'absorb luck [ranged]', 'absorb willpower [ranged]', -- both absorb Agility
+}) do ODD[id] = true end
+-- A poisoned enemy casts these on you, not on itself (decision 30). Only sellers keep them.
+local TOUCH_CURES = { "seryn's gift", 'cure poison touch' }
 
 -- The spells that this NPC may not know, as a set of IDs.
 local function forbiddenSpells(actor, record)
@@ -258,17 +276,27 @@ local function pickSpells(actor, record, forbidden)
     return ids
 end
 
+local function isVendor(record)
+    return record.servicesOffered.Barter or record.servicesOffered.Spells
+end
+
 local BANDITS_CURE = 'esc_bandits_cure'
 local BANDITS_CURE_SKILL = 20 -- Restoration
 
 -- Every NPC, not only the auto-stat ones. Vendors are left out so that nobody sells it.
 local function getsBanditsCure(actor, record)
-    local offers = record.servicesOffered
-    return not offers.Barter and not offers.Spells
-        and types.NPC.stats.skills.restoration(actor).base >= BANDITS_CURE_SKILL
+    return not isVendor(record) and types.NPC.stats.skills.restoration(actor).base >= BANDITS_CURE_SKILL
 end
 
-local cache = {} -- NPC record ID -> { give = list of spell IDs, forbidden = set of spell IDs }
+local BLIND = 'blindself' -- the ranged one: vanilla's hits the caster, ESC's hits you
+local BLIND_SKILL = 40 -- Illusion
+
+-- NPC record ID -> { give = list of spell IDs, forbidden = set of spell IDs, picked = set of spell IDs for auto-stat enemies }
+local cache = {}
+
+local function mayNotKnow(known, id)
+    return known.forbidden[id] or known.picked and (ODD[id] or GIVEN_BY_GAME[id] and not known.picked[id])
+end
 
 local function onActorActive(actor)
     if actor.type ~= types.NPC then return end
@@ -277,19 +305,33 @@ local function onActorActive(actor)
         local record = types.NPC.record(actor)
         local forbidden = forbiddenSpells(actor, record)
         local give = record.isAutocalc and pickSpells(actor, record, forbidden) or {}
-        if getsBanditsCure(actor, record) then give[#give + 1] = BANDITS_CURE end
+        if not record.servicesOffered.Spells then
+            for _, id in ipairs(TOUCH_CURES) do forbidden[id] = true end
+        end
         known = { give = give, forbidden = forbidden }
+        if record.isAutocalc and not record.servicesOffered.Spells then
+            known.picked = {}
+            for _, id in ipairs(give) do known.picked[id] = true end
+            local race = getRace(record.race)
+            for id in pairs(race and race.powers or {}) do known.picked[id] = true end -- a race's own spells stay
+            if not isVendor(record) and types.NPC.stats.skills.illusion(actor).base >= BLIND_SKILL then
+                give[#give + 1] = BLIND
+            end
+        end
+        if getsBanditsCure(actor, record) then give[#give + 1] = BANDITS_CURE end
         cache[actor.recordId] = known
     end
     local spells = types.Actor.spells(actor)
     -- Every ID is checked: the engine may have given some itself (spells ESC leaves vanilla).
     for _, id in ipairs(known.give) do
-        if not spells[id] then spells:add(id) end
+        if not spells[id] and not mayNotKnow(known, id) then spells:add(id) end
     end
     -- Hand-written spell lists, the engine's own picks, and people met before this rule existed.
-    for id in pairs(known.forbidden) do
-        if spells[id] then spells:remove(id) end
+    local remove = {}
+    for _, spell in ipairs(spells) do
+        if mayNotKnow(known, spell.id) then remove[#remove + 1] = spell.id end
     end
+    for _, id in ipairs(remove) do spells:remove(id) end
 end
 
 return {

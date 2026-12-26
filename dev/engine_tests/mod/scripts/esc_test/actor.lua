@@ -1,4 +1,4 @@
--- Helper on people and the player: starts fights, sets health and jumps, which only local scripts can do.
+-- Helper on people and the player: starts fights, draws a weapon, sets health and jumps, which only local scripts can do.
 local self = require('openmw.self')
 local I = require('openmw.interfaces')
 local core = require('openmw.core')
@@ -21,6 +21,7 @@ return {
             if data.base then health.base = data.base end
             health.current = data.current
         end,
+        EscTestDraw = function() types.Actor.setStance(self, types.Actor.STANCE.Weapon) end,
         EscTestFight = function(data)
             I.AI.startPackage({ type = 'Combat', target = data.target, cancelOther = true })
         end,

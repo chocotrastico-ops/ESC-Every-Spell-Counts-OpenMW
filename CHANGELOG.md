@@ -2,6 +2,15 @@
 
 Notable project and release changes are recorded here.
 
+## 0.17.0 — Fewer odd spells, and a Blind that hurts (2026-12-26)
+
+Decision 30. ESC and the installer are 0.17.0. The patches don't change.
+
+- **Enemies lose the odd spells that the game itself adds** to the script's picks: Great Open, 5% Dispels, tiny elemental shields, weaknesses to diseases, weak drains and more. About 510 kinds of people in the main game lose about 10 each, also in an older save. They keep what vanilla's rules pick, plus four useful extras: Troll's Blood, Strong Heal Companion, Shard and Ghost Guard.
+- **Thirteen odd spells go even if vanilla's rules pick them,** such as Test Spell. Spell sellers and people with a hand-written spell list keep theirs.
+- **Cures by touch:** only sellers know Seryn's Gift and Cure Poison on Touch now. A poisoned enemy without another cure wasted its magicka on them, and they can't cure itself.
+- **Blind** is a real threat: 40% for 30 s, 15 magicka. The one that blinded its own caster (10% for 10 s) is now thrown at you, and enemies with Illusion 40 or more know it, 149 kinds of people in the main game. The one by touch (was 20% for 10 s, 10 magicka) is as strong. Arara Uvulas teaches you that one.
+
 ## 0.16.0 — Curses (2026-12-26)
 
 Decision 29. ESC and the installer are 0.16.0. The patches don't change.
