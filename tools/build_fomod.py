@@ -3,7 +3,7 @@
 
 The pages come from the folders, so nobody writes the installer's XML by hand:
   main/<name>/     complete versions of the mod; the player gets one (no question if there is only one)
-  patches/<name>/  small extras for other mods; the player picks any number, or one that merges several
+  patches/<name>/  small extras for other mods; the player picks any number, all on one page
 Each folder has an about.json. A new version or patch is a new folder. A merged patch only names its parts ("merges").
 
 Usage:
@@ -30,7 +30,6 @@ WEBSITE = "https://github.com/chocotrastico-ops/ESC-Every-Spell-Counts-OpenMW"
 SCHEMA = "http://qconsulting.ca/fo3/ModConfig5.0.xsd"
 XSI = "http://www.w3.org/2001/XMLSchema-instance"
 FIRST = "Read me first.txt"
-SEPARATE, SEPARATE_FLAG = "Separate patches, or none", "SeparatePatches"
 ALSO = ("CHANGELOG.md", "LICENSE")
 STAMP = (2026, 1, 1, 0, 0, 0)  # the same files always give the same zip
 
@@ -95,10 +94,8 @@ def config_xml(mains: list[tuple[Path, dict]], patches: list[tuple[Path, dict]])
         add(add(root, "requiredInstallFiles"), "folder", source=f"main\\{mains[0][0].name}", destination="", priority="0")
     steps = add(root, "installSteps", order="Explicit")
 
-    def page(title: str, group: str, how: str, only_if: str = "") -> ET.Element:
+    def page(title: str, group: str, how: str) -> ET.Element:
         step = add(steps, "installStep", name=title)
-        if only_if:
-            add(add(step, "visible"), "flagDependency", flag=only_if, value="On")
         groups = add(step, "optionalFileGroups", order="Explicit")
         return add(add(groups, "group", name=group, type=how), "plugins", order="Explicit")
 
@@ -109,33 +106,21 @@ def config_xml(mains: list[tuple[Path, dict]], patches: list[tuple[Path, dict]])
             add(option, "description", data["summary"])
             add(add(option, "files"), "folder", source=f"main\\{folder.name}", destination="", priority="0")
             add(add(option, "typeDescriptor"), "type", name="Optional")
-    merged = [p for p in patches if "merges" in p[1]]
-    separate = [p for p in patches if "merges" not in p[1]]
-
-    def patch_option(choices: ET.Element, folder: Path, data: dict) -> ET.Element:
-        needs = [name for name, _ in data["needs"]]
-        option = add(choices, "plugin", name=f"{data['name']} {data['version']}")
-        add(option, "description", f"{data['summary']}\n\nMade for {data['made_for']}.\n\n"
-                                   f"Needs {', '.join(needs)}. The game doesn't start without {'them' if len(needs) > 1 else 'it'}.")
-        return option
-
-    if merged:
-        choices = page("Merged or separate patches", "Pick one", "SelectExactlyOne")
-        option = add(choices, "plugin", name=SEPARATE)
-        add(option, "description", "Pick this if you don't use all of the mods below, or no mod at all. The next page asks which patches you want.")
-        add(add(option, "conditionFlags"), "flag", "On", name=SEPARATE_FLAG)
-        add(add(option, "typeDescriptor"), "type", name="Recommended")
-        for folder, data in merged:
-            option = patch_option(choices, folder, data)
-            add(add(option, "files"), "file", source=f"patches\\{folder.name}\\{data['plugin']}", destination=data["plugin"], priority="0")
-            add(add(option, "typeDescriptor"), "type", name="Optional")
-    if separate:
-        choices = page("Patches", "Pick only the patches for mods that you use", "SelectAny", SEPARATE_FLAG if merged else "")
-        for folder, data in separate:
+    if patches:
+        choices = page("Patches", "Pick only the patches for mods that you use", "SelectAny")
+        for folder, data in sorted(patches, key=lambda p: "merges" in p[1]):  # the merged ones last
             needs = [name for name, _ in data["needs"]]
-            option = patch_option(choices, folder, data)
+            text = f"{data['summary']}\n\nMade for {data['made_for']}.\n\n"
+            text += f"Needs {', '.join(needs)}. The game doesn't start without {'them' if len(needs) > 1 else 'it'}."
+            if "merges" in data:
+                text += f"\n\nPick this instead of the separate patches: {', '.join(data['merges'])}."
+            option = add(choices, "plugin", name=f"{data['name']} {data['version']}")
+            add(option, "description", text)
             add(add(option, "files"), "file", source=f"patches\\{folder.name}\\{data['plugin']}",
                 destination=data["plugin"], priority="0")
+            if "merges" in data:
+                add(add(option, "typeDescriptor"), "type", name="Optional")
+                continue
             # Ticked beforehand if the manager sees the other mod's plugins; the player can always untick it.
             kind = add(add(option, "typeDescriptor"), "dependencyType")
             add(kind, "defaultType", name="Optional")
@@ -144,10 +129,6 @@ def config_xml(mains: list[tuple[Path, dict]], patches: list[tuple[Path, dict]])
             for name in needs:
                 add(conditions, "fileDependency", file=name, state="Active")
             add(pattern, "type", name="Recommended")
-    last = add(page("After installing", "Do this in the OpenMW launcher", "SelectAll"), "plugin", name="Enable ESC's two files")
-    add(last, "description", after_installing(mains[0][1]))
-    add(add(last, "conditionFlags"), "flag", "On", name="ReadTheLastPage")  # an option must do something
-    add(add(last, "typeDescriptor"), "type", name="Required")
     return root
 
 
@@ -189,14 +170,8 @@ def play(package: zipfile.ZipFile, chosen: set[str]) -> dict[str, bytes]:
     """What a mod manager installs for these choices: path -> content."""
     config = ET.fromstring(package.read("fomod/ModuleConfig.xml"))
     lists = config.findall("requiredInstallFiles")
-    flags: dict[str, str] = {}
-    for step in config.iter("installStep"):
-        condition = step.find("visible/flagDependency")
-        if condition is not None and flags.get(condition.get("flag")) != condition.get("value"):
-            continue  # the player never sees this page
-        for option in (o for o in step.iter("plugin") if o.get("name") in chosen):
-            lists += option.findall("files")
-            flags |= {f.get("name"): f.text for f in option.iterfind("conditionFlags/flag")}
+    for option in (o for o in config.iter("plugin") if o.get("name") in chosen):
+        lists += option.findall("files")
     installed: dict[str, bytes] = {}
     for item in (i for files in lists for i in files):
         source, to = (item.get(k).replace("\\", "/") for k in ("source", "destination"))
@@ -217,13 +192,10 @@ def check(path: Path, mains: list[tuple[Path, dict]], patches: list[tuple[Path, 
     count = 0
     with zipfile.ZipFile(path) as package:
         for main in mains:
-            separate = [p for p in patches if "merges" not in p[1]]
-            merged = [(p,) for p in patches if "merges" in p[1]]
-            for picked in itertools.chain(merged, *(itertools.combinations(separate, n) for n in range(len(separate) + 1))):
+            for picked in itertools.chain(*(itertools.combinations(patches, n) for n in range(len(patches) + 1))):
                 expected = {str(p.relative_to(main[0]).as_posix()): p.read_bytes() for p in files_of(main[0])}
                 expected |= {d["plugin"]: (folder / d["plugin"]).read_bytes() for folder, d in picked}
                 chosen = {label(d) for _, d in picked} | ({label(main[1])} if len(mains) > 1 else set())
-                chosen |= set() if picked in merged else {SEPARATE}
                 if play(package, chosen) != expected:
                     sys.exit(f"The installer installs the wrong files for {sorted(chosen) or 'no patches'}.")
                 count += 1

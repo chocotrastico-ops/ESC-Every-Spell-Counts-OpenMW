@@ -133,6 +133,7 @@ def test_npcs(args, work: Path) -> bool:
     records = json.loads((ROOT / "ESC.json").read_text(encoding="utf-8"))
     known = {r["id"].lower() for r in records if r["type"] == "Spell"}.union(*(npc.spells for npc in vanilla.values()))
     unknown = (sellers_only | experts.keys()) - known
+    curses = {s for npc in vanilla.values() for s in npc.spells if "curse" in s}
     lost, forbidden, swapped, extra, wrong_cure = {}, {}, {}, {}, []
     for name, npc in esc.items():
         should_cure = npc.restoration >= 20 and not npc.sells
@@ -144,6 +145,7 @@ def test_npcs(args, work: Path) -> bool:
             lost[name] = before - npc.spells
         else:
             limits = sellers_only | {i for i, skill in experts.items() if npc.skills[skill] < needed}
+            limits |= curses if name in vanilla else set()  # auto-stat people; a hand-written curse stays
             forbidden[name] = npc.spells & limits
             swapped[name] = before - npc.spells - limits
     lost, forbidden, swapped, extra = ({n: s for n, s in d.items() if s} for d in (lost, forbidden, swapped, extra))
@@ -155,7 +157,7 @@ def test_npcs(args, work: Path) -> bool:
     total = lambda found: f"{len(found)} NPCs ({sum(map(len, found.values()))} spells)"
     sellers = sum(npc.sells == "spells" for npc in esc.values())
     print(f"npcs: {'FAILED' if lost else 'ok'}, {sellers} of {len(esc)} NPCs sell spells, and {total(lost)} of them lost any")
-    print(f"npcs: {'FAILED' if forbidden or unknown else 'ok'}, {total(forbidden)} know spells that only sellers or experts may know"
+    print(f"npcs: {'FAILED' if forbidden or unknown else 'ok'}, {total(forbidden)} know spells that only sellers or experts may know, or a curse"
           + (f"; no such spell: {', '.join(sorted(unknown))}" if unknown else ""))
     print(f"npcs: for information, {total(extra)} know extra ones (decisions 8 and 21); "
           f"{total(swapped)} lost others when the places were filled again")

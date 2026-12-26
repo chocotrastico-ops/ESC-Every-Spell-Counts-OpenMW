@@ -2,6 +2,20 @@
 
 Notable project and release changes are recorded here.
 
+## 0.16.0 — Curses (2026-12-26)
+
+Decision 29. ESC and the installer are 0.16.0. The patches don't change.
+
+- **People no longer get curses** from the script. 99 kinds of people in the main game lose theirs, also in an older save. 14 have one in the game's own files and keep it, such as the Ordinators.
+- **The undead and the Daedra get them:** 40 creatures know one more curse. Grave Curses go to the common dead, Dread Curses to the strong dead, plain Curses to the Daedra, and Blood Curse to the Dremora. ESC changes 71 creatures now (was 38).
+- **Curses follow one ladder:**
+  - Blood Curse: Fatigue costs 5 magicka (was 20) and takes 1 fatigue per second (was 1-2).
+  - Grave Curse Agility, Speed, Intellect and Health take 1 fatigue per second (was 2). Grave Curse: Fatigue takes 1 (was 3) and drains 50.
+  - Grave Curse: Magicka takes 1 magicka per second (was 2 fatigue, and a drain of 30 magicka).
+  - Curse Fatigue and Curse Endurance take 1-2 fatigue per second (was 1 health). Dread Curse: Fatigue takes 2-4 (was 1 health).
+  - Dread Curse Intellect and Magicka are stronger: 3-5 at once, then 2 frost damage or 2 magicka per second, for 30 magicka (was 25).
+- **Installer:** one page with all patches, separate and merged. The last page is gone.
+
 ## 0.15.0 — Antidotes, new file names and merged patches (2026-12-26)
 
 Decision 28. ESC and the installer are 0.15.0, all patches 0.13.0. No spell, scroll or creature changes.

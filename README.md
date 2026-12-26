@@ -19,14 +19,14 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 ## Status
 
-**Testing phase.** The plugin holds 492 spells (nine of them new), 125 scrolls, 38 creatures, three antidotes, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
+**Testing phase.** The plugin holds 492 spells (nine of them new), 125 scrolls, 71 creatures, three antidotes, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
 
 ## Versions
 
 | Part | Version |
 | --- | --- |
-| Installer (FOMOD) | 0.15.0 |
-| ESC - Every Spell Counts | 0.15.0 |
+| Installer (FOMOD) | 0.16.0 |
+| ESC - Every Spell Counts | 0.16.0 |
 
 The patches have their own versions, [below](#patches-for-other-mods). Everything becomes 1.0.0 after Remmy has played it.
 
@@ -34,7 +34,7 @@ The patches have their own versions, [below](#patches-for-other-mods). Everythin
 
 Requires Morrowind, Tribunal and Bloodmoon.
 
-**With a mod manager that supports FOMOD:** download the zip from [Releases](https://github.com/chocotrastico-ops/ESC-Every-Spell-Counts-OpenMW/releases) and install it. It installs ESC and asks which patches you want.
+**With a mod manager that supports FOMOD:** download the zip from [Releases](https://github.com/chocotrastico-ops/ESC-Every-Spell-Counts-OpenMW/releases) and install it. It installs ESC and asks on one page which patches you want.
 
 **By hand:** unzip the same file (or download this repository) and add `main/ESC - Every Spell Counts/` as an OpenMW data directory.
 
@@ -60,7 +60,7 @@ Good to know:
 
 - **Tamriel Rebuilt's design comes first in its patch:** no spell loses an effect, and "perfect" spells stay at 100%. So a few of them are better than ESC's own. In the other two patches ESC's design comes first, with the ideas of the mod.
 - **The other mod's people cast the changed spells too,** so some fights change.
-- **Another mod that edits the same creature** conflicts with ESC or a patch: the last one loaded wins. ESC changes 38: the seven Ash Vampires, most ghosts, bonewalkers, Dwarven Spectres and bonelords, five Centurion Spiders, three ash ghouls, the Goblin, the Blighted Shalk and a few unique ones ([who gets what](docs/DESIGN.md#9-npcs-and-creatures)). The Tamriel Rebuilt patch changes ten more, and the one for Beware the Sixth House 19.
+- **Another mod that edits the same creature** conflicts with ESC or a patch: the last one loaded wins. ESC changes 71: the seven Ash Vampires, most undead except ordinary skeletons, Dremora, Hungers, Winged Twilights, Golden Saints, Hircine's Aspects, five Centurion Spiders, three ash ghouls, the Goblin, the Blighted Shalk and a few unique ones ([who gets what](docs/DESIGN.md#9-npcs-and-creatures)). The Tamriel Rebuilt patch changes ten more, and the one for Beware the Sixth House 19.
 - **Not covered:** scrolls and unsold spells of Tamriel Rebuilt, the creature add-on of More Deadly Morrowind Denizens, and the modular files of Beware the Sixth House.
 
 ### Mods that need no patch
@@ -130,7 +130,7 @@ python3 tools/build_fomod.py
 
 ESC turns auto-calc off on the spells it changes so it can set its own costs. OpenMW only gives NPCs with auto-calculated stats ("auto-stat" NPCs) spells that keep the auto-calc flag, so without help the 523 vanilla NPCs that get spells this way (of 1,939 auto-stat NPCs) would lose them. NPCs with hand-made spell lists, creatures and spell vendors would not lose anything.
 
-`npc_spells.lua` fixes this. When an auto-stat NPC loads, it runs OpenMW 0.51's own spell-picking rules with vanilla's spell costs and load order (baked into `npc_spell_data.lua`), so an auto-stat NPC who sells spells gets every spell ID it gets in vanilla. Those spells carry ESC's effects. The engine still hands out the spells ESC leaves vanilla, so about 500 NPCs know some extra ones.
+`npc_spells.lua` fixes this. When an auto-stat NPC loads, it runs OpenMW 0.51's own spell-picking rules with vanilla's spell costs and load order (baked into `npc_spell_data.lua`), so an auto-stat NPC who sells spells gets every spell ID it gets in vanilla, except curses. Those spells carry ESC's effects. The engine still hands out the spells ESC leaves vanilla, so about 500 NPCs know some extra ones.
 
 - Works out each NPC's stats from its race, class and level, like the engine does, instead of reading them. The vampires' own scripts raise their stats after the engine has picked, so reading them gave 17 vampires the wrong spells.
 - **Everybody who doesn't sell spells picks from a shorter list.** They never know the Burden and Weary spells, the strong Drain Fatigue spells, the Dire Weaknesses and most elemental shields; Sleep and Crushing Burden need 65 in their school. Enemies wasted their magicka on these instead of attacking. This also covers NPCs with hand-made lists, and people you met before you installed this version.

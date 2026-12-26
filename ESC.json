@@ -5,8 +5,8 @@
     "version": 1.3,
     "file_type": "Esp",
     "author": "chocotrastico-ops",
-    "description": "ESC - Every Spell Counts 0.15.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
-    "num_objects": 762,
+    "description": "ESC - Every Spell Counts 0.16.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
+    "num_objects": 795,
     "masters": [
       [
         "Morrowind.esm",
@@ -1379,12 +1379,12 @@
         "area": 0,
         "duration": 300,
         "min_magnitude": 1,
-        "max_magnitude": 2
+        "max_magnitude": 1
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -2622,14 +2622,14 @@
         "max_magnitude": 4
       },
       {
-        "magic_effect": "DamageHealth",
+        "magic_effect": "DamageFatigue",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
         "duration": 300,
         "min_magnitude": 1,
-        "max_magnitude": 1
+        "max_magnitude": 2
       }
     ],
     "data": {
@@ -2655,14 +2655,14 @@
         "max_magnitude": 4
       },
       {
-        "magic_effect": "DamageHealth",
+        "magic_effect": "DamageFatigue",
         "skill": "None",
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
         "duration": 300,
         "min_magnitude": 1,
-        "max_magnitude": 1
+        "max_magnitude": 2
       }
     ],
     "data": {
@@ -4054,14 +4054,14 @@
         "max_magnitude": 4
       },
       {
-        "magic_effect": "DamageHealth",
+        "magic_effect": "DamageFatigue",
         "skill": "None",
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 1,
-        "max_magnitude": 1
+        "min_magnitude": 2,
+        "max_magnitude": 4
       }
     ],
     "data": {
@@ -4116,23 +4116,23 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 0,
-        "min_magnitude": 2,
-        "max_magnitude": 4
+        "min_magnitude": 3,
+        "max_magnitude": 5
       },
       {
-        "magic_effect": "DamageHealth",
+        "magic_effect": "FrostDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 1,
-        "max_magnitude": 1
+        "min_magnitude": 2,
+        "max_magnitude": 2
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -4248,8 +4248,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 0,
-        "min_magnitude": 2,
-        "max_magnitude": 4
+        "min_magnitude": 3,
+        "max_magnitude": 5
       },
       {
         "magic_effect": "DamageMagicka",
@@ -4258,13 +4258,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 1,
-        "max_magnitude": 1
+        "min_magnitude": 2,
+        "max_magnitude": 2
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -6353,8 +6353,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 2,
-        "max_magnitude": 2
+        "min_magnitude": 1,
+        "max_magnitude": 1
       }
     ],
     "data": {
@@ -6419,8 +6419,18 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 3,
-        "max_magnitude": 3
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "DrainFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 50,
+        "max_magnitude": 50
       }
     ],
     "data": {
@@ -6452,8 +6462,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 2,
-        "max_magnitude": 2
+        "min_magnitude": 1,
+        "max_magnitude": 1
       },
       {
         "magic_effect": "DrainHealth",
@@ -6495,8 +6505,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 2,
-        "max_magnitude": 2
+        "min_magnitude": 1,
+        "max_magnitude": 1
       }
     ],
     "data": {
@@ -6594,8 +6604,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 2,
-        "max_magnitude": 2
+        "min_magnitude": 1,
+        "max_magnitude": 1
       }
     ],
     "data": {
@@ -6621,24 +6631,14 @@
         "max_magnitude": 3
       },
       {
-        "magic_effect": "DamageFatigue",
+        "magic_effect": "DamageMagicka",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 2,
-        "max_magnitude": 2
-      },
-      {
-        "magic_effect": "DrainMagicka",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 0,
-        "duration": 300,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "min_magnitude": 1,
+        "max_magnitude": 1
       }
     ],
     "data": {
@@ -13126,6 +13126,255 @@
   {
     "type": "Creature",
     "flags": "",
+    "id": "BM_hircine_huntaspect",
+    "name": "Hircine's Aspect of Guile",
+    "script": "aspect3Script",
+    "mesh": "r\\hircine.NIF",
+    "inventory": [
+      [
+        1,
+        "BM_hunterspear_unique"
+      ],
+      [
+        1,
+        "key_hircine3"
+      ]
+    ],
+    "spells": [
+      "BM_paralyze_hirc",
+      "bm_huntresist",
+      "curse agility"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 100,
+      "strength": 95,
+      "intelligence": 100,
+      "willpower": 100,
+      "agility": 115,
+      "speed": 40,
+      "endurance": 100,
+      "personality": 90,
+      "luck": 100,
+      "health": 1850,
+      "magicka": 350,
+      "fatigue": 1200,
+      "soul": 100,
+      "combat": 100,
+      "magic": 100,
+      "stealth": 100,
+      "attack1": [
+        85,
+        120
+      ],
+      "attack2": [
+        85,
+        120
+      ],
+      "attack3": [
+        85,
+        120
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_hircine_spdaspect",
+    "name": "Hircine's Aspect of Speed",
+    "script": "aspect2Script",
+    "mesh": "r\\HircineWolf.NIF",
+    "inventory": [
+      [
+        1,
+        "bm_amulspd1"
+      ],
+      [
+        1,
+        "key_hircine3"
+      ]
+    ],
+    "spells": [
+      "bm_spdresist",
+      "curse speed"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "scale": 1.7,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 100,
+      "strength": 95,
+      "intelligence": 100,
+      "willpower": 100,
+      "agility": 140,
+      "speed": 100,
+      "endurance": 100,
+      "personality": 90,
+      "luck": 140,
+      "health": 1850,
+      "magicka": 350,
+      "fatigue": 1200,
+      "soul": 100,
+      "combat": 100,
+      "magic": 100,
+      "stealth": 100,
+      "attack1": [
+        80,
+        95
+      ],
+      "attack2": [
+        80,
+        95
+      ],
+      "attack3": [
+        80,
+        95
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "BM_hircine_straspect",
+    "name": "Hircine's Aspect of Strength",
+    "script": "aspect1Script",
+    "mesh": "r\\Hircine_Bear_larger.NIF",
+    "inventory": [
+      [
+        1,
+        "bm_amulstr1"
+      ],
+      [
+        1,
+        "key_hircine3"
+      ]
+    ],
+    "spells": [
+      "bm_strresist",
+      "curse strength"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "scale": 2.0,
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 100,
+      "strength": 120,
+      "intelligence": 100,
+      "willpower": 100,
+      "agility": 100,
+      "speed": 20,
+      "endurance": 100,
+      "personality": 90,
+      "luck": 100,
+      "health": 2000,
+      "magicka": 350,
+      "fatigue": 1200,
+      "soul": 100,
+      "combat": 100,
+      "magic": 100,
+      "stealth": 100,
+      "attack1": [
+        100,
+        140
+      ],
+      "attack2": [
+        100,
+        140
+      ],
+      "attack3": [
+        100,
+        140
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
     "id": "Bonewalker_Greater",
     "name": "Greater Bonewalker",
     "script": "diseaseBrownRot",
@@ -13401,6 +13650,7 @@
       "immune to normal weapons",
       "immune to fire",
       "Ghost Curse",
+      "grave curse: spell points",
       "esc_ancestral_chill"
     ],
     "ai_data": {
@@ -13552,6 +13802,7 @@
     "mesh": "r\\AncestorGhost.NIF",
     "inventory": [],
     "spells": [
+      "grave curse: personality",
       "ghost curse",
       "esc_ghostly_chill"
     ],
@@ -13631,6 +13882,7 @@
       "immune to poison",
       "ghost ability",
       "Ghost Curse",
+      "grave curse: personality",
       "esc_ghostly_chill"
     ],
     "ai_data": {
@@ -13708,6 +13960,7 @@
       ]
     ],
     "spells": [
+      "grave curse: intelligence",
       "ghost curse",
       "esc_ancestral_chill"
     ],
@@ -14063,6 +14316,371 @@
       "combat": 70,
       "magic": 100,
       "stealth": 30,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        10,
+        30
+      ],
+      "attack3": [
+        10,
+        30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "bm skeleton champion gr",
+    "name": "Greater Skeleton Champion",
+    "script": "bm_bloodskal_creatures",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "iron_shield"
+      ],
+      [
+        4,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "random_silver_weapon"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50",
+      "dread curse: fatigue"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 100,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 300,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 100,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        20,
+        40
+      ],
+      "attack2": [
+        20,
+        40
+      ],
+      "attack3": [
+        20,
+        40
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "bm_sk_champ_bloodskal01",
+    "name": "Greater Skeleton Champion",
+    "script": "bm_bloodskal_creatures",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "iron_shield"
+      ],
+      [
+        4,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "random_silver_weapon"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50",
+      "dread curse: fatigue"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 100,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 300,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 100,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        20,
+        40
+      ],
+      "attack2": [
+        20,
+        40
+      ],
+      "attack3": [
+        20,
+        40
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "bm_sk_champ_bloodskal02",
+    "name": "Greater Skeleton Champion",
+    "script": "bm_bloodskal_creatures",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "iron_shield"
+      ],
+      [
+        4,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "random_silver_weapon"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50",
+      "dread curse: fatigue"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 20,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 100,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 300,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 100,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        20,
+        40
+      ],
+      "attack2": [
+        20,
+        40
+      ],
+      "attack3": [
+        20,
+        40
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "bm_skeleton_pirate_capt",
+    "name": "Skeleton Pirate Captain",
+    "script": "",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "bm_saber_seasplitter"
+      ],
+      [
+        1,
+        "sc_piratetreasure"
+      ],
+      [
+        4,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "random_silver_weapon"
+      ],
+      [
+        1,
+        "key_pirate"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50",
+      "dread curse: fatigue"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "scale": 1.2,
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 35,
+      "strength": 80,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 300,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 80,
+      "magic": 80,
+      "stealth": 20,
       "attack1": [
         10,
         30
@@ -14888,6 +15506,96 @@
   {
     "type": "Creature",
     "flags": "",
+    "id": "daedroth_menta_unique",
+    "name": "Menta Na",
+    "script": "mentanaScript",
+    "mesh": "r\\Daedroth.NIF",
+    "inventory": [
+      [
+        1,
+        "random_daedra_heart"
+      ],
+      [
+        1,
+        "random_daedra_skin"
+      ],
+      [
+        1,
+        "random_daedric_weapon"
+      ],
+      [
+        1,
+        "l_m_rings"
+      ]
+    ],
+    "spells": [
+      "immune to normal weapons",
+      "curse willpower"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 256,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 20,
+        "idle3": 20,
+        "idle4": 50,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "daedroth",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 20,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 14,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 350,
+      "magicka": 250,
+      "fatigue": 500,
+      "soul": 350,
+      "combat": 75,
+      "magic": 95,
+      "stealth": 50,
+      "attack1": [
+        20,
+        50
+      ],
+      "attack2": [
+        20,
+        50
+      ],
+      "attack3": [
+        20,
+        50
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
     "id": "dagoth araynys",
     "name": "Dagoth Araynys",
     "script": "ashvampire",
@@ -15470,6 +16178,603 @@
   {
     "type": "Creature",
     "flags": "",
+    "id": "dremora",
+    "name": "Dremora",
+    "script": "",
+    "mesh": "r\\Dremora.NIF",
+    "inventory": [
+      [
+        1,
+        "random_daedra_heart"
+      ],
+      [
+        1,
+        "random excellent melee weapon"
+      ]
+    ],
+    "spells": [
+      "second barrier",
+      "reflect_20",
+      "immune to normal weapons",
+      "blood curse: fatigue"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 9,
+      "strength": 55,
+      "intelligence": 50,
+      "willpower": 70,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 160,
+      "magicka": 100,
+      "fatigue": 400,
+      "soul": 100,
+      "combat": 80,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        9,
+        27
+      ],
+      "attack2": [
+        9,
+        27
+      ],
+      "attack3": [
+        9,
+        27
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "dremora_gothren_guard1",
+    "name": "Dremora",
+    "script": "",
+    "mesh": "r\\Dremora.NIF",
+    "inventory": [
+      [
+        1,
+        "random_daedra_heart"
+      ],
+      [
+        1,
+        "random excellent melee weapon"
+      ]
+    ],
+    "spells": [
+      "bound shield",
+      "second barrier",
+      "reflect_20",
+      "immune to normal weapons",
+      "blood curse: fatigue"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 30,
+      "flee": 20,
+      "alarm": 90,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Follow",
+        "location": [
+          3.4028235e+38,
+          3.4028235e+38,
+          3.4028235e+38
+        ],
+        "duration": 0,
+        "target": "gothren",
+        "reset": 1,
+        "cell": ""
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "dremora",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 9,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 70,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 135,
+      "magicka": 100,
+      "fatigue": 400,
+      "soul": 100,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        9,
+        27
+      ],
+      "attack2": [
+        9,
+        27
+      ],
+      "attack3": [
+        9,
+        27
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "dremora_gothren_guard2",
+    "name": "Dremora",
+    "script": "",
+    "mesh": "r\\Dremora.NIF",
+    "inventory": [
+      [
+        1,
+        "random_daedra_heart"
+      ],
+      [
+        1,
+        "random excellent melee weapon"
+      ]
+    ],
+    "spells": [
+      "bound shield",
+      "second barrier",
+      "reflect_20",
+      "immune to normal weapons",
+      "blood curse: fatigue"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 30,
+      "flee": 20,
+      "alarm": 90,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Follow",
+        "location": [
+          3.4028235e+38,
+          3.4028235e+38,
+          3.4028235e+38
+        ],
+        "duration": 0,
+        "target": "gothren",
+        "reset": 1,
+        "cell": ""
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "dremora",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 9,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 70,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 135,
+      "magicka": 100,
+      "fatigue": 400,
+      "soul": 100,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        9,
+        27
+      ],
+      "attack2": [
+        9,
+        27
+      ],
+      "attack3": [
+        9,
+        27
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "dremora_lord",
+    "name": "Dremora Lord",
+    "script": "",
+    "mesh": "r\\Dremora.NIF",
+    "inventory": [
+      [
+        1,
+        "random excellent melee weapon"
+      ],
+      [
+        1,
+        "random_daedra_heart"
+      ]
+    ],
+    "spells": [
+      "fire storm",
+      "fourth barrier",
+      "reflect_20",
+      "immune to normal weapons",
+      "curse endurance"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "dremora",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 12,
+      "strength": 75,
+      "intelligence": 70,
+      "willpower": 80,
+      "agility": 70,
+      "speed": 50,
+      "endurance": 75,
+      "personality": 70,
+      "luck": 70,
+      "health": 280,
+      "magicka": 200,
+      "fatigue": 500,
+      "soul": 200,
+      "combat": 90,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        12,
+        36
+      ],
+      "attack2": [
+        12,
+        36
+      ],
+      "attack3": [
+        12,
+        36
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "PERSISTENT",
+    "id": "dremora_lord_khash_uni",
+    "name": "Khash-Ti Dhrur",
+    "script": "",
+    "mesh": "r\\Dremora.NIF",
+    "inventory": [
+      [
+        1,
+        "random excellent melee weapon"
+      ],
+      [
+        1,
+        "random_daedra_heart"
+      ],
+      [
+        1,
+        "pyroil_tar_unique"
+      ]
+    ],
+    "spells": [
+      "fire storm",
+      "fourth barrier",
+      "reflect_20",
+      "immune to normal weapons",
+      "curse spell points"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "dremora",
+    "scale": 1.25,
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 12,
+      "strength": 95,
+      "intelligence": 70,
+      "willpower": 80,
+      "agility": 80,
+      "speed": 90,
+      "endurance": 75,
+      "personality": 70,
+      "luck": 70,
+      "health": 480,
+      "magicka": 200,
+      "fatigue": 700,
+      "soul": 300,
+      "combat": 100,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        12,
+        36
+      ],
+      "attack2": [
+        12,
+        36
+      ],
+      "attack3": [
+        12,
+        36
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "PERSISTENT",
+    "id": "dremora_special_Fyr",
+    "name": "Lord Dregas Volar",
+    "script": "magasScript",
+    "mesh": "r\\Dremora.NIF",
+    "inventory": [
+      [
+        1,
+        "daedric_crescent_unique"
+      ],
+      [
+        1,
+        "Daedric_special01"
+      ],
+      [
+        1,
+        "random_daedra_heart"
+      ]
+    ],
+    "spells": [
+      "bound dagger",
+      "fire storm",
+      "fourth barrier",
+      "reflect_20",
+      "immune to normal weapons",
+      "curse health"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "dremora",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 18,
+      "strength": 100,
+      "intelligence": 85,
+      "willpower": 85,
+      "agility": 85,
+      "speed": 50,
+      "endurance": 85,
+      "personality": 85,
+      "luck": 85,
+      "health": 300,
+      "magicka": 350,
+      "fatigue": 550,
+      "soul": 200,
+      "combat": 90,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        12,
+        36
+      ],
+      "attack2": [
+        12,
+        36
+      ],
+      "attack3": [
+        12,
+        36
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "dremora_summon",
+    "name": "Dremora",
+    "script": "",
+    "mesh": "r\\Dremora.NIF",
+    "inventory": [
+      [
+        1,
+        "random_daedra_heart"
+      ],
+      [
+        1,
+        "random excellent melee weapon"
+      ]
+    ],
+    "spells": [
+      "second barrier",
+      "reflect_20",
+      "immune to normal weapons",
+      "blood curse: fatigue"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 50,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "dremora",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 9,
+      "strength": 55,
+      "intelligence": 50,
+      "willpower": 70,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 160,
+      "magicka": 100,
+      "fatigue": 400,
+      "soul": 100,
+      "combat": 80,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        9,
+        27
+      ],
+      "attack2": [
+        9,
+        27
+      ],
+      "attack3": [
+        9,
+        27
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
     "id": "dwarven ghost",
     "name": "Dwarven Spectre",
     "script": "",
@@ -15723,6 +17028,7 @@
     "inventory": [],
     "spells": [
       "immune to normal weapons",
+      "grave curse: personality",
       "ghost curse",
       "esc_ghostly_chill"
     ],
@@ -15881,6 +17187,881 @@
   {
     "type": "Creature",
     "flags": "",
+    "id": "golden saint",
+    "name": "Golden Saint",
+    "script": "",
+    "mesh": "r\\Golden Saint.NIF",
+    "inventory": [
+      [
+        1,
+        "ingred_daedras_heart_01"
+      ],
+      [
+        1,
+        "random_Golden_saint_weapon"
+      ],
+      [
+        1,
+        "random_Golden_saint_shield"
+      ]
+    ],
+    "spells": [
+      "resist fire_50",
+      "resist shock_50",
+      "resist frost_50",
+      "shock shield",
+      "dispel",
+      "reflect_20",
+      "immune to normal weapons",
+      "curse intelligence"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 20,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 100,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 250,
+      "magicka": 755,
+      "fatigue": 700,
+      "soul": 400,
+      "combat": 80,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        20,
+        60
+      ],
+      "attack2": [
+        20,
+        60
+      ],
+      "attack3": [
+        20,
+        60
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "golden saint_summon",
+    "name": "Golden Saint",
+    "script": "",
+    "mesh": "r\\Golden Saint.NIF",
+    "inventory": [
+      [
+        1,
+        "random_Golden_saint_weapon"
+      ],
+      [
+        1,
+        "random_Golden_saint_shield"
+      ]
+    ],
+    "spells": [
+      "resist fire_50",
+      "resist shock_50",
+      "resist frost_50",
+      "shock shield",
+      "dispel",
+      "reflect_20",
+      "immune to normal weapons",
+      "curse intelligence"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 50,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "golden saint",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 20,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 100,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 250,
+      "magicka": 755,
+      "fatigue": 700,
+      "soul": 400,
+      "combat": 80,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        20,
+        60
+      ],
+      "attack2": [
+        20,
+        60
+      ],
+      "attack3": [
+        20,
+        60
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "golden saint_velas1",
+    "name": "Golden Saint",
+    "script": "",
+    "mesh": "r\\Golden Saint.NIF",
+    "inventory": [
+      [
+        1,
+        "ingred_daedras_heart_01"
+      ],
+      [
+        1,
+        "random_Golden_saint_weapon"
+      ],
+      [
+        1,
+        "random_Golden_saint_shield"
+      ]
+    ],
+    "spells": [
+      "resist fire_50",
+      "resist shock_50",
+      "resist frost_50",
+      "shock shield",
+      "dispel",
+      "reflect_20",
+      "immune to normal weapons",
+      "curse intelligence"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "golden saint",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 20,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 100,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 250,
+      "magicka": 755,
+      "fatigue": 700,
+      "soul": 400,
+      "combat": 80,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        20,
+        60
+      ],
+      "attack2": [
+        20,
+        60
+      ],
+      "attack3": [
+        20,
+        60
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "golden saint_velas2",
+    "name": "Golden Saint",
+    "script": "",
+    "mesh": "r\\Golden Saint.NIF",
+    "inventory": [
+      [
+        1,
+        "ingred_daedras_heart_01"
+      ],
+      [
+        1,
+        "random_Golden_saint_weapon"
+      ],
+      [
+        1,
+        "random_Golden_saint_shield"
+      ]
+    ],
+    "spells": [
+      "resist fire_50",
+      "resist shock_50",
+      "resist frost_50",
+      "shock shield",
+      "dispel",
+      "reflect_20",
+      "immune to normal weapons",
+      "curse intelligence"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "golden saint",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 20,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 100,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 250,
+      "magicka": 755,
+      "fatigue": 700,
+      "soul": 400,
+      "combat": 80,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        20,
+        60
+      ],
+      "attack2": [
+        20,
+        60
+      ],
+      "attack3": [
+        20,
+        60
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "hunger",
+    "name": "Hunger",
+    "script": "",
+    "mesh": "r\\Hunger.NIF",
+    "inventory": [
+      [
+        1,
+        "random_daedra_heart"
+      ]
+    ],
+    "spells": [
+      "immune to fire",
+      "immune to frost",
+      "immune to poison",
+      "immune to shock",
+      "paralysis",
+      "disintegrate armor",
+      "disintegrate weapon",
+      "immune to normal weapons",
+      "curse fatigue"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 30,
+        "idle4": 30,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 11,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 80,
+      "agility": 50,
+      "speed": 45,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 170,
+      "magicka": 250,
+      "fatigue": 400,
+      "soul": 250,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        11,
+        33
+      ],
+      "attack2": [
+        11,
+        33
+      ],
+      "attack3": [
+        11,
+        33
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "hunger_audenian",
+    "name": "Hunger",
+    "script": "",
+    "mesh": "r\\Hunger.NIF",
+    "inventory": [
+      [
+        1,
+        "random_daedra_heart"
+      ]
+    ],
+    "spells": [
+      "immune to fire",
+      "immune to frost",
+      "immune to poison",
+      "immune to shock",
+      "paralysis",
+      "disintegrate armor",
+      "disintegrate weapon",
+      "immune to normal weapons",
+      "curse fatigue"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 80,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 30,
+        "idle4": 30,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "hunger",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 11,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 80,
+      "agility": 50,
+      "speed": 45,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 170,
+      "magicka": 250,
+      "fatigue": 400,
+      "soul": 250,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        11,
+        33
+      ],
+      "attack2": [
+        11,
+        33
+      ],
+      "attack3": [
+        11,
+        33
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "hunger_az_01",
+    "name": "Hunger",
+    "script": "",
+    "mesh": "r\\Hunger.NIF",
+    "inventory": [
+      [
+        1,
+        "random_daedra_heart"
+      ]
+    ],
+    "spells": [
+      "immune to fire",
+      "immune to frost",
+      "immune to poison",
+      "immune to shock",
+      "paralysis",
+      "disintegrate armor",
+      "disintegrate weapon",
+      "immune to normal weapons",
+      "curse fatigue"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "hunger",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 11,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 80,
+      "agility": 50,
+      "speed": 45,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 170,
+      "magicka": 250,
+      "fatigue": 400,
+      "soul": 250,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        11,
+        33
+      ],
+      "attack2": [
+        11,
+        33
+      ],
+      "attack3": [
+        11,
+        33
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "hunger_az_02",
+    "name": "Hunger",
+    "script": "",
+    "mesh": "r\\Hunger.NIF",
+    "inventory": [
+      [
+        1,
+        "random_daedra_heart"
+      ]
+    ],
+    "spells": [
+      "immune to fire",
+      "immune to frost",
+      "immune to poison",
+      "immune to shock",
+      "paralysis",
+      "disintegrate armor",
+      "disintegrate weapon",
+      "immune to normal weapons",
+      "curse fatigue"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "hunger",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 11,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 80,
+      "agility": 50,
+      "speed": 45,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 170,
+      "magicka": 250,
+      "fatigue": 400,
+      "soul": 250,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        11,
+        33
+      ],
+      "attack2": [
+        11,
+        33
+      ],
+      "attack3": [
+        11,
+        33
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "hunger_summon",
+    "name": "Hunger",
+    "script": "",
+    "mesh": "r\\Hunger.NIF",
+    "inventory": [],
+    "spells": [
+      "immune to fire",
+      "immune to frost",
+      "immune to poison",
+      "immune to shock",
+      "paralysis",
+      "disintegrate armor",
+      "disintegrate weapon",
+      "immune to normal weapons",
+      "curse fatigue"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 50,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 30,
+        "idle4": 30,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "hunger",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 11,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 80,
+      "agility": 50,
+      "speed": 45,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 170,
+      "magicka": 250,
+      "fatigue": 400,
+      "soul": 250,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        11,
+        33
+      ],
+      "attack2": [
+        11,
+        33
+      ],
+      "attack3": [
+        11,
+        33
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "lich",
+    "name": "Lich",
+    "script": "",
+    "mesh": "r\\Liche.NIF",
+    "inventory": [
+      [
+        1,
+        "iron_shield"
+      ],
+      [
+        1,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "random_iron_weapon"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "resist shock_50",
+      "immune to frost",
+      "dread curse: health",
+      "dire shockball",
+      "dread curse: spell points"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "BIPED | RESPAWN | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 20,
+      "strength": 50,
+      "intelligence": 100,
+      "willpower": 100,
+      "agility": 50,
+      "speed": 51,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 280,
+      "magicka": 500,
+      "fatigue": 1000,
+      "soul": 300,
+      "combat": 40,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        20,
+        50
+      ],
+      "attack2": [
+        20,
+        50
+      ],
+      "attack3": [
+        20,
+        50
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
     "id": "lich_barilzar",
     "name": "Barilzar",
     "script": "barilzarScript",
@@ -15908,6 +18089,7 @@
       "resist paralysis_100",
       "grave curse: health",
       "heavy_eyes_unique",
+      "dread curse: luck",
       "esc_deathly_chill"
     ],
     "ai_data": {
@@ -15967,6 +18149,186 @@
       "attack3": [
         40,
         60
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "lich_profane_unique",
+    "name": "Profane Acolyte",
+    "script": "profaneScript",
+    "mesh": "r\\Liche.NIF",
+    "inventory": [
+      [
+        1,
+        "iron_shield"
+      ],
+      [
+        1,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "random_iron_weapon"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "resist shock_50",
+      "immune to frost",
+      "summon greater bonewalker",
+      "dire shockball",
+      "dread curse: health",
+      "dread curse: willpower"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "lich",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 20,
+      "strength": 50,
+      "intelligence": 100,
+      "willpower": 100,
+      "agility": 50,
+      "speed": 51,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 280,
+      "magicka": 500,
+      "fatigue": 1000,
+      "soul": 300,
+      "combat": 80,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        20,
+        50
+      ],
+      "attack2": [
+        20,
+        50
+      ],
+      "attack3": [
+        20,
+        50
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "lich_relvel",
+    "name": "Gedna Relvel",
+    "script": "Plague_Gedna",
+    "mesh": "r\\Liche.NIF",
+    "inventory": [
+      [
+        1,
+        "robe_lich_unique"
+      ],
+      [
+        1,
+        "random_bonemeal"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "resist shock_50",
+      "immune to frost",
+      "relvel_damage",
+      "relvel_regenerate",
+      "relvel_shield",
+      "dread curse: personality"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "lich",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 40,
+      "strength": 100,
+      "intelligence": 100,
+      "willpower": 100,
+      "agility": 100,
+      "speed": 100,
+      "endurance": 100,
+      "personality": 100,
+      "luck": 100,
+      "health": 700,
+      "magicka": 1000,
+      "fatigue": 1000,
+      "soul": 300,
+      "combat": 80,
+      "magic": 150,
+      "stealth": 80,
+      "attack1": [
+        20,
+        50
+      ],
+      "attack2": [
+        20,
+        50
+      ],
+      "attack3": [
+        20,
+        50
       ],
       "gold": 0
     }
@@ -16058,6 +18420,184 @@
   {
     "type": "Creature",
     "flags": "",
+    "id": "skeleton champion",
+    "name": "Skeleton Champion",
+    "script": "",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "iron_shield"
+      ],
+      [
+        4,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "random_silver_weapon"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50",
+      "grave curse: agility"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 10,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 150,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 80,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        10,
+        30
+      ],
+      "attack3": [
+        10,
+        30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "skeleton_Vemynal",
+    "name": "Beldoh the Undying",
+    "script": "",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        1,
+        "silver war axe"
+      ],
+      [
+        1,
+        "Blood_Feast_Shield"
+      ],
+      [
+        2,
+        "random_bonemeal"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50",
+      "dread curse: agility"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 14,
+      "strength": 75,
+      "intelligence": 70,
+      "willpower": 70,
+      "agility": 75,
+      "speed": 50,
+      "endurance": 65,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 200,
+      "combat": 90,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        10,
+        30
+      ],
+      "attack3": [
+        10,
+        30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
     "id": "skeleton_aldredaynia",
     "name": "Skeleton War-Wizard",
     "script": "",
@@ -16081,6 +18621,7 @@
       "immune to disease",
       "immune to frost",
       "resist shock_50",
+      "dread curse: intelligence",
       "dread curse: speed",
       "esc_deathly_chill"
     ],
@@ -16141,6 +18682,333 @@
       "attack3": [
         1,
         5
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "skeleton_relvel",
+    "name": "Skeleton Champion",
+    "script": "",
+    "mesh": "r\\Skeleton.NIF",
+    "inventory": [
+      [
+        4,
+        "random_bonemeal"
+      ],
+      [
+        1,
+        "random_silver_weapon"
+      ]
+    ],
+    "spells": [
+      "immune to poison",
+      "immune to disease",
+      "immune to frost",
+      "resist shock_50",
+      "grave curse: agility"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 60,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "skeleton",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 1,
+    "data": {
+      "creature_type": "Undead",
+      "level": 10,
+      "strength": 200,
+      "intelligence": 50,
+      "willpower": 80,
+      "agility": 50,
+      "speed": 60,
+      "endurance": 100,
+      "personality": 50,
+      "luck": 80,
+      "health": 300,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 300,
+      "combat": 100,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        15,
+        20
+      ],
+      "attack2": [
+        15,
+        20
+      ],
+      "attack3": [
+        15,
+        20
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "winged twilight",
+    "name": "Winged Twilight",
+    "script": "",
+    "mesh": "r\\WingedTwilight.NIF",
+    "inventory": [
+      [
+        3,
+        "random_void_salts"
+      ]
+    ],
+    "spells": [
+      "resist fire_50",
+      "resist frost_50",
+      "resist poison_75",
+      "resist shock_50",
+      "reflect_20",
+      "curse luck"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 15,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 100,
+      "agility": 50,
+      "speed": 8,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 220,
+      "magicka": 210,
+      "fatigue": 800,
+      "soul": 300,
+      "combat": 70,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        15,
+        45
+      ],
+      "attack2": [
+        15,
+        45
+      ],
+      "attack3": [
+        15,
+        45
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "winged twilight_grunda_",
+    "name": "Molag Grunda",
+    "script": "molaggrundaScript",
+    "mesh": "r\\WingedTwilight.NIF",
+    "inventory": [
+      [
+        3,
+        "random_void_salts"
+      ]
+    ],
+    "spells": [
+      "reflect_20",
+      "curse personality"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "winged twilight",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 20,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 100,
+      "agility": 50,
+      "speed": 8,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 260,
+      "magicka": 250,
+      "fatigue": 800,
+      "soul": 350,
+      "combat": 90,
+      "magic": 110,
+      "stealth": 50,
+      "attack1": [
+        20,
+        55
+      ],
+      "attack2": [
+        20,
+        55
+      ],
+      "attack3": [
+        20,
+        55
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "winged twilight_summon",
+    "name": "Winged Twilight",
+    "script": "",
+    "mesh": "r\\WingedTwilight.NIF",
+    "inventory": [
+      [
+        3,
+        "random_void_salts"
+      ]
+    ],
+    "spells": [
+      "resist fire_50",
+      "resist frost_50",
+      "resist poison_75",
+      "resist shock_50",
+      "reflect_20",
+      "curse luck"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 50,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "winged twilight",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 15,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 100,
+      "agility": 50,
+      "speed": 8,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 220,
+      "magicka": 210,
+      "fatigue": 800,
+      "soul": 300,
+      "combat": 70,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        15,
+        45
+      ],
+      "attack2": [
+        15,
+        45
+      ],
+      "attack3": [
+        15,
+        45
       ],
       "gold": 0
     }

@@ -1,6 +1,6 @@
 {
   "name": "ESC - Every Spell Counts",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "plugin": "[ESC] - [Every Spell Counts].ESP",
   "scripts": "[ESC] - [Every Spell Counts].omwscripts",
   "summary": "Every vanilla spell and scroll reworked so it is usable, useful and worth casting."

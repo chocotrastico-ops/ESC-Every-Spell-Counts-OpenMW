@@ -301,6 +301,14 @@
 
 > "make a overall buff on damage, exept on low level creatures" (2026-12-26)
 
+> "take out all curses from the script table" (2026-12-26, about the list that gives people their spells)
+
+> "Distribute the curses appropriately among the undead, and perhaps the Dremora and Daedra." (2026-12-26)
+
+> "make all the magica curses take your magika" (2026-12-26)
+
+> "fix the numbres balance nerf/buff logicaly per tier" (2026-12-26, about the curses)
+
 ## 19. Damage and cost
 
 > "Fire damage: +20% of the original damage, applied as an additional effect over 5 seconds." "Frost damage: +10% of the original damage, applied as an additional effect over 3 seconds." "Poison damage: Disregard the vanilla damage values; instead, apply 1–3 points (depending on the tier) over a long duration" (2026-12-25, "for vanilla damage spells only")
@@ -326,5 +334,7 @@
 > "Rename the .esp file to "[ESC] - [Every Spell Counts]" (including the brackets), and rename the patches to "[ESC] - [*patch name*]"." (2026-12-26)
 
 > "Create two additional versions of the patch: one that merges MDMD and BWO6, and another that merges all three patches, including the patch for TR." (2026-12-26)
+
+> "add al patch options on the first page and no "do this" page as is not necesary" (2026-12-26, about the installer)
 
 *Claude: "BWO6" is read as Beware the Sixth House.*

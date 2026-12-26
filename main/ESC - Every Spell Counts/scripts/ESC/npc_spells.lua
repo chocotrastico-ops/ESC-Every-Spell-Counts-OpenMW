@@ -4,7 +4,7 @@
 -- turns that flag off on the spells it changes so it can set its own costs. This
 -- global script re-runs OpenMW 0.51.0's picking rules (mwmechanics/autocalcspell.cpp,
 -- autoCalcNpcSpells) with vanilla's baked costs and record order, so each NPC who sells
--- spells gets every spell ID it gets in vanilla. Those IDs carry ESC's effects.
+-- spells gets every spell ID it gets in vanilla, except curses. Those IDs carry ESC's effects.
 -- The engine still hands out the spells ESC leaves vanilla (auto-calc on), so some
 -- NPCs know a few more spells than in vanilla (docs/DECISIONS.md, decision 8).
 -- Everyone who doesn't sell spells is a possible enemy and picks from a shorter list (decision 21).
@@ -68,12 +68,27 @@ local SELLERS_ONLY = {
 -- The one spell of each kind that enemies may keep, if they are good enough at its school.
 local EXPERTS_ONLY = { sleep = 'destruction', ['crushing burden'] = 'alteration' }
 local EXPERT_SKILL = 65
+-- Curses are for the undead and the Daedra (decision 29), so they aren't in npc_spell_data.lua. This list
+-- takes them away from people met in an older save. A curse in a hand-written spell list stays: only
+-- auto-stat NPCs lose theirs, and none of them has a curse of its own.
+local CURSES = {
+    'ghost curse', 'blood curse: fatigue', 'ash curse: fatigue', 'ash curse: health', 'ash curse: spell points',
+}
+for _, target in ipairs({
+    'agility', 'endurance', 'fatigue', 'health', 'intelligence', 'luck', 'personality', 'speed', 'spell points',
+    'strength', 'willpower',
+}) do
+    for _, kind in ipairs({ 'curse ', 'grave curse: ', 'dread curse: ' }) do CURSES[#CURSES + 1] = kind .. target end
+end
 
 -- The spells that this NPC may not know, as a set of IDs.
 local function forbiddenSpells(actor, record)
     local forbidden = {}
     if record.servicesOffered.Spells then return forbidden end
     for _, id in ipairs(SELLERS_ONLY) do forbidden[id] = true end
+    if record.isAutocalc then
+        for _, id in ipairs(CURSES) do forbidden[id] = true end
+    end
     for id, skill in pairs(EXPERTS_ONLY) do
         if types.NPC.stats.skills[skill](actor).base < EXPERT_SKILL then forbidden[id] = true end
     end
