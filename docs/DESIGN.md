@@ -159,7 +159,8 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 - **Sanctuary** has a sure version and random ones, at gently raised costs.
 - **Blind** lowers the chance to hit by its strength, and on the player it also darkens the screen by as much (OpenMW `combat.cpp`, `player.cpp`). It does nothing to spells. Enemies cast it only on someone with a weapon in hand (`spellpriority.cpp`). The sold ones are 20, 50 and 20-60 for 30 s. The two that enemies know, both called Blind, are 40 for 30 s and 15 magicka, one ranged and one by touch (decision 30). *Why (Remmy):* "a genuine threat to the player".
 - **Charm** lasts 5 s, with the most magnitude spellmaking gives for its cost.
-- **Sound:** every spell is Ranged with an area and has two Sound effects that add up: a weak, random one for 30 s and a strong one for 5 s, "a loving reminder of the useless durations of the vanilla versions" (Remmy). Wild Earwig is the gamble.
+- **Sound:** every spell is Ranged and lasts 30 s, with one effect. Noise is stronger and hits one target (15-20, 25-30, 35-40), Earwig is weaker and hits an area (10-15, 20-25, 30-35 in 25, 30 and 35 ft). Both cost 5, 10 and 15, near vanilla's costs, so you choose strength or area. Wild Earwig is the gamble: 5-50 in 27 ft for 15. *Why (Remmy):* the old costs were an "unjustified" nerf, and the strength should be "between useful and fair" (decision 31).
+- **Silence** has vanilla's costs, 15 and 30, and lasts twice as long, 10 and 20 s (decision 31).
 
 **Destruction**
 - Fire, Frost, Shock and Poison follow §6.3.
@@ -351,7 +352,7 @@ The goal is progression (INTENT §12): strong spells stay strong, but the player
 1. **Prices follow magicka.** The game has no gold price per spell: the shop price is magicka cost × `fSpellValueMult`, then haggling. ESC sets it to **20** (vanilla 10). So "expensive" always also means "needs more skill". Every spell doubles, damage spells and Restore Fatigue included, because an exception would need a script.
 2. **Spellmaking** costs magicka × `fSpellMakingValueMult`: **30** (vanilla 7). A homemade spell costs more gold than the shop's version of the same magicka, so spellmaking is the luxury, not the shortcut.
 3. **Strong effects** are those that decide a fight or a dungeon (VARI's top group), judged by their cheapest sold spell: Paralyze, Silence, Command, Sanctuary, Invisibility, Reflect, Spell Absorption, Absorb Health.
-4. **The gate:** their cheapest sold spell should cost at least 25 magicka (500 gold). Accepted exceptions: Brevusa's (Invisibility 10 s, 20), Sotha's Grace and Father's Hand (random Sanctuary, 10 and 20) and Righteousness (Absorb Health 10, cost 10). It is done with costs, never by taking spells off merchants: editing their NPC records would conflict with other mods.
+4. **The gate:** their cheapest sold spell should cost at least 25 magicka (500 gold). Accepted exceptions: Brevusa's (Invisibility 10 s, 20), Sotha's Grace and Father's Hand (random Sanctuary, 10 and 20) Righteousness (Absorb Health 10, cost 10) and Silence (10 s, 15; decision 31). It is done with costs, never by taking spells off merchants: editing their NPC records would conflict with other mods.
 5. **Effect base costs** stop homemade copies from undercutting the shop:
 
    | Effect | Vanilla | ESC | Why |

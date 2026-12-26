@@ -201,7 +201,13 @@
 
 > "I like the idea of variable sound; it adds flavor to the "noise is preventing you from thinking" or "it interrupts your casting" scenario." (2026-12-21)
 
-> "All noise spells will have a second, more powerful noise effect lasting 5 seconds, a loving reminder of the useless durations of the vanilla versions." (2026-12-21)
+> "All noise spells will have a second, more powerful noise effect lasting 5 seconds, a loving reminder of the useless durations of the vanilla versions." (2026-12-21; replaced on 2026-12-26)
+
+> "My original nerf to sound and silence was unjustified. Buff the sound spells (their magic cost) so that the cost resembles the vanilla cost. Nerf their magnitude; they waver between useful and fair." (2026-12-26)
+
+> "Okay, all spells will be ranged. Sound branch: Next magnitudes: 15-20/25-30/35-40% for 30 seconds. Earwig branch: Magnitudes: 10-15/20-25/30-35 for 30 seconds. 25 ft/30 ft/35 ft" (2026-12-26)
+
+> "make this 5-50 for 30 sg 27fts" (2026-12-26, about Wild Earwig)
 
 ## 14. Fear, anger and courage
 

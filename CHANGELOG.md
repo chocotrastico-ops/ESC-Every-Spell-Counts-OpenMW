@@ -2,6 +2,16 @@
 
 Notable project and release changes are recorded here.
 
+## 0.18.0 — Fair Sound and cheaper Silence (2026-12-26)
+
+Decision 31. ESC and the installer are 0.18.0. The patches don't change.
+
+- **Sound** spells have one effect for 30 s instead of a weak and a strong one, and cost about what they did in vanilla: 5, 10 and 15 magicka (were 5 to 40).
+  - Noise, Cruel Noise and Dire Noise hit one target: 15-20, 25-30 and 35-40%.
+  - Earwig, Cruel Earwig and Dire Earwig hit an area of 25, 30 and 35 ft: 10-15, 20-25 and 30-35%.
+  - Wild Earwig is the gamble: 5-50% in 27 ft for 15 magicka.
+- **Silence** costs 15 (was 25) and **Far Silence** 30 (was 50), as in vanilla. They keep their 10 and 20 s.
+
 ## 0.17.0 — Fewer odd spells, and a Blind that hurts (2026-12-26)
 
 Decision 30. ESC and the installer are 0.17.0. The patches don't change.

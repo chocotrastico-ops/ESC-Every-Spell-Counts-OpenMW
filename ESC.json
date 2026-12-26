@@ -5,7 +5,7 @@
     "version": 1.3,
     "file_type": "Esp",
     "author": "chocotrastico-ops",
-    "description": "ESC - Every Spell Counts 0.17.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
+    "description": "ESC - Every Spell Counts 0.18.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
     "num_objects": 796,
     "masters": [
       [
@@ -2290,25 +2290,15 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 20,
+        "area": 30,
         "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 30
-      },
-      {
-        "magic_effect": "Sound",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 20,
-        "duration": 5,
-        "min_magnitude": 40,
-        "max_magnitude": 40
+        "min_magnitude": 20,
+        "max_magnitude": 25
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -2356,25 +2346,15 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
+        "area": 0,
         "duration": 30,
-        "min_magnitude": 10,
+        "min_magnitude": 25,
         "max_magnitude": 30
-      },
-      {
-        "magic_effect": "Sound",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 10,
-        "duration": 5,
-        "min_magnitude": 40,
-        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -3291,25 +3271,15 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 30,
+        "area": 35,
         "duration": 30,
-        "min_magnitude": 20,
-        "max_magnitude": 60
-      },
-      {
-        "magic_effect": "Sound",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 30,
-        "duration": 5,
-        "min_magnitude": 80,
-        "max_magnitude": 80
+        "min_magnitude": 30,
+        "max_magnitude": 35
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -3324,25 +3294,15 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 15,
+        "area": 0,
         "duration": 30,
-        "min_magnitude": 20,
-        "max_magnitude": 60
-      },
-      {
-        "magic_effect": "Sound",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 15,
-        "duration": 5,
-        "min_magnitude": 80,
-        "max_magnitude": 80
+        "min_magnitude": 35,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -4368,25 +4328,15 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 20,
+        "area": 25,
         "duration": 30,
-        "min_magnitude": 5,
+        "min_magnitude": 10,
         "max_magnitude": 15
-      },
-      {
-        "magic_effect": "Sound",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 20,
-        "duration": 5,
-        "min_magnitude": 20,
-        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -4950,7 +4900,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 50,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -8238,19 +8188,9 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
+        "area": 0,
         "duration": 30,
-        "min_magnitude": 5,
-        "max_magnitude": 15
-      },
-      {
-        "magic_effect": "Sound",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 10,
-        "duration": 5,
-        "min_magnitude": 20,
+        "min_magnitude": 15,
         "max_magnitude": 20
       }
     ],
@@ -9960,7 +9900,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -12375,25 +12315,15 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 20,
+        "area": 27,
         "duration": 30,
         "min_magnitude": 5,
-        "max_magnitude": 60
-      },
-      {
-        "magic_effect": "Sound",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 20,
-        "duration": 5,
-        "min_magnitude": 20,
-        "max_magnitude": 80
+        "max_magnitude": 50
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 15,
       "flags": ""
     }
   },

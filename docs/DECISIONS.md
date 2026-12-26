@@ -534,6 +534,35 @@ For ESC 0.17.0. Remmy asked to review the spells that enemies get, for "any unus
 
 **Tested** in OpenMW 0.51, with all 3,040 people of the main game and 12,784 with Tamriel Rebuilt: nobody loses a normal spell of vanilla's by this rule, except a few that do nothing in a fight, such as Great Open. Enemies cast Blind on a player with a weapon in hand. The test had to put the Blind on the player itself, because bolts hit nothing without the game's models. **Not tested:** real play, a real old save, how dark the screen looks.
 
+## 31. Sound and Silence cost what they did in vanilla (2026-12-26)
+
+For ESC 0.18.0. While playing 0.17.0, Remmy met Melar Baram, who failed Earwig again and again, and then said: "My original nerf to sound and silence was unjustified." The words are in INTENT §13, the rules in DESIGN §7.
+
+| Spell | Until 0.17.0 | Now | Cost in vanilla |
+| --- | --- | --- | --- |
+| Noise | 5-15 for 30 s + 20 for 5 s, 10 ft, cost 5 | 15-20 for 30 s, cost 5 | 4 |
+| Cruel Noise | 10-30 + 40, 10 ft, cost 20 | 25-30, cost 10 | 12 |
+| Dire Noise | 20-60 + 80, 15 ft, cost 30 | 35-40, cost 15 | 35 |
+| Earwig | 5-15 + 20, 20 ft, cost 10 | 10-15, 25 ft, cost 5 | 6 |
+| Cruel Earwig | 10-30 + 40, 20 ft, cost 25 | 20-25, 30 ft, cost 10 | 9 |
+| Dire Earwig | 20-60 + 80, 30 ft, cost 40 | 30-35, 35 ft, cost 15 | 13 |
+| Wild Earwig | 5-60 + 20-80, 20 ft, cost 30 | 5-50, 27 ft, cost 15 | 17 |
+| Silence | 10 s, cost 25 | 10 s, cost 15 | 15, for 5 s |
+| Far Silence | 20 s, cost 50 | 20 s, cost 30 | 30, for 10 s |
+
+- **Who chose what:** the Sound numbers are Remmy's. The costs, and that only Earwig has an area, are Claude's, approved by Remmy.
+- *Why one effect:* two effects that add up reached 140%, which shut every caster down for 5 s.
+- **Dire Noise costs 15, not vanilla's 35,** because Dire Earwig did the same for 13 in vanilla.
+- This replaces the Sound part of the earlier design ("a second, more powerful noise effect") and Remmy's dearer Silence of 2026-12-21.
+
+**Known costs**
+- **Silence breaks the gate for strong effects** (at least 25 magicka, DESIGN §15.4): it is an accepted exception now.
+- **Spellmaking doesn't change,** so a homemade Silence or Sound costs much more than these.
+- **Enemies get the cheaper Silence too.** By calculation, of the 114 kinds of enemies in the main game who know Sound or Silence, 32 silence a player who has a spell ready within 30 s (18 before). They cast damage spells as often as before.
+- **Melar Baram still prefers Earwig to Firefist** when you have a spell ready, and it works 31% of the time (was 25%): his Illusion is 10. Asked, not decided: should enemies forget spells that they fail more than half the time?
+
+**Tested** in OpenMW 0.51: every spell and scroll can be cast, and the spells that people know didn't change. **Not tested:** real play, and enemies who cast these spells in a fight.
+
 ## Parked
 
 - **Random strengths that hardly vary** (DESIGN §2.15): about 98 effects have a range and vanilla's 1 s. Writing 0 s would make them real gambles, for you and for enemies. Found while testing the curses; not decided.
@@ -558,3 +587,4 @@ For ESC 0.17.0. Remmy asked to review the spells that enemies get, for "any unus
 | 2026-12-26 | Decision 28 added: antidotes, file names (replaces the name in 6) and merged patches. |
 | 2026-12-26 | Decision 29 added: curses for the undead and the Daedra, not for people (replaces part of 22), and one page in the installer (replaces parts of 17 and 28). |
 | 2026-12-26 | Decision 30 added: enemies lose the odd spells that the game adds (replaces part of 8), and Blind is a threat. |
+| 2026-12-26 | Decision 31 added: Sound and Silence at vanilla's costs, one Sound effect per spell. |
