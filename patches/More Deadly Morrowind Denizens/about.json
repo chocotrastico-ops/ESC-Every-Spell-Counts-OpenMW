@@ -1,8 +1,8 @@
 {
   "name": "More Deadly Morrowind Denizens",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "plugin": "ESC - More Deadly Morrowind Denizens patch.ESP",
-  "summary": "ESC's name tags and durations for the 147 spells of MDMD's enemies. The mod's own strengths stay.",
+  "summary": "ESC's design for the 147 spells of MDMD's enemies, with the mod's own ideas: costs that follow strength, curses that last, and paralysis with a brake.",
   "made_for": "More Deadly Morrowind Denizens 1.05",
   "needs": [
     [

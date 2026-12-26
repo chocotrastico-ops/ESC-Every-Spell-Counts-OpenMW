@@ -95,41 +95,41 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 
 | Spell | Effect | Range | Magicka | Skill | Gold |
 | --- | --- | --- | --- | --- | --- |
-| [CB] Bound Boots | Bound Boots for 60 s | Self | 6 | 29 | 120 |
-| [CB] Bound Cuirass | Bound Cuirass for 60 s | Self | 6 | 29 | 120 |
-| [CB] Bound Gauntlets | Bound Gloves for 60 s | Self | 6 | 29 | 120 |
-| [CB] Bound Helm | Bound Helm for 60 s | Self | 6 | 29 | 120 |
-| [CB] Bound Shield | Bound Shield for 60 s | Self | 6 | 29 | 120 |
+| [CB] Bound Boots | Bound Boots for 60 s | Self | 5 | 29 | 100 |
+| [CB] Bound Cuirass | Bound Cuirass for 60 s | Self | 5 | 29 | 100 |
+| [CB] Bound Gauntlets | Bound Gloves for 60 s | Self | 5 | 29 | 100 |
+| [CB] Bound Helm | Bound Helm for 60 s | Self | 5 | 29 | 100 |
+| [CB] Bound Shield | Bound Shield for 60 s | Self | 5 | 29 | 100 |
 | [CC] Command Creature | Command Creature 10 for 60 s | Target | 40 | 46 | 800 |
 | [CH] Command Humanoid | Command Humanoid 10 for 60 s | Target | 120 | 86 | 2,400 |
 | [CHT] Commanding Touch | Command Humanoid 10 for 30 s | Touch | 60 | 56 | 1,200 |
 | [CS] Summon Ancestral Ghost | Summon Ghost for 60 s | Self | 20 | 36 | 400 |
-| [CS] Summon Bonelord | Summon Bonelord for 60 s | Self | 75 | 64 | 1,500 |
-| [CS] Summon Clannfear | Summon Clannfear for 60 s | Self | 65 | 59 | 1,300 |
-| [CS] Summon Daedroth | Summon Daedroth for 60 s | Self | 95 | 74 | 1,900 |
-| [CS] Summon Dremora | Summon Dremora for 60 s | Self | 85 | 69 | 1,700 |
-| [CS] Summon Flame Atronach | Summon Flame Atronach for 60 s | Self | 70 | 61 | 1,400 |
-| [CS] Summon Frost Atronach | Summon Frost Atronach for 60 s | Self | 80 | 66 | 1,600 |
-| [CS] Summon Golden Saint | Summon Golden Saint for 60 s | Self | 165 | 109 | 3,300 |
-| [CS] Summon Greater Bonewalker | Summon Greater Bonewalker for 60 s | Self | 45 | 49 | 900 |
-| [CS] Summon Hunger | Summon Hunger for 60 s | Self | 85 | 69 | 1,700 |
-| [CS] Summon Least Bonewalker | Summon Least Bonewalker for 60 s | Self | 40 | 46 | 800 |
-| [CS] Summon Scamp | Summon Scamp for 60 s | Self | 35 | 44 | 700 |
-| [CS] Summon Skeletal Minion | Summon Skeleton for 60 s | Self | 40 | 46 | 800 |
-| [CS] Summon Storm Atronach | Summon Storm Atronach for 60 s | Self | 115 | 84 | 2,300 |
-| [CS] Summon Winged Twilight | Summon Twilight for 60 s | Self | 155 | 104 | 3,100 |
+| [CS] Summon Bonelord | Summon Bonelord for 60 s | Self | 65 | 59 | 1,300 |
+| [CS] Summon Clannfear | Summon Clannfear for 60 s | Self | 55 | 54 | 1,100 |
+| [CS] Summon Daedroth | Summon Daedroth for 60 s | Self | 85 | 69 | 1,700 |
+| [CS] Summon Dremora | Summon Dremora for 60 s | Self | 70 | 61 | 1,400 |
+| [CS] Summon Flame Atronach | Summon Flame Atronach for 60 s | Self | 55 | 54 | 1,100 |
+| [CS] Summon Frost Atronach | Summon Frost Atronach for 60 s | Self | 70 | 61 | 1,400 |
+| [CS] Summon Golden Saint | Summon Golden Saint for 60 s | Self | 145 | 99 | 2,900 |
+| [CS] Summon Greater Bonewalker | Summon Greater Bonewalker for 60 s | Self | 40 | 46 | 800 |
+| [CS] Summon Hunger | Summon Hunger for 60 s | Self | 75 | 64 | 1,500 |
+| [CS] Summon Least Bonewalker | Summon Least Bonewalker for 60 s | Self | 30 | 41 | 600 |
+| [CS] Summon Scamp | Summon Scamp for 60 s | Self | 30 | 41 | 600 |
+| [CS] Summon Skeletal Minion | Summon Skeleton for 60 s | Self | 30 | 41 | 600 |
+| [CS] Summon Storm Atronach | Summon Storm Atronach for 60 s | Self | 95 | 74 | 1,900 |
+| [CS] Summon Winged Twilight | Summon Twilight for 60 s | Self | 135 | 94 | 2,700 |
 | [CT1] Holy Word | Turn Undead 85 for 10 s | Target | 10 | 31 | 200 |
 | [CT4] Saintly Word | Turn Undead 85 for 60 s, area 10 | Target | 35 | 44 | 700 |
 | [CTT1] Turn Undead | Turn Undead 85 for 10 s | Touch | 5 | 29 | 100 |
 | [CTT2] Blessed Touch | Turn Undead 85 for 30 s | Touch | 10 | 31 | 200 |
 | [CTT3] Holy Touch | Turn Undead 85 for 60 s | Touch | 15 | 34 | 300 |
 | [CTT4] Saintly Touch | Turn Undead 85 for 60 s, area 10 | Touch | 25 | 39 | 500 |
-| [CW] Bound Battle-Axe | Bound Battle Axe for 60 s | Self | 6 | 29 | 120 |
-| [CW] Bound Dagger | Bound Dagger for 60 s | Self | 6 | 29 | 120 |
-| [CW] Bound Longbow | Bound Longbow for 60 s | Self | 6 | 29 | 120 |
-| [CW] Bound Longsword | Bound Longsword for 60 s | Self | 6 | 29 | 120 |
-| [CW] Bound Mace | Bound Mace for 60 s | Self | 6 | 29 | 120 |
-| [CW] Bound Spear | Bound Spear for 60 s | Self | 6 | 29 | 120 |
+| [CW] Bound Battle-Axe | Bound Battle Axe for 60 s | Self | 5 | 29 | 100 |
+| [CW] Bound Dagger | Bound Dagger for 60 s | Self | 5 | 29 | 100 |
+| [CW] Bound Longbow | Bound Longbow for 60 s | Self | 5 | 29 | 100 |
+| [CW] Bound Longsword | Bound Longsword for 60 s | Self | 5 | 29 | 100 |
+| [CW] Bound Mace | Bound Mace for 60 s | Self | 5 | 29 | 100 |
+| [CW] Bound Spear | Bound Spear for 60 s | Self | 5 | 29 | 100 |
 
 ## Destruction (80)
 
@@ -144,23 +144,23 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [DAWT] Woe | Damage Willpower 5 | Touch | 5 | 29 | 100 |
 | [DBT] Armor Eater | Disintegrate Armor 10-30 | Touch | 5 | 29 | 100 |
 | [DC2] Greater Frostball | Frost Damage 2-40, area 10 + Frost Damage 1 for 3 s, area 10 | Target | 10 | 31 | 200 |
-| [DC3+] Frost Storm | Frost Damage 1-10 for 10 s, area 35 + Frost Damage 1-3 for 3 s, area 35 | Target | 25 | 39 | 500 |
-| [DC4+] God's Frost | Frost Damage 11-60 for 10 s, area 40 + Frost Damage 4-20 for 3 s, area 40 | Target | 135 | 94 | 2,700 |
+| [DC3+] Frost Storm | Frost Damage 1-10 for 10 s, area 35 | Target | 20 | 36 | 400 |
+| [DC4+] God's Frost | Frost Damage 11-60 for 10 s, area 40 | Target | 120 | 86 | 2,400 |
 | [DCT1] Frostbite | Frost Damage 15-30 + Frost Damage 1 for 3 s | Touch | 5 | 29 | 100 |
 | [DD3] Daedric Bite | Damage Health 50 | Target | 30 | 41 | 600 |
+| [DDT1&] Black Hand | Damage Health 1 for 10 s + Poison 1-2 for 10 s | Touch | 5 | 29 | 100 |
 | [DDT1] Spirit Knife | Damage Health 1-20 | Touch | 4 | 28 | 80 |
-| [DDT2&] Black Hand | Damage Health 1 for 10 s + Poison 1-2 for 10 s | Touch | 10 | 31 | 200 |
 | [DDT2] Heartbite | Damage Health 10-50 | Touch | 10 | 31 | 200 |
 | [DE2] Sleep | Drain Fatigue 100 for 10 s | Target | 15 | 34 | 300 |
 | [DE?] Wild Exhaustion | Drain Fatigue 50-300 for 10 s | Target | 25 | 39 | 500 |
 | [DET1] Wearying Touch | Drain Fatigue 50 for 30 s | Touch | 10 | 31 | 200 |
 | [DET3] Exhausting Touch | Drain Fatigue 200 for 10 s | Touch | 20 | 36 | 400 |
 | [DET4] Ordeal of St. Olms | Drain Fatigue 300 for 10 s | Touch | 30 | 41 | 600 |
-| [DF1] Cruel Firebloom | Fire Damage 14-20, area 10 + Fire Damage 1 for 5 s, area 10 | Target | 10 | 31 | 200 |
+| [DF1] Cruel Firebloom | Fire Damage 10-16, area 10 + Fire Damage 1 for 5 s, area 10 | Target | 5 | 29 | 100 |
 | [DF1] Fireball | Fire Damage 2-20, area 5 + Fire Damage 1 for 5 s, area 5 | Target | 5 | 29 | 100 |
 | [DF2] Greater Fireball | Fire Damage 2-40, area 10 + Fire Damage 1-2 for 5 s, area 10 | Target | 10 | 31 | 200 |
-| [DF3+] Fire Storm | Fire Damage 1-10 for 10 s, area 35 + Fire Damage 1-4 for 5 s, area 35 | Target | 25 | 39 | 500 |
-| [DF4+] God's Fire | Fire Damage 11-60 for 10 s, area 40 + Fire Damage 4-24 for 5 s, area 40 | Target | 135 | 94 | 2,700 |
+| [DF3+] Fire Storm | Fire Damage 1-10 for 10 s, area 35 | Target | 20 | 36 | 400 |
+| [DF4+] God's Fire | Fire Damage 11-60 for 10 s, area 40 | Target | 120 | 86 | 2,400 |
 | [DFT1] Fire Bite | Fire Damage 15-30 + Fire Damage 1 for 5 s | Touch | 5 | 29 | 100 |
 | [DGT] Weapon Eater | Disintegrate Weapon 6-25 | Touch | 5 | 29 | 100 |
 | [DHT&] Drain Blood | Drain Health 10 for 30 s + Drain Magicka 20 for 30 s | Touch | 25 | 39 | 500 |
@@ -182,13 +182,13 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [DNT1] Gash Spirit | Drain Magicka 20 for 30 s | Touch | 20 | 36 | 400 |
 | [DNT2] Flay Spirit | Drain Magicka 40 for 60 s | Touch | 40 | 46 | 800 |
 | [DNT3] Magicka Leech | Drain Magicka 60 for 60 s | Touch | 60 | 56 | 1,200 |
-| [DP1] Poison | Poison 1 for 30 s, area 5 | Target | 10 | 31 | 200 |
-| [DP3!+] Poisonbloom | Poison 1 for 120 s, area 20 | Target | 45 | 49 | 900 |
-| [DP3] Viperbolt | Poison 2 for 60 s, area 5 | Target | 50 | 51 | 1,000 |
-| [DP4!+] Toxic Cloud | Poison 2 for 180 s, area 35 | Target | 65 | 59 | 1,300 |
-| [DPT1] Poisonous Touch | Poison 1 for 60 s | Touch | 10 | 31 | 200 |
-| [DPT3!] Deadly Poison | Poison 2 for 120 s | Touch | 50 | 51 | 1,000 |
-| [DPT5!] Potent Poison | Poison 3 for 300 s | Touch | 75 | 64 | 1,500 |
+| [DP1] Poison | Poison 1 for 25 s, area 5 | Target | 5 | 29 | 100 |
+| [DP3!] Viperbolt | Poison 1-2 for 120 s, area 5 | Target | 45 | 49 | 900 |
+| [DP3+] Poisonbloom | Poison 1-2 for 90 s, area 20 | Target | 40 | 46 | 800 |
+| [DP4!+] Toxic Cloud | Poison 1-3 for 150 s, area 35 | Target | 60 | 56 | 1,200 |
+| [DPT1] Poisonous Touch | Poison 1 for 45 s | Touch | 5 | 29 | 100 |
+| [DPT3!] Deadly Poison | Poison 1-2 for 300 s | Touch | 45 | 49 | 900 |
+| [DPT5!] Potent Poison | Poison 2-4 for 300 s | Touch | 70 | 61 | 1,400 |
 | [DRAT] Clumsy Touch | Drain Agility 20 for 60 s | Touch | 20 | 36 | 400 |
 | [DRD] Torpor | Drain Speed 20 for 60 s | Target | 25 | 39 | 500 |
 | [DRE] Enervate | Drain Endurance 20 for 60 s | Target | 25 | 39 | 500 |
@@ -199,13 +199,13 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [DRST] Strength Leech | Drain Strength 30 for 60 s | Touch | 30 | 41 | 600 |
 | [DRW1] Temptation | Drain Willpower 20 for 60 s | Target | 25 | 39 | 500 |
 | [DRW2] Blood Despair | Drain Willpower 30 for 60 s | Target | 40 | 46 | 800 |
-| [DS2] Spark | Shock Damage 2-20, area 5 | Target | 5 | 29 | 100 |
-| [DS3] Shockball | Shock Damage 2-40, area 15 | Target | 10 | 31 | 200 |
-| [DS4] Greater Shockball | Shock Damage 2-60, area 15 | Target | 15 | 34 | 300 |
-| [DS5+] Lightning Storm | Shock Damage 2-10 for 10 s, area 35 | Target | 30 | 41 | 600 |
-| [DS5] Lightning Bolt | Shock Damage 10-50 for 2 s, area 15 | Target | 30 | 41 | 600 |
-| [DS6+] Shockbloom | Shock Damage 1-25 for 5 s, area 20 | Target | 35 | 44 | 700 |
-| [DST1] Shock | Shock Damage 1-15 | Touch | 3 | 28 | 60 |
+| [DS2] Spark | Shock Damage 2-25, area 5 | Target | 5 | 29 | 100 |
+| [DS3] Shockball | Shock Damage 2-45, area 15 | Target | 15 | 34 | 300 |
+| [DS4] Greater Shockball | Shock Damage 2-60, area 15 | Target | 20 | 36 | 400 |
+| [DS5+] Lightning Storm | Shock Damage 2-10 for 10 s, area 35 | Target | 25 | 39 | 500 |
+| [DS5] Lightning Bolt | Shock Damage 10-60 for 2 s, area 15 | Target | 25 | 39 | 500 |
+| [DS6+] Shockbloom | Shock Damage 1-25 for 5 s, area 20 | Target | 30 | 41 | 600 |
+| [DST1] Shock | Shock Damage 1-20 | Touch | 3 | 28 | 60 |
 | [DST2&] Stormhand | Damage Health 5-12 + Shock Damage 5-12 | Touch | 5 | 29 | 100 |
 | [DTT1] Fleabite | Damage Fatigue 50 | Touch | 10 | 31 | 200 |
 | [DTT2] Doze | Damage Fatigue 100 | Touch | 20 | 36 | 400 |
@@ -288,7 +288,7 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [MFT&] Energy Leech | Absorb Fatigue 5-10 for 30 s + Absorb Magicka 1 for 30 s | Touch | 45 | 49 | 900 |
 | [MFT] Absorb Fatigue | Absorb Fatigue 5-20 for 30 s | Touch | 45 | 49 | 900 |
 | [MHT1] Righteousness | Absorb Health 10 | Touch | 10 | 31 | 200 |
-| [MHT2] Absorb Health | Absorb Health 5-52 | Touch | 35 | 44 | 700 |
+| [MHT2] Absorb Health | Absorb Health 5-40 | Touch | 30 | 41 | 600 |
 | [MI] Almsivi Intervention | Almsivi Intervention | Self | 10 | 31 | 200 |
 | [MK1] Tevral's Hawkshaw | Detect Key 50 for 5 s | Self | 5 | 29 | 100 |
 | [MK2] Detect Key | Detect Key 150 for 5 s | Self | 10 | 31 | 200 |

@@ -27,22 +27,22 @@ The 72 spells that Tamriel Rebuilt's vendors sell, as they are in **ESC - Tamrie
 
 | Spell | Effect | Range | Magicka | Gold | Why |
 | --- | --- | --- | --- | --- | --- |
-| [DF3!] Ignite Foe | Fire Damage 0-4 for 60 s, area 1 + Fire Damage 1 for 65 s, area 1 | Target | 70 | 1400 | Remmy's idea: a long fire that ends with a 5 s burn. 185 damage in all (TR: 180), tested in OpenMW. |
-| [DF3+] Flameblast | Fire Damage 54-134, area 25 + Fire Damage 6-13 for 5 s, area 25 | Target | 55 | 1100 | The burn lasts 5 s like ESC's, with the same total. |
-| [DF&] Renesa's Binding Flames | Fire Damage 21-39 for 3 s, area 15 + Fire Damage 10-18 for 5 s, area 15 + Burden 300 for 5 s, area 15 | Target | 75 | 1500 | TR's own burn, in 5 s like ESC's, with the same total. Burden 300 holds people while they burn (150 didn't). Name shortened to fit. |
-| [DF&] Power of Oblivion | Weakness To Fire 50% for 5 s, area 5 + Fire Damage 40-60 for 5 s, area 5 + Fire Damage 8-12 for 5 s, area 5 | Target | 120 | 2400 | ESC's burn. The weakness is TR's 5 s: a longer one stopped the next cast. |
-| [DF&] Light that Engulfs | Weakness To Fire 25% for 20 s, area 15 + Fire Damage 7 for 20 s, area 15 + Fire Damage 6 for 5 s, area 15 + Light 50 for 20 s, area 15 | Target | 85 | 1700 | ESC's burn. The fire goes from 5 to 7 to be worth near TR's cost. The weakness is TR's: a longer one stopped the next cast. |
-| [DF&] Judgement Ordained | Fire Damage 2 for 15 s + Fire Damage 1 for 5 s + Shock Damage 2 for 15 s + Drain Agility 15 for 10 s + Drain Speed 15 for 10 s | Target | 45 | 900 | ESC's burn. The drains are TR's: longer ones stopped the next cast. |
-| [DF&] Mother's Ire | Damage Health 30 + Fire Damage 2 for 15 s + Fire Damage 1 for 5 s + Damage Fatigue 20 + Drain Strength 15 for 10 s | Target | 45 | 900 | Health damage at once, with the same total. ESC's burn. The drain is TR's: a longer one stopped the next cast. |
-| [DC3+] Freezing Gale | Frost Damage 18-46 for 4 s, area 25 + Frost Damage 2-6 for 3 s, area 25 | Target | 45 | 900 | ESC's chill. |
-| [DC&] Mountain Wind | Frost Damage 5-10 for 5 s, area 5 + Frost Damage 1-2 for 3 s, area 5 + Paralyze for 5 s, area 5 | Target | 40 | 800 | ESC's chill. Near TR's cost. |
-| [DS4] Lightning | Shock Damage 1-25 for 5 s | Target | 25 | 500 | Same damage, cheaper: Shockbloom does it in an area for 35. |
-| [DST6+] Conduction | Shock Damage 47-102, area 10 + Shock Damage 23-48, area 20 + Shock Damage 12-25, area 30 | Touch | 45 | 900 | Same damage, cost rounded down like all shock. |
-| [DST&] Light that Burns | Shock Damage 1-10 for 10 s + Light 20 for 10 s | Touch | 20 | 400 | Same, cost rounded down. |
-| [DST&] Thunderclap | Shock Damage 35-45 for 2 s, area 10 + Sound 80% for 5 s, area 10 | Touch | 60 | 1200 | Same damage. Sound 80, the top step in ESC. |
-| [DS&] Sigillah's Mind Blast | Shock Damage 68-124, area 15 + Absorb Health 10-27, area 15 + Absorb Intelligence 40 for 3 s, area 15 | Target | 80 | 1600 | TR's numbers: a longer absorb stopped the next cast. |
+| [DF3] Ignite Foe | Fire Damage 1-5 for 60 s, area 1 | Target | 55 | 1100 | TR's own damage: Remmy wants this one left alone. Only the cost follows ESC. |
+| [DF3+] Flameblast | Fire Damage 54-134, area 25 + Fire Damage 4-8 for 8 s, area 25 | Target | 45 | 900 | TR's damage. 0s: the hit rolls once, as in TR. Only the cost follows ESC. |
+| [DF&] Renesa's Binding Flames | Fire Damage 21-39 for 3 s, area 15 + Fire Damage 5-9 for 10 s, area 15 + Burden 300 for 5 s, area 15 | Target | 60 | 1200 | TR's own fire. Burden 300 for 5 s holds people while they burn (150 didn't). Name shortened to fit. |
+| [DF&] Power of Oblivion | Weakness To Fire 50% for 5 s, area 5 + Fire Damage 40-60 for 5 s, area 5 | Target | 105 | 2100 | TR's damage: the fire already lasts, so nothing comes on top. |
+| [DF&] Light that Engulfs | Weakness To Fire 25% for 20 s, area 15 + Fire Damage 5 for 20 s, area 15 + Light 50 for 20 s, area 15 | Target | 85 | 1700 | TR's damage: the fire already lasts, so nothing comes on top. |
+| [DF&] Judgement Ordained | Fire Damage 2 for 15 s + Shock Damage 2 for 15 s + Drain Agility 15 for 10 s + Drain Speed 15 for 10 s | Target | 40 | 800 | TR's damage: two kinds of damage, so no burn. Only the cost follows ESC. |
+| [DF&] Mother's Ire | Damage Health 2 for 15 s + Fire Damage 2 for 15 s + Damage Fatigue 20 + Drain Strength 15 for 10 s | Target | 40 | 800 | TR's damage: two kinds of damage, so no burn. Only the cost follows ESC. |
+| [DC3+] Freezing Gale | Frost Damage 18-46 for 4 s, area 25 | Target | 40 | 800 | TR's damage. Only the cost follows ESC. |
+| [DC&] Mountain Wind | Frost Damage 5-10 for 5 s, area 5 + Paralyze for 5 s, area 5 | Target | 30 | 600 | TR's damage: the frost already lasts, so nothing comes on top. Only the cost follows ESC. |
+| [DS4] Lightning | Shock Damage 1-25 for 5 s | Target | 25 | 500 | TR's damage. 25, like the shock spells for sale. |
+| [DST6+] Conduction | Shock Damage 47-102, area 10 + Shock Damage 23-48, area 20 + Shock Damage 12-25, area 30 | Touch | 40 | 800 | TR's damage. 0s: it rolls once, as in TR. Only the cost follows ESC. |
+| [DST&] Light that Burns | Shock Damage 1-10 for 10 s + Light 20 for 10 s | Touch | 20 | 400 | TR's damage. Only the cost follows ESC. |
+| [DST&] Thunderclap | Shock Damage 35-45 for 2 s, area 10 + Sound 80% for 5 s, area 10 | Touch | 50 | 1000 | TR's damage. Sound 80, the top step in ESC. |
+| [DS&] Sigillah's Mind Blast | Shock Damage 68-124, area 15 + Absorb Health 10-27, area 15 + Absorb Intelligence 40 for 3 s, area 15 | Target | 60 | 1200 | TR's damage. 0s: it rolls once, as in TR. The absorb is TR's 3 s: a longer one stopped the next cast. |
 | [DPT&] Poison Sting | Poison 6 for 4 s + Paralyze for 2 s | Touch | 15 | 300 | TR's numbers: a slow poison stopped the skyrender's next sting. |
-| [DPT&] Poison of Mephala | Poison 4 for 10 s + Blind 50% for 5 s | Touch | 35 | 700 | TR's numbers: a longer poison and Blind stopped the next cast. Near TR's cost. |
+| [DPT!] Poison of Mephala | Poison 1 for 120 s + Blind 25% for 120 s | Touch | 25 | 500 | Remmy: a potent poison. Poison 1 and Blind 25, both for 120 s (Remmy's numbers). |
 | [DAS] Sphere of Weakness | Damage Strength 1-20, area 15 | Target | 10 | 200 | Unchanged, cost rounded. |
 | [DAS] Felms' Punishment | Damage Strength 10, area 15 | Target | 10 | 200 | TR gave it the same numbers as Sphere of Weakness. Now this is the sure one, with the same average, and Sphere of Weakness the gamble. |
 | [DAX!] Cause Disease | Weakness To Common Disease 90% for 300 s + Damage Strength 10 + Damage Agility 10 + Damage Speed 10 + Damage Endurance 10 | Target | 70 | 1400 | A real illness: 10 of each until cured, twice ESC's single Damage spells. TR's cost. |
@@ -80,9 +80,9 @@ The 72 spells that Tamriel Rebuilt's vendors sell, as they are in **ESC - Tamrie
 | [MDT+] Dispel Magic | Dispel 50%, area 20 | Touch | 10 | 200 | ESC's first step, on a group. |
 | [MDR2] Dispel Other | Dispel 100% | Target | 10 | 200 | The step above Purge Magic (50). |
 | [MD2] Remove Enchantment | Dispel 100% | Self | 10 | 200 | The same as ESC's Dispel, now at the same price. With numbers alone it can't be anything else. |
-| [MH2] Lifesteal | Absorb Health 30 | Target | 35 | 700 | Slightly weaker (was 40) and dearer (was 24), because Absorb Health is free health. |
+| [MH2] Lifesteal | Absorb Health 30 | Target | 60 | 1200 | Slightly weaker (was 40), and dear (was 24), because Absorb Health is free health. 60, twice the price of ESC's own by touch. |
 | [MFT~] Tag | Absorb Fatigue 300 | Touch | 60 | 1200 | One touch and they're out: near TR's total (360), all at once. Near TR's cost. |
-| [MH&] Amatarya's Repurposing | Absorb Health 65, area 10 + Absorb Fatigue 125, area 10 | Target | 80 | 1600 | All at once. TR's fatigue, slightly less health (was about 88), slightly dearer (was 66). |
+| [MH&] Amatarya's Repurposing | Absorb Health 10-15 for 5 s, area 10 + Absorb Fatigue 20-30 for 5 s, area 10 | Target | 80 | 1600 | TR's 5 s again. Slightly less health (was 15-20), slightly dearer (was 66). |
 | [MS~] Spell Absorption | Spell Absorption 50% for 5 s | Self | 25 | 500 | Strong and very short. ESC's own [MS1] Spell Absorption is 10 for 30 s. |
 | [MT~] Jogvir's Extended Arm | Telekinesis 50 for 30 s | Self | 20 | 400 | A longer arm: twice ESC's reach, six times as long. TR's cost. |
 
@@ -110,9 +110,9 @@ Only what is listed here changes.
 
 | Creature | ID | Change | Why |
 | --- | --- | --- | --- |
-| Centurion Spider | `T_Dwe_Cre_Spider_01_s` | knows poison instead of poisonbloom | 20 magicka: 2 casts of 30 damage, as in ESC. |
-| Centurion Spider | `TR_m4_cr_AndoDwemer_02` | knows poison instead of poisonbloom | 20 magicka: 2 casts of 30 damage, as in ESC. |
-| Centurion Spider | `TR_m4_cr_AndoDwemer_03` | knows poison instead of poisonbloom | 20 magicka: 2 casts of 30 damage, as in ESC. |
+| Centurion Spider | `T_Dwe_Cre_Spider_01_s` | knows poison instead of poisonbloom | 20 magicka: 4 casts of 25 damage, as in ESC. |
+| Centurion Spider | `TR_m4_cr_AndoDwemer_02` | knows poison instead of poisonbloom | 20 magicka: 4 casts of 25 damage, as in ESC. |
+| Centurion Spider | `TR_m4_cr_AndoDwemer_03` | knows poison instead of poisonbloom | 20 magicka: 4 casts of 25 damage, as in ESC. |
 | Vermai | `TR_m1_Vermai_PT` | knows veloth's grace instead of regenerate | ESC's Regenerate costs 40 and it has 20 magicka. Now it heals 20, up to 4 times. |
 | Plaguebearer Ghost | `T_Dwe_Und_GhstPl_01` | Intelligence 50 to 100 | Its own diseases drain its Intelligence, so its magicka. |
 | Plaguebearer Bonewalker | `T_Mw_Und_BoneWkPl_01` | Intelligence 50 to 80 | The same. |

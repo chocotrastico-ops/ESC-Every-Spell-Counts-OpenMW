@@ -62,6 +62,7 @@ OWN_STRENGTH: dict[tuple[str, str], str] = {
     ("sc_gamblersprayer", "FortifyAttribute"): "the gamble",
     ("sc_bloodfire", "FortifyAttackBonus"): "a small bonus",
     ("sc_galmsesseal", "Lock"): "a door that stays shut",
+    ("sc_drathissoulrot", "Poison"): "3 per second, from before the poison rule for spells (decision 27); scrolls kept theirs",
 }
 
 REACH = {"OnSelf": 0, "OnTouch": 1, "OnTarget": 2}
