@@ -10,7 +10,7 @@ The 72 spells that Tamriel Rebuilt's vendors sell, as they are in **[ESC] - [Tam
 | [AJ~] Jumping | Jump 50 for 5 s | Self | 5 | 100 | TR gave it the same numbers as Waft of Lightness. Now it is the one very high jump. |
 | [AG~] Slowfalling | Slow Fall 10 for 30 s | Self | 5 | 100 | A fast, safe fall: about 85 m in 30 s. Low numbers fall faster, and any number stops the damage. |
 | [AG~] Fuchon's Gentle Descent | Slow Fall 20 for 300 s | Self | 10 | 200 | The gentle one: half as fast as Slowfalling, and it lasts an adventure. Name shortened to fit. |
-| [AS~] Falling First Barrier | Shield 15 for 60 s + Shield 45 for 20 s | Self | 40 | 800 | The gimmick: it starts at 60 (Sixth Barrier) and falls to 15 (First Barrier). TR's cost. |
+| [AS~] Falling First Barrier | Shield 10 for 60 s + Shield 50 for 20 s | Self | 15 | 300 | The gimmick: it starts at 60 (Sixth Barrier) and falls to 10 (First Barrier). 15 magicka, because the Sixth Barrier now gives 60 for the whole minute for 30. |
 | [AS~] Force Wall | Shield 80 for 10 s | Self | 25 | 500 | A short, very strong shield. It was 50 for 5 s. |
 | [AB4] Weight of Guilt | Burden 1000 for 15 s | Target | 75 | 1500 | A guilt nobody can carry: it pins even the strongest. TR charged 100. |
 | [AB&] Mephala's Web Bloom | Burden 300 for 10 s, area 10 + Drain Agility 30 for 60 s, area 10 | Target | 70 | 1400 | The web now holds people: the old 30-65 did almost nothing. TR's cost. |

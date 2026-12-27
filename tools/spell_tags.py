@@ -34,7 +34,7 @@ EFFECTS: dict[str, dict[str, str]] = {
           "H": "DrainHealth", "E": "DrainFatigue", "N": "DrainMagicka", "R": "DrainAttribute", "K": "DrainSkill",
           "B": "DisintegrateArmor", "G": "DisintegrateWeapon",
           "W": "WeaknessToPoison", "I": "WeaknessToFire", "Y": "WeaknessToFrost", "V": "WeaknessToShock",
-          "X": "WeaknessToMagicka", "U": "WeaknessToCommonDisease"},
+          "X": "WeaknessToMagicka", "U": "WeaknessToCommonDisease", "L": "WeaknessToBlightDisease", "O": "WeaknessToCorprus"},
     "I": {"B": "Blind", "C": "Chameleon", "D": "DemoralizeCreature", "F": "FrenzyCreature", "I": "Invisibility", "L": "Light",
           "N": "NightEye", "P": "Paralyze", "R": "RallyHumanoid", "S": "Sound", "A": "Sanctuary", "E": "CalmCreature",
           "G": "FrenzyHumanoid", "K": "CalmHumanoid", "M": "Charm", "Q": "Silence", "Y": "RallyCreature"},

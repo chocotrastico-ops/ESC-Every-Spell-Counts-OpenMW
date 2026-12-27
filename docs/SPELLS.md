@@ -29,7 +29,7 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | --- | --- |
 | A Alteration | **A** Water Walking; **B** Burden; **C** Frost Shield (cold); **F** Feather; **G** Slowfall (glide); **H** Fire Shield (heat); **J** Jump; **K** Lock; **L** Levitate; **M** Swift Swim; **O** Open; **S** Shield; **W** Water Breathing; **Z** Lightning Shield (zap) |
 | C Conjuration | **B** Bound armor; **C** Command Creature; **H** Command Humanoid; **S** Summon (all creatures); **T** Turn Undead; **W** Bound weapon |
-| D Destruction | **A** Damage Attribute; **B** Disintegrate Armor; **C** Frost Damage (cold); **D** Damage Health; **E** Drain Fatigue; **F** Fire Damage; **G** Disintegrate Weapon; **H** Drain Health; **I** Weakness to Fire; **K** Drain Skill; **M** Damage Magicka; **N** Drain Magicka; **P** Poison; **R** Drain Attribute; **S** Shock Damage; **T** Damage Fatigue; **U** Weakness to Common Disease; **V** Weakness to Shock; **W** Weakness to Poison; **X** Weakness to Magicka; **Y** Weakness to Frost |
+| D Destruction | **A** Damage Attribute; **B** Disintegrate Armor; **C** Frost Damage (cold); **D** Damage Health; **E** Drain Fatigue; **F** Fire Damage; **G** Disintegrate Weapon; **H** Drain Health; **I** Weakness to Fire; **K** Drain Skill; **L** Weakness to Blight Disease; **M** Damage Magicka; **N** Drain Magicka; **O** Weakness to Corprus; **P** Poison; **R** Drain Attribute; **S** Shock Damage; **T** Damage Fatigue; **U** Weakness to Common Disease; **V** Weakness to Shock; **W** Weakness to Poison; **X** Weakness to Magicka; **Y** Weakness to Frost |
 | I Illusion | **A** Sanctuary; **B** Blind; **C** Chameleon; **D** Demoralize Creature; **E** Calm Creature; **F** Frenzy Creature; **G** Frenzy Humanoid; **I** Invisibility; **K** Calm Humanoid; **L** Light; **M** Charm; **N** Night Eye; **P** Paralyze; **Q** Silence; **R** Rally Humanoid; **S** Sound; **Y** Rally Creature |
 | M Mysticism | **A** Absorb Attribute; **C** Detect Creature; **D** Dispel; **E** Detect Enchantment; **F** Absorb Fatigue; **H** Absorb Health; **I** Almsivi Intervention; **K** Detect Key; **L** Recall; **M** Mark; **N** Absorb Magicka; **O** Soul Trap; **P** Demoralize Humanoid; **R** Reflect; **S** Spell Absorption; **T** Telekinesis; **U** Absorb Skill; **V** Divine Intervention |
 | R Restoration | **A** Restore Attribute; **B** Cure Blight Disease; **C** Cure Common Disease; **D** Resist Common Disease; **E** Restore Fatigue; **F** Fortify Attribute; **G** Resist Blight Disease; **H** Resist Fire; **J** Restore Skill; **K** Fortify Skill; **L** Resist Paralysis; **M** Resist Magicka; **N** Fortify Magicka; **O** Resist Poison; **P** Cure Poison; **R** Restore Health; **S** Fortify Fatigue; **V** Fortify Health; **W** Resist Frost; **X** Resist Corprus; **Z** Resist Shock |
@@ -44,29 +44,29 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | Spell | Effect | Range | Magicka | Skill | Gold |
 | --- | --- | --- | --- | --- | --- |
 | [AA] Water Walking | Water Walking for 300 s | Self | 10 | 31 | 200 |
-| [AB1&] Weary | Burden 200 for 10 s + Damage Fatigue 5 for 30 s | Target | 25 | 39 | 500 |
-| [AB1] Burden | Burden 200 for 10 s | Target | 10 | 31 | 200 |
-| [AB2&] Cruel Weary | Burden 300 for 10 s + Damage Fatigue 10 for 30 s | Target | 45 | 49 | 900 |
-| [AB2] Great Burden of Sin | Burden 400 for 10 s, area 10 | Target | 70 | 61 | 1,400 |
-| [AB2] Heavy Burden | Burden 300 for 10 s | Target | 25 | 39 | 500 |
-| [AB3&] Dire Weary | Burden 400 for 10 s + Damage Fatigue 15 for 30 s | Target | 65 | 59 | 1,300 |
-| [AB3+] Crushing Burden of Sin | Burden 500 for 15 s, area 25 | Target | 100 | 76 | 2,000 |
-| [AB3] Crushing Burden | Burden 400 for 15 s | Target | 45 | 49 | 900 |
-| [ABT1] Burden of Sin | Burden 300 for 10 s, area 10 | Touch | 40 | 46 | 800 |
-| [ABT2] Heavy Burden Touch | Burden 400 for 10 s | Touch | 25 | 39 | 500 |
-| [ABT3] Crushing Burden Touch | Burden 600 for 15 s | Touch | 45 | 49 | 900 |
-| [AC1] Frost Barrier | Frost Shield 10 for 60 s | Self | 5 | 29 | 100 |
-| [AC2] Frost Shield | Frost Shield 40 for 60 s | Self | 30 | 41 | 600 |
-| [AC3] Strong Frost Shield | Frost Shield 80 for 60 s | Self | 85 | 69 | 1,700 |
-| [AC~] Cold Aura | Frost Shield 5 for 180 s | Self | 10 | 31 | 200 |
+| [AB1&] Weary | Burden 200 for 10 s + Damage Fatigue 5 for 30 s | Target | 5 | 29 | 100 |
+| [AB1] Burden | Burden 200 for 10 s | Target | 2 | 27 | 40 |
+| [AB2&] Cruel Weary | Burden 300 for 10 s + Damage Fatigue 10 for 30 s | Target | 15 | 34 | 300 |
+| [AB2] Great Burden of Sin | Burden 400 for 10 s, area 10 | Target | 25 | 39 | 500 |
+| [AB2] Heavy Burden | Burden 300 for 10 s | Target | 10 | 31 | 200 |
+| [AB3&] Dire Weary | Burden 400 for 10 s + Damage Fatigue 15 for 30 s | Target | 25 | 39 | 500 |
+| [AB3+] Crushing Burden of Sin | Burden 500 for 15 s, area 25 | Target | 45 | 49 | 900 |
+| [AB3] Crushing Burden | Burden 400 for 15 s | Target | 15 | 34 | 300 |
+| [ABT1] Burden of Sin | Burden 300 for 10 s, area 10 | Touch | 15 | 34 | 300 |
+| [ABT2] Heavy Burden Touch | Burden 400 for 10 s | Touch | 10 | 31 | 200 |
+| [ABT3] Crushing Burden Touch | Burden 600 for 15 s | Touch | 20 | 36 | 400 |
+| [AC1] Frost Barrier | Frost Shield 10 for 60 s | Self | 3 | 28 | 60 |
+| [AC2] Frost Shield | Frost Shield 20 for 60 s | Self | 10 | 31 | 200 |
+| [AC3] Strong Frost Shield | Frost Shield 30 for 60 s | Self | 20 | 36 | 400 |
+| [AC~] Cold Aura | Frost Shield 10 for 180 s | Self | 10 | 31 | 200 |
 | [AF&] Ulms' Juicedaw's Feather | Feather 150 for 300 s + Jump 10 for 300 s | Self | 35 | 44 | 700 |
 | [AF1] Feather | Feather 50 for 300 s | Self | 5 | 29 | 100 |
 | [AF2] Strong Feather | Feather 200 for 300 s | Self | 35 | 44 | 700 |
 | [AF3] Great Feather | Feather 300 for 300 s | Self | 50 | 51 | 1,000 |
 | [AG] Slowfall | Slow Fall 5 for 300 s | Self | 10 | 31 | 200 |
-| [AH1] Fire Barrier | Fire Shield 10 for 60 s | Self | 5 | 29 | 100 |
-| [AH2] Fire Shield | Fire Shield 40 for 60 s | Self | 30 | 41 | 600 |
-| [AH3] Strong Fire Shield | Fire Shield 80 for 60 s | Self | 85 | 69 | 1,700 |
+| [AH1] Fire Barrier | Fire Shield 10 for 60 s | Self | 3 | 28 | 60 |
+| [AH2] Fire Shield | Fire Shield 20 for 60 s | Self | 10 | 31 | 200 |
+| [AH3] Strong Fire Shield | Fire Shield 30 for 60 s | Self | 20 | 36 | 400 |
 | [AJ] Tinur's Hoptoad | Jump 20 for 300 s | Self | 10 | 31 | 200 |
 | [AKT] Fenrick's Doorjam | Lock 20 | Touch | 5 | 29 | 100 |
 | [AL1] Levitate | Levitate 25 for 5 s | Self | 10 | 31 | 200 |
@@ -78,18 +78,18 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [AO2] Strong Open | Open 75 | Target | 45 | 49 | 900 |
 | [AOT1] Ondusi's Open Door | Open 50 | Touch | 25 | 39 | 500 |
 | [AOT?] Wild Open | Open 35-100 | Touch | 30 | 41 | 600 |
-| [AS1] Shield | Shield 10 for 60 s | Self | 10 | 31 | 200 |
-| [AS2] First Barrier | Shield 15 for 60 s | Self | 15 | 34 | 300 |
-| [AS3] Second Barrier | Shield 20 for 60 s | Self | 20 | 36 | 400 |
-| [AS4] Third Barrier | Shield 30 for 60 s | Self | 35 | 44 | 700 |
-| [AS5] Fourth Barrier | Shield 40 for 60 s | Self | 50 | 51 | 1,000 |
-| [AS6] Fifth Barrier | Shield 50 for 60 s | Self | 70 | 61 | 1,400 |
-| [AS7] Sixth Barrier | Shield 60 for 60 s | Self | 100 | 76 | 2,000 |
+| [AS1] Shield | Shield 5 for 60 s | Self | 2 | 27 | 40 |
+| [AS2] First Barrier | Shield 10 for 60 s | Self | 5 | 29 | 100 |
+| [AS3] Second Barrier | Shield 20 for 60 s | Self | 10 | 31 | 200 |
+| [AS4] Third Barrier | Shield 30 for 60 s | Self | 15 | 34 | 300 |
+| [AS5] Fourth Barrier | Shield 40 for 60 s | Self | 20 | 36 | 400 |
+| [AS6] Fifth Barrier | Shield 50 for 60 s | Self | 25 | 39 | 500 |
+| [AS7] Sixth Barrier | Shield 60 for 60 s | Self | 30 | 41 | 600 |
 | [AW1] Vivec's Kiss | Water Breathing for 60 s | Self | 5 | 29 | 100 |
 | [AW2] Water Breathing | Water Breathing for 300 s | Self | 10 | 31 | 200 |
-| [AZ1] Shock Barrier | Lightning Shield 10 for 60 s | Self | 5 | 29 | 100 |
-| [AZ2] Lightning Shield | Lightning Shield 40 for 60 s | Self | 30 | 41 | 600 |
-| [AZ3] Strong Shock Shield | Lightning Shield 80 for 60 s | Self | 85 | 69 | 1,700 |
+| [AZ1] Shock Barrier | Lightning Shield 10 for 60 s | Self | 3 | 28 | 60 |
+| [AZ2] Lightning Shield | Lightning Shield 20 for 60 s | Self | 10 | 31 | 200 |
+| [AZ3] Strong Shock Shield | Lightning Shield 30 for 60 s | Self | 20 | 36 | 400 |
 
 ## Conjuration (35)
 
@@ -163,25 +163,25 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [DF4+] God's Fire | Fire Damage 11-60 for 10 s, area 40 | Target | 120 | 86 | 2,400 |
 | [DFT1] Fire Bite | Fire Damage 15-30 + Fire Damage 1 for 5 s | Touch | 5 | 29 | 100 |
 | [DGT] Weapon Eater | Disintegrate Weapon 6-25 | Touch | 5 | 29 | 100 |
-| [DHT&] Drain Blood | Drain Health 10 for 30 s + Drain Magicka 20 for 30 s | Touch | 25 | 39 | 500 |
-| [DI1] Weakness to Fire | Weakness To Fire 25% for 60 s | Target | 25 | 39 | 500 |
-| [DI2] Dire Weakness to Fire | Weakness To Fire 50% for 60 s | Target | 35 | 44 | 700 |
-| [DKA] Drain Alchemy | Drain Alchemy 25 for 60 s | Target | 20 | 36 | 400 |
-| [DKB] Drain Block | Drain Block 25 for 60 s | Target | 20 | 36 | 400 |
-| [DKD] Drain Destruction | Drain Destruction 25 for 60 s | Target | 20 | 36 | 400 |
-| [DKE] Drain Restoration | Drain Restoration 25 for 60 s | Target | 20 | 36 | 400 |
-| [DKH] Drain Athletics | Drain Athletics 25 for 60 s | Target | 20 | 36 | 400 |
-| [DKJ] Drain Conjuration | Drain Conjuration 25 for 60 s | Target | 20 | 36 | 400 |
-| [DKL] Drain Alteration | Drain Alteration 25 for 60 s | Target | 20 | 36 | 400 |
-| [DKM] Drain Mysticism | Drain Mysticism 25 for 60 s | Target | 20 | 36 | 400 |
-| [DKU] Drain Unarmored | Drain Unarmored 25 for 60 s | Target | 20 | 36 | 400 |
+| [DHT&] Drain Blood | Drain Health 10 for 30 s + Drain Magicka 20 for 30 s | Touch | 10 | 31 | 200 |
+| [DI1] Weakness to Fire | Weakness To Fire 25% for 60 s | Target | 2 | 27 | 40 |
+| [DI2] Dire Weakness to Fire | Weakness To Fire 50% for 60 s | Target | 10 | 31 | 200 |
+| [DKA] Drain Alchemy | Drain Alchemy 25 for 60 s | Target | 15 | 34 | 300 |
+| [DKB] Drain Block | Drain Block 25 for 60 s | Target | 15 | 34 | 300 |
+| [DKD] Drain Destruction | Drain Destruction 25 for 60 s | Target | 15 | 34 | 300 |
+| [DKE] Drain Restoration | Drain Restoration 25 for 60 s | Target | 15 | 34 | 300 |
+| [DKH] Drain Athletics | Drain Athletics 25 for 60 s | Target | 15 | 34 | 300 |
+| [DKJ] Drain Conjuration | Drain Conjuration 25 for 60 s | Target | 15 | 34 | 300 |
+| [DKL] Drain Alteration | Drain Alteration 25 for 60 s | Target | 15 | 34 | 300 |
+| [DKM] Drain Mysticism | Drain Mysticism 25 for 60 s | Target | 15 | 34 | 300 |
+| [DKU] Drain Unarmored | Drain Unarmored 25 for 60 s | Target | 15 | 34 | 300 |
 | [DKX] Scourge Blade | Drain Long Blade 25 for 60 s + Drain Short Blade 25 for 60 s | Target | 35 | 44 | 700 |
-| [DMT] Soulpinch | Damage Magicka 20 | Touch | 15 | 34 | 300 |
-| [DN1] Gash Spirit | Drain Magicka 20 for 30 s | Target | 25 | 39 | 500 |
-| [DN?] Wild Flay Spirit | Drain Magicka 20-60 for 30 s | Target | 30 | 41 | 600 |
-| [DNT1] Gash Spirit | Drain Magicka 20 for 30 s | Touch | 20 | 36 | 400 |
-| [DNT2] Flay Spirit | Drain Magicka 40 for 60 s | Touch | 40 | 46 | 800 |
-| [DNT3] Magicka Leech | Drain Magicka 60 for 60 s | Touch | 60 | 56 | 1,200 |
+| [DMT] Soulpinch | Damage Magicka 20 | Touch | 10 | 31 | 200 |
+| [DN1] Gash Spirit | Drain Magicka 20 for 30 s | Target | 10 | 31 | 200 |
+| [DN?] Wild Flay Spirit | Drain Magicka 20-60 for 30 s | Target | 15 | 34 | 300 |
+| [DNT1] Gash Spirit | Drain Magicka 20 for 30 s | Touch | 5 | 29 | 100 |
+| [DNT2] Flay Spirit | Drain Magicka 40 for 60 s | Touch | 15 | 34 | 300 |
+| [DNT3] Magicka Leech | Drain Magicka 60 for 60 s | Touch | 25 | 39 | 500 |
 | [DP1] Poison | Poison 1 for 25 s, area 5 | Target | 5 | 29 | 100 |
 | [DP3!] Viperbolt | Poison 1-2 for 120 s, area 5 | Target | 45 | 49 | 900 |
 | [DP3+] Poisonbloom | Poison 1-2 for 90 s, area 20 | Target | 40 | 46 | 800 |
@@ -189,15 +189,15 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [DPT1] Poisonous Touch | Poison 1 for 45 s | Touch | 5 | 29 | 100 |
 | [DPT3!] Deadly Poison | Poison 1-2 for 300 s | Touch | 45 | 49 | 900 |
 | [DPT5!] Potent Poison | Poison 2-4 for 300 s | Touch | 70 | 61 | 1,400 |
-| [DRAT] Clumsy Touch | Drain Agility 20 for 60 s | Touch | 20 | 36 | 400 |
-| [DRD] Torpor | Drain Speed 20 for 60 s | Target | 25 | 39 | 500 |
-| [DRE] Enervate | Drain Endurance 20 for 60 s | Target | 25 | 39 | 500 |
-| [DRI?] Wild Distraction | Drain Intelligence 5-40 for 60 s | Target | 25 | 39 | 500 |
-| [DRI] Distraction | Drain Intelligence 20 for 60 s | Target | 25 | 39 | 500 |
-| [DRIT] Distracting Touch | Drain Intelligence 20 for 60 s | Touch | 20 | 36 | 400 |
-| [DRP] Spite | Drain Personality 20 for 60 s | Target | 25 | 39 | 500 |
+| [DRAT] Clumsy Touch | Drain Agility 20 for 60 s | Touch | 15 | 34 | 300 |
+| [DRD] Torpor | Drain Speed 20 for 60 s | Target | 20 | 36 | 400 |
+| [DRE] Enervate | Drain Endurance 20 for 60 s | Target | 20 | 36 | 400 |
+| [DRI?] Wild Distraction | Drain Intelligence 5-40 for 60 s | Target | 20 | 36 | 400 |
+| [DRI] Distraction | Drain Intelligence 20 for 60 s | Target | 20 | 36 | 400 |
+| [DRIT] Distracting Touch | Drain Intelligence 20 for 60 s | Touch | 15 | 34 | 300 |
+| [DRP] Spite | Drain Personality 20 for 60 s | Target | 20 | 36 | 400 |
 | [DRST] Strength Leech | Drain Strength 30 for 60 s | Touch | 30 | 41 | 600 |
-| [DRW1] Temptation | Drain Willpower 20 for 60 s | Target | 25 | 39 | 500 |
+| [DRW1] Temptation | Drain Willpower 20 for 60 s | Target | 20 | 36 | 400 |
 | [DRW2] Blood Despair | Drain Willpower 30 for 60 s | Target | 40 | 46 | 800 |
 | [DS2] Spark | Shock Damage 2-25, area 5 | Target | 5 | 29 | 100 |
 | [DS3] Shockball | Shock Damage 2-45, area 15 | Target | 15 | 34 | 300 |
@@ -207,14 +207,14 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [DS6+] Shockbloom | Shock Damage 1-25 for 5 s, area 20 | Target | 30 | 41 | 600 |
 | [DST1] Shock | Shock Damage 1-20 | Touch | 3 | 28 | 60 |
 | [DST2&] Stormhand | Damage Health 5-12 + Shock Damage 5-12 | Touch | 5 | 29 | 100 |
-| [DTT1] Fleabite | Damage Fatigue 50 | Touch | 10 | 31 | 200 |
-| [DTT2] Doze | Damage Fatigue 100 | Touch | 20 | 36 | 400 |
-| [DTT3] Hornhand | Damage Fatigue 150 | Touch | 30 | 41 | 600 |
+| [DTT1] Fleabite | Damage Fatigue 50 | Touch | 5 | 29 | 100 |
+| [DTT2] Doze | Damage Fatigue 100 | Touch | 10 | 31 | 200 |
+| [DTT3] Hornhand | Damage Fatigue 150 | Touch | 15 | 34 | 300 |
 | [DU!] Weakness to Disease | Weakness To Common Disease 90% for 300 s | Target | 2 | 27 | 40 |
-| [DV] Dire Weakness to Shock | Weakness To Shock 50% for 60 s | Target | 35 | 44 | 700 |
-| [DW] Dire Weakness to Poison | Weakness To Poison 200% for 60 s | Target | 20 | 36 | 400 |
-| [DX] Dire Weakness to Magicka | Weakness To Magicka 50% for 60 s | Target | 35 | 44 | 700 |
-| [DY] Dire Weakness to Frost | Weakness To Frost 50% for 60 s | Target | 35 | 44 | 700 |
+| [DV] Dire Weakness to Shock | Weakness To Shock 50% for 60 s | Target | 10 | 31 | 200 |
+| [DW] Dire Weakness to Poison | Weakness To Poison 200% for 60 s | Target | 10 | 31 | 200 |
+| [DX] Dire Weakness to Magicka | Weakness To Magicka 50% for 60 s | Target | 10 | 31 | 200 |
+| [DY] Dire Weakness to Frost | Weakness To Frost 50% for 60 s | Target | 10 | 31 | 200 |
 
 ## Illusion (42)
 
@@ -224,8 +224,8 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [IA2] Sanctuary | Sanctuary 25 for 60 s | Self | 15 | 34 | 300 |
 | [IA?] Father's Hand | Sanctuary 5-25 for 60 s | Self | 5 | 29 | 100 |
 | [IBT1] Crying Eye | Blind 25% for 30 s | Touch | 2 | 27 | 40 |
-| [IBT2] Alad's Caliginy | Blind 50% for 30 s | Touch | 30 | 41 | 600 |
-| [IBT?] Erelvam's Wild Sty | Blind 5-75% for 30 s | Touch | 10 | 31 | 200 |
+| [IBT2] Alad's Caliginy | Blind 50% for 30 s | Touch | 10 | 31 | 200 |
+| [IBT?] Erelvam's Wild Sty | Blind 5-75% for 30 s | Touch | 5 | 29 | 100 |
 | [IC&] Shadow Weave | Chameleon 20% for 60 s + Sanctuary 20 for 60 s | Self | 35 | 44 | 700 |
 | [IC1] Chameleon | Chameleon 10% for 30 s | Self | 10 | 31 | 200 |
 | [IC2] Shadow Form | Chameleon 6-15% for 40 s | Self | 15 | 34 | 300 |
@@ -253,13 +253,13 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [IQ2] Far Silence | Silence for 20 s | Target | 30 | 41 | 600 |
 | [IR&] Rally Humanoid | Rally Humanoid 85 for 30 s + Restore Fatigue 5 for 30 s | Target | 10 | 31 | 200 |
 | [IRT&] Rallying Touch | Rally Humanoid 85 for 30 s + Restore Fatigue 5 for 30 s | Touch | 5 | 29 | 100 |
-| [IS1+] Earwig | Sound 10-15% for 30 s, area 25 | Target | 5 | 29 | 100 |
-| [IS1] Noise | Sound 15-20% for 30 s | Target | 5 | 29 | 100 |
-| [IS2+] Cruel Earwig | Sound 20-25% for 30 s, area 30 | Target | 10 | 31 | 200 |
-| [IS2] Cruel Noise | Sound 25-30% for 30 s | Target | 10 | 31 | 200 |
-| [IS3+] Dire Earwig | Sound 30-35% for 30 s, area 35 | Target | 15 | 34 | 300 |
-| [IS3] Dire Noise | Sound 35-40% for 30 s | Target | 15 | 34 | 300 |
-| [IS?+] Wild Earwig | Sound 5-50% for 30 s, area 27 | Target | 15 | 34 | 300 |
+| [IS1+] Earwig | Sound 10-15% for 30 s, area 25 | Target | 2 | 27 | 40 |
+| [IS1] Noise | Sound 15-20% for 30 s | Target | 2 | 27 | 40 |
+| [IS2+] Cruel Earwig | Sound 20-25% for 30 s, area 30 | Target | 5 | 29 | 100 |
+| [IS2] Cruel Noise | Sound 25-30% for 30 s | Target | 5 | 29 | 100 |
+| [IS3+] Dire Earwig | Sound 30-35% for 30 s, area 35 | Target | 10 | 31 | 200 |
+| [IS3] Dire Noise | Sound 35-40% for 30 s | Target | 10 | 31 | 200 |
+| [IS?+] Wild Earwig | Sound 5-50% for 30 s, area 27 | Target | 5 | 29 | 100 |
 | [IY&] Rally Beast | Rally Creature 85 for 30 s, area 10 + Restore Fatigue 5 for 30 s, area 10 | Target | 15 | 34 | 300 |
 | [IY&] Rally Creature | Rally Creature 85 for 30 s + Restore Fatigue 5 for 30 s | Target | 10 | 31 | 200 |
 
@@ -267,26 +267,26 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 
 | Spell | Effect | Range | Magicka | Skill | Gold |
 | --- | --- | --- | --- | --- | --- |
-| [MAAT] Absorb Agility | Absorb Agility 20 for 60 s | Touch | 35 | 44 | 700 |
-| [MAD] Absorb Speed | Absorb Speed 20 for 60 s | Target | 45 | 49 | 900 |
-| [MADT] Absorb Speed | Absorb Speed 20 for 60 s | Touch | 35 | 44 | 700 |
-| [MAET] Absorb Endurance | Absorb Endurance 20 for 60 s | Touch | 35 | 44 | 700 |
-| [MAIT] Absorb Intelligence | Absorb Intelligence 20 for 60 s | Touch | 35 | 44 | 700 |
-| [MALT] Absorb Luck | Absorb Luck 20 for 60 s | Touch | 35 | 44 | 700 |
-| [MAP] Absorb Personality | Absorb Personality 20 for 60 s | Target | 45 | 49 | 900 |
-| [MAPT] Absorb Personality | Absorb Personality 20 for 60 s | Touch | 35 | 44 | 700 |
-| [MAS] Absorb Strength | Absorb Strength 20 for 60 s | Target | 45 | 49 | 900 |
-| [MAST] Absorb Strength | Absorb Strength 20 for 60 s | Touch | 35 | 44 | 700 |
+| [MAAT] Absorb Agility | Absorb Agility 20 for 60 s | Touch | 30 | 41 | 600 |
+| [MAD] Absorb Speed | Absorb Speed 20 for 60 s | Target | 40 | 46 | 800 |
+| [MADT] Absorb Speed | Absorb Speed 20 for 60 s | Touch | 30 | 41 | 600 |
+| [MAET] Absorb Endurance | Absorb Endurance 20 for 60 s | Touch | 30 | 41 | 600 |
+| [MAIT] Absorb Intelligence | Absorb Intelligence 20 for 60 s | Touch | 30 | 41 | 600 |
+| [MALT] Absorb Luck | Absorb Luck 20 for 60 s | Touch | 30 | 41 | 600 |
+| [MAP] Absorb Personality | Absorb Personality 20 for 60 s | Target | 40 | 46 | 800 |
+| [MAPT] Absorb Personality | Absorb Personality 20 for 60 s | Touch | 30 | 41 | 600 |
+| [MAS] Absorb Strength | Absorb Strength 20 for 60 s | Target | 40 | 46 | 800 |
+| [MAST] Absorb Strength | Absorb Strength 20 for 60 s | Touch | 30 | 41 | 600 |
 | [MAW] Crimson Despair | Absorb Willpower 30 for 60 s | Target | 65 | 59 | 1,300 |
-| [MAWT] Absorb Willpower | Absorb Willpower 20 for 60 s | Touch | 35 | 44 | 700 |
+| [MAWT] Absorb Willpower | Absorb Willpower 20 for 60 s | Touch | 30 | 41 | 600 |
 | [MC] Detect Creature | Detect Animal 150 for 5 s | Self | 20 | 36 | 400 |
 | [MD1] Almalexia's Grace | Dispel 50% | Self | 5 | 29 | 100 |
 | [MD2] Dispel | Dispel 100% | Self | 10 | 31 | 200 |
 | [MDR1] Purge Magic | Dispel 50% | Target | 5 | 29 | 100 |
 | [ME] Detect Enchantment | Detect Enchantment 150 for 5 s | Self | 5 | 29 | 100 |
-| [MF] Absorb Fatigue | Absorb Fatigue 5-20 for 30 s | Target | 65 | 59 | 1,300 |
-| [MFT&] Energy Leech | Absorb Fatigue 5-10 for 30 s + Absorb Magicka 1 for 30 s | Touch | 45 | 49 | 900 |
-| [MFT] Absorb Fatigue | Absorb Fatigue 5-20 for 30 s | Touch | 45 | 49 | 900 |
+| [MF] Absorb Fatigue | Absorb Fatigue 5-20 for 30 s | Target | 25 | 39 | 500 |
+| [MFT&] Energy Leech | Absorb Fatigue 5-10 for 30 s + Absorb Magicka 1 for 30 s | Touch | 35 | 44 | 700 |
+| [MFT] Absorb Fatigue | Absorb Fatigue 5-20 for 30 s | Touch | 15 | 34 | 300 |
 | [MHT1] Righteousness | Absorb Health 10 | Touch | 10 | 31 | 200 |
 | [MHT2] Absorb Health | Absorb Health 5-40 | Touch | 30 | 41 | 600 |
 | [MI] Almsivi Intervention | Almsivi Intervention | Self | 10 | 31 | 200 |
@@ -297,18 +297,18 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [MOT] Soul Trap | Soul Trap for 60 s | Touch | 5 | 29 | 100 |
 | [MP] Demoralize Humanoid | Demoralize Humanoid 85 for 10 s | Target | 20 | 36 | 400 |
 | [MPT] Demoralizing Touch | Demoralize Humanoid 85 for 10 s | Touch | 15 | 34 | 300 |
-| [MR1] Sotha's Mirror | Reflect 10% for 30 s | Self | 25 | 39 | 500 |
-| [MR2] Reflect | Reflect 10-20% for 30 s | Self | 40 | 46 | 800 |
-| [MR3] Strong Reflect | Reflect 20-30% for 30 s | Self | 65 | 59 | 1,300 |
-| [MR4] Shalidor's Mirror | Reflect 30% for 30 s | Self | 85 | 69 | 1,700 |
-| [MR5] Llivam's Reversal | Reflect 40% for 30 s | Self | 125 | 89 | 2,500 |
-| [MR?] Wild Reflect | Reflect 10-50% for 30 s | Self | 75 | 64 | 1,500 |
-| [MS1] Spell Absorption | Spell Absorption 10% for 30 s | Self | 25 | 39 | 500 |
-| [MS2] Vivec's Feast | Spell Absorption 15% for 30 s | Self | 35 | 44 | 700 |
-| [MS3] Weak Spelldrinker | Spell Absorption 20% for 30 s | Self | 45 | 49 | 900 |
-| [MS4] Strong Spelldrinker | Spell Absorption 20-30% for 30 s | Self | 65 | 59 | 1,300 |
-| [MS5] Tranasa's Spelltrap | Spell Absorption 40% for 30 s | Self | 125 | 89 | 2,500 |
-| [MS?] Wild Spelldrinker | Spell Absorption 10-50% for 30 s | Self | 75 | 64 | 1,500 |
+| [MR1] Sotha's Mirror | Reflect 5% for 300 s | Self | 2 | 27 | 40 |
+| [MR2] Reflect | Reflect 8% for 300 s | Self | 5 | 29 | 100 |
+| [MR3] Strong Reflect | Reflect 12% for 300 s | Self | 25 | 39 | 500 |
+| [MR4] Shalidor's Mirror | Reflect 16% for 300 s | Self | 45 | 49 | 900 |
+| [MR5] Llivam's Reversal | Reflect 18% for 300 s | Self | 100 | 76 | 2,000 |
+| [MR?] Wild Reflect | Reflect 1-8% for 300 s | Self | 5 | 29 | 100 |
+| [MS1] Spell Absorption | Spell Absorption 5% for 300 s | Self | 2 | 27 | 40 |
+| [MS2] Vivec's Feast | Spell Absorption 8% for 300 s | Self | 5 | 29 | 100 |
+| [MS3] Weak Spelldrinker | Spell Absorption 12% for 300 s | Self | 25 | 39 | 500 |
+| [MS4] Strong Spelldrinker | Spell Absorption 16% for 300 s | Self | 45 | 49 | 900 |
+| [MS5] Tranasa's Spelltrap | Spell Absorption 18% for 300 s | Self | 100 | 76 | 2,000 |
+| [MS?] Wild Spelldrinker | Spell Absorption 1-8% for 300 s | Self | 5 | 29 | 100 |
 | [MT] Telekinesis | Telekinesis 25 for 5 s | Self | 5 | 29 | 100 |
 | [MV] Divine Intervention | Divine Intervention | Self | 10 | 31 | 200 |
 
@@ -325,16 +325,16 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [RAS] Restore Strength | Restore Strength 50 | Self | 5 | 29 | 100 |
 | [RAW] Restore Willpower | Restore Willpower 50 | Self | 5 | 29 | 100 |
 | [RB1] Cure Blight Disease | Cure Blight Disease | Self | 50 | 51 | 1,000 |
-| [RB2&] Vivec's Tears | Cure Blight Disease + Resist Blight Disease 50% for 600 s | Self | 60 | 56 | 1,200 |
+| [RB2&] Vivec's Tears | Cure Blight Disease + Resist Blight Disease 50% for 600 s | Self | 55 | 54 | 1,100 |
 | [RC1] Cure Common Disease | Cure Common Disease | Self | 10 | 31 | 200 |
-| [RC2&] Rilm's Cure | Cure Common Disease + Resist Common Disease 50% for 600 s | Self | 15 | 34 | 300 |
+| [RC2&] Rilm's Cure | Cure Common Disease + Resist Common Disease 50% for 600 s | Self | 12 | 32 | 240 |
 | [RCR2] Cure Disease Victim | Cure Common Disease | Target | 15 | 34 | 300 |
 | [RCT1] Cure Disease on Other | Cure Common Disease | Touch | 10 | 31 | 200 |
 | [RCT3&] Rilm's Gift | Cure Common Disease + Cure Blight Disease | Touch | 60 | 56 | 1,200 |
-| [RD1] Resist Common Disease | Resist Common Disease 50% for 600 s | Self | 5 | 29 | 100 |
-| [RD2] Seryn's Blessing | Resist Common Disease 70% for 600 s | Self | 15 | 34 | 300 |
-| [RD3^] Great Resist Disease | Resist Common Disease 95% for 600 s | Self | 25 | 39 | 500 |
-| [RD?] Variable Resist Disease | Resist Common Disease 50-85% for 600 s | Self | 10 | 31 | 200 |
+| [RD1] Resist Common Disease | Resist Common Disease 50% for 600 s | Self | 3 | 28 | 60 |
+| [RD2] Seryn's Blessing | Resist Common Disease 70% for 600 s | Self | 5 | 29 | 100 |
+| [RD3^] Great Resist Disease | Resist Common Disease 95% for 600 s | Self | 10 | 31 | 200 |
+| [RD?] Variable Resist Disease | Resist Common Disease 50-85% for 600 s | Self | 4 | 28 | 80 |
 | [RE1] Rest of St. Merris | Restore Fatigue 100 | Self | 5 | 29 | 100 |
 | [RE2] Stamina | Restore Fatigue 400 | Self | 15 | 34 | 300 |
 | [RFA] Nimbleness | Fortify Agility 10 for 300 s | Self | 25 | 39 | 500 |
@@ -351,13 +351,13 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [RFW2] Iron Will | Fortify Willpower 10 for 300 s | Self | 25 | 39 | 500 |
 | [RFW3] Daedric Willpower | Fortify Willpower 20 for 300 s | Self | 50 | 51 | 1,000 |
 | [RFX1] Divine Aid | Fortify Willpower 5 for 300 s + Fortify Luck 5 for 300 s | Self | 10 | 31 | 200 |
-| [RG1] Vivec's Mercy | Resist Blight Disease 70% for 600 s | Self | 25 | 39 | 500 |
-| [RG2^] Shield of the Armiger | Resist Blight Disease 95% for 600 s | Self | 40 | 46 | 800 |
-| [RG?] Poet's Whim | Resist Blight Disease 50-85% for 600 s | Self | 15 | 34 | 300 |
-| [RH1] Resist Fire | Resist Fire 20% for 300 s | Self | 20 | 36 | 400 |
-| [RH2] Strong Resist Fire | Resist Fire 50% for 300 s | Self | 60 | 56 | 1,200 |
-| [RH3] Great Resist Fire | Resist Fire 75% for 300 s | Self | 110 | 81 | 2,200 |
-| [RH?] Variable Resist Fire | Resist Fire 25-50% for 30 s | Self | 20 | 36 | 400 |
+| [RG1] Vivec's Mercy | Resist Blight Disease 70% for 600 s | Self | 10 | 31 | 200 |
+| [RG2^] Shield of the Armiger | Resist Blight Disease 95% for 600 s | Self | 20 | 36 | 400 |
+| [RG?] Poet's Whim | Resist Blight Disease 50-85% for 600 s | Self | 5 | 29 | 100 |
+| [RH1] Resist Fire | Resist Fire 20% for 300 s | Self | 4 | 28 | 80 |
+| [RH2] Strong Resist Fire | Resist Fire 30% for 300 s | Self | 21 | 37 | 420 |
+| [RH3] Great Resist Fire | Resist Fire 40% for 300 s | Self | 30 | 41 | 600 |
+| [RH?] Variable Resist Fire | Resist Fire 25-50% for 30 s | Self | 5 | 29 | 100 |
 | [RH^] Flameguard | Resist Fire 95% for 5 s | Self | 7 | 30 | 140 |
 | [RKA1] Fortify Alchemy | Fortify Alchemy 5 for 300 s | Self | 20 | 36 | 400 |
 | [RKA2] Sublime Wisdom | Fortify Alchemy 10 for 300 s | Self | 40 | 46 | 800 |
@@ -381,21 +381,21 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [RKU1] Fortify Unarmored | Fortify Unarmored 5 for 300 s | Self | 20 | 36 | 400 |
 | [RKU2] Fluid Evasion | Fortify Unarmored 10 for 300 s | Self | 40 | 46 | 800 |
 | [RKU3] Fluid Evasion | Fortify Unarmored 20 for 300 s | Self | 80 | 66 | 1,600 |
-| [RL1] Free Action | Resist Paralysis 50% for 60 s | Self | 15 | 34 | 300 |
-| [RL2^] Resist Paralysis | Resist Paralysis 95% for 60 s | Self | 35 | 44 | 700 |
-| [RM1] Resist Magicka | Resist Magicka 10% for 300 s | Self | 5 | 29 | 100 |
-| [RM2] Strong Resist Magicka | Resist Magicka 20% for 300 s | Self | 15 | 34 | 300 |
-| [RM3] Great Resist Magicka | Resist Magicka 30% for 300 s | Self | 25 | 39 | 500 |
-| [RM?] Variable Resist Magicka | Resist Magicka 10-85% for 20 s | Self | 10 | 31 | 200 |
+| [RL1] Free Action | Resist Paralysis 50% for 60 s | Self | 5 | 29 | 100 |
+| [RL2^] Resist Paralysis | Resist Paralysis 95% for 60 s | Self | 15 | 34 | 300 |
+| [RM1] Resist Magicka | Resist Magicka 10% for 300 s | Self | 3 | 28 | 60 |
+| [RM2] Strong Resist Magicka | Resist Magicka 15% for 300 s | Self | 15 | 34 | 300 |
+| [RM3] Great Resist Magicka | Resist Magicka 20% for 300 s | Self | 25 | 39 | 500 |
+| [RM?] Variable Resist Magicka | Resist Magicka 5-45% for 30 s | Self | 4 | 28 | 80 |
 | [RM^] Magickguard | Resist Magicka 95% for 5 s | Self | 4 | 28 | 80 |
 | [RN] Powerwell | Fortify Magicka 50 for 300 s | Self | 25 | 39 | 500 |
-| [RO1] Resist Poison | Resist Poison 50% for 600 s | Self | 5 | 29 | 100 |
-| [RO2] Strong Resist Poison | Resist Poison 70% for 600 s | Self | 10 | 31 | 200 |
-| [RO3] Greater Resist Poison | Resist Poison 90% for 600 s | Self | 20 | 36 | 400 |
-| [RO?] Variable Resist Poison | Resist Poison 25-95% for 30 s | Self | 10 | 31 | 200 |
+| [RO1] Resist Poison | Resist Poison 30% for 600 s | Self | 3 | 28 | 60 |
+| [RO2] Strong Resist Poison | Resist Poison 40% for 600 s | Self | 5 | 29 | 100 |
+| [RO3] Greater Resist Poison | Resist Poison 55% for 600 s | Self | 10 | 31 | 200 |
+| [RO?] Variable Resist Poison | Resist Poison 25-95% for 30 s | Self | 4 | 28 | 80 |
 | [RO^] Poisonguard | Resist Poison 95% for 5 s | Self | 3 | 28 | 60 |
 | [RP1] Cure Poison | Cure Poison | Self | 5 | 29 | 100 |
-| [RP2&] Balyna's Antidote | Cure Poison + Resist Poison 50% for 60 s | Self | 10 | 31 | 200 |
+| [RP2&] Balyna's Antidote | Cure Poison + Resist Poison 50% for 60 s | Self | 7 | 30 | 140 |
 | [RP3&] Panacea | Cure Poison + Cure Common Disease + Cure Blight Disease | Self | 70 | 61 | 1,400 |
 | [RPT1] Seryn's Gift | Cure Poison | Touch | 3 | 28 | 60 |
 | [RR1] Balyna's Effective Balm | Restore Health 8-22 | Self | 3 | 28 | 60 |
@@ -414,16 +414,16 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [RV1] Vitality | Fortify Health 25 for 300 s | Self | 15 | 34 | 300 |
 | [RV2] Blood Gift | Fortify Health 50 for 300 s | Self | 40 | 46 | 800 |
 | [RV3] Daedric Health | Fortify Health 100 for 300 s | Self | 90 | 71 | 1,800 |
-| [RW1] Resist Frost | Resist Frost 20% for 300 s | Self | 20 | 36 | 400 |
-| [RW2] Strong Resist Frost | Resist Frost 50% for 300 s | Self | 60 | 56 | 1,200 |
-| [RW3] Great Resist Frost | Resist Frost 75% for 300 s | Self | 110 | 81 | 2,200 |
-| [RW?] Variable Resist Frost | Resist Frost 25-50% for 30 s | Self | 20 | 36 | 400 |
+| [RW1] Resist Frost | Resist Frost 20% for 300 s | Self | 4 | 28 | 80 |
+| [RW2] Strong Resist Frost | Resist Frost 30% for 300 s | Self | 21 | 37 | 420 |
+| [RW3] Great Resist Frost | Resist Frost 40% for 300 s | Self | 30 | 41 | 600 |
+| [RW?] Variable Resist Frost | Resist Frost 25-50% for 30 s | Self | 5 | 29 | 100 |
 | [RW^] Frostguard | Resist Frost 95% for 5 s | Self | 7 | 30 | 140 |
 | [RX1] Strong Resist Corprus | Resist Corprus 45% for 600 s | Self | 50 | 51 | 1,000 |
 | [RX2] Great Resist Corprus | Resist Corprus 75% for 600 s | Self | 75 | 64 | 1,500 |
 | [RX?] Variable Resist Corprus | Resist Corprus 35-70% for 60 s | Self | 39 | 46 | 780 |
-| [RZ1] Resist Shock | Resist Shock 20% for 300 s | Self | 20 | 36 | 400 |
-| [RZ2] Strong Resist Shock | Resist Shock 50% for 300 s | Self | 60 | 56 | 1,200 |
-| [RZ3] Great Resist Shock | Resist Shock 75% for 300 s | Self | 110 | 81 | 2,200 |
-| [RZ?] Variable Resist Shock | Resist Shock 25-50% for 30 s | Self | 20 | 36 | 400 |
+| [RZ1] Resist Shock | Resist Shock 20% for 300 s | Self | 4 | 28 | 80 |
+| [RZ2] Strong Resist Shock | Resist Shock 30% for 300 s | Self | 21 | 37 | 420 |
+| [RZ3] Great Resist Shock | Resist Shock 40% for 300 s | Self | 30 | 41 | 600 |
+| [RZ?] Variable Resist Shock | Resist Shock 25-50% for 30 s | Self | 5 | 29 | 100 |
 | [RZ^] Shockguard | Resist Shock 95% for 5 s | Self | 7 | 30 | 140 |

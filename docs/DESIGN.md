@@ -2,7 +2,7 @@
 
 **Sibling document:** [INTENT.md](INTENT.md) holds Remmy's intent: what he wants and why, in his own words. This document holds the *how*: every rule, number and naming convention that turns that intent into spells. **Authority:** the intent document carries slightly more authority than this one: "the rules serve the cause, not the other way around" (Remmy, 2026-12-19). If the two disagree, lean toward the intent, and raise the conflict with Remmy instead of settling it silently.
 
-This is the single source of truth for ESC's design (updated 2026-12-26 for 0.14.0: decision 27). It holds rules, not copies of the values: those are in [SPELLS.md](SPELLS.md) and [SCROLLS.md](SCROLLS.md), made from the plugin, and in the spell tables (§12). Project decisions and their whys are in [DECISIONS.md](DECISIONS.md). Where a point is Claude's reading rather than Remmy's decision, it says so.
+This is the single source of truth for ESC's design (updated 2026-12-27 for 0.23.0: decision 37). It holds rules, not copies of the values: those are in [SPELLS.md](SPELLS.md) and [SCROLLS.md](SCROLLS.md), made from the plugin, and in the spell tables (§12). Project decisions and their whys are in [DECISIONS.md](DECISIONS.md). Where a point is Claude's reading rather than Remmy's decision, it says so.
 
 ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is usable, useful and has a personality of its own, and so that a base spell is a real alternative to spellmaking. VARI (Vanilla Alchemy Re-Implemented) is its foundation.
 
@@ -11,7 +11,7 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
 ## 1. Scope
 
 1. **In scope:** every Spell record of type "spell" in Morrowind, Tribunal and Bloodmoon. That covers the 359 spells for sale (including what the 3 auto-calc vendors pick at runtime) and the NPC-only and creature-only spells, but for those only part of them (§9).
-   Also the creatures that can't cast their own spell, or had none (§9.5), three effect base costs and two game settings (§15), the antidotes (§15.7), and the 134 scrolls (§16).
+   Also the creatures that can't cast their own spell, or had none (§9.5), three effect base costs and three game settings (§15), the antidotes (§15.7), and the 134 scrolls (§16).
 2. **Out of scope for now:** enchanted items other than scrolls, potions other than the antidotes (§15.7), powers, abilities, diseases, and an MWSE version.
 3. **Platform:** OpenMW 0.51+ is the official target. MWSE is secondary. If it doesn't work in OpenMW, the project is cancelled.
 4. **Auto-calc is off** on every spell ESC changes, so costs are set by hand. Spells ESC doesn't change aren't in the plugin and stay pure vanilla (decision 8). Spellmaking works as in vanilla, but costs more gold, and three effects cost more magicka (§15).
@@ -44,25 +44,29 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
 13. **Poisoned enemies cure themselves first** (OpenMW `spellpriority.cpp`, seen in the engine): an enemy that knows a cure tries it before it attacks, about every 2 s, also when it can't reach you. It never cures a friend.
 14. **A dead caster's spells end** (OpenMW `actors.cpp`, seen in the engine): about 2 s after its death, everything lasting that it cast on others is gone. Damage to attributes stays.
 15. **A random strength is only random once** if the effect has no duration (seen in the engine). With 1 s or more, OpenMW rolls again on every frame, so you nearly always get the middle: 10-50 for 1 s did 27 to 36, and 1-3 per second about 1.5. Without a duration, 10-50 did 14 to 48. So damage that should gamble is written as `0s` in the tables, and damage per second is a fixed number where it matters. Drain effects roll once either way. Many of ESC's older ranges still have vanilla's 1 s. A table without a duration means 1 s, so a one-time roll of another mod must be written as `0s`, or it is lost (it was, in 31 patch spells, until 0.14.0).
-16. **What an enemy casts first** (OpenMW `spellpriority.cpp`): strength × duration × base cost, × 5 at range or 3 by touch, × the chance to cast it. Neither the magicka nor a good combination counts. So a long effect goes first, however weak it is. Disease weaknesses, Levitate, Rally and most other buffs count as nothing and are never cast. **Your resistance counts:** each harmful effect loses value by the resistance you have to it, elemental shields included, and gains by a weakness. At 100% it counts as nothing. Reflect, Spell Absorption and the resistance that Willpower gives are ignored.
+16. **What an enemy casts first** (OpenMW `spellpriority.cpp`): strength × duration × base cost, × 5 at range or 3 by touch, × the chance to cast it. Neither the magicka nor a good combination counts. So a long effect goes first, however weak it is. Disease weaknesses, Levitate, Rally and most other buffs count as nothing and are never cast. **Your resistance counts:** each harmful effect loses value by the resistance you have to it, elemental shields included, and gains by a weakness. At 100% it counts as nothing. Reflect, Spell Absorption and the resistance that Willpower gives are ignored. Enemies never cast Resist, Reflect or Spell Absorption spells in a fight.
 17. **Below 0 fatigue you are knocked out** until you are above 0 again. Drain Fatigue can take you there; Damage Fatigue stops at 0 with OpenMW's normal settings. Half of all people have 219 fatigue or less.
 18. **Any Slow Fall cancels fall damage.** The strength only sets how fast you fall.
-19. **Use UESP formulas** (and the Russian guide) for vanilla mechanics. Read the engine source only for what the wiki doesn't cover.
+19. **An elemental shield hurts whoever hits you** (OpenMW `combat.cpp`): its strength × `fElementalShieldMult`, less what the attacker resists and saves with Destruction, Willpower and Luck. It also gives resistance to its element.
+20. **Different spells of the same effect add up,** the same spell twice doesn't. **But Reflect and Spell Absorption roll one by one:** 5% and 8% stop 12.6% of the spells, not 13%.
+21. **Armor never removes more than 75% of a hit,** so each further point of a Barrier helps less, and against weak hits a well-armored fighter gets nothing from it.
+22. **Use UESP formulas** (and the Russian guide) for vanilla mechanics. Read the engine source only for what the wiki doesn't cover.
 
 ## 3. How a spell is judged
 
 1. **Level-1 fairness test:** "at level 1 with 40 in the school, is it fair that I can do this?" At skill 40, cast chance is about 80% at cost 28 or less, 50% at 52, and 20% at 75.
 2. **"Why not cast damage twice?" test:** a support or debuff spell (Weakness, Drain skill) must be cheap or strong enough to beat spending the same magicka on damage.
 3. **Better than spellmaking:** a base spell does more than a spellmade one of the same cost, or does something spellmaking can't. The build stops if a spell for sale costs over 1 magicka more than its homemade version. Exceptions go in `tools/balance_checks.py`, with a reason; there are none now.
-4. **No worse copies:** no spell for sale may be a worse copy of another (same effects, no better number, not cheaper). The build checks this.
+4. **No worse copies:** no spell for sale may be a worse copy of another (same effects, no better number, not cheaper). The build checks this. Two exceptions, with Remmy's numbers (decision 37): Wild Reflect and Wild Spelldrinker (1-8% for 5 magicka) are worse than Reflect and Vivec's Feast (8% for 5), but each is one more roll for whoever already has those (§2.20).
    **But a spell doesn't have to be useful.** Every spell has a purpose, and "sometimes, a spell's very point is its uselessness" (Remmy). A quirky spell stays quirky, and cheap, so that nobody wastes magicka on it: Weakness to Common Disease, Fleabite, Doze, Crying Eye, Wild Flay Spirit.
-5. **Useful at every level:** each family has a cheap entry step.
-6. **When in doubt, lean toward a nerf** (Remmy, Phase 3). Spells that only enemies cast follow the same rules as the others (§9.3).
+5. **Useful at every level:** each family has a cheap entry step. Warriors and knights should have something to cast too (Remmy, 2026-12-27).
+6. **What is protection worth?** The measure since decision 37 is healing: ESC's instant heals give 4 to 5 health per magicka. A Barrier, a Blind or a Burden is fairly priced if it saves about that much in one fight. Protection never costs more than the cure for the same thing.
+7. **When in doubt, lean toward a nerf** (Remmy, Phase 3). Spells that only enemies cast follow the same rules as the others (§9.3).
 
 ## 4. Numbers
 
 1. **Vanilla first.** Change only what is broken, useless or boring. Many vanilla effects are kept on purpose: the Invisibility family, Calm, Conjuration, and the instant heals.
-2. **Each family is a ladder with steady steps**: Burden 200/300/400, shields 10/40/80, Feather 50/200/300, skills 5/10/20. Tiny vanilla steps get spread out, and magnitudes can go far past vanilla.
+2. **Each family is a ladder with steady steps**: Burden 200/300/400, elemental shields 10/20/30, Feather 50/200/300, skills 5/10/20. Tiny vanilla steps get spread out, and magnitudes can go far past vanilla.
 3. **Costs grow faster than strength** at the top (skills 5/10/20 for 20/40/80 magicka).
 4. **Costs come from vanilla's** (Remmy, 2026-12-26; decision 27). C is the vanilla cost:
    - **C is 5 or less:** no change.
@@ -70,13 +74,14 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
    - **C is above 30:** take off 5, and 5 more for every full 50 magicka, then round down to a multiple of 5. So 45 becomes 40, 84 becomes 70 and 165 becomes 145.
    - *Why (Remmy):* a ready-made spell should be more attractive than a homemade one, and the lower cost is "universal outside of" the exceptions.
    - **The three Storms** (Fire, Frost, Lightning) always round down: 20, 20 and 25.
-   - **It doesn't apply to** spells that ESC redesigned, costs that Remmy set, and Absorb Health, which ESC makes dearer on purpose. Since decision 32 it does apply to Invisibility, Sanctuary, Paralyze, Blind and Silence, but not to Hide (40, or nobody would buy Invisibility), Sound, Demoralize and Frenzy. Spells that do only poison skip the discount: the nearest multiple of 5. Greater Shockball costs 20 instead of 15, or nobody would buy the small one (Claude).
+   - **It doesn't apply to** spells that ESC redesigned, costs that Remmy set, and Absorb Health, which ESC makes dearer on purpose. Since decision 32 it does apply to Invisibility, Sanctuary, Paralyze, Blind and Silence, but not to Hide (40, or nobody would buy Invisibility), Sound, Demoralize and Frenzy. Since decision 37 Blind has costs of its own again. Spells that do only poison skip the discount: the nearest multiple of 5. Greater Shockball costs 20 instead of 15, or nobody would buy the small one (Claude).
+   - **Decision 37 set the costs by hand** for shields, Barriers, Burden, Sound, Weakness, resistances, Reflect, Spell Absorption and the spells that take fatigue or magicka, by what they are worth (§3.6).
    - **Kept at vanilla's odd cost:** Hearth Heal 13, Calm 23, Variable Resist Corprus 39.
    - *Known bump:* 31 to 34 become 25, less than the 30 of 28 to 30. Only Lightning Bolt and Lightning Storm profit.
    - Magnitudes go in clean steps.
 5. **Cheap entry spells exist** (cost 2-5).
    - **When is a failing spell a problem?** (Remmy, 2026-12-26; decision 32) "Only if it was intentional for those NPCs to cast those spells and they can no longer do so because of ESC." People who already failed a spell in vanilla stay as Bethesda made them.
-6. **No immunities:** resistances cap at 95%.
+6. **No immunities from one spell:** a resistance caps at 95%. Together they may add up: the three steps give 90% for an element, 45% for magicka and 125% for poison (Remmy, decision 37). *Known:* with a Barrier on top you are immune to an element for a minute, and a Dark Elf needs less. Only a script could stop that.
 7. **Loans must be safe to take:** Fortify Health, Magicka and Fatigue are taken back when they end. So the health loans are small and long (300 s, time to heal), and Powerwell costs less than it lends (25 for 50).
 8. **Gold price = cost × 20** (vanilla × 10), before haggling (§15).
 
@@ -84,7 +89,7 @@ ESC is a Morrowind mod for OpenMW. Every vanilla spell is reworked so that it is
 
 1. VARI categories, for spells and scrolls: Pre-adventure 600 s, Adventure 300 s, Combat 60 s, Utility 5 s, Regeneration 100 s.
 2. **Buffs: 300 s** (Fortify, resists, Feather, Light, Night-Eye, Water Walking, Swift Swim).
-3. **Harm on enemies: 30-60 s** (Weakness 60, Drains 30-60). Harm that takes a foe out of the fight is short: Burden 10-15 s, the strong Drain Fatigue spells 10 s, fear and Frenzy 10 s. Curses, Wraths and Life Force, which only enemies cast, last a whole fight: 300 s (§9.7, §9.9). Shields and Reflect: 60 s and 30 s.
+3. **Harm on enemies: 30-60 s** (Weakness 60, Drains 30-60). Harm that takes a foe out of the fight is short: Burden 10-15 s, the strong Drain Fatigue spells 10 s, fear and Frenzy 10 s. Curses, Wraths and Life Force, which only enemies cast, last a whole fight: 300 s (§9.7, §9.9). Shields: 60 s. Reflect and Spell Absorption: 300 s (Remmy: "keep 300sg").
 4. **Restoring health, magicka or fatigue is instant**, for spells and scrolls. *Why (Remmy):* "that way, they would objectively be better than potions" (VARI's take 4 s). Only regeneration is slow on purpose: the Regenerate spells (1 or 3 HP/s for 300 s), the regeneration scrolls (100 s) and the extra Fatigue on Rally.
 5. Per-spell exceptions where they make sense: Levitate 5 s, Wild Levitate 60 s, Cold Aura 180 s, Charm 5 s, the wards 5 s, Detect 5 s.
 
@@ -139,8 +144,9 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 
 **Alteration**
 - **Feather and Burden** go far past vanilla (Remmy).
-- **Burden** pins the target (§2.11), so it is short: 10 s, or 15 s for the Crushing spells. In the engine, 300 pins about half of hostile people and 400 about 9 in 10. **Weary** pins less and also drains stamina. **Of Sin** hits an area.
-- **Shield** is one ladder of seven steps. **Elemental shields** have three. Cold Aura is the long, light variant.
+- **Burden** pins the target (§2.11), so it is short: 10 s, or 15 s for the Crushing spells. In the engine, 300 pins about half of hostile people and 400 about 9 in 10. **Weary** pins less and also drains stamina. **Of Sin** hits an area. They cost 2 to 45 magicka since decision 37 (were 10 to 100): 10 s without hits saves a mage about 20 to 40 health, so a sure pin is worth 5 to 10, and the rest pays for your free hits.
+- **Shield** is one ladder of seven steps with vanilla's armor, 5 to 60, for about half as much magicka: 2, 5, 10, 15, 20, 25, 30 (decision 37). *Why (Remmy):* they should be cheap enough to cast in a fight, balanced as a resistance to physical damage, and the first two cheap for warriors and knights. *Known cost:* the Sixth Barrier is no longer a late reward.
+- **Elemental shields** have three steps, 10, 20 and 30 for 60 s, for 3, 10 and 20 magicka, and do real damage: up to 6, 12 or 18 to whoever hits you, because ESC raises `fElementalShieldMult` from 0.1 to 0.6 (§15.8). *Why (Remmy):* "right now, they're just a worse version of the elemental resistance spells". So the resistances prepare you for a dungeon, and the shields are for whoever gets hit in a fight. Cold Aura is the long variant: 10 for 180 s.
 - **Levitate** lasts 5 s (Remmy) and is a hop: 25, 50 or 100 for 10, 20 or 40 magicka, about 14, 19 and 30 m with Speed 40 and no load. The strength is added to your Speed, so a small one would hardly be felt in 5 s. **Wild Levitate** (50 for 60 s, 100 magicka) is for flying far: about 230 m. A homemade copy costs a little more in every case. *Known cost:* if the 5 s end high up, you fall. Telvanni towers need Wild Levitate, a scroll, a potion or several casts. Scrolls don't change.
 - **Slowfall** is 5 for 300 s: you fall quickly, and land without harm (§2.18). At 100 you almost hovered (Remmy).
 - **Tinur's Hoptoad** is Jump only, so a high jump still risks the landing.
@@ -150,8 +156,11 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 - **Hearth Heal** is a starting spell: **don't touch**. Veloth's Grace and Turn of the Wheel keep their vanilla strength; Veloth's Grace gives its 20 health at once.
 - **Fortify attributes and skills** are 300 s ladders. Speed gives more points at the same cost. Assured is the long, weak variant.
 - **Fortify Health and Powerwell** are loans (§4.7).
-- **Resist Fire, Frost and Shock** are priced against the elemental shields, which do part of the same job.
-- **Resist poison** is cheap (5-25 magicka) and **Cure Poison** costs 5. *Why:* preparing for poison is what Remmy wants players to do.
+- **Resist Fire, Frost and Shock** are 20, 30 and 40% for 300 s, for 4, 21 and 30 magicka. *Why (Remmy):* "if you add them all together, they total 90% (not 100%), with each spell lasting 5 minutes", so that "you might choose to cast one or two before entering a dungeon". With the older 20, 50 and 75%, two were enough to be immune.
+- **Resist Magicka** is half as strong, 10, 15 and 20% (45% together), for 3, 15 and 25. *Why (Remmy):* "a way to indirectly boost magic damage". It works against Damage Health, Absorb Health, curses, drains, Silence, Blind, Sound and Burden.
+- **Resist Poison** is 30, 40 and 55% (125% together) for 3, 5 and 10 magicka, for 600 s, and **Cure Poison** costs 5. *Why (Remmy):* it must "always be very good and inexpensive, as it functions as a preparation check". One alone protects less than before, two give 70 to 95%.
+- **Resist Paralysis, Common Disease and Blight** are preparation checks too: 5 and 15, 3 to 10, and 5 to 20 magicka. Corprus is unchanged.
+- **The Variable resistances** are quick gambles for 4 or 5 magicka.
 - **Resist poison and disease** follow VARI: 600 s. Cures are instant, and vanilla's twins get a second effect (a Resist).
 
 **Illusion**
@@ -159,18 +168,19 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 - **Paralyze** has vanilla's cost by §4.4 and a shorter time: Paralysis 3 s for 10, Medusa's Gaze 8 s for 40 (Remmy: "vanilla costs but reduced duration").
 - **Mind spells** are switches (§2.10). Demoralize is 85, Frenzy 55, and Rally 85 to cancel fear, plus Fatigue. Remmy asked for "70-85% usefulness". In the engine, Demoralize scared 27 of 58 charging fighters, against 33 with a spell that can't get any stronger (82%), and Frenzy made 55 of 64 calm people attack (86%).
 - **Sanctuary** is 10, 25 and, as the gamble, 5-25, for 60 s at 3, 15 and 5 magicka (Remmy, decision 32).
-- **Blind** lowers the chance to hit by its strength, and on the player it also darkens the screen by as much (OpenMW `combat.cpp`, `player.cpp`). It does nothing to spells. Enemies cast it only on someone with a weapon in hand (`spellpriority.cpp`). The sold ones are 25, 50 and 5-75 for 30 s, all by touch, at 2, 30 and 10 magicka (Remmy, decision 32). The two that enemies know, both called Blind, are 40 for 30 s and 15 magicka, one ranged and one by touch (decision 30). *Why (Remmy):* "a genuine threat to the player".
+- **Blind** lowers the chance to hit by its strength, and on the player it also darkens the screen by as much (OpenMW `combat.cpp`, `player.cpp`). It does nothing to spells. Enemies cast it only on someone with a weapon in hand (`spellpriority.cpp`). The sold ones are 25, 50 and 5-75 for 30 s, all by touch (Remmy, decision 32), at 2, 10 and 5 magicka (decision 37). The two that enemies know, both called Blind, are 40 for 30 s, one ranged for 10 magicka and one by touch for 5 (decisions 30 and 37). *Why (Remmy):* "a genuine threat to the player".
 - **Charm** lasts 5 s, with the most magnitude spellmaking gives for its cost.
-- **Sound:** every spell is Ranged and lasts 30 s, with one effect. Noise is stronger and hits one target (15-20, 25-30, 35-40), Earwig is weaker and hits an area (10-15, 20-25, 30-35 in 25, 30 and 35 ft). Both cost 5, 10 and 15, near vanilla's costs, so you choose strength or area. Wild Earwig is the gamble: 5-50 in 27 ft for 15. *Why (Remmy):* the old costs were an "unjustified" nerf, and the strength should be "between useful and fair" (decision 31).
+- **Sound:** every spell is Ranged and lasts 30 s, with one effect. Noise is stronger and hits one target (15-20, 25-30, 35-40), Earwig is weaker and hits an area (10-15, 20-25, 30-35 in 25, 30 and 35 ft). Both cost 2, 5 and 10 (decision 37; were 5, 10 and 15), because Silence stops every spell for 15. So you choose strength or area. Wild Earwig is the gamble: 5-50 in 27 ft for 5. *Known:* it does little to strong mages and almost nothing to creatures, whose chance to cast is far above 100%. *Why (Remmy):* the old costs were an "unjustified" nerf, and the strength should be "between useful and fair" (decision 31).
 - **Silence** has vanilla's costs, 15 and 30, and lasts twice as long, 10 and 20 s (decision 31).
 
 **Destruction**
 - Fire, Frost, Shock and Poison follow §6.3.
 - **Areas grow with the price** (Remmy): the Storms hit 35, God's Fire and God's Frost 40, Toxic Cloud 35; the other area spells from tier 3 up 15-30, also in other schools. Viperbolt is the exception with 5, a nerf. Allies and bystanders in the area are hit too.
-- **Dire Weakness to Poison** is 200% for 20 magicka, against 50% for 35 for the other elements. *Why (Remmy):* "the idea is also for the player to kill things using poison." It beats Resist Poison on purpose.
-- **Weakness** to an element has a cheap first step. Weakness to Common Disease is a quirky spell for 2 magicka, useless in a fight on purpose (Remmy).
+- **Dire Weakness to Poison** is 200%, against 50% for the other elements. All cost 10 magicka (Remmy, decision 37). *Why so cheap:* a weakness of 50% pays off once you spend twice its cost on damage, so at 35 a second attack was nearly always better. *Why (Remmy):* "the idea is also for the player to kill things using poison." It beats Resist Poison on purpose.
+- **Weakness to Fire** has a cheap first step, 25% for 2 magicka. Weakness to Common Disease is a quirky spell for 2 magicka, useless in a fight on purpose (Remmy); so are the ones to Blight (2) and Corprus (5).
 - **Drain Fatigue** (§2.17): Wearying Touch 50 for 30 s, Sleep 100, Exhausting Touch 200, Ordeal of St. Olms 300 and Wild Exhaustion 50-300, all four for 10 s; 10 to 30 magicka (Remmy's costs). They work like Burden, a short pin, so they last as long. At full fatigue 200 knocks out about a third of all people and 300 almost nine in ten. *Known cost:* Sleep and Ordeal together, 45 magicka, knock out almost everybody.
-- **Drain attributes** are strong and last a minute, because Damage does the same until cured for 5 magicka. Strength Leech and Blood Despair drain harder.
+- **Drain attributes and skills** are strong and last a minute, because Damage does the same until cured for 5 magicka. They cost 15 or 20 (Remmy: "subtract 5 points"). Strength Leech, Blood Despair and Scourge Blade are stronger or do more, and keep their costs.
+- **Taking fatigue or magicka** costs 5 to 25 (decision 37). Fatigue comes back by itself, and 20 magicka taken from a mage is four small attacks that you don't have to heal, worth about 10 of your own.
 - **Damage attributes** last until cured.
 
 **Conjuration**
@@ -179,8 +189,10 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 - **Turn Undead** is 85 everywhere, because less turns nothing. The spells differ in duration, range and area. By the game's data, 85 turns 18 of the 53 kinds of undead right away (mostly skeletons) and 9 more once they can't cast. Bonewalkers and most ghosts never flee. Creatures can't be tested in the engine without the game's models, so nobody has seen this yet.
 
 **Mysticism**
-- **Vanilla**, with costs rounded to 5, except: Reflect and Spell Absorption are one magnitude ladder each, 30 s; Detect is 150 for 5 s, with a cheap Detect Key of 50; Dispel has two steps.
-- **Absorb attributes** work like Drain, and you gain what the target loses, so they cost more.
+- **Vanilla**, with costs rounded to 5, except: Detect is 150 for 5 s, with a cheap Detect Key of 50; Dispel has two steps.
+- **Reflect and Spell Absorption are a gamble** (Remmy, decision 37): 5, 8, 12, 16 and 18% for 300 s, for 2, 5, 25, 45 and 100 magicka, and a Wild 1-8% for 5. *Why (Remmy):* "I like the idea that a mage has a 1/20, 1/10, or even 3/20 chance to negate a spell—but if you want to play that gambling game, it will constantly cost you all your mana and require a high level of mysticism." Each spell rolls by itself (§2.20): five of a kind stop 47% for 177 magicka, all ten 72% for 354, with both Wild ones 74% for 364. *Known costs:* the four cheapest stop 24% for only 14 magicka, and no spell gives a high chance for one hard fight any more; the scrolls still do.
+- **Absorb attributes** work like Drain, and you gain what the target loses, so they cost more: 30 by touch, 40 at range.
+- **Energy Leech** costs 35, because it gives 30 magicka back.
 - **Absorb Health** got a nerf in damage and cost (Remmy; §6.3).
 
 ## 8. Names and tables
@@ -217,7 +229,8 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
 ## 9. NPCs and creatures
 
 1. People who sell spells keep the ones they had in vanilla, plus a few extra (§1.5). Everybody else, so every possible enemy, loses some (§9.8). All of them cast the ESC versions.
-2. **NPC spells nobody sells** (Remmy, 2026-12-20): only the harmful combat ones are changed: Fire, Frost, Shock, Poison; Damage, Drain and Absorb of Health, Fatigue and Magicka; Paralyze, Silence, Blind, Sound, Burden, Disintegrate; Weakness to an element, Magicka or Poison. They are treated like sold spells: a tier borrowed from the sold ladder, a new name, and the rules for damage (§6.3) and cost (§4.4); other effects stay vanilla, except Sound. Drains and damage of attributes and skills stay vanilla ("overreaching"), except in the curses (§9.7).
+2. **NPC spells nobody sells** (Remmy, 2026-12-20): only the harmful combat ones are changed: Fire, Frost, Shock, Poison; Damage, Drain and Absorb of Health, Fatigue and Magicka; Paralyze, Silence, Blind, Sound, Burden, Disintegrate; Weakness to an element, Magicka or Poison. They are treated like sold spells: a tier borrowed from the sold ladder, a new name, and the rules for damage (§6.3) and cost (§4.4); other effects stay vanilla, except Sound. Damage of attributes and skills stays vanilla ("overreaching"), except in the curses (§9.7).
+   **Since decision 37** also the elemental shields, and every drain, absorb, weakness, Frenzy and Command spell that somebody knows or a lock uses: 48 more spells, among them the traps on about 150 doors and chests. *Why (Remmy):* "this mod [ESC] should address all harmful spells (such as blindness, burden, or paralysis) as well as those that deal damage. Elemental shields—even though their names might not suggest it—actually deal damage to the attacker." Most have the numbers of their twin for sale. Five spells that worked on the wrong target by Bethesda's mistake now do what their name says: Absorb Intelligence, Luck and Willpower at range, Drain Acrobatics and TouchDrain Alteration. **Still vanilla:** harmful spells that nobody knows, spells whose point is to be odd, and powers, diseases and quest spells.
    **Creature spells:** only their damage effects change, except for the curses, the Ash Vampires and a few of Remmy's own designs (§9.7, §9.9). Their vanilla name gets a tag. Self-cast damage is left alone.
 3. **No extra damage because nobody sells them** (Remmy, 2026-12-25; decision 27). Until 0.13.0 this was a rule of Claude's, "never weaker per magicka than the sold spells", which raised 18 enemy spells by up to 60% without Remmy's yes. It is gone.
 4. **ESC has eleven new spells,** and nobody sells them: eight for the dead (§9.7), two for the Dremora (§9.11) and **Bandit's Cure** (`esc_bandits_cure`, decision 18): Cure Poison on yourself for 3 magicka, not for sale. The NPC script gives it to everyone with Restoration 20 or more who isn't a vendor (sells no goods and no spells), also in other mods. *Why (Remmy):* otherwise a player poisons someone and climbs out of reach. Not everyone may have it: that would be "a bit broken".
@@ -273,7 +286,7 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
    - **Seen in the engine** with the older frost spells: they cast each curse once, then the damage spell every few seconds.
    - *Known costs:* a tier 4 or 5 curse can kill you if you run away and can't dispel it. Curses from two enemies add up. Ghosts now keep their distance while they have magicka.
 8. **A shorter spell list for enemies** (Remmy, decision 21). Whoever doesn't sell spells never knows these: the Burden and Weary spells, the strong Drain Fatigue spells, the five Dire Weaknesses, and Fire, Frost and Lightning Shield with their Strong versions. **Sleep** and **Crushing Burden** stay, for Destruction and Alteration 65 or more. *Why (Remmy):* some spells are "unnecessary" or "obstructive", and a poison should be "the very first spell they use". The freed places go to other spells. The list and the skill are in `npc_spells.lua`; it also covers hand-written spell lists and people you met before.
-   **The game's extras** (Remmy, decision 30): an auto-stat enemy keeps only what the script picked by vanilla's rules. What the game adds by itself goes away, except four spells that an enemy can really use: Troll's Blood and Strong Heal Companion (both heal the caster), Shard and Ghost Guard. Thirteen odd spells go even when vanilla's rules pick them, after the picking, so nobody loses a normal spell for it. Seryn's Gift and Cure Poison on Touch are for sellers only. **Blind** goes to auto-stat enemies with Illusion 40 or more who aren't vendors.
+   **The game's extras** (Remmy, decision 30): an auto-stat enemy keeps only what the script picked by vanilla's rules. What the game adds by itself goes away, except four spells that an enemy can really use: Troll's Blood and Strong Heal Companion (both heal the caster), Shard and Ghost Guard. The game no longer hands out Shard, because ESC changes it since decision 37, so the script gives it to the same 86 kinds of people as before. Thirteen odd spells go even when vanilla's rules pick them, after the picking, so nobody loses a normal spell for it. Seryn's Gift and Cure Poison on Touch are for sellers only. **Blind** goes to auto-stat enemies with Illusion 40 or more who aren't vendors.
    **Useless in a fight** (Remmy, decision 34): auto-stat enemies don't get the spells that absorb an attribute, lower Willpower or Personality, or lower Enchant, Alchemy, Athletics, Acrobatics or Sneak. Viperbolt is out as well, so that poison dominates less. Other spells fill the places, and nobody loses any other spell. *Why:* the AI cast them instead of real attacks. Hand-written spell lists keep theirs.
 9. **Ash Vampires** (Remmy's design, decision 23): **Wrath** is a debuff for the whole fight, 300 s and 25 magicka, with two or more effects. **Hand** is immediate damage, 15 or 25 magicka. **Wrath is on target, Hand is on touch** (Remmy, decision 25). *Why (Remmy):* Wrath is a curse, "cast once at the start of the fight", and a Hand is "logically" a touch. Every brother has his own theme. *Seen in the engine* with thrown Hands: all seven cast Wrath first, once, then Hand every 3 to 8 s. **Speed 50** (vanilla 4; decision 26): by calculation they walk about 153 units per second and a player about 150, so their Hand reaches you unless you run. The patch for Beware the Sixth House has the same spells and Speed.
 10. **Life Force** (14 Dagoths, by touch, always succeeds) absorbs 1-2 health, fatigue and magicka per second for 300 s, for 5 magicka. **Ash Feast** drains 10-50 health for 30 s, for 5. **Dagoth's Bosom** (Ascended Sleepers) drains 100 fatigue for 60 s, for 20. All three are Remmy's numbers.
@@ -340,7 +353,7 @@ python3 tools/make_spell_list.py
 
 **How to add a spell of ESC's own:** a row with a new ID and "new" in the Vanilla column. There are eleven.
 
-**What the plugin holds:** every spell in the tables, with its ESC name, effects and cost, auto-calc off; the scrolls except nine special ones (§16.7); 71 creatures (whole vanilla records with other spells, more Intelligence or more Speed); two game settings; three magic effects (whole vanilla records with a new base cost); and three antidotes (whole vanilla records with a new price and weight). Spells not in the tables are not in the plugin (decision 8 in DECISIONS.md). Abilities, powers, diseases and blights are not in the plugin.
+**What the plugin holds:** every spell in the tables, with its ESC name, effects and cost, auto-calc off; the scrolls except nine special ones (§16.7); 71 creatures (whole vanilla records with other spells, more Intelligence or more Speed); three game settings; three magic effects (whole vanilla records with a new base cost); and three antidotes (whole vanilla records with a new price and weight). Spells not in the tables are not in the plugin (decision 8 in DECISIONS.md). Abilities, powers, diseases and blights are not in the plugin.
 
 ## 13. Repository
 
@@ -357,7 +370,7 @@ The goal is progression (INTENT §12): strong spells stay strong, but the player
 1. **Prices follow magicka.** The game has no gold price per spell: the shop price is magicka cost × `fSpellValueMult`, then haggling. ESC sets it to **20** (vanilla 10). So "expensive" always also means "needs more skill". Every spell doubles, damage spells and Restore Fatigue included, because an exception would need a script.
 2. **Spellmaking** costs magicka × `fSpellMakingValueMult`: **30** (vanilla 7). A homemade spell costs more gold than the shop's version of the same magicka, so spellmaking is the luxury, not the shortcut.
 3. **Strong effects** are those that decide a fight or a dungeon (VARI's top group), judged by their cheapest sold spell: Paralyze, Silence, Command, Sanctuary, Invisibility, Reflect, Spell Absorption, Absorb Health.
-4. **The gate:** their cheapest sold spell should cost at least 25 magicka (500 gold). Accepted exceptions: Righteousness (Absorb Health 10, cost 10), Silence (10 s, 15; decision 31), Paralysis (3 s, 10), Brevusa's (Invisibility 10 s, 10) and Sanctuary (3 to 15; decision 32). It is done with costs, never by taking spells off merchants: editing their NPC records would conflict with other mods.
+4. **The gate:** their cheapest sold spell should cost at least 25 magicka (500 gold). Accepted exceptions: the first two steps of Reflect and Spell Absorption (5 and 8% for 2 and 5: a small chance, not a strong effect; decision 37), Righteousness (Absorb Health 10, cost 10), Silence (10 s, 15; decision 31), Paralysis (3 s, 10), Brevusa's (Invisibility 10 s, 10) and Sanctuary (3 to 15; decision 32). It is done with costs, never by taking spells off merchants: editing their NPC records would conflict with other mods.
 5. **Effect base costs** stop homemade copies from undercutting the shop:
 
    | Effect | Vanilla | ESC | Why |
@@ -368,6 +381,7 @@ The goal is progression (INTENT §12): strong spells stay strong, but the player
 
 6. **Side effects of a base cost:** new enchantments with these effects cost more. About 30 existing vanilla items with auto-calculated enchantments keep their number of uses but take 2-3 times longer to recharge. "Life Force" (14 Dagoth creatures, 340 magicka) cost 315 in vanilla. Until 2026-12-24 this section said that they could cast it, which was wrong: their chance was 0%. Now it always succeeds, and costs 5 (§9.10). A magic effect record is replaced whole, so another mod that edits the same three effects conflicts, and the last one loaded wins.
 7. **Antidotes** (Remmy, decision 28): Potion of Cure Poison costs 3 gold and weighs 0.1 (vanilla 20 and 1), so everyone can carry a few. The two Spoiled ones, which also drain you, cost 1 (10) and weigh 0.1, because the bad ones must not be dearer than the good one. Effects, names and pictures stay vanilla. **ESC loads after VARI,** which changes the same three potions.
+8. **Elemental shields do 60% of their strength as damage** (`fElementalShieldMult` 0.6, vanilla 0.1; Remmy: "make this 60%", decision 37). By calculation Strong Fire Shield does about 47 damage to a typical creature and 139 to a bandit over 8 hits, 2 to 7 per magicka. At 0.1 it was 8 and 23, for a shield nobody noticed. *Known costs:* the setting counts for every elemental shield in the game, so for enchanted items and homemade spells too, and for enemies: each hit on a creature with a Shock Shield of 10 costs you up to 6 health. A mod that changes the same setting conflicts; the last one loaded wins.
 
 ## 16. Scrolls (2026-12-22)
 
@@ -386,16 +400,16 @@ The goal: players buy scrolls to use them, not only to sell them (INTENT §15). 
 5. **Durations follow §5, like the spells and the potions** (Remmy). In short: Restore is instant, regeneration 100 s, adventure 300 s, Resist Poison 600 s, one fight 60 s, one action 5 s (Detect, Telekinesis, Charm, Personality: talking and the map pause the game), and fear, frenzy, calm and Burden 10 s. The exceptions:
    - **Invisibility** 60 s; **Paralyze** and **Silence** keep their vanilla time (rule 4).
    - **Flameguard, Frostguard and Shockguard** 30 s. The spells of the same name last only 5 s since decision 32; the scrolls keep their time (rule 4).
-   - **Reflect and Spell Absorption** 30 s, like the spells.
+   - **Reflect and Spell Absorption** 30 s. The spells last 300 s and are weak since decision 37; the scrolls keep the strong, short version for one hard fight (rule 4).
    - **Uth's Hand of Heaven** 30 s and **Windform** 10 s of flight: 5 s takes you nowhere.
    - **Vigor** 2 per second for 300 s: it is for the road (Remmy). **Bloodfire** 60 s: it is for a fight.
    - **Damage over time** keeps its own time, and so do the exceptional (rule 10) and special scrolls.
    - A scroll that got longer costs more now: the Fortify attribute scrolls 80 gold, Feather 100, light 60. The water scrolls got cheaper all the same (30-40).
 6. **Strengths and personalities follow the spells and the potions too** (Remmy, about Celerity: "it ought to have a magnitude of 50"). The build checks the first four points and stops if a scroll breaks them (`tools/balance_checks.py`).
-   - **A known step:** a scroll uses a strength that a spell for sale or a VARI potion already has, for example Fortify attribute 40 and Speed 50 (the best potions), elemental shields 40, Weakness 50, Demoralize 85, Frenzy 55, Detect 150.
+   - **A known step:** a scroll uses a strength that a spell for sale or a VARI potion already has, for example Fortify attribute 40 and Speed 50 (the best potions), Weakness 50, Demoralize 85, Frenzy 55, Detect 150.
    - **Damage** follows the first version of §6.3, and stays that way (Remmy approved these numbers): fire burns on for 20% over 5 s, also if the hit already lasts, frost lingers for 10% over 3 s, shock doesn't. Poison is 1-3 per second for 30 s or more.
    - **Damage Health and Magicka, Absorb Health and Magicka, and Damage attribute** are instant. The total stays what it was.
-   - **Exceptions** are listed in `tools/balance_checks.py`, each with a reason: restoring (Healing 75), a few vanilla strengths (Black Death, Red Death, Spelltrap, Golnara's Eye-Maze and others), the exceptional scrolls, Calm (85 instead of the spells' 30, so that it works), Charm 40, the Gambler's Prayer, Grey Death, Galmes' Seal, and the Black and Red families.
+   - **Exceptions** are listed in `tools/balance_checks.py`, each with a reason: restoring (Healing 75), a few vanilla strengths (Black Death, Red Death, Spelltrap, Golnara's Eye-Maze and others), the exceptional scrolls, the elemental shields 40 and Resist Poison 70 from before decision 37, Calm (85 instead of the spells' 30, so that it works), Charm 40, the Gambler's Prayer, Grey Death, Galmes' Seal, and the Black and Red families.
    - **Same name, same job:** a scroll named after a spell does what that spell does. The Barriers are as strong as theirs, the -guards are 95% wards (but for 30 s), Hoptoad is Jump 20 without Slow Fall (§7), Ulm Juiceda's Feather also has Jump, and Elevram's Sty is a gamble. Vigor is the exception: it restores fatigue for 300 s, which Remmy likes.
 7. **What already works stays vanilla:** 21 scrolls keep their effect and price, and 14 more keep their effect. Of the 21, the 12 ordinary ones are in the plugin only for their tag; the nine special ones (quest items and unique finds) are not in it at all and keep their vanilla name. Texts, weights, shops and loot lists are not touched.
 8. **No two scrolls do the same thing,** and none is a worse copy of another (the build checks the second part). The three vanilla pairs were split: Breva's Averted Eyes is the thief's Invisibility, Spelltwist is half Reflect and half Spell Absorption, and Windform is a 10 s dash.

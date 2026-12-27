@@ -49,7 +49,7 @@ ESC = ("[ESC] - [Every Spell Counts].ESP", "[ESC] - [Every Spell Counts].omwscri
 TAG = "[ESC test] "
 BANDITS_CURE = "esc_bandits_cure"
 BLIND = "blindself"
-EXTRA = "touchdrain alteration"  # the test gives it to every auto-stat person; the script picks it for nobody
+EXTRA = "touchdrain conjuration"  # the test gives it to every auto-stat person; the script picks it for nobody
 
 
 def run_game(args, work: Path, name: str, scripts: str, with_esc: bool, part: int = 0, parts: int = 1,

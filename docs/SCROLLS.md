@@ -43,7 +43,7 @@ The 125 scrolls in the plugin, with the new values. This list is made by `tools/
 
 | Scroll | Effect | Range | Gold |
 | --- | --- | --- | --- |
-| [AS2] First Barrier | Shield 15 for 60 s | Self | 40 |
+| [AS2] First Barrier | Shield 10 for 60 s | Self | 40 |
 | [AS3] Second Barrier | Shield 20 for 60 s | Self | 50 |
 | [AS4] Third Barrier | Shield 30 for 60 s | Self | 70 |
 | [AS5] Fourth Barrier | Shield 40 for 60 s | Self | 90 |

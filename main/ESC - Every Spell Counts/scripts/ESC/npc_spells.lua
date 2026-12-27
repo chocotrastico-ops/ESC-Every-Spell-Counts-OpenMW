@@ -11,7 +11,7 @@
 -- It also gives Bandit's Cure to everyone who knows some Restoration and isn't a vendor (decision 18),
 -- and Blind to auto-stat enemies who are good at Illusion (decision 30).
 --
--- Cost: the picking runs once or twice per NPC record per session (cached), then each
+-- Cost: the picking runs one to three times per NPC record per session (cached), then each
 -- activation is one table lookup and one check per spell that the NPC knows or should know. No saved data:
 -- added spells are stored in the save by the engine itself, and spells that the plugins
 -- give to an NPC come back when a save is loaded, so they are taken away again.
@@ -24,6 +24,7 @@ local types = require('openmw.types')
 -- ESC's plugin isn't loaded: the engine hands them all out itself and there is nothing to do.
 local DATA = {}
 local GIVEN_BY_GAME = {} -- the spells that still have auto-calc on, as a set of IDs
+local NOT_FROM_GAME = {} -- the others
 local needed = false
 do
     local records = core.magic.spells.records
@@ -31,7 +32,12 @@ do
         local spell = records[row.id]
         if spell then
             DATA[#DATA + 1] = row
-            if spell.isAutocalc then GIVEN_BY_GAME[row.id] = true else needed = true end
+            if spell.isAutocalc then
+                GIVEN_BY_GAME[row.id] = true
+            else
+                NOT_FROM_GAME[row.id] = true
+                needed = true
+            end
         end
     end
 end
@@ -81,7 +87,7 @@ local USELESS = {
     'absorb strength [ranged]', 'absorb willpower', 'red despair', 'crimson despair',
     'blood despair', 'temptation', 'wild temptation', 'tempting touch', -- lower Willpower
     'spite', 'wild spite', 'spite touch', -- lower Personality
-    -- lower a skill that no fight needs (drain acrobatics lowers Sneak)
+    -- lower a skill that no fight needs
     'drain enchant', 'drain alchemy', 'drain athletics', 'drain acrobatics', 'drain sneak',
     'touchdrain enchant', 'touchdrain alchemy', 'touchdrain athletics', 'touchdrain acrobatics', 'touchdrain sneak',
     'viperbolt',
@@ -101,8 +107,22 @@ end
 
 -- What the engine adds on top of the picks is taken away from auto-stat enemies (decision 30): lockpicking,
 -- 5% Dispels, short shields, weak drains. Many of these outrank a fireball in OpenMW's combat AI.
--- These four stay, because an enemy can use them: two heal the caster, one is a cheap attack, one a summon.
-for _, id in ipairs({ "troll's blood", 'strong heal companion', 'shard', 'ghost guard' }) do GIVEN_BY_GAME[id] = nil end
+-- These three stay, because an enemy can use them: two heal the caster, one is a summon.
+for _, id in ipairs({ "troll's blood", 'strong heal companion', 'ghost guard' }) do GIVEN_BY_GAME[id] = nil end
+-- So does Shard, a cheap attack. ESC changes it and the spells below since decision 37, so the game no longer
+-- hands them out. The script picks as if it still did, and gives Shard to the same people as before.
+local SHARD = 'shard'
+for _, id in ipairs({
+    'absorb agility [ranged]', 'absorb endurance [ranged]', 'absorb intelligence [ranged]',
+    'absorb luck [ranged]', 'absorb willpower [ranged]', 'clumsiness', 'command beast', 'drain acrobatics',
+    'drain blunt weapon', 'drain enchant', 'drain illusion', 'drain light armor', 'drain marksman',
+    'drain medium armor', 'drain short blade', 'drain sneak', 'fierce fire shield', 'fierce frost shield',
+    'fierce shock shield', 'frenzy humanoid', 'misfortunate touch', 'shard', 'shock shield', 'spell drain',
+    'spite touch', 'strain', 'straining touch', 'tempting touch', 'touchdrain agility', 'touchdrain alteration',
+    'touchdrain block', 'touchdrain mercantile', 'touchdrain security', 'weakening touch',
+    'weakness to blight disease', 'weakness to corprus disease', 'weakness to corpus disease',
+    'wild clumsiness', 'wild strain', 'wild torpor',
+}) do NOT_FROM_GAME[id] = nil end
 -- These go even if vanilla's rules pick them. They leave after the picking, so no other spell loses its place.
 local ODD = {}
 for _, id in ipairs({
@@ -110,7 +130,7 @@ for _, id in ipairs({
     'slave belt', 'self dispel', 'touch dispel', -- Dispel 5%
     'fierce fire shield', 'fierce frost shield', 'fierce shock shield', 'shock shield', -- like the bigger shields above
     'weakness to blight disease', 'weakness to corprus disease', 'weakness to corpus disease', -- never cast
-    'absorb luck [ranged]', 'absorb willpower [ranged]', -- both absorb Agility
+    'absorb luck [ranged]', 'absorb willpower [ranged]', -- like the ones in USELESS
 }) do ODD[id] = true end
 -- A poisoned enemy casts these on you, not on itself (decision 30). Only sellers keep them.
 local TOUCH_CURES = { "seryn's gift", 'cure poison touch' }
@@ -342,6 +362,9 @@ local function onActorActive(actor)
             for _, id in ipairs(give) do known.picked[id] = true end
             local race = getRace(record.race)
             for id in pairs(race and race.powers or {}) do known.picked[id] = true end -- a race's own spells stay
+            for _, id in ipairs(pickSpells(actor, record, NOT_FROM_GAME)) do
+                if id == SHARD then give[#give + 1] = SHARD end
+            end
             if not isVendor(record) and types.NPC.stats.skills.illusion(actor).base >= BLIND_SKILL then
                 give[#give + 1] = BLIND
             end

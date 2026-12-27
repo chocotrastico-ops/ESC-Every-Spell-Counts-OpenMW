@@ -5,8 +5,8 @@
     "version": 1.3,
     "file_type": "Esp",
     "author": "chocotrastico-ops",
-    "description": "ESC - Every Spell Counts 0.22.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
-    "num_objects": 798,
+    "description": "ESC - Every Spell Counts 0.23.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
+    "num_objects": 847,
     "masters": [
       [
         "Morrowind.esm",
@@ -21,6 +21,15 @@
         9631798
       ]
     ]
+  },
+  {
+    "type": "GameSetting",
+    "flags": "",
+    "id": "fElementalShieldMult",
+    "value": {
+      "type": "Float",
+      "data": 0.6
+    }
   },
   {
     "type": "GameSetting",
@@ -157,6 +166,49 @@
     "data": {
       "spell_type": "Spell",
       "cost": 35,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "BM_paralyze_hirc",
+    "name": "[IPT&] Hunter's Venom",
+    "effects": [
+      {
+        "magic_effect": "Paralyze",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 1,
+        "duration": 5,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "Burden",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 1,
+        "duration": 10,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 1,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 3
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 30,
       "flags": ""
     }
   },
@@ -404,6 +456,29 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "SP_HVaultTrap",
+    "name": "[DST6] Electrical Discharge",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 5,
+        "duration": 1,
+        "min_magnitude": 50,
+        "max_magnitude": 160
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 90,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "Swimmer's_Blessing",
     "name": "[AM2&] Swimmer's Blessing",
     "effects": [
@@ -499,7 +574,30 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 30,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "absorb agility [ranged]",
+    "name": "[MAA] Absorb Agility",
+    "effects": [
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
       "flags": ""
     }
   },
@@ -522,7 +620,30 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 30,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "absorb endurance [ranged]",
+    "name": "[MAE] Absorb Endurance",
+    "effects": [
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Endurance",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
       "flags": ""
     }
   },
@@ -545,7 +666,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 45,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -568,7 +689,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 65,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -637,7 +758,30 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 30,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "absorb intelligence [ranged]",
+    "name": "[MAI] Absorb Intelligence",
+    "effects": [
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Intelligence",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
       "flags": ""
     }
   },
@@ -660,7 +804,30 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 30,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "absorb luck [ranged]",
+    "name": "[MAL] Absorb Luck",
+    "effects": [
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Luck",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
       "flags": ""
     }
   },
@@ -683,7 +850,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -706,7 +873,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 45,
+      "cost": 40,
       "flags": ""
     }
   },
@@ -729,7 +896,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -752,7 +919,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 45,
+      "cost": 40,
       "flags": ""
     }
   },
@@ -821,7 +988,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -844,7 +1011,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 45,
+      "cost": 40,
       "flags": ""
     }
   },
@@ -867,7 +1034,30 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 30,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "absorb willpower [ranged]",
+    "name": "[MAW] Absorb Willpower",
+    "effects": [
+      {
+        "magic_effect": "AbsorbAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
       "flags": ""
     }
   },
@@ -890,7 +1080,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -1203,7 +1393,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 7,
       "flags": ""
     }
   },
@@ -1351,7 +1541,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -1374,7 +1564,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -1874,7 +2064,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -1897,7 +2087,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -2144,6 +2334,29 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "clumsiness",
+    "name": "[DRA] Clumsiness",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 20,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "clumsy touch",
     "name": "[DRAT] Clumsy Touch",
     "effects": [
@@ -2160,7 +2373,30 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "command beast",
+    "name": "[CCT] Command Beast",
+    "effects": [
+      {
+        "magic_effect": "CommandCreature",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 25,
       "flags": ""
     }
   },
@@ -2298,7 +2534,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -2354,7 +2590,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -2387,7 +2623,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 45,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -2410,7 +2646,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 45,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -2433,7 +2669,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 100,
+      "cost": 45,
       "flags": ""
     }
   },
@@ -2456,7 +2692,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 45,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -3279,7 +3515,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -3302,7 +3538,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -3348,7 +3584,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -3371,7 +3607,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -3394,7 +3630,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -3417,7 +3653,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -3440,7 +3676,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -3473,7 +3709,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 65,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -3565,7 +3801,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -3588,7 +3824,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -3667,7 +3903,30 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "drain acrobatics",
+    "name": "[DKC] Drain Acrobatics",
+    "effects": [
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "Acrobatics",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
       "flags": ""
     }
   },
@@ -3690,7 +3949,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -3713,7 +3972,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -3736,7 +3995,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -3759,7 +4018,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -3792,7 +4051,30 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "drain blunt weapon",
+    "name": "[DKX] Drain Blunt Weapon",
+    "effects": [
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "BluntWeapon",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
       "flags": ""
     }
   },
@@ -3815,7 +4097,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -3838,7 +4120,30 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "drain enchant",
+    "name": "[DKX] Drain Enchant",
+    "effects": [
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "Enchant",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
       "flags": ""
     }
   },
@@ -3888,6 +4193,98 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "drain illusion",
+    "name": "[DKI] Drain Illusion",
+    "effects": [
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "Illusion",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "drain light armor",
+    "name": "[DKX] Drain Light Armor",
+    "effects": [
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "LightArmor",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "drain marksman",
+    "name": "[DKX] Drain Marksman",
+    "effects": [
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "Marksman",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "drain medium armor",
+    "name": "[DKX] Drain Medium Armor",
+    "effects": [
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "MediumArmor",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "drain mysticism",
     "name": "[DKM] Drain Mysticism",
     "effects": [
@@ -3904,7 +4301,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -3927,7 +4324,53 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "drain short blade",
+    "name": "[DKX] Drain Short Blade",
+    "effects": [
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "ShortBlade",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "drain sneak",
+    "name": "[DKX] Drain Sneak",
+    "effects": [
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "Sneak",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
       "flags": ""
     }
   },
@@ -3950,7 +4393,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -4336,7 +4779,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -4392,7 +4835,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 45,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -4415,7 +4858,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -4461,7 +4904,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -5105,6 +5548,75 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "fierce fire shield",
+    "name": "[AH2] Fierce Fire Shield",
+    "effects": [
+      {
+        "magic_effect": "FireShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "fierce frost shield",
+    "name": "[AC2] Fierce Frost Shield",
+    "effects": [
+      {
+        "magic_effect": "FrostShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "fierce shock shield",
+    "name": "[AZ2] Fierce Shock Shield",
+    "effects": [
+      {
+        "magic_effect": "LightningShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "fifth barrier",
     "name": "[AS6] Fifth Barrier",
     "effects": [
@@ -5121,7 +5633,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 70,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -5144,7 +5656,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -5194,13 +5706,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 40,
-        "max_magnitude": 40
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -5352,13 +5864,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 15,
-        "max_magnitude": 15
+        "min_magnitude": 10,
+        "max_magnitude": 10
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -5533,7 +6045,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -5550,13 +6062,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 5,
-        "max_magnitude": 20
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 200,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -5579,7 +6091,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -5796,7 +6308,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 50,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -5819,7 +6331,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -5905,6 +6417,29 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "frenzy humanoid",
+    "name": "[IG] Frenzy Humanoid",
+    "effects": [
+      {
+        "magic_effect": "FrenzyHumanoid",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 55,
+        "max_magnitude": 55
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "frenzying touch",
     "name": "[IGT] Frenzying Touch",
     "effects": [
@@ -5944,7 +6479,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -5994,13 +6529,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 40,
-        "max_magnitude": 40
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -6040,8 +6575,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 180,
-        "min_magnitude": 5,
-        "max_magnitude": 5
+        "min_magnitude": 10,
+        "max_magnitude": 10
       }
     ],
     "data": {
@@ -6237,7 +6772,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -6260,7 +6795,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -6811,7 +7346,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 70,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -6880,7 +7415,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -6920,13 +7455,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 75,
-        "max_magnitude": 75
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 110,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -6943,13 +7478,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 75,
-        "max_magnitude": 75
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 110,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -6966,8 +7501,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
@@ -6989,13 +7524,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 75,
-        "max_magnitude": 75
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 110,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -7012,13 +7547,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 600,
-        "min_magnitude": 90,
-        "max_magnitude": 90
+        "min_magnitude": 55,
+        "max_magnitude": 55
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -7510,7 +8045,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -7533,7 +8068,40 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "heavy_eyes_unique",
+    "name": "[IB&] Harthoon's Heavy Eyes",
+    "effects": [
+      {
+        "magic_effect": "Blind",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      },
+      {
+        "magic_effect": "Burden",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
       "flags": ""
     }
   },
@@ -7658,7 +8226,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -7750,7 +8318,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -7859,13 +8427,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 40,
-        "max_magnitude": 40
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -7904,14 +8472,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 40,
-        "max_magnitude": 40
+        "duration": 300,
+        "min_magnitude": 18,
+        "max_magnitude": 18
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 125,
+      "cost": 100,
       "flags": ""
     }
   },
@@ -7934,7 +8502,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 60,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -8217,6 +8785,29 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "misfortunate touch",
+    "name": "[DRLT] Misfortunate Touch",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Luck",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "mother's kiss",
     "name": "[RR1] Mother's Kiss",
     "effects": [
@@ -8302,7 +8893,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -8460,7 +9051,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -8861,14 +9452,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 20
+        "duration": 300,
+        "min_magnitude": 8,
+        "max_magnitude": 8
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -8957,7 +9548,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -8980,7 +9571,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -9003,7 +9594,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -9026,7 +9617,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -9049,7 +9640,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -9066,13 +9657,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 600,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "min_magnitude": 30,
+        "max_magnitude": 30
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -9095,7 +9686,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -9358,7 +9949,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 12,
       "flags": ""
     }
   },
@@ -9539,7 +10130,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -9562,7 +10153,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -9680,14 +10271,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "duration": 300,
+        "min_magnitude": 16,
+        "max_magnitude": 16
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 85,
+      "cost": 45,
       "flags": ""
     }
   },
@@ -9727,6 +10318,29 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "shard",
+    "name": "[DC1] Shard",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 1,
+        "min_magnitude": 2,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 5,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "shield",
     "name": "[AS1] Shield",
     "effects": [
@@ -9737,13 +10351,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "min_magnitude": 5,
+        "max_magnitude": 5
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 2,
       "flags": "PC_START_SPELL"
     }
   },
@@ -9766,7 +10380,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -9812,7 +10426,30 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "shock shield",
+    "name": "[AZ1] Shock Shield",
+    "effects": [
+      {
+        "magic_effect": "LightningShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 3,
       "flags": ""
     }
   },
@@ -10029,7 +10666,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 100,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -10137,14 +10774,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 300,
+        "min_magnitude": 5,
+        "max_magnitude": 5
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -10190,7 +10827,30 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "sp_glyphofweakness",
+    "name": "[DAET] Glyph of Weakness",
+    "effects": [
+      {
+        "magic_effect": "DamageAttribute",
+        "skill": "None",
+        "attribute": "Endurance",
+        "range": "OnTouch",
+        "area": 5,
+        "duration": 0,
+        "min_magnitude": 5,
+        "max_magnitude": 10
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 30,
       "flags": ""
     }
   },
@@ -10229,14 +10889,37 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 300,
+        "min_magnitude": 5,
+        "max_magnitude": 5
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 2,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "spell drain",
+    "name": "[DN2] Spell Drain",
+    "effects": [
+      {
+        "magic_effect": "DrainMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 40,
+        "max_magnitude": 40
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 20,
       "flags": ""
     }
   },
@@ -10328,7 +11011,30 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 20,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "spite touch",
+    "name": "[DRPT] Spite Touch",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Personality",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
       "flags": ""
     }
   },
@@ -10414,6 +11120,52 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "strain",
+    "name": "[DRA] Strain",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 20,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "straining touch",
+    "name": "[DRAT] Straining Touch",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "strength leech",
     "name": "[DRST] Strength Leech",
     "effects": [
@@ -10470,13 +11222,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 80,
-        "max_magnitude": 80
+        "min_magnitude": 30,
+        "max_magnitude": 30
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 85,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -10493,13 +11245,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 80,
-        "max_magnitude": 80
+        "min_magnitude": 30,
+        "max_magnitude": 30
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 85,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -10561,14 +11313,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 20,
-        "max_magnitude": 30
+        "duration": 300,
+        "min_magnitude": 12,
+        "max_magnitude": 12
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 65,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -10608,13 +11360,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "min_magnitude": 30,
+        "max_magnitude": 30
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 60,
+      "cost": 21,
       "flags": ""
     }
   },
@@ -10631,13 +11383,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "min_magnitude": 30,
+        "max_magnitude": 30
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 60,
+      "cost": 21,
       "flags": ""
     }
   },
@@ -10654,8 +11406,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 15,
+        "max_magnitude": 15
       }
     ],
     "data": {
@@ -10677,13 +11429,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 600,
-        "min_magnitude": 70,
-        "max_magnitude": 70
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -10700,13 +11452,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "min_magnitude": 30,
+        "max_magnitude": 30
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 60,
+      "cost": 21,
       "flags": ""
     }
   },
@@ -10723,13 +11475,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 80,
-        "max_magnitude": 80
+        "min_magnitude": 30,
+        "max_magnitude": 30
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 85,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -10745,14 +11497,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 20,
-        "max_magnitude": 30
+        "duration": 300,
+        "min_magnitude": 16,
+        "max_magnitude": 16
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 65,
+      "cost": 45,
       "flags": ""
     }
   },
@@ -11304,7 +12056,30 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 20,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "tempting touch",
+    "name": "[DRWT] Tempting Touch",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
       "flags": ""
     }
   },
@@ -11373,7 +12148,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -11419,7 +12194,122 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 20,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "touchdrain agility",
+    "name": "[DRAT] TouchDrain Agility",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "touchdrain alteration",
+    "name": "[DKLT] TouchDrain Alteration",
+    "effects": [
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "Alteration",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "touchdrain block",
+    "name": "[DKBT] TouchDrain Block",
+    "effects": [
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "Block",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "touchdrain mercantile",
+    "name": "[DKXT] TouchDrain Mercantile",
+    "effects": [
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "Mercantile",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "touchdrain security",
+    "name": "[DKXT] TouchDrain Security",
+    "effects": [
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "Security",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 10,
       "flags": ""
     }
   },
@@ -11435,14 +12325,80 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 40,
-        "max_magnitude": 40
+        "duration": 300,
+        "min_magnitude": 18,
+        "max_magnitude": 18
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 125,
+      "cost": 100,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "trap_fire00",
+    "name": "[DFT1] Fire Trap",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 1,
+        "duration": 3,
+        "min_magnitude": 2,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 1,
+        "duration": 5,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 3,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "trap_frost00",
+    "name": "[DCT1] Frost Trap",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 1,
+        "duration": 3,
+        "min_magnitude": 2,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 1,
+        "duration": 3,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 3,
       "flags": ""
     }
   },
@@ -11466,6 +12422,52 @@
     "data": {
       "spell_type": "Spell",
       "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "trap_poison_killer",
+    "name": "[DPT5!] Master Poison Trap",
+    "effects": [
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 1,
+        "duration": 300,
+        "min_magnitude": 2,
+        "max_magnitude": 4
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "trap_shock00",
+    "name": "[DST1] Shock Trap",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 1,
+        "duration": 3,
+        "min_magnitude": 2,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 5,
       "flags": ""
     }
   },
@@ -11567,7 +12569,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -11613,7 +12615,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -11636,7 +12638,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -11652,14 +12654,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 20,
-        "min_magnitude": 10,
-        "max_magnitude": 85
+        "duration": 30,
+        "min_magnitude": 5,
+        "max_magnitude": 45
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -11682,7 +12684,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -11705,7 +12707,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -11882,14 +12884,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 15,
-        "max_magnitude": 15
+        "duration": 300,
+        "min_magnitude": 8,
+        "max_magnitude": 8
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -11935,7 +12937,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -11968,7 +12970,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 60,
+      "cost": 55,
       "flags": ""
     }
   },
@@ -12113,14 +13115,60 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 300,
+        "min_magnitude": 12,
+        "max_magnitude": 12
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 25,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "weakening touch",
+    "name": "[DRST] Weakening Touch",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 60,
         "min_magnitude": 20,
         "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 45,
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "weakness to blight disease",
+    "name": "[DLT!] Weakness to Blight",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToBlightDisease",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 90,
+        "max_magnitude": 90
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 2,
       "flags": ""
     }
   },
@@ -12150,6 +13198,52 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "weakness to corprus disease",
+    "name": "[DOT!] Weakness to Corprus",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToCorprus",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 90,
+        "max_magnitude": 90
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 5,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "weakness to corpus disease",
+    "name": "[DOT!] Weakness to Corpus",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToCorprus",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 90,
+        "max_magnitude": 90
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 5,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "weakness to fire",
     "name": "[DI1] Weakness to Fire",
     "effects": [
@@ -12166,7 +13260,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -12337,7 +13431,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -12390,6 +13484,29 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "wild clumsiness",
+    "name": "[DRA?] Wild Clumsiness",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 5,
+        "max_magnitude": 40
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 20,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "wild distraction",
     "name": "[DRI?] Wild Distraction",
     "effects": [
@@ -12406,7 +13523,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -12429,7 +13546,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -12475,7 +13592,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -12537,14 +13654,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 50
+        "duration": 300,
+        "min_magnitude": 1,
+        "max_magnitude": 8
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 75,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -12583,14 +13700,60 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 50
+        "duration": 300,
+        "min_magnitude": 1,
+        "max_magnitude": 8
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 75,
+      "cost": 5,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "wild strain",
+    "name": "[DRA?] Wild Strain",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 5,
+        "max_magnitude": 40
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 20,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "wild torpor",
+    "name": "[DRD~] Wild Torpor",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 20,
       "flags": ""
     }
   },
@@ -20091,8 +21254,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 15,
-        "max_magnitude": 15
+        "min_magnitude": 10,
+        "max_magnitude": 10
       }
     ],
     "data": {
