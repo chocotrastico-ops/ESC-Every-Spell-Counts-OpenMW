@@ -125,18 +125,21 @@ def limited_spells() -> tuple[set[str], dict[str, str], int]:
     return sellers, experts, int(re.search(r"EXPERT_SKILL = (\d+)", script)[1])
 
 
+def lua_strings(block: str) -> set[str]:
+    return {a or b for a, b in re.findall(r"\"([^\"]+)\"|'([^']+)'", re.sub(r"--.*", "", block))}
+
+
 def useless_spells() -> set[str]:
-    """From npc_spells.lua: the spells that only sellers and hand-written lists keep (decision 34)."""
+    """From npc_spells.lua: the spells that only sellers and hand-written lists keep (decisions 34 and 38)."""
     script = (MAIN / "scripts/ESC/npc_spells.lua").read_text(encoding="utf-8")
-    return set(re.findall(r"'([^']+)'", re.sub(r"--.*", "", re.search(r"USELESS = \{(.*?)\n\}", script, re.S)[1])))
+    return lua_strings(re.search(r"USELESS = \{(.*?)\n\}", script, re.S)[1])
 
 
 def odd_spells() -> tuple[set[str], set[str]]:
     """From npc_spells.lua: the spells no auto-stat enemy keeps, and the cures by touch that only sellers keep."""
     script = (MAIN / "scripts/ESC/npc_spells.lua").read_text(encoding="utf-8")
-    ids = lambda block: {a or b for a, b in re.findall(r"\"([^\"]+)\"|'([^']+)'", re.sub(r"--.*", "", block))}
-    return (ids(re.search(r"ODD = \{\}\nfor _, id in ipairs\(\{(.*?)\n\}\)", script, re.S)[1]),
-            ids(re.search(r"TOUCH_CURES = \{(.*?)\}", script)[1]))
+    return (lua_strings(re.search(r"ODD = \{\}\nfor _, id in ipairs\(\{(.*?)\n\}\)", script, re.S)[1]),
+            lua_strings(re.search(r"TOUCH_CURES = \{(.*?)\}", script)[1]))
 
 
 def test_npcs(args, work: Path) -> bool:

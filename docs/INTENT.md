@@ -165,6 +165,8 @@
 
 > "[…] it would be good to remove one of the poison spells from the pool so that the selection isn't dominated by poison." (2026-12-27)
 
+> "You also need to ensure that spells involving reflection, absorption, high elemental resistance, or wards are not included in the pool of magic spells to be distributed." (2026-12-27)
+
 > "Intentional—this is great; magic resistance is coming into play exactly as it should." (2026-12-27, about enemies who cast two Blinds that add up to 90%)
 
 *Claude: "it's better to buff them (without overdoing it)" is about leaning, not a rule that enemy spells need more damage. Claude had read it that way, and Remmy removed that rule in §19.*
@@ -225,7 +227,7 @@
 
 > "I have an idea: some rather unusual spells. They're extremely powerful, but practically useless unless you stack them" (2026-12-27, about Reflect and Spell Absorption, after "nah this spell is broken, make no so usefull")
 
-> "I like the idea that a mage has a 1/20, 1/10, or even 3/20 chance to negate a spell—but if you want to play that gambling game, it will constantly cost you all your mana and require a high level of mysticism." (2026-12-27, about the same spells; the final chances are a little lower)
+> "I like the idea that a mage has a 1/20, 1/10, or even 3/20 chance to negate a spell—but if you want to play that gambling game, it will constantly cost you all your mana and require a high level of mysticism." (2026-12-27, about the same spells; the same day Remmy lowered the chances to 3, 5, 8, 10 and 13%)
 
 ## 13. Sound
 

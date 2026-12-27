@@ -6,7 +6,7 @@
 
 In vanilla Morrowind most spells for sale are too weak or too short to matter (the best Resist Common Disease spell gave 30% for 10 seconds), so players go straight to spellmaking. ESC keeps vanilla where it works and fixes what doesn't:
 
-- **Every spell has a purpose.** Buffs last long enough to use (most 300 s), harmful spells hit hard enough to beat casting damage twice, and no spell is matched or beaten by another for the same magicka, except two gambles. A few are odd or useless on purpose, and cost next to nothing.
+- **Every spell has a purpose.** Buffs last long enough to use (most 300 s), harmful spells hit hard enough to beat casting damage twice, and no spell is matched or beaten by another for the same magicka. A few are odd or useless on purpose, and cost next to nothing.
 - **Spells have a personality.** Fire burns on after the hit, frost lingers, shock hits a little harder, poison is slow and long, a threat worth preparing for. Curses last a whole fight. Vanilla's identical twins became creative variants.
 - **Magicka stays scarce, and spells can fail.** Costs are set by hand (auto-calc is off), mostly near vanilla. Cost is still the skill gate.
 - **Names that sort themselves.** `[DF1] Fireball` is Destruction, Fire, tier 1, and `[DF3+] Fire Storm` has a large area. Your spell list groups by school, then by what a spell does. [How to read a name](docs/SPELLS.md#how-to-read-a-name).
@@ -26,8 +26,8 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 | Part | Version |
 | --- | --- |
-| Installer (FOMOD) | 0.23.0 |
-| ESC - Every Spell Counts | 0.23.0 |
+| Installer (FOMOD) | 0.24.0 |
+| ESC - Every Spell Counts | 0.24.0 |
 
 The [patches](#patches-for-other-mods) have the same number since 0.21.0. Everything becomes 1.0.0 after Remmy has played it.
 
@@ -49,11 +49,11 @@ Each folder in `patches/` is a small separate mod. Install it only if you use th
 
 | Patch | Version | Made for | Needs, besides ESC | Spells |
 | --- | --- | --- | --- | --- |
-| [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | 0.23.0 | TR_Mainland 26.11a, Tamriel_Data 26.08 | `TR_Mainland.esm`, `Tamriel_Data.esm` | [72, sold by its vendors, and 10 creatures](patches/Tamriel%20Rebuilt/SPELLS.md) |
-| [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | 0.23.0 | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies, and 19 creatures](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
-| [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.23.0 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [150, cast by its enemies, and 18 creatures](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
-| [More Deadly Morrowind Denizens + Beware the Sixth House](patches/More%20Deadly%20Morrowind%20Denizens%20%2B%20Beware%20the%20Sixth%20House/) | 0.23.0 | both mods, same versions | both of their plugins | the same 168, and 37 creatures |
-| [All Patches](patches/All%20Patches/) | 0.23.0 | all three mods, same versions | all four of their plugins | the same 240, and 47 creatures |
+| [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | 0.24.0 | TR_Mainland 26.11a, Tamriel_Data 26.08 | `TR_Mainland.esm`, `Tamriel_Data.esm` | [72, sold by its vendors, and 10 creatures](patches/Tamriel%20Rebuilt/SPELLS.md) |
+| [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | 0.24.0 | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies, and 19 creatures](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
+| [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.24.0 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [150, cast by its enemies, and 18 creatures](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
+| [More Deadly Morrowind Denizens + Beware the Sixth House](patches/More%20Deadly%20Morrowind%20Denizens%20%2B%20Beware%20the%20Sixth%20House/) | 0.24.0 | both mods, same versions | both of their plugins | the same 168, and 37 creatures |
+| [All Patches](patches/All%20Patches/) | 0.24.0 | all three mods, same versions | all four of their plugins | the same 240, and 47 creatures |
 
 To install one by hand, add its folder as a data directory and enable its ESP **below** ESC and the mod it is for. The game doesn't start with a patch if one of the plugins it needs is missing. You can use all three together, or a merged patch **instead of** the separate ones that are in it.
 
@@ -135,7 +135,7 @@ ESC turns auto-calc off on the spells it changes so it can set its own costs. Op
 `npc_spells.lua` fixes this. When an auto-stat NPC loads, it runs OpenMW 0.51's own spell-picking rules with vanilla's spell costs and load order (baked into `npc_spell_data.lua`), so an auto-stat NPC who sells spells gets every spell ID it gets in vanilla, except curses. Those spells carry ESC's effects. The engine still hands out the spells ESC leaves vanilla, and with fewer spells to choose from it adds about 11 odd ones to 500 NPCs. The script takes those away again.
 
 - Works out each NPC's stats from its race, class and level, like the engine does, instead of reading them. The vampires' own scripts raise their stats after the engine has picked, so reading them gave 17 vampires the wrong spells.
-- **Everybody who doesn't sell spells picks from a shorter list.** They never know the Burden and Weary spells, the strong Drain Fatigue spells, the Dire Weaknesses and most elemental shields; Sleep and Crushing Burden need 65 in their school. Enemies wasted their magicka on these instead of attacking. This also covers NPCs with hand-made lists, and people you met before you installed this version.
+- **Everybody who doesn't sell spells picks from a shorter list.** They never know the Burden and Weary spells, the strong Drain Fatigue spells, the Dire Weaknesses and most elemental shields. The ones with auto-stats also don't get Reflect, Spell Absorption, wards or strong elemental resistances. Sleep and Crushing Burden need 65 in their school. Enemies wasted their magicka on these instead of attacking. This also covers NPCs with hand-made lists, and people you met before you installed this version.
 - **Enemies with auto-stats keep only what the script picked,** plus Troll's Blood, Strong Heal Companion, Shard and Ghost Guard, which help them in a fight. Thirteen odd spells, such as Test Spell, go in any case.
 - Also gives **Blind** to every auto-stat NPC with Illusion 40 or more who isn't a vendor (149 people in the main game), and **Bandit's Cure**, a new spell, to every NPC with Restoration 20 or more who isn't a vendor (810 people in the main game). It cures their own poison, so you can't poison someone and wait out of reach.
 - Runs once per NPC type per session; after that, each NPC load is one table lookup and one check per spell that the NPC knows or gets. Stores nothing in the save itself; the game remembers which spells each NPC knows.
