@@ -3,10 +3,11 @@
 
   npcs    Spawns every auto-stat NPC twice, once without ESC and once with it, and
           fails if an NPC who sells spells loses one it has in vanilla. With ESC it spawns the other
-          NPCs too. Whoever doesn't sell spells must not know the ones that npc_spells.lua keeps for
-          sellers and experts, nor the odd or useless ones and the extras that the game adds (decisions 30 and 34), and
-          whoever has spells in vanilla must keep some. Bandit's Cure must go to everyone with Restoration
-          20 or more who isn't a vendor, and Blind to auto-stat people with Illusion 40 or more.
+          NPCs too, and gives the auto-stat ones some spells of an older save. The auto-stat enemies must know
+          exactly what enemy_spells.lua gives them, by class, skill and magicka, and every one with
+          Destruction as a class skill a poison (decision 39). The enemies with a hand-written list must not know the
+          spells that npc_spells.lua takes from them. Bandit's Cure must go to everyone with Restoration 20
+          or more who isn't a vendor. --with adds plugins of --mods, such as Tamriel Rebuilt.
   spells  Applies every spell with a hand-set cost (all of ESC's, plus vanilla's own)
           to an NPC and fails on any error.
           It also spawns the creatures that ESC changes: they must have the magicka for every spell they know.
@@ -19,7 +20,7 @@
           start if a parent is missing. The creatures of a patch are checked as in "spells". A patch is skipped if its mod isn't in that folder.
 
 Usage:
-    python3 dev/engine_tests/run.py --openmw DIR --data "Data Files" --models DIR [npcs] [spells] [effects] [scrolls] [patches]
+    python3 dev/engine_tests/run.py --openmw DIR --data "Data Files" --models DIR [--mods DIR] [npcs] [spells] [effects] [scrolls] [patches]
 
 See README.md in this folder for what each folder must hold. Linux only (needs xvfb).
 Standard library only.
@@ -48,8 +49,6 @@ MASTERS = ("Morrowind.esm", "Tribunal.esm", "Bloodmoon.esm")
 ESC = ("[ESC] - [Every Spell Counts].ESP", "[ESC] - [Every Spell Counts].omwscripts")
 TAG = "[ESC test] "
 BANDITS_CURE = "esc_bandits_cure"
-BLIND = "blindself"
-EXTRA = "touchdrain conjuration"  # the test gives it to every auto-stat person; the script picks it for nobody
 
 
 def run_game(args, work: Path, name: str, scripts: str, with_esc: bool, part: int = 0, parts: int = 1,
@@ -91,111 +90,142 @@ def run_game(args, work: Path, name: str, scripts: str, with_esc: bool, part: in
 
 class Npc(NamedTuple):
     spells: set[str]
-    restoration: float
-    skills: dict[str, float]
+    skills: dict[str, float]  # the six schools of magic
+    ranks: dict[str, str]  # school -> "major", "minor" or nothing
+    magicka: float
+    powers: set[str]  # the spells of the race
+    auto: bool
     sells: str  # "spells", "goods" or nothing
+    vampire: bool  # scripts raise a vampire's skills after ESC chose its spells
 
 
-def npc_spells(args, work: Path, with_esc: bool) -> dict[str, Npc]:
-    """Every NPC that the test spawned."""
+class Row(NamedTuple):
+    """A row of enemy_spells.lua."""
+    job: str
+    school: str
+    minor: bool
+    skill: float
+    costs: dict[str, float]
+
+
+def npc_spells(args, work: Path, with_esc: bool) -> tuple[dict[str, Npc], list[str]]:
+    """Every NPC that the test spawned, and the lines about the table."""
     name = "esc" if with_esc else "vanilla"
+    more = dict(more_data=(args.mods,) if args.with_ else (), content=(*MASTERS, *args.with_, *(ESC if with_esc else ())))
     with ThreadPoolExecutor(args.jobs) as pool:
         runs = pool.map(
-            lambda i: run_game(args, work, f"{name}{i}", "esc_npcs.omwscripts", with_esc, i, args.jobs), range(args.jobs)
+            lambda i: run_game(args, work, f"{name}{i}", "esc_npcs.omwscripts", with_esc, i, args.jobs, **more), range(args.jobs)
         )
         lines = [line for run in runs for line in run]
     failed = [line for line in lines if line.startswith("FAIL")]
     if failed:
         sys.exit("\n".join(failed[:10]))
     result = {}
+    names = lambda text: {s for s in text.split(",") if s}
     for line in lines:
         if line.startswith("NPC "):
-            npc, spells, restoration, destruction, alteration, illusion, sells = line[4:].split("|")
-            result[npc] = Npc({s for s in spells.split(",") if s}, float(restoration),
-                              {"destruction": float(destruction), "alteration": float(alteration), "illusion": float(illusion)}, sells)
-    return result
+            npc, spells, schools, magicka, powers, stats, sells, vampire = line[4:].split("|")
+            schools = [s.split("=") for s in schools.split(",")]
+            result[npc] = Npc(names(spells), {s: float(v) for s, v, _ in schools}, {s: rank for s, _, rank in schools},
+                              float(magicka), names(powers), stats == "auto", sells, bool(vampire))
+    return result, [line for line in dict.fromkeys(lines) if line.startswith(("TABLE ", "ROW "))]
 
 
-def limited_spells() -> tuple[set[str], dict[str, str], int]:
-    """From npc_spells.lua: the spells only sellers keep, the ones for experts with their skill, and the skill needed."""
+def read_table(lines: list[str]) -> tuple[float, set[str], dict[str, list[Row]], list[str]]:
+    """enemy_spells.lua as the game read it: cost limit, the spells that come before poison, the rows of each job, and its unknown spells."""
+    limit, before = next(line for line in lines if line.startswith("TABLE "))[6:].split("|")
+    jobs, unknown = {}, []
+    for line in lines:
+        if line.startswith("ROW "):
+            job, school, minor, skill, spells = line[4:].split("|")
+            costs = dict(s.rsplit("=", 1) for s in spells.split(";"))
+            unknown += [s for s, cost in costs.items() if cost == "none"]
+            jobs.setdefault(job, []).append(
+                Row(job, school, bool(minor), float(skill), {s: float(c) for s, c in costs.items() if c != "none"}))
+    return float(limit), set(before.split(";")), jobs, unknown
+
+
+def wrong_picks(npc: Npc, table: tuple) -> tuple[set[str], list[str]]:
+    """What the table gives this enemy that it doesn't know, and what it knows although the table doesn't give it."""
+    limit, before, jobs, _ = table
+    missing, expected = [], set()
+    for rows in jobs.values():
+        rank = npc.ranks[rows[0].school]
+        if rank == "major" or rank == "minor" and rows[0].minor:
+            for row in rows:
+                options = {s for s, cost in row.costs.items() if npc.skills[row.school] >= row.skill and cost <= npc.magicka * limit + 1e-6
+                           and not (npc.ranks["destruction"] == "major" and s in before)}
+                if options:
+                    expected |= options & npc.spells
+                    if len(options & npc.spells) != 1:
+                        missing.append(f"{row.job}: {len(options & npc.spells)} of {', '.join(sorted(options))}")
+                    break
+    return npc.spells - expected - npc.powers - {BANDITS_CURE}, missing
+
+
+def not_by_hand() -> tuple[set[str], dict[str, str], int]:
+    """From npc_spells.lua: the spells that enemies with a hand-written list lose, the ones for experts with their skill, and the skill needed."""
     script = (MAIN / "scripts/ESC/npc_spells.lua").read_text(encoding="utf-8")
-    sellers = set(re.findall(r"'([^']+)'", re.search(r"SELLERS_ONLY = \{(.*?)\n\}", script, re.S)[1]))
+    block = re.sub(r"--.*", "", re.search(r"NOT_FOR_ENEMIES = \{(.*?)\n\}", script, re.S)[1])
     rows = re.search(r"EXPERTS_ONLY = \{(.*?)\}\n", script)[1]
     experts = {quoted or bare: skill for quoted, bare, skill in re.findall(r"(?:\['([^']+)'\]|(\w+)) = '(\w+)'", rows)}
-    return sellers, experts, int(re.search(r"EXPERT_SKILL = (\d+)", script)[1])
-
-
-def lua_strings(block: str) -> set[str]:
-    return {a or b for a, b in re.findall(r"\"([^\"]+)\"|'([^']+)'", re.sub(r"--.*", "", block))}
-
-
-def useless_spells() -> set[str]:
-    """From npc_spells.lua: the spells that only sellers and hand-written lists keep (decisions 34 and 38)."""
-    script = (MAIN / "scripts/ESC/npc_spells.lua").read_text(encoding="utf-8")
-    return lua_strings(re.search(r"USELESS = \{(.*?)\n\}", script, re.S)[1])
-
-
-def odd_spells() -> tuple[set[str], set[str]]:
-    """From npc_spells.lua: the spells no auto-stat enemy keeps, and the cures by touch that only sellers keep."""
-    script = (MAIN / "scripts/ESC/npc_spells.lua").read_text(encoding="utf-8")
-    return (lua_strings(re.search(r"ODD = \{\}\nfor _, id in ipairs\(\{(.*?)\n\}\)", script, re.S)[1]),
-            lua_strings(re.search(r"TOUCH_CURES = \{(.*?)\}", script)[1]))
+    return {a or b for a, b in re.findall(r"\"([^\"]+)\"|'([^']+)'", block)}, experts, int(re.search(r"EXPERT_SKILL = (\d+)", script)[1])
 
 
 def test_npcs(args, work: Path) -> bool:
-    vanilla = npc_spells(args, work, False)
-    esc = npc_spells(args, work, True)
+    vanilla, _ = npc_spells(args, work, False)
+    esc, lines = npc_spells(args, work, True)
     if not vanilla or vanilla.keys() - esc.keys():
         print(f"npcs: FAILED, {len(vanilla.keys() - esc.keys())} of {len(vanilla)} NPCs are gone with ESC")
         return False
 
-    sellers_only, experts, needed = limited_spells()
+    table = read_table(lines)
+    pool = set(re.findall(r'id = "([^"]+)"', (MAIN / "scripts/ESC/npc_spell_data.lua").read_text(encoding="utf-8")))
     records = json.loads((ROOT / "ESC.json").read_text(encoding="utf-8"))
-    known = {r["id"].lower() for r in records if r["type"] == "Spell"}.union(*(npc.spells for npc in vanilla.values()))
-    known |= set(re.findall(r'id = "([^"]+)"', (MAIN / "scripts/ESC/npc_spell_data.lua").read_text(encoding="utf-8")))
-    odd, touch_cures = odd_spells()
-    useless = useless_spells()
-    unknown = (sellers_only | experts.keys() | odd | touch_cures | useless) - known
-    curses = {s for npc in vanilla.values() for s in npc.spells if "curse" in s}
-    lost, forbidden, swapped, extra, wrong_cure, wrong_blind, empty = {}, {}, {}, {}, [], [], []
-    for name, npc in esc.items():
-        should_cure = npc.restoration >= 20 and not npc.sells
-        if (BANDITS_CURE in npc.spells) != should_cure:
-            wrong_cure.append(f"{name} should {'' if should_cure else 'not '}know Bandit's Cure")
-        before = vanilla[name].spells if name in vanilla else npc.spells
-        extra[name] = npc.spells - before - {BANDITS_CURE}
+    known = pool | {r["id"].lower() for r in records if r["type"] == "Spell"}.union(*(npc.spells for npc in vanilla.values()))
+    forbidden, experts, needed = not_by_hand()
+    unknown = [*table[3], *sorted((forbidden | experts.keys()) - known)]
+    problems = {what: [] for what in ("lost a spell they sell", "know a spell that enemy_spells.lua doesn't give them, or miss one that it gives",
+                                      "have Destruction as a class skill and no poison", "know a hand-written spell that enemies may not know",
+                                      "are wrong about Bandit's Cure")}
+    lost, picks, no_poison, by_hand, cure = problems.values()
+    others, emptied, enemies, vampires = {}, [], 0, 0
+    for name, npc in sorted(esc.items()):
+        if (BANDITS_CURE in npc.spells) != (npc.skills["restoration"] >= 20 and not npc.sells):
+            cure.append(name)
         if npc.sells == "spells":
-            lost[name] = before - npc.spells
+            if name in vanilla and vanilla[name].spells - npc.spells:
+                lost.append(f"{name}: {', '.join(sorted(vanilla[name].spells - npc.spells))}")
+        elif npc.auto:
+            enemies += 1
+            extra, missing = wrong_picks(npc, table)
+            others.update({s: others.get(s, 0) + 1 for s in extra - pool if "curse" not in s})  # given by a script, such as the vampires'
+            extra = {s for s in extra if s in pool or "curse" in s}
+            if npc.vampire:  # the test sees other skills than ESC did, so it only checks that the spells are from the table
+                vampires += 1
+                extra, missing = extra - {s for rows in table[2].values() for row in rows for s in row.costs}, []
+            if extra or missing:
+                picks.append(f"{name}: extra {', '.join(sorted(extra)) or 'none'}; missing {'; '.join(missing) or 'none'}")
+            if npc.ranks["destruction"] and npc.skills["destruction"] >= 20 and not any(s in npc.spells for row in table[2]["poison"] for s in row.costs):
+                no_poison.append(name)
+            if vanilla[name].spells - npc.powers and not npc.spells - npc.powers:
+                emptied.append(name)
         else:
-            limits = sellers_only | {i for i, skill in experts.items() if npc.skills[skill] < needed}
-            limits |= touch_cures
-            if name in vanilla:  # auto-stat people; whoever has one of these by hand keeps it
-                limits |= curses | odd | useless | {EXTRA}
-                if before and not npc.spells:
-                    empty.append(name)
-                if not npc.sells and npc.skills["illusion"] >= 40 and BLIND not in npc.spells:
-                    wrong_blind.append(name)
-            forbidden[name] = npc.spells & limits
-            swapped[name] = before - npc.spells - limits
-    lost, forbidden, swapped, extra = ({n: s for n, s in d.items() if s} for d in (lost, forbidden, swapped, extra))
+            limits = forbidden | {i for i, skill in experts.items() if npc.skills[skill] < needed}
+            if npc.spells & limits:
+                by_hand.append(f"{name}: {', '.join(sorted(npc.spells & limits))}")
 
-    for what, found in (("lost", lost), ("should not know", forbidden)):
-        for name, spells in sorted(found.items())[:20]:
-            print(f"  {name} {what} {', '.join(sorted(spells))}")
-    print("".join(f"  {line}\n" for line in wrong_cure[:20]), end="")
-    total = lambda found: f"{len(found)} NPCs ({sum(map(len, found.values()))} spells)"
-    sellers = sum(npc.sells == "spells" for npc in esc.values())
-    print(f"npcs: {'FAILED' if lost else 'ok'}, {sellers} of {len(esc)} NPCs sell spells, and {total(lost)} of them lost any")
-    print(f"npcs: {'FAILED' if forbidden or unknown else 'ok'}, {total(forbidden)} know spells that only sellers or experts may know, a curse, or an odd, useless or extra spell"
-          + (f"; no such spell: {', '.join(sorted(unknown))}" if unknown else ""))
-    print(f"npcs: for information, {total(extra)} know other ones than in vanilla (decisions 8, 21 and 30); "
-          f"{total(swapped)} lost others when the places were filled again")
-    print(f"npcs: {'FAILED' if wrong_cure else 'ok'}, {sum(BANDITS_CURE in npc.spells for npc in esc.values())} NPCs know Bandit's Cure, "
-          f"{len(wrong_cure)} wrong")
-    print(f"npcs: {'FAILED' if wrong_blind else 'ok'}, {sum(BLIND in npc.spells for npc in esc.values())} NPCs know Blind, "
-          f"{len(wrong_blind)} should but don't {wrong_blind[:10] or ''}")
-    print(f"npcs: {'FAILED' if empty else 'ok'}, {len(empty)} NPCs have spells in vanilla and none with ESC {empty[:10] or ''}")
-    return not (lost or forbidden or unknown or wrong_cure or wrong_blind or empty)
+    print(f"npcs: {len(esc)} NPCs: {sum(npc.sells == 'spells' for npc in esc.values())} sell spells, {enemies} are enemies whose spells ESC picks, "
+          f"{vampires} of them vampires, who are checked less strictly")
+    for what, found in problems.items():
+        print("".join(f"  {line}\n" for line in found[:20]), end="")
+        print(f"npcs: {'FAILED' if found else 'ok'}, {len(found)} {what}")
+    if unknown:
+        print(f"npcs: FAILED, no such spell: {', '.join(unknown)}")
+    print(f"npcs: for information, {len(emptied)} have spells in vanilla and none with ESC, because no school of magic is a class skill of theirs "
+          f"or they are too weak: {', '.join(emptied[:10])}")
+    print(f"npcs: for information, spells of other mods and scripts that stay: {others or 'none'}")
+    return not (unknown or any(problems.values()))
 
 
 def weak_creatures(records: list[dict], lines: list[str]) -> tuple[int, list[str]]:
@@ -370,6 +400,7 @@ def main() -> int:
     parser.add_argument("--data", type=Path, required=True, help="folder with Morrowind.esm, Tribunal.esm and Bloodmoon.esm")
     parser.add_argument("--models", type=Path, required=True, help="data folder of the OpenMW example suite's game_template")
     parser.add_argument("--mods", type=Path, help="folder with the plugins that the patches are for (only for that test)")
+    parser.add_argument("--with", dest="with_", action="append", default=[], metavar="PLUGIN", help="a plugin in --mods to load for npcs; may be repeated")
     parser.add_argument("--jobs", type=int, default=4, help="copies of the game to run at once (default 4)")
     parser.add_argument("--timeout", type=int, default=300, help="seconds before a run is stopped (default 300)")
     parser.add_argument("tests", nargs="*", help=f"any of: {', '.join(TESTS)} (default: all)")
@@ -379,6 +410,8 @@ def main() -> int:
         parser.error(f"unknown test: {', '.join(sorted(unknown))}")
     for name in ("openmw", "data", "models"):
         setattr(args, name, getattr(args, name).resolve())
+    if args.with_ and not args.mods:
+        parser.error("--with needs --mods")
     args.mods = args.mods and args.mods.resolve()
     with tempfile.TemporaryDirectory(prefix="esc-engine-") as work:
         results = [TESTS[name](args, Path(work)) for name in (args.tests or TESTS)]

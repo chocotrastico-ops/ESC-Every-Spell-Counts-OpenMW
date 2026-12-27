@@ -2,6 +2,19 @@
 
 Notable project and release changes are recorded here.
 
+## 0.25.0 — Mages that fight like their class (2026-12-27)
+
+Decision 39. ESC, the installer and all patches are 0.25.0.
+
+- **Enemies get their spells from ESC's own table** instead of vanilla's rules. A mage knows the best spell for each job of the schools of their class, about 9 instead of 24, and every one has a use in a fight. No spell costs more than a third of their magicka.
+- **Similar mages differ:** up to four equal spells share a job, and each person always gets the same one.
+- **Every enemy with Destruction as a class skill knows a poison.**
+- **Elemental shields are back for enemies,** one for each mage of Alteration. So is Viperbolt.
+- **Only Toxic Cloud poisons an area.** Poison, Poisonbloom, Viperbolt and Corruption (Denizens patch) hit one target. Enemies whose spells the game picks no longer get Toxic Cloud, because it hit their friends.
+- **No enemy knows Rapid Regenerate** any more, not even the 11 whose spells Bethesda chose by hand. Those people keep the rest of their list as in 0.24.0.
+- Nothing changes for spell sellers and what they sell.
+- You can edit the table: `scripts/ESC/enemy_spells.lua`.
+
 ## 0.24.0 — A smaller gamble, and enemies with more attacks (2026-12-27)
 
 Decision 38. ESC, the installer and all patches are 0.24.0.
