@@ -2,6 +2,18 @@
 
 Notable project and release changes are recorded here.
 
+## 0.22.0 — Dremora fire, and more dangerous Hungers (2026-12-27)
+
+Decision 36. ESC, the installer and all patches are 0.22.0.
+
+- **Dremora** cast **Deadlands Brand** (10 magicka): 20 fire and 40 fatigue damage at once, then 1-3 fire and 1-5 fatigue per second for 10 s. Summoned Dremora know it too.
+- **Dremora Lords,** Khash-Ti Dhrur and Lord Dregas Volar cast **Deadlands Pyre** (20 magicka) instead of Fire Storm: 40 fire and 100 fatigue damage at once, then 1-5 fire and 1-10 fatigue per second for 10 s.
+- **The patch for More Deadly Morrowind Denizens** and the two merged patches include *MDMD - Creatures Add-On*, whether you use it or not. If you use it, load it above the patch.
+  - Dremora also summon a Clannfear, and Dremora Lords a Dremora.
+  - Hungers also know Hunger's Feast (55 magicka): it breaks your armor and weapon, tires you and paralyzes you for 5 s, from a distance.
+  - Ghosts, bonewalkers and bonelords keep ESC's spells.
+- The other two patches only have the new number.
+
 ## 0.21.0 — Ranged curses, and patches up to date (2026-12-27)
 
 Decision 35. ESC, the installer and all patches are 0.21.0: they share one number from now on.

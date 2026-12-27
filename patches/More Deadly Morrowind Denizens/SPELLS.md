@@ -1,6 +1,6 @@
 # More Deadly Morrowind Denizens' spells with ESC's numbers
 
-The 147 spells of the enemies in More Deadly Morrowind Denizens, as they are in **[ESC] - [More Deadly Morrowind Denizens].ESP**. This list is made by `tools/build_patches.py`, so don't edit it by hand. The letters in front of each name are explained in [ESC's spell list](../../docs/SPELLS.md#how-to-read-a-name). Nobody sells these spells, so you only meet them in fights.
+The 150 spells of the enemies in More Deadly Morrowind Denizens and its Creatures Add-On, as they are in **[ESC] - [More Deadly Morrowind Denizens].ESP**. This list is made by `tools/build_patches.py`, so don't edit it by hand. The letters in front of each name are explained in [ESC's spell list](../../docs/SPELLS.md#how-to-read-a-name). Nobody sells these spells, so you only meet them in fights.
 
 ## Remmy's own reworks
 
@@ -188,3 +188,36 @@ The 147 spells of the enemies in More Deadly Morrowind Denizens, as they are in 
 | [DH&] Set Health 0 | Drain Health 100, area 10 + Damage Health 100, area 10 | Target | 30 | As in the mod: it is meant to be deadly. Cast by Divayth Fyr. |
 | [MH&] Under the Skin | Absorb Health 2 for 10 s + Fire Damage 2 for 10 s | Target | 20 | As in the mod. Cast by Agarond. |
 | [MHT&] Molag's Bite | Absorb Health 10-30 for 2 s + Damage Health 10-30 for 2 s | Touch | 30 | As in the mod. Cast by Maner Uvaren, Vavran Reni. |
+
+## The Creatures Add-On
+
+| Spell | Effect | Range | Magicka | Why |
+| --- | --- | --- | --- | --- |
+| [CS1] Allies | Summon Clannfear for 60 s | Self | 30 | The mod's own effect. Cast by the Dremora. |
+| [CS2] Allies | Summon Dremora for 60 s | Self | 30 | The mod's own effect. Cast by the Dremora Lord. |
+| [DB&] Hunger's Feast | Disintegrate Armor 20-80 + Disintegrate Weapon 20-80 + Damage Fatigue 10-30 + Paralyze for 5 s | Target | 55 | The mod's own effects, cheaper by the formula. Cast by the Hungers. |
+
+## Creatures
+
+Only what is listed here changes. The rest is as in ESC.
+
+| Creature | ID | Change | Why |
+| --- | --- | --- | --- |
+| Ancestor Ghost | `ancestor_ghost` | none, as in ESC | ESC's version. Remmy: "My changes take precedence; my mechanics are more dangerous for the player." |
+| Ancestor Ghost | `ancestor_ghost_summon` | none, as in ESC | ESC's version. Remmy: "My changes take precedence; my mechanics are more dangerous for the player." |
+| Greater Ancestor Ghost | `ancestor_ghost_greater` | none, as in ESC | ESC's version. Remmy: "My changes take precedence; my mechanics are more dangerous for the player." |
+| Lesser Bonewalker | `bonewalker_weak` | none, as in ESC | ESC's version. Remmy: "My changes take precedence; my mechanics are more dangerous for the player." |
+| Bonewalker | `bonewalker` | none, as in ESC | ESC's version. Remmy: "My changes take precedence; my mechanics are more dangerous for the player." |
+| Bonewalker | `bonewalker_summon` | none, as in ESC | ESC's version. Remmy: "My changes take precedence; my mechanics are more dangerous for the player." |
+| Greater Bonewalker | `Bonewalker_Greater` | none, as in ESC | ESC's version. Remmy: "My changes take precedence; my mechanics are more dangerous for the player." |
+| Greater Bonewalker | `Bonewalker_Greater_summ` | none, as in ESC | ESC's version. Remmy: "My changes take precedence; my mechanics are more dangerous for the player." |
+| Bonelord | `bonelord` | none, as in ESC | ESC's version. Remmy: "My changes take precedence; my mechanics are more dangerous for the player." |
+| Bonelord | `bonelord_summon` | none, as in ESC | ESC's version. Remmy: "My changes take precedence; my mechanics are more dangerous for the player." |
+| Dremora | `dremora` | also knows mdmd_dremorasummon | Remmy: "Combine the spells from MDMD and ESC." It calls a Clannfear. |
+| Dremora Lord | `dremora_lord` | also knows mdmd_dremoralordsummon | Remmy: "Combine the spells from MDMD and ESC." It calls a Dremora. |
+| Hunger | `hunger` | also knows mdmd_hungerspell | Remmy: "Combine the spells from MDMD and ESC." |
+| Hunger | `hunger_audenian` | also knows mdmd_hungerspell | Remmy: "Combine the spells from MDMD and ESC." |
+| Hunger | `hunger_az_01` | also knows mdmd_hungerspell | Remmy: "Combine the spells from MDMD and ESC." |
+| Hunger | `hunger_az_02` | also knows mdmd_hungerspell | Remmy: "Combine the spells from MDMD and ESC." |
+| Hunger | `hunger_summon` | also knows mdmd_hungerspell | Remmy: "Combine the spells from MDMD and ESC." |
+| Hunger | `hunger_fghl` | also knows curse fatigue and paralysis and disintegrate armor and disintegrate weapon | Remmy: "Combine the spells from MDMD and ESC." The game left this one unfinished, and the add-on gave it a Hunger's stats. |

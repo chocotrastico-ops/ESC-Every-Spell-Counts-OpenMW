@@ -705,3 +705,19 @@ For ESC and all patches 0.21.0. Remmy met Ancestor Ghosts that used only one of 
 - **All parts share one version number now,** so that you see at once whether they fit together.
 
 **Not covered:** the mod's own touch curses in Tamriel Rebuilt keep their reach (DESIGN §17). *MDMD - Creatures Add-On* gives ghosts, bonewalkers, bonelords, Dremora and Hungers its own spells instead of ESC's when it loads below ESC.
+
+## 36. Fire for the Dremora, and the Creatures Add-On in the patch (2026-12-27)
+
+For ESC and all patches 0.22.0.
+
+**Two new spells in ESC** (Remmy's design; the numbers are in DESIGN §9.11): Deadlands Brand for the Dremora and Deadlands Pyre for the Dremora Lord, "replaces Firestorm". Remmy asked for better names than Scorching and Incinerating Oblivion. Claude chose the Deadlands, the realm of Mehrunes Dagon, and Pyre's 20 magicka, which is what Fire Storm costs. Remmy said go to both.
+
+- **Who gets them:** Brand goes to the Dremora, Gothren's two guards and the summoned Dremora. Pyre goes to the three with Fire Storm: the Dremora Lord, Khash-Ti Dhrur and Lord Dregas Volar.
+- *Known costs:* the player's own Summon Dremora gets stronger too. The Lords lose Fire Storm's area of 35 ft. A Pyre can empty most of a player's fatigue. Dremora of Tamriel Rebuilt have records of their own and don't change.
+
+**The Creatures Add-On** of More Deadly Morrowind Denizens is part of the patch. This replaces "left out" in decision 16. The old reason was that a patch can't need the add-on without locking out everyone who doesn't use it. Now the patch holds the records itself, so it doesn't need the add-on.
+
+- **Undead** (10 records): ESC's version, so the add-on can't replace it. *Why (Remmy):* "my mechanics are more dangerous for the player".
+- **Dremora and Dremora Lord:** ESC's spells and the add-on's Allies, which summons a Clannfear or a Dremora.
+- **Hungers** (6 records): ESC's spells and the add-on's Hunger's Feast, for 55 magicka instead of 66 by the formula. "Combine" is read as: they know all of them. One Hunger that the game left unfinished gets the add-on's stats.
+- *Known costs:* everyone with the patch gets these creatures, also people who left the add-on out on purpose. A Hunger can paralyze you from a distance for 5 s, several times. If the add-on is used, it has to load above the patch.

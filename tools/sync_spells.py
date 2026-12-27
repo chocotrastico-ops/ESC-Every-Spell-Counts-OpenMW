@@ -279,8 +279,10 @@ def read_creatures(path: Path) -> list[dict]:
     return rows
 
 
-def build_creatures(rows: list[dict], creatures: dict[str, dict], spell_ids: set[str], errors: list[str]) -> list[dict]:
-    """The master's whole Creature records, with only the table's changes. Adds problems to errors."""
+def build_creatures(rows: list[dict], creatures: dict[str, dict], spell_ids: set[str], errors: list[str],
+                    copies: bool = False) -> list[dict]:
+    """The master's whole Creature records, with only the table's changes. Adds problems to errors.
+    copies: a row may also change nothing, to win over another mod's version."""
     records = []
     for row in rows:
         old = creatures.get(row["id"].lower())
@@ -295,14 +297,15 @@ def build_creatures(rows: list[dict], creatures: dict[str, dict], spell_ids: set
             errors.append(f"{where}: there is no spell {unknown[0]!r}, or it already knows it")
             continue
         if row["loses"]:
-            if known.count(row["loses"].lower()) != 1 or len(row["gets"]) != 1:
-                errors.append(f"{where}: it doesn't know {row['loses']!r}, or doesn't get one spell for it")
+            if known.count(row["loses"].lower()) != 1 or not row["gets"]:
+                errors.append(f"{where}: it doesn't know {row['loses']!r}, or gets nothing for it")
                 continue
-            new["spells"][known.index(row["loses"].lower())] = row["gets"][0]
+            at = known.index(row["loses"].lower())
+            new["spells"] = [*new["spells"][:at], row["gets"][0], *new["spells"][at + 1:], *row["gets"][1:]]
         else:
             new["spells"] += row["gets"]
         new["data"].update({stat: row[stat] for stat in CREATURE_STATS if row[stat] is not None})
-        if new == old:
+        if new == old and not copies:
             errors.append(f"{where}: nothing changes")
         records.append(new)
     return sorted(records, key=lambda r: r["id"])  # tes3conv's own order

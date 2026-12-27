@@ -6,7 +6,8 @@ Every patch has a folder with about.json (its version, its plugin and the mod it
      This is where the rules for patches are checked (docs/DESIGN.md §17): the other mod's effects, reach and area
      stay, and no patch needs the NPC spell script's table. Beware the Sixth House and More Deadly Morrowind Denizens
      are exceptions: there ESC changes the effects of some spells (decisions 26 and 33).
-     A table may also list creatures that get another spell, more Intelligence or more Speed.
+     A table may also list creatures that get another spell, more Intelligence or more Speed. A patch with an add_on copies
+     ESC's version of them, so read the tables of ESC (tools/sync_spells.py) first.
   2. Without them: spells.json -> the plugin. Needs no master files, so CI can do it.
 A folder whose about.json has "merges" is a merged patch: one plugin with the records of the patches it names. It has no
 source of its own, so it always says the same as they do.
@@ -59,6 +60,7 @@ class Patch:
     intro: str
     for_sale: bool = False  # the balance checks and the gold column are only for spells that a player can buy
     worse_copies: dict = field(default_factory=dict)  # (worse, better) -> why: the other mod's idea comes first (Remmy)
+    add_on: str = ""  # an optional plugin of the mod: the patch holds its spells and creatures, but doesn't need it (decision 36)
     esc_first: bool = False  # ESC's design comes first, so the other mod's effects may change (Remmy, decisions 26 and 33)
 
     def __post_init__(self) -> None:
@@ -84,8 +86,8 @@ PATCHES = [
           "The {count} spells of the ash creatures, the Ash Vampires and Dagoth Ur",
           esc_first=True),
     Patch("More Deadly Morrowind Denizens", "design-mdmd.md", "MDMD", "More Deadly Morrowind Denizens' spells with ESC's numbers",
-          "The {count} spells of the enemies in More Deadly Morrowind Denizens",
-          esc_first=True),
+          "The {count} spells of the enemies in More Deadly Morrowind Denizens and its Creatures Add-On",
+          esc_first=True, add_on="MDMD - Creatures Add-On.ESP"),
 ]
 LIST_INTRO = """# {title}
 
@@ -126,7 +128,7 @@ def sync(patch: Patch, design: Path, data: Path, converter: str) -> None:
     creatures: dict[str, dict] = {}
     base_costs: dict[str, float] = {}
     with tempfile.TemporaryDirectory() as tmp:
-        for name, _ in patch.masters[:-1]:
+        for name in [name for name, _ in patch.masters[:-1]] + [patch.add_on] * bool(patch.add_on):
             for rec in to_json(converter, data / name, Path(tmp)):
                 if rec["type"] == "Spell":
                     spells[rec["id"].lower()] = rec
@@ -179,12 +181,14 @@ def sync(patch: Patch, design: Path, data: Path, converter: str) -> None:
         errors += balance_checks.check([r for r in esc_spells() if r["id"].lower() in sold] + records, base_costs, patch.worse_copies)
     records.sort(key=lambda r: r["id"].lower())
     count, creature_rows = len(records), read_creatures(design / patch.table)
-    new_creatures = build_creatures(creature_rows, creatures, set(spells), errors)
+    if patch.add_on:  # ESC's version of a creature comes first; the add-on has the rest
+        creatures |= {r["id"].lower(): r for r in esc_records() if r["type"] == "Creature"}
+    new_creatures = build_creatures(creature_rows, creatures, set(spells), errors, copies=bool(patch.add_on))
     if creature_rows:
-        text += ["", "## Creatures", "", "Only what is listed here changes.", "",
+        text += ["", "## Creatures", "", "Only what is listed here changes." + (" The rest is as in ESC." if patch.add_on else ""), "",
                  "| Creature | ID | Change | Why |", "| --- | --- | --- | --- |"]
         for row in creature_rows:
-            change = f"knows {row['gets'][0]} instead of {row['loses']}" if row["loses"] else f"also knows {' and '.join(row['gets'])}" if row["gets"] else "none"
+            change = f"knows {row['gets'][0]} instead of {row['loses']}" if row["loses"] else f"also knows {' and '.join(row['gets'])}" if row["gets"] else "none, as in ESC" if patch.add_on else "none"
             for stat in CREATURE_STATS:
                 if row[stat] is not None:
                     change = f"{stat.title()} {creatures[row['id'].lower()]['data'][stat]} to {row[stat]}"
@@ -200,8 +204,19 @@ def sync(patch: Patch, design: Path, data: Path, converter: str) -> None:
     print(f"{patch.folder}: wrote {patch.source.name} and {patch.spell_list.name}, {count_records(records)}")
 
 
+def esc_records() -> list[dict]:
+    return json.loads((ROOT / "ESC.json").read_text(encoding="utf-8"))
+
+
 def esc_spells() -> list[dict]:
-    return [r for r in json.loads((ROOT / "ESC.json").read_text(encoding="utf-8")) if r["type"] == "Spell"]
+    return [r for r in esc_records() if r["type"] == "Spell"]
+
+
+def stale_creatures(records: list[dict]) -> list[str]:
+    """The creatures that lack something of ESC's version. The patch copies them, so it must be rebuilt when ESC changes one."""
+    esc = {r["id"].lower(): r for r in esc_records() if r["type"] == "Creature"}
+    return [r["id"] for r in records if r["type"] == "Creature" and (old := esc.get(r["id"].lower()))
+            and (dict(r, spells=[]) != dict(old, spells=[]) or r["spells"][:len(old["spells"])] != old["spells"])]
 
 
 def count_records(records: list[dict]) -> str:
@@ -235,6 +250,10 @@ def main() -> int:
     for patch in PATCHES:
         if args.design:
             sync(patch, args.design, args.data, converter)
+        if patch.add_on:
+            stale = stale_creatures(json.loads(patch.source.read_text(encoding="utf-8")))
+            if stale:
+                sys.exit(f"{patch.folder}: build it again with --design, because ESC changed {', '.join(stale)}")
         together += build(patch.about, patch.plugin, json.loads(patch.source.read_text(encoding="utf-8")), converter, args.check)
     errors = check_records(together)  # a player can use all the patches at once
     if errors:

@@ -345,6 +345,12 @@
 
 > "Make sure all curses are ranged (as they should be)." (2026-12-27, because it also stops "ghosts wasting time chasing")
 
+> "I want you to create two powerful custom spells, specifically for the Dremora and Dremora Lord (Tier 1 and 2)." (2026-12-27)
+
+> "Undead: My changes take precedence; my mechanics are more dangerous for the player. ESC overrides MDMD." (2026-12-27, about the Creatures Add-On)
+
+> "Combine the spells from MDMD and ESC." (2026-12-27, about Dremora, Dremora Lords and Hungers)
+
 ## 19. Damage and cost
 
 > "Fire damage: +20% of the original damage, applied as an additional effect over 5 seconds." "Frost damage: +10% of the original damage, applied as an additional effect over 3 seconds." "Poison damage: Disregard the vanilla damage values; instead, apply 1–3 points (depending on the tier) over a long duration" (2026-12-25, "for vanilla damage spells only")
@@ -374,5 +380,7 @@
 > "add al patch options on the first page and no "do this" page as is not necesary" (2026-12-26, about the installer)
 
 > "Make sure all patches are up to date with .20" (2026-12-27)
+
+> "Now the MDMD patch will cover the changes in this add-on, even if the add-on is not active." (2026-12-27, about *MDMD - Creatures Add-On*)
 
 *Claude: "BWO6" is read as Beware the Sixth House.*
