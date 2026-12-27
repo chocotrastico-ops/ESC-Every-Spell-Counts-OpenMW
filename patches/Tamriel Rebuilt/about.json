@@ -1,6 +1,6 @@
 {
   "name": "Tamriel Rebuilt",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "plugin": "[ESC] - [Tamriel Rebuilt].ESP",
   "summary": "ESC's costs, durations and name tags for the 72 spells that Tamriel Rebuilt's vendors sell, and spells that 10 of its creatures can cast.",
   "made_for": "TR_Mainland 26.11a and Tamriel_Data 26.08",

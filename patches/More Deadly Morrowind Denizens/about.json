@@ -1,8 +1,8 @@
 {
   "name": "More Deadly Morrowind Denizens",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "plugin": "[ESC] - [More Deadly Morrowind Denizens].ESP",
-  "summary": "ESC's costs and name tags for the 147 spells of MDMD's enemies, with the mod's own effects, slow poisons, and four spells that Remmy redesigned.",
+  "summary": "ESC's costs and tags for 150 spells of MDMD's enemies, with the mod's own effects and a few of Remmy's ideas. Includes the Creatures Add-On: Dremora call allies, Hungers feast.",
   "made_for": "More Deadly Morrowind Denizens 1.05",
   "needs": [
     [
