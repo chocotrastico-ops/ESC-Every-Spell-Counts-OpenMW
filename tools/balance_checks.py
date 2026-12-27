@@ -19,11 +19,7 @@ from gen_npc_spell_data import APPLIED_ONCE, HARDCODED_FLAGS, NO_DURATION, NO_MA
 # spell ID -> why it may cost more than its homemade version
 DEARER_THAN_HOMEMADE: dict[str, str] = {}
 # (worse spell ID, better spell ID) -> why it may stay
-WORSE_COPIES: dict[tuple[str, str], str] = {
-    # Remmy's numbers (decision 37). OpenMW rolls each spell separately, so a second one is still worth casting.
-    ("wild reflect", "reflect"): "one more roll next to the other Reflect spells",
-    ("wild spelldrinker", "vivec's feast"): "one more roll next to the other Spell Absorption spells",
-}
+WORSE_COPIES: dict[tuple[str, str], str] = {}
 
 # scrolls outside the comparison: a test copy that is not in the game, and quest items
 SCROLLS_LEFT_ALONE = {"sc_chappy_sniper_test", "sc_hiddenkiller", "sc_chridittepanacea"}

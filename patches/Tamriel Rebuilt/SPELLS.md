@@ -83,7 +83,7 @@ The 72 spells that Tamriel Rebuilt's vendors sell, as they are in **[ESC] - [Tam
 | [MH2] Lifesteal | Absorb Health 30 | Target | 60 | 1200 | Slightly weaker (was 40), and dear (was 24), because Absorb Health is free health. 60, twice the price of ESC's own by touch. |
 | [MFT~] Tag | Absorb Fatigue 300 | Touch | 60 | 1200 | One touch and they're out: near TR's total (360), all at once. Near TR's cost. |
 | [MH&] Amatarya's Repurposing | Absorb Health 10-15 for 5 s, area 10 + Absorb Fatigue 20-30 for 5 s, area 10 | Target | 80 | 1600 | TR's 5 s again. Slightly less health (was 15-20), slightly dearer (was 66). |
-| [MS~] Spell Absorption | Spell Absorption 50% for 5 s | Self | 25 | 500 | Strong and very short. ESC's own [MS1] Spell Absorption is 10 for 30 s. |
+| [MS~] Spell Absorption | Spell Absorption 50% for 5 s | Self | 25 | 500 | Strong and very short. ESC's own [MS1] Spell Absorption is 3 for 300 s. |
 | [MT~] Jogvir's Extended Arm | Telekinesis 50 for 30 s | Self | 20 | 400 | A longer arm: twice ESC's reach, six times as long. TR's cost. |
 
 ## Restoration

@@ -5,7 +5,7 @@
     "version": 1.3,
     "file_type": "Esp",
     "author": "chocotrastico-ops",
-    "description": "ESC - Every Spell Counts 0.23.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
+    "description": "ESC - Every Spell Counts 0.24.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
     "num_objects": 847,
     "masters": [
       [
@@ -8473,13 +8473,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 18,
-        "max_magnitude": 18
+        "min_magnitude": 13,
+        "max_magnitude": 13
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 100,
+      "cost": 50,
       "flags": ""
     }
   },
@@ -9453,8 +9453,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 8,
-        "max_magnitude": 8
+        "min_magnitude": 5,
+        "max_magnitude": 5
       }
     ],
     "data": {
@@ -10272,13 +10272,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 16,
-        "max_magnitude": 16
+        "min_magnitude": 10,
+        "max_magnitude": 10
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 45,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -10775,8 +10775,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 5,
-        "max_magnitude": 5
+        "min_magnitude": 3,
+        "max_magnitude": 3
       }
     ],
     "data": {
@@ -10890,8 +10890,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 5,
-        "max_magnitude": 5
+        "min_magnitude": 3,
+        "max_magnitude": 3
       }
     ],
     "data": {
@@ -11314,13 +11314,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 12,
-        "max_magnitude": 12
+        "min_magnitude": 8,
+        "max_magnitude": 8
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -11498,13 +11498,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 16,
-        "max_magnitude": 16
+        "min_magnitude": 10,
+        "max_magnitude": 10
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 45,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -12326,13 +12326,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 18,
-        "max_magnitude": 18
+        "min_magnitude": 13,
+        "max_magnitude": 13
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 100,
+      "cost": 50,
       "flags": ""
     }
   },
@@ -12885,8 +12885,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 8,
-        "max_magnitude": 8
+        "min_magnitude": 5,
+        "max_magnitude": 5
       }
     ],
     "data": {
@@ -13116,13 +13116,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 12,
-        "max_magnitude": 12
+        "min_magnitude": 8,
+        "max_magnitude": 8
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 10,
       "flags": ""
     }
   },

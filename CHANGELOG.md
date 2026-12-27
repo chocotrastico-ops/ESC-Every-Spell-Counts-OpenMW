@@ -2,6 +2,14 @@
 
 Notable project and release changes are recorded here.
 
+## 0.24.0 — A smaller gamble, and enemies with more attacks (2026-12-27)
+
+Decision 38. ESC, the installer and all patches are 0.24.0.
+
+- **Reflect and Spell Absorption** are 3, 5, 8, 10 and 13% for 2, 5, 10, 20 and 50 magicka (were 5, 8, 12, 16 and 18% for 2, 5, 25, 45 and 100). They still last 300 s, and the Wild ones don't change.
+- **Enemies no longer get protection spells that they never cast:** Reflect, Spell Absorption, Strong and Great Resist Fire, Frost and Shock, and the wards. 104 kinds of people in the main game know more attack spells instead. Sellers and people whose spells Bethesda chose by hand keep theirs.
+- The patches only have the new number.
+
 ## 0.23.0 — Shields that hurt, and resistances worth casting (2026-12-27)
 
 Decision 37. ESC, the installer and all patches are 0.23.0. All numbers are in [docs/SPELLS.md](docs/SPELLS.md).

@@ -692,6 +692,7 @@ Fire also hurts as it should: people of eight races took what the spells promise
 | 2026-12-27 | Decision 35 added: all curses are ranged, and ESC, the installer and the patches share one version number. |
 | 2026-12-27 | Decision 36 added: fire spells for the Dremora, and the Creatures Add-On in the Denizens patch (replaces "left out" in 16). |
 | 2026-12-27 | Decision 37 added: harmful spells that nobody sells, shields, resistances and cheaper hindering spells. Narrows decision 8, replaces the costs of 31 and part of 32, and Resist Poison of 18. |
+| 2026-12-27 | Decision 38 added: weaker and cheaper Reflect and Spell Absorption (replaces those numbers of 37), and enemies lose protection spells they never cast. |
 
 ## 35. All curses are ranged, and one version for everything (2026-12-27)
 
@@ -762,3 +763,18 @@ For ESC and all patches 0.23.0. Remmy designed this in a shared document, correc
 - Three spells of the Tamriel Rebuilt patch (Force Wall, Weight of Guilt, Mephala's Web Bloom) follow that mod's costs and now look dear.
 
 **Not part of this:** new spells for creatures. Those ideas wait for Remmy's choice.
+
+## 38. Reflect and Spell Absorption are smaller, and enemies don't get protection they never cast (2026-12-27)
+
+For ESC and all patches 0.24.0. Both are Remmy's edits, a few hours after decision 37.
+
+**Reflect and Spell Absorption:** 3, 5, 8, 10 and 13% for 2, 5, 10, 20 and 50 magicka (were 5, 8, 12, 16 and 18% for 2, 5, 25, 45 and 100). They still last 300 s, and the Wild ones stay 1-8% for 5.
+
+- All five of a kind stop 34% of the spells for 87 magicka, all ten 56% for 174 (were 47% for 177 and 72% for 354).
+- This also ends the two exceptions of decision 37: the Wild spells are no longer worse than the 5 magicka step.
+- *Known cost:* a mage can keep more of them up, because the last steps cost less than half.
+
+**Out of the enemies' pool:** Reflect, Spell Absorption, Strong and Great Resist Fire, Frost and Shock, and the five wards. *Why (Remmy):* they should "not [be] included in the pool of magic spells to be distributed". Enemies never cast them in a fight (DESIGN §2.16), so they only took places. 284 kinds of people change: 104 know more attack spells, and nobody knows fewer. The other places go to spells such as Mark, Recall and Detect Creature, which enemies don't cast either.
+
+- "High elemental resistance" is read as the Strong and Great ones. The weak and Variable ones and those against magicka and poison stay (Remmy chose this over taking all of them out, which changes little).
+- Sellers and people with a hand-written spell list keep theirs, as in decision 34.

@@ -297,17 +297,17 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [MOT] Soul Trap | Soul Trap for 60 s | Touch | 5 | 29 | 100 |
 | [MP] Demoralize Humanoid | Demoralize Humanoid 85 for 10 s | Target | 20 | 36 | 400 |
 | [MPT] Demoralizing Touch | Demoralize Humanoid 85 for 10 s | Touch | 15 | 34 | 300 |
-| [MR1] Sotha's Mirror | Reflect 5% for 300 s | Self | 2 | 27 | 40 |
-| [MR2] Reflect | Reflect 8% for 300 s | Self | 5 | 29 | 100 |
-| [MR3] Strong Reflect | Reflect 12% for 300 s | Self | 25 | 39 | 500 |
-| [MR4] Shalidor's Mirror | Reflect 16% for 300 s | Self | 45 | 49 | 900 |
-| [MR5] Llivam's Reversal | Reflect 18% for 300 s | Self | 100 | 76 | 2,000 |
+| [MR1] Sotha's Mirror | Reflect 3% for 300 s | Self | 2 | 27 | 40 |
+| [MR2] Reflect | Reflect 5% for 300 s | Self | 5 | 29 | 100 |
+| [MR3] Strong Reflect | Reflect 8% for 300 s | Self | 10 | 31 | 200 |
+| [MR4] Shalidor's Mirror | Reflect 10% for 300 s | Self | 20 | 36 | 400 |
+| [MR5] Llivam's Reversal | Reflect 13% for 300 s | Self | 50 | 51 | 1,000 |
 | [MR?] Wild Reflect | Reflect 1-8% for 300 s | Self | 5 | 29 | 100 |
-| [MS1] Spell Absorption | Spell Absorption 5% for 300 s | Self | 2 | 27 | 40 |
-| [MS2] Vivec's Feast | Spell Absorption 8% for 300 s | Self | 5 | 29 | 100 |
-| [MS3] Weak Spelldrinker | Spell Absorption 12% for 300 s | Self | 25 | 39 | 500 |
-| [MS4] Strong Spelldrinker | Spell Absorption 16% for 300 s | Self | 45 | 49 | 900 |
-| [MS5] Tranasa's Spelltrap | Spell Absorption 18% for 300 s | Self | 100 | 76 | 2,000 |
+| [MS1] Spell Absorption | Spell Absorption 3% for 300 s | Self | 2 | 27 | 40 |
+| [MS2] Vivec's Feast | Spell Absorption 5% for 300 s | Self | 5 | 29 | 100 |
+| [MS3] Weak Spelldrinker | Spell Absorption 8% for 300 s | Self | 10 | 31 | 200 |
+| [MS4] Strong Spelldrinker | Spell Absorption 10% for 300 s | Self | 20 | 36 | 400 |
+| [MS5] Tranasa's Spelltrap | Spell Absorption 13% for 300 s | Self | 50 | 51 | 1,000 |
 | [MS?] Wild Spelldrinker | Spell Absorption 1-8% for 300 s | Self | 5 | 29 | 100 |
 | [MT] Telekinesis | Telekinesis 25 for 5 s | Self | 5 | 29 | 100 |
 | [MV] Divine Intervention | Divine Intervention | Self | 10 | 31 | 200 |
