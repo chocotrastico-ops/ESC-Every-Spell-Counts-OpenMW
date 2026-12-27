@@ -2,6 +2,14 @@
 
 Notable project and release changes are recorded here.
 
+## 0.20.0 — Enemies waste less magicka (2026-12-27)
+
+Decision 34. ESC and the installer are 0.20.0. The patches don't change.
+
+- **Enemies no longer get spells that hardly matter in a fight:** everything that absorbs an attribute, whatever lowers Willpower or Personality, and Drain Enchant, Alchemy, Athletics, Acrobatics and Sneak. Other spells take the places. 207 kinds of people in the main game change.
+- **Less poison:** they don't get Viperbolt either. Deadly Poison and Poisonbloom stay.
+- You can still buy all of these, and people whose spells Bethesda chose by hand keep theirs.
+
 ## 0.19.0 — Fair Illusion costs, quick wards, and the Denizens' own design (2026-12-26)
 
 Decisions 32 and 33. ESC and the installer are 0.19.0. The patch for More Deadly Morrowind Denizens and the two merged patches are 0.14.0; the other two don't change.

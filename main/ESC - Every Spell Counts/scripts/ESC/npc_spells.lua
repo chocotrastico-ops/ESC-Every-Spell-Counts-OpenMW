@@ -11,7 +11,7 @@
 -- It also gives Bandit's Cure to everyone who knows some Restoration and isn't a vendor (decision 18),
 -- and Blind to auto-stat enemies who are good at Illusion (decision 30).
 --
--- Cost: the picking runs once per NPC record per session (cached), then each
+-- Cost: the picking runs once or twice per NPC record per session (cached), then each
 -- activation is one table lookup and one check per spell that the NPC knows or should know. No saved data:
 -- added spells are stored in the save by the engine itself, and spells that the plugins
 -- give to an NPC come back when a save is loaded, so they are taken away again.
@@ -70,6 +70,22 @@ local SELLERS_ONLY = {
 -- The one spell of each kind that enemies may keep, if they are good enough at its school.
 local EXPERTS_ONLY = { sleep = 'destruction', ['crushing burden'] = 'alteration' }
 local EXPERT_SKILL = 65
+-- Auto-stat enemies don't get these either (decision 34): they hardly matter in a fight, but the AI cast them
+-- instead of a real attack. Viperbolt is only here because three long poisons were too many.
+-- People whose spells were chosen by hand keep them.
+local USELESS = {
+    -- absorb an attribute (absorb luck [ranged] and absorb willpower [ranged] are in ODD)
+    'absorb agility', 'absorb agility [ranged]', 'absorb endurance', 'absorb endurance [ranged]',
+    'absorb intelligence', 'absorb intelligence [ranged]', 'absorb luck', 'absorb personality',
+    'absorb personality [ranged]', 'absorb speed', 'absorb speed [ranged]', 'absorb strength',
+    'absorb strength [ranged]', 'absorb willpower', 'red despair', 'crimson despair',
+    'blood despair', 'temptation', 'wild temptation', 'tempting touch', -- lower Willpower
+    'spite', 'wild spite', 'spite touch', -- lower Personality
+    -- lower a skill that no fight needs (drain acrobatics lowers Sneak)
+    'drain enchant', 'drain alchemy', 'drain athletics', 'drain acrobatics', 'drain sneak',
+    'touchdrain enchant', 'touchdrain alchemy', 'touchdrain athletics', 'touchdrain acrobatics', 'touchdrain sneak',
+    'viperbolt',
+}
 -- Curses are for the undead and the Daedra (decision 29), so they aren't in npc_spell_data.lua. This list
 -- takes them away from people met in an older save. A curse in a hand-written spell list stays: only
 -- auto-stat NPCs lose theirs, and none of them has a curse of its own.
@@ -305,6 +321,18 @@ local function onActorActive(actor)
         local record = types.NPC.record(actor)
         local forbidden = forbiddenSpells(actor, record)
         local give = record.isAutocalc and pickSpells(actor, record, forbidden) or {}
+        if record.isAutocalc and not record.servicesOffered.Spells then
+            -- Pick again without the useless spells, so that others fill their places. Because of the quirk in
+            -- pickSpells that alone could cost somebody a good attack, so the first picks stay as well.
+            local first = give
+            for _, id in ipairs(USELESS) do forbidden[id] = true end
+            give = pickSpells(actor, record, forbidden)
+            local has = {}
+            for _, id in ipairs(give) do has[id] = true end
+            for _, id in ipairs(first) do
+                if not has[id] and not forbidden[id] then give[#give + 1] = id end
+            end
+        end
         if not record.servicesOffered.Spells then
             for _, id in ipairs(TOUCH_CURES) do forbidden[id] = true end
         end

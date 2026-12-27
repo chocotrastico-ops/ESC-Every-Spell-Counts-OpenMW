@@ -157,6 +157,14 @@
 
 > "[…] take the time to reflect and carefully determine which spells to keep and which to discard. Make no mistakes. Additionally, adjust the "blind" spell to make it a genuine threat to the player (if possible)." (2026-12-26)
 
+> "This is a concern; it would be a good idea to remove those spells that are useless in combat from the pool of spells being distributed." (2026-12-27, after a test showed what enemies cast)
+
+> "remove all absorve skill or atribute as has no reason to be really" (2026-12-27, about the same pool)
+
+> "[…] it would be good to remove one of the poison spells from the pool so that the selection isn't dominated by poison." (2026-12-27)
+
+> "Intentional—this is great; magic resistance is coming into play exactly as it should." (2026-12-27, about enemies who cast two Blinds that add up to 90%)
+
 *Claude: "it's better to buff them (without overdoing it)" is about leaning, not a rule that enemy spells need more damage. Claude had read it that way, and Remmy removed that rule in §19.*
 
 ## 9. Platform and code
