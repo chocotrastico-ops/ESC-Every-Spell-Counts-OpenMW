@@ -2,6 +2,15 @@
 
 Notable project and release changes are recorded here.
 
+## 0.21.0 — Ranged curses, and patches up to date (2026-12-27)
+
+Decision 35. ESC, the installer and all patches are 0.21.0: they share one number from now on.
+
+- **All curses are ranged.** 24 were by touch, such as Ghost Curse. Ghosts no longer have to chase you before they can use their second spell. Effects and magicka stay the same.
+- **Tamriel Rebuilt patch:** its Illusion spells follow the cheaper costs of 0.19.0: Living Statue 30 (was 45), Halt and Light that Holds 50 (were 75), Dazzling Flourish 50 (was 65), Spider's Crawl 40 (was 65), Blindfold and Arvs' Confounding 50 (were 60), Light that Blinds 80 (was 90), Etherealness 40 (was 50). Thunderclap has Sound 60 (was 80), as in Tamriel Rebuilt.
+- **The other patches** were checked against ESC and needed no new values. The merged patch All Patches follows the one for Tamriel Rebuilt.
+- **Known:** *MDMD - Creatures Add-On* replaces ESC's spells of ghosts, bonewalkers, bonelords, Dremora and Hungers when it loads below ESC. Put it above ESC to keep ESC's.
+
 ## 0.20.0 — Enemies waste less magicka (2026-12-27)
 
 Decision 34. ESC and the installer are 0.20.0. The patches don't change.

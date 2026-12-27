@@ -240,6 +240,7 @@ Every value is in [SPELLS.md](SPELLS.md), which is made from the plugin. This se
      | 5 | 3-5 | Damage Health 2 per second | Frost Damage 2, Damage Magicka 2 or Health 1 per second | 30 | Dread Curse: Speed |
 
      *Why:* Remmy set the numbers of Grave Curse: Agility, Curse Fatigue and Dread Curse: Fatigue, and wanted the rest balanced "logicaly per tier" (2026-12-26). So the drain comes first, then fatigue, then health, and a Dread Curse is the strongest of its tier. Grave Curse: Fatigue also drains 50 fatigue, Grave Curse: Health 20 health (Claude).
+   - **Every curse is ranged,** the three Ash Curses too (Remmy, 2026-12-27; decision 35). *Why:* the game's AI repeats a curse until it lands. With a curse by touch, ghosts chased you and hardly came to their second spell.
    - **Magicka curses take your magicka** (Remmy, 2026-12-26), not your fatigue.
    - **Two exceptions, both tier 1** (Remmy): **Ghost Curse** drains 50 fatigue for 20 magicka, and **Blood Curse: Fatigue** damages Agility by 0-2 and fatigue by 1 per second, for 5 magicka.
    - **Fatigue comes back by itself,** 2.5 + 0.02 × Endurance per second in OpenMW 0.51. So 1 per second only slows it by about a third. Two or three curses together empty it.
@@ -413,7 +414,7 @@ The goal: the other mod's spells fit next to ESC's and stay what their authors m
 2. **No effect is added, removed or moved,** and its reach and area stay. Only magnitude, duration, magicka and the tag on the name change. The build stops if a patch breaks this.
 3. **Damage stays the other mod's too.** Remmy's damage rules are "for vanilla damage spells only", so a spell that a mod invented gets no burn, no chill and no higher number, only ESC's cost. (Until 0.11.0 of the Tamriel Rebuilt patch, seven fire and frost spells had a burn or a chill.) Poison may get slower and longer. **"Poison+"** (Remmy): a spell that Remmy names becomes a potent poison: its poison and its other effect both last. So far Poison of Mephala (Tamriel Rebuilt), Bitter Coast and Corruptive Brush (Denizens).
 4. **A gimmick is kept, and made clearer** (Remmy). A spell that is perfect stays perfect: the 95% cap (§4.6) is only for ESC's own spells. The price floor (§15.4) and the rule against worse copies (§3.4) also give way. The build lists those exceptions in the patch's script, each with a reason.
-5. **Costs stay near the original's** (Remmy), "even if it means slightly nerfing the spell's raw power". *Claude's reading of "slightly":* about a quarter of the total at most, and about 15 magicka. Damage spells take the cost rule of §4.4 instead; Lifesteal costs 60 (24 in TR), because absorbing health is dear in ESC.
+5. **Costs stay near the original's** (Remmy), "even if it means slightly nerfing the spell's raw power". *Claude's reading of "slightly":* about a quarter of the total at most, and about 15 magicka. Damage spells take the cost rule of §4.4 instead; Lifesteal costs 60 (24 in TR), because absorbing health is dear in ESC. Spells that blind, paralyze, make you invisible or give Sanctuary follow the formula of §4.4 with the mod's cost as C, as ESC's own do since 0.19.0 (decision 35).
 6. **A patch is one plugin that needs both mods,** so the game refuses to start without them. It has no scripts and no edited files of the other mod (decision 14). *Why:* a small mod must stay easy to maintain.
 7. **Say the implications before building** (Remmy): files, upkeep, risks and what gets lost.
 8. **Search the other mod's scripts and dialogue** for every spell that changes, before it is built. A quest finds a spell by its ID or its effect type, so a patch never changes those.
@@ -425,7 +426,7 @@ The goal: the other mod's spells fit next to ESC's and stay what their authors m
    - **All else is as the mod's author made it.** Only slips are repaired, such as a shield that protected the player.
 10. **No patch needs the NPC spell script's table** (§1.5), because mods write their spells on the NPCs themselves. The build stops if a patch would take an auto-calculated spell away from NPCs.
 11. **A creature that ESC changes too** has to be in the patch, or ESC's plugin would undo the other mod's version. The seven Ash Vampires and three ash ghouls are in the patch for Beware the Sixth House, built from that mod's version.
-12. **Every patch has its own version,** in its `about.json` and in the plugin's description.
+12. **Every patch has the same version as ESC** since 0.21.0 (Claude, after Remmy asked for patches that are "up to date"), in its `about.json` and in the plugin's description. *Why:* you see at once that they belong together. A new version of ESC checks every patch against its new rules.
 13. **A merged patch** (decision 28) is one plugin with the records of several patches. Its `about.json` names the parts and nothing else is written for it, so it can't differ from them. Two parts may never change the same record; the build stops if they do.
 
 ## 18. Installer and versions (2026-12-23)
@@ -434,4 +435,4 @@ The goal: the other mod's spells fit next to ESC's and stay what their authors m
 2. **`about.json` in each folder** gives the name, version, description and files. The installer's pages come from it, so nobody edits the installer by hand.
 3. **The installer suggests, it never decides** (decision 17). It has one page, with all patches, separate and merged (Remmy, decision 29).
 4. **File names** (Remmy, decision 28): `[ESC] - [Every Spell Counts]` for the mod, `[ESC] - [patch name]` for a patch, with the brackets.
-5. **Versions** have three numbers. Everything below 1.0.0 is a test version. A change of ESC, a patch or the installer raises its own number, and `VERSION` with it. How to release is in the [README](../README.md#building).
+5. **Versions** have three numbers. Everything below 1.0.0 is a test version. ESC, the patches and the installer share one number since 0.21.0. How to release is in the [README](../README.md#building).
