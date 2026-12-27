@@ -169,6 +169,19 @@
 
 > "Intentional—this is great; magic resistance is coming into play exactly as it should." (2026-12-27, about enemies who cast two Blinds that add up to 90%)
 
+> "Okay, I've decided it would be good to have more control over which spells NPCs possess. […] My goal is that:
+> - A mage should not receive a spell that consumes all their mana just to cast it—unless that spell is exceptionally powerful in combat.
+> - Regardless of which spell an enemy mage receives (assigned randomly), it should always pose some kind of problem or inconvenience for the player.
+> - A specialized mage's focus should be reflected in the spells they cast." (2026-12-27)
+
+> "What do you think about recalibrating the skill requirements for spells so that they are distributed differently?" (2026-12-27, about the same)
+
+> "Some of my previous restrictions regarding the spells in the pool—such as those on elemental shields—should be lifted. It now makes sense to have several of them, since they would no longer be casting five at once." (2026-12-27)
+
+> "Curses intended for the undead and otherworldly creatures cannot be lifted, however." (2026-12-27)
+
+*Claude: the four quotes above come after the ones about what to remove from the pool, and replace them where they differ.*
+
 *Claude: "it's better to buff them (without overdoing it)" is about leaning, not a rule that enemy spells need more damage. Claude had read it that way, and Remmy removed that rule in §19.*
 
 ## 9. Platform and code
@@ -332,6 +345,12 @@
 > "(Perhaps it’s my fault—I might have gone a bit too far with the nerf to poison.)" (2026-12-24)
 
 > "same total damage range […] longer duration" (2026-12-24, about Kwama Poison)
+
+> "Avoid using area-of-effect (AoE) poison spells, as they end up poisoning fellow bandits. It would be good if they were always on the receiving end of a poison spell. Additionally, "Toxic Cloud" should be the only AoE poison spell; it would be best to reduce the area of effect for the others to the absolute minimum." (2026-12-27)
+
+*Claude: "always on the receiving end of a poison spell" is read as: an enemy mage with Destruction always gets a poison spell to cast.*
+
+> "Create two poison spells of a similar tier, with comparable damage—slightly weaker and cheaper—so that NPCs can use a poison spell without depleting all their mana. While you're at it, you could do the same for various other spells that might be underrepresented or too weak (or to powerfull) for the mage casting them (this is just a suggestion)." (2026-12-27, about mages who can't pay for Poisonbloom)
 
 > "In [ESC], you should reduce the gold cost of antidotes (poison-curing potions) to 3 gold, and also reduce their weight to 0.1. If you can find an in-game icon that looks good—perhaps a special bottle—that would be great; if not, that’s fine too (only if you happen to find an appropriate icon)." (2026-12-26)
 

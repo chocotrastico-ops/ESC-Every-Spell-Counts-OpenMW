@@ -1,5 +1,6 @@
--- Spawns NPCs in groups and prints the spells each one knows, four of its skills and what it sells.
+-- Spawns NPCs in groups and prints the spells each one knows, its magic skills, its magicka and what it sells.
 -- Without ESC only the auto-stat NPCs, with it all of them, because ESC's rules are for the others too.
+-- With ESC it also prints the table in enemy_spells.lua, as the game reads it.
 -- PART and PARTS split the list, so several copies of the game can share the work.
 local world = require('openmw.world')
 local core = require('openmw.core')
@@ -9,6 +10,9 @@ local util = require('openmw.util')
 local part = require('scripts.esc_test.part')
 
 local GROUP = 60
+local SCHOOLS = { 'destruction', 'alteration', 'illusion', 'conjuration', 'mysticism', 'restoration' }
+-- What a person from an older save may still know: a curse, spells that the game or an older ESC picked, and ESC's old Regenerate.
+local OLD = { 'blood curse: fatigue', 'touchdrain conjuration', 'frost_shield', 'viperbolt', 'rapid regenerate' }
 local ids = {}
 local withEsc = core.magic.spells.records.esc_bandits_cure ~= nil
 do
@@ -21,6 +25,23 @@ do
     end
 end
 
+local function printTable()
+    local enemy, records = require('scripts.ESC.enemy_spells'), core.magic.spells.records
+    print('[ESC test] TABLE ' .. enemy.costLimit .. '|' .. table.concat(enemy.beforePoison, ';'))
+    for _, job in ipairs(enemy.jobs) do
+        for _, row in ipairs(job.rows) do
+            local spells = {}
+            for i = 2, #row do
+                local spell = records[row[i]]
+                spells[#spells + 1] = row[i] .. '=' .. (spell and spell.cost or 'none')
+            end
+            print('[ESC test] ROW ' .. table.concat({
+                job.job, job.school, job.minor and 'minor' or '', row[1], table.concat(spells, ';'),
+            }, '|'))
+        end
+    end
+end
+
 local frame, nextId, wait = 0, 1, 0
 local live = {}
 
@@ -29,10 +50,9 @@ local function spawnGroup()
     for i = nextId, math.min(nextId + GROUP - 1, #ids) do
         local ok, npc = pcall(world.createObject, ids[i], 1)
         if ok then
-            -- Like a person from an older save, who still has a curse and an extra spell: ESC must take them away.
+            -- Like a person from an older save: ESC must take these away.
             if withEsc and types.NPC.record(npc).isAutocalc then
-                types.Actor.spells(npc):add('blood curse: fatigue')
-                types.Actor.spells(npc):add('touchdrain conjuration')
+                for _, id in ipairs(OLD) do types.Actor.spells(npc):add(id) end
             end
             local angle, distance = (i - nextId) * 0.6, 400 + i - nextId
             npc:teleport(player.cell, player.position
@@ -46,16 +66,28 @@ local function spawnGroup()
 end
 
 local function report(npc)
-    local spells = {}
+    local spells, isVampire = {}, false
     for _, spell in ipairs(types.Actor.spells(npc)) do
+        isVampire = isVampire or spell.id:find('vamp', 1, true) ~= nil
         if spell.type == core.magic.SPELL_TYPE.Spell then spells[#spells + 1] = spell.id end
     end
     table.sort(spells)
-    local offers, skills = types.NPC.record(npc).servicesOffered, types.NPC.stats.skills
+    local record = types.NPC.record(npc)
+    local class, ranks = types.NPC.classes.record(record.class), {}
+    for _, skill in ipairs(class.minorSkills) do ranks[skill] = 'minor' end
+    for _, skill in ipairs(class.majorSkills) do ranks[skill] = 'major' end
+    local schools = {}
+    for i, school in ipairs(SCHOOLS) do
+        schools[i] = school .. '=' .. types.NPC.stats.skills[school](npc).base .. '=' .. (ranks[school] or '')
+    end
+    local powers = {}
+    for i, id in ipairs(types.NPC.races.record(record.race).spells) do powers[i] = id:lower() end
+    local offers, dynamic = record.servicesOffered, types.Actor.stats.dynamic
     print('[ESC test] NPC ' .. table.concat({
-        npc.recordId, table.concat(spells, ','),
-        skills.restoration(npc).base, skills.destruction(npc).base, skills.alteration(npc).base, skills.illusion(npc).base,
-        offers.Spells and 'spells' or offers.Barter and 'goods' or '',
+        npc.recordId, table.concat(spells, ','), table.concat(schools, ','),
+        dynamic.magicka(npc).base + dynamic.magicka(npc).modifier,
+        table.concat(powers, ','), record.isAutocalc and 'auto' or 'by hand',
+        offers.Spells and 'spells' or offers.Barter and 'goods' or '', (isVampire or not npc.enabled) and 'unsure' or '',
     }, '|'))
 end
 
@@ -64,6 +96,7 @@ return {
         onUpdate = function()
             frame = frame + 1
             if frame < 5 then return end
+            if frame == 5 and withEsc then printTable() end
             if #live == 0 then
                 if nextId > #ids then
                     print('[ESC test] DONE ' .. #ids)
@@ -77,7 +110,8 @@ return {
             wait = wait - 1
             if wait > 0 then return end
             for _, npc in ipairs(live) do
-                report(npc)
+                local ok, problem = pcall(report, npc)
+                if not ok then print('[ESC test] FAIL ' .. npc.recordId .. ': ' .. tostring(problem)) end
                 npc:remove()
             end
             live = {}

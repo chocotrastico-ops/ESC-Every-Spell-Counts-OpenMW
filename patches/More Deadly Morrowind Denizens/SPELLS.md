@@ -16,7 +16,7 @@ The 150 spells of the enemies in More Deadly Morrowind Denizens and its Creature
 | Spell | Effect | Range | Magicka | Why |
 | --- | --- | --- | --- | --- |
 | [DP!] Brainrot | Poison 1 for 75 s + Damage Magicka 1 for 75 s | Target | 30 | Poison formula: tier 1, total 70 in the mod, so 1 per second for 75 s. The magicka damage lasts as long. Cast by Lloden Tenim, Methulu Ienith, Rithrannir. |
-| [DP!] Corruption | Weakness To Poison 100% for 150 s, area 10 + Poison 1 for 150 s, area 10 | Target | 30 | Poison formula: tier 1, total 145 in the mod, so 1 per second for 150 s. The weakness comes first and doubles it: 300 in all. Cast by Llaren Terano. |
+| [DP!] Corruption | Weakness To Poison 100% for 150 s + Poison 1 for 150 s | Target | 30 | Poison formula: tier 1, total 145 in the mod, so 1 per second for 150 s. The weakness comes first and doubles it: 300 in all. Cast by Llaren Terano. |
 
 ## The mod's effects, with a small repair
 

@@ -230,7 +230,7 @@ Remmy asked for a FOMOD installer that GitHub builds on every update, with a fol
 
 ## 18. Poison: a threat to prepare for, not something to abuse (2026-12-24)
 
-All numbers are Remmy's, except the ones marked (Claude), which Remmy approved with the list. The reasons are in INTENT §17. *Since 0.12.0 Poison lasts 30 s and Poisonous Touch 60 s again, enemies no longer know Dire Weakness to Poison, and Kwama Poison is 1-2 for 60 s (decisions 21 and 24).*
+All numbers are Remmy's, except the ones marked (Claude), which Remmy approved with the list. The reasons are in INTENT §17. *Since 0.12.0 Poison lasts 30 s and Poisonous Touch 60 s again, enemies no longer know Dire Weakness to Poison, and Kwama Poison is 1-2 for 60 s (decisions 21 and 24). Since 0.25.0 only Toxic Cloud has an area (decision 39).*
 
 | What | Before | Now |
 | --- | --- | --- |
@@ -307,6 +307,8 @@ Remmy asked for a check of every spell that enemies cast: "All creatures should 
 **Rejected:** *parentheses around the symbols*; *`%` for a variable strength and `*` for a famous enemy's spell* (too many symbols); *`&` only for helpful spells* ("I made it unnecessarily complicated").
 
 ## 21. Enemies choose from a shorter spell list (2026-12-24)
+
+*Since 0.25.0 this list only counts for enemies whose spells Bethesda chose by hand (decision 39).*
 
 Whoever doesn't sell spells never knows these any more: the Burden and Weary spells, the strong Drain Fatigue spells, the five Dire Weaknesses, and Fire, Frost and Lightning Shield with their Strong versions. Sleep and Crushing Burden stay for Destruction and Alteration 65 or more (Claude's number; it was about 55). Spell sellers and the player lose nothing. The game picks other spells for the free places.
 
@@ -493,6 +495,8 @@ For ESC 0.16.0. Remmy: "A problem I've detected: curses", after seeing that 113 
 
 ## 30. No odd spells for enemies, and a Blind that threatens (2026-12-26)
 
+*Since 0.25.0 enemies get their spells from ESC's own table, which replaces the rule here, the exceptions and the special case of Blind. The Blind spells and the two cures by touch stay as decided here (decision 39).*
+
 For ESC 0.17.0. Remmy asked to review the spells that enemies get, for "any unusual ones that probably shouldn't be there", then chose this rule and asked for care: "Make no mistakes." The words are in INTENT §8, the rules in DESIGN §7 and §9.8.
 
 **The cause:** the odd spells hardly come from the script. The game itself hands out the 273 spells that ESC leaves vanilla (decision 8), and without ESC's own spells to compete with, it reaches for the worst. In vanilla 2 enemies know Slave Belt (Dispel 5%), with 0.16.0 it was 297.
@@ -631,6 +635,8 @@ Remmy's order of steps, "a complex, intellectual, and creative design process", 
 
 ## 34. No useless spells for enemies, and less poison (2026-12-27)
 
+*Since 0.25.0 ESC's own table replaces the list `USELESS`. Viperbolt is back, because an enemy knows only one poison (decision 39).*
+
 For ESC 0.20.0. In a test, 65 people of the main game fought the player until their magicka ran out. Three things stood out, and Remmy decided about each:
 
 1. **Two Blinds that add up to 90%** (Blind and Alad's Caliginy). Remmy: "Intentional—this is great". No change.
@@ -766,6 +772,8 @@ For ESC and all patches 0.23.0. Remmy designed this in a shared document, correc
 
 ## 38. Reflect and Spell Absorption are smaller, and enemies don't get protection they never cast (2026-12-27)
 
+*Since 0.25.0 the second half is replaced by ESC's own table, which has no such spells (decision 39).*
+
 For ESC and all patches 0.24.0. Both are Remmy's edits, a few hours after decision 37.
 
 **Reflect and Spell Absorption:** 3, 5, 8, 10 and 13% for 2, 5, 10, 20 and 50 magicka (were 5, 8, 12, 16 and 18% for 2, 5, 25, 45 and 100). They still last 300 s, and the Wild ones stay 1-8% for 5.
@@ -778,3 +786,48 @@ For ESC and all patches 0.24.0. Both are Remmy's edits, a few hours after decisi
 
 - "High elemental resistance" is read as the Strong and Great ones. The weak and Variable ones and those against magicka and poison stay (Remmy chose this over taking all of them out, which changes little).
 - Sellers and people with a hand-written spell list keep theirs, as in decision 34.
+
+## 39. ESC decides which spells enemies know, and one poison cloud (2026-12-27)
+
+For ESC and all patches 0.25.0. Remmy wanted "more control over which spells NPCs possess", with three goals (INTENT §8). Claude reviewed the 260 spells that enemies could get, and Remmy approved the plan: "Address that first, then implement the changes we discussed."
+
+**What was wrong** (calculated for the 334 enemy mages of the main game):
+
+| Goal | 0.24.0 | 0.25.0 |
+| --- | --- | --- |
+| No spell eats all their magicka | Rapid Regenerate cost up to 75% | at most a third |
+| Every spell is a problem for the player | half of the pool is never cast in a fight; 41 mages had no spell that threatens you | every spell has a use; every mage has a threat |
+| The specialty shows | Nightblades spent 44% of their magicka on their own schools, Healers 31% | 92% and 92% |
+| Different spells for similar mages | 200 different lists | 288 |
+
+**The rule** is in DESIGN §9.8, and the table in `enemy_spells.lua`. It replaces vanilla's way of picking, the list of useless spells, the list of odd spells, and the special cases for Shard and Blind (decisions 21, 30, 34 and 38). Spell sellers still get their vanilla spells, by vanilla's rules.
+
+- **Why an own table:** every earlier rule took spells away from vanilla's picking, and something else then filled the places. Now the table says what an enemy knows, and Remmy can edit it by hand.
+- **Old restrictions lifted** (Remmy): the elemental shields and Viperbolt are back. *Why:* "It now makes sense to have several of them, since they would no longer be casting five at once." Each enemy knows at most one elemental shield and one poison.
+- **Not lifted:** curses, which stay with the undead and the Daedra (Remmy). Also the smaller Burden, Weary and Dire Weakness spells and the strong fatigue drains (Claude): the AI would cast them before any poison.
+- **Poison for every mage with Destruction** (Remmy: "always"). This is Claude's reading. 234 of the 334 mages have it as a class skill. A Healer, Wise Woman, Witch or Witchhunter doesn't, and gets no poison, because of the third goal.
+- **The steps of the minimum skill, the jobs and which spells are equals** are Claude's choices, from a draft that Remmy saw.
+- **One poison cloud** (Remmy): Poison, Poisonbloom and Viperbolt hit one target (they had 5, 20 and 5 ft), and so does Corruption in the Denizens patch (10 ft). *Why:* they "end up poisoning fellow bandits". Toxic Cloud keeps its 35 ft, and enemies no longer get it for the same reason. Power, time and magicka don't change.
+- **Rapid Regenerate** goes from the 11 hand-written lists of enemies who have it. ESC had raised it from 38 to 85 magicka, and three of them couldn't cast it at all.
+
+**Three new spells for the gaps** (same day). In the first version of the table, 62 of the 234 mages with Destruction only had the weak Poison or Poisonous Touch, because Poisonbloom needs skill 50 and 40 magicka. Remmy asked for two poisons, "slightly weaker and cheaper", and suggested the same for other spells that are too weak, too rare or too strong for their mage. The numbers are in DESIGN §9.8.
+
+- **Netch Sting and Scathebloom** (Remmy's idea; numbers and names are Claude's): 50 of the 62 get one. It takes a quarter of their magicka on average, at most 30%. The poison is now one of the first three spells of 220 mages instead of 179.
+- **Blood Tithe** (Claude): 103 of the 334 mages had Righteousness as their health drain, the weakest one, and 41 of them repeated it four times or more in a fight. 82 now get Blood Tithe, half as strong again per cast and equally good for its magicka. They still repeat it, because they have little else.
+- **Looked at and left alone:** no spell costs more than a third, so none is too strong in that sense. The dearest are Viperbolt, Poisonbloom and Summon Clannfear, around 30%. The other jobs have a fitting spell at each step.
+- **Not filled:** a specialist in Alteration below 65 has no spell that hinders you, only shields. A weaker Burden would fit, but Remmy only wants the strongest one, for experts, and the AI would cast it before any poison.
+- *Rejected: letting poison cost up to half of the magicka.* That was Claude's first offer. Remmy preferred cheaper spells.
+
+**Rejected:**
+- *Only taking out the spells that are never cast:* nearly every mage would have a threat, but Nightblades would still fight like Destruction mages.
+- *A maximum skill:* not needed, because an enemy only gets the best spell for each job.
+
+*Known costs:*
+- A poison is the first spell of 123 of 201 mages who specialize in Destruction. It was 128 of 187 of those who had one. The rest start with a shield, a summon, a Blind or Crushing Burden, which the AI rates higher.
+- 12 of the 234 mages with Destruction only get the weak Poison or Poisonous Touch, because their skill is below 40. The AI rates these two low, so they come late in a fight.
+- Netch Sting and Scathebloom do 90 and 112 damage over their time. A few enemies of level 4 to 6 know them, so a new character without a cure can die of them.
+- Weak mages know fewer and weaker spells than before.
+- Nine people who aren't mages, such as three Knights with a small heal, lose the few weak spells they had, because their class has no school of magic or their skill is too low.
+- Poisonbloom costs as much as before and hits only one target, so for a player it lost something. Claude left the price alone, because Remmy only asked for the area.
+- Toxic Cloud stays in the hand-written lists of about 17 enemies, such as Edd Theman, and 14 Dagoths. They can still hit their friends with it.
+- It also changes everyone in Tamriel Rebuilt whose spells the game picks, and people met in an older save.

@@ -182,9 +182,9 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [DNT1] Gash Spirit | Drain Magicka 20 for 30 s | Touch | 5 | 29 | 100 |
 | [DNT2] Flay Spirit | Drain Magicka 40 for 60 s | Touch | 15 | 34 | 300 |
 | [DNT3] Magicka Leech | Drain Magicka 60 for 60 s | Touch | 25 | 39 | 500 |
-| [DP1] Poison | Poison 1 for 25 s, area 5 | Target | 5 | 29 | 100 |
-| [DP3!] Viperbolt | Poison 1-2 for 120 s, area 5 | Target | 45 | 49 | 900 |
-| [DP3+] Poisonbloom | Poison 1-2 for 90 s, area 20 | Target | 40 | 46 | 800 |
+| [DP1] Poison | Poison 1 for 25 s | Target | 5 | 29 | 100 |
+| [DP3!] Viperbolt | Poison 1-2 for 120 s | Target | 45 | 49 | 900 |
+| [DP3] Poisonbloom | Poison 1-2 for 90 s | Target | 40 | 46 | 800 |
 | [DP4!+] Toxic Cloud | Poison 1-3 for 150 s, area 35 | Target | 60 | 56 | 1,200 |
 | [DPT1] Poisonous Touch | Poison 1 for 45 s | Touch | 5 | 29 | 100 |
 | [DPT3!] Deadly Poison | Poison 1-2 for 300 s | Touch | 45 | 49 | 900 |
