@@ -2,6 +2,21 @@
 
 Notable project and release changes are recorded here.
 
+## 0.23.0 — Shields that hurt, and resistances worth casting (2026-12-27)
+
+Decision 37. ESC, the installer and all patches are 0.23.0. All numbers are in [docs/SPELLS.md](docs/SPELLS.md).
+
+- **Elemental shields** hurt whoever hits you: 60% of their strength instead of 10%. They are 10, 20 and 30 for 60 s, for 3, 10 and 20 magicka (were 10, 40 and 80 for 5, 30 and 85). This counts for enchanted items and enemies too. Cold Aura is 10 (was 5).
+- **Shield and the Barriers** cost 2, 5, 10, 15, 20, 25 and 30 magicka (were 10 to 100). Shield gives 5 armor (was 10) and the First Barrier 10 (was 15); the scroll of The First Barrier follows.
+- **Resist Fire, Frost and Shock** are 20, 30 and 40% for 4, 21 and 30 magicka (were 20, 50 and 75% for 20, 60 and 110). All three together give 90%.
+- **Resist Poison** is 30, 40 and 55% for 3, 5 and 10 magicka (was 50, 70 and 90% for 5, 10 and 20). **Resist Magicka** is 10, 15 and 20% for 3, 15 and 25 (was 10, 20 and 30% for 5, 15 and 25).
+- **Resistances to diseases and paralysis,** and the Variable resistances, are cheaper.
+- **Reflect and Spell Absorption** last 300 s (were 30 s) and are a small chance: 5, 8, 12, 16 and 18% for 2, 5, 25, 45 and 100 magicka (were 10 to 40%). The Wild ones are 1-8% for 5.
+- **Cheaper:** Weakness to Fire 2 magicka and the Dire Weaknesses 10; Blind 2, 10 and 5; Sound 2, 5 and 10; Burden 2 to 45 (was 10 to 100); spells that take fatigue or magicka 5 to 35; spells that drain an attribute or skill 5 less.
+- **48 harmful spells that nobody sells** no longer keep vanilla's weak version: elemental shields of some creatures, weak drains and absorbs, Shard, Frenzy Humanoid, Command Beast, and the traps on about 150 locks. Most traps change little; the Master Poison Trap is slow and long now.
+- **Five spells do what their name says:** Absorb Intelligence, Luck and Willpower at range (all took Agility), Drain Acrobatics (took Sneak) and TouchDrain Alteration (took Destruction).
+- **Patches:** the spells that copy one of these follow it. Falling First Barrier of Tamriel Rebuilt is 10 for 60 s and 50 for 20 s, for 15 magicka (was 15 and 45, for 40).
+
 ## 0.22.0 — Dremora fire, and more dangerous Hungers (2026-12-27)
 
 Decision 36. ESC, the installer and all patches are 0.22.0.

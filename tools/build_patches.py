@@ -178,7 +178,8 @@ def sync(patch: Patch, design: Path, data: Path, converter: str) -> None:
 
     sold = {i.lower() for ids in json.loads(FOR_SALE.read_text(encoding="utf-8")).values() for i in ids}
     if patch.for_sale:
-        errors += balance_checks.check([r for r in esc_spells() if r["id"].lower() in sold] + records, base_costs, patch.worse_copies)
+        errors += balance_checks.check([r for r in esc_spells() if r["id"].lower() in sold] + records, base_costs,
+                                       balance_checks.WORSE_COPIES | patch.worse_copies)
     records.sort(key=lambda r: r["id"].lower())
     count, creature_rows = len(records), read_creatures(design / patch.table)
     if patch.add_on:  # ESC's version of a creature comes first; the add-on has the rest

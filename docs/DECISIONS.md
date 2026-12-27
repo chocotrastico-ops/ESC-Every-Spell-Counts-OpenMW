@@ -77,7 +77,9 @@ Everything is edited through this repository, by branch and pull request; ESP fi
 
 ## 8. Unchanged spells go back to pure vanilla (2026-12-20)
 
-The plugin holds only the spells in the tables. The other vanilla auto-calc spells (297 now) are no longer in it, so they keep auto-calc on.
+The plugin holds only the spells in the tables. The other vanilla auto-calc spells (232 since decision 37) are no longer in it, so they keep auto-calc on.
+
+**Narrowed by decision 37:** harmful spells that somebody casts or a trap uses are in the tables now, also when nobody sells them.
 
 *Why (Remmy):* "I plan to do it anyway because I'm concerned about compatibility with other mods". Carrying records that changed nothing visible only created conflicts. There is no measurable performance difference either way.
 
@@ -687,6 +689,9 @@ Fire also hurts as it should: people of eight races took what the spells promise
 | 2026-12-26 | Decision 32 added: Invisibility, Sanctuary, Blind and Paralyze at vanilla's costs, and wards for 5 s. Replaces the dearer costs of decision 9 for them. |
 | 2026-12-26 | Decision 33 added: the Denizens keep their author's design (replaces part of 27). |
 | 2026-12-27 | Decision 34 added: enemies lose spells that are useless in a fight, and Viperbolt. |
+| 2026-12-27 | Decision 35 added: all curses are ranged, and ESC, the installer and the patches share one version number. |
+| 2026-12-27 | Decision 36 added: fire spells for the Dremora, and the Creatures Add-On in the Denizens patch (replaces "left out" in 16). |
+| 2026-12-27 | Decision 37 added: harmful spells that nobody sells, shields, resistances and cheaper hindering spells. Narrows decision 8, replaces the costs of 31 and part of 32, and Resist Poison of 18. |
 
 ## 35. All curses are ranged, and one version for everything (2026-12-27)
 
@@ -721,3 +726,39 @@ For ESC and all patches 0.22.0.
 - **Dremora and Dremora Lord:** ESC's spells and the add-on's Allies, which summons a Clannfear or a Dremora.
 - **Hungers** (6 records): ESC's spells and the add-on's Hunger's Feast, for 55 magicka instead of 66 by the formula. "Combine" is read as: they know all of them. One Hunger that the game left unfinished gets the add-on's stats.
 - *Known costs:* everyone with the patch gets these creatures, also people who left the add-on out on purpose. A Hunger can paralyze you from a distance for 5 s, several times. If the add-on is used, it has to load above the patch.
+
+## 37. Harmful spells that nobody sells, and protection worth casting (2026-12-27)
+
+For ESC and all patches 0.23.0. Remmy designed this in a shared document, corrected Claude's numbers there and then said: "I approve all the changes that I haven't rejected. Include the 60% damage return. Apply everything". The numbers are in the tables and in DESIGN §7. Changed: 132 spells of ESC, 48 vanilla spells that it didn't touch before, one scroll and one game setting.
+
+**48 harmful spells that were still vanilla** (DESIGN §9.2): traps on about 150 locks, weak drains and absorbs of named people, four elemental shields, Shard, Frenzy Humanoid and Command Beast. *Why (Remmy):* "this mod [ESC] should address all harmful spells". Most get the numbers of their twin for sale.
+
+- Five of them worked on the wrong target by Bethesda's mistake. They now do what their name says. Remmy approved this for Absorb Intelligence, Luck and Willpower at range; Claude did the same for Drain Acrobatics (lowered Sneak) and TouchDrain Alteration (lowered Destruction).
+- About 45 harmful spells that nobody knows stay vanilla. So do a few that are odd on purpose, and the Lifeforce, Paralysis and Silence traps, which are dangerous enough.
+- **Shard:** the game gave this cheap attack to 86 kinds of enemies (decision 30), and stops once ESC changes it. The NPC script gives it to the same 86.
+
+**Protection has two jobs.** Resistances prepare you for a dungeon and last 5 or 10 minutes. Elemental shields hurt whoever hits you, for 60 s. *Why (Remmy):* the shields were "just a worse version of the elemental resistance spells".
+
+- **Elemental shields** are weaker and much cheaper, and `fElementalShieldMult` goes from 0.1 to 0.6. Claude suggested 0.5; Remmy chose 60%.
+- **Resistances** add up to 90% for an element, 45% for magicka and 125% for poison. Two steps were enough to be immune before.
+- **Barriers** keep their armor for about half the magicka, except Shield (5) and the First Barrier (10).
+
+**Harm that doesn't kill** costs what it is worth, measured in health saved: Weakness, Blind, Sound, Burden, fatigue and magicka spells. Attribute and skill drains cost 5 less.
+
+**Reflect and Spell Absorption** are a weak chance for 300 s instead of a strong one for 30 s. *Why (Remmy):* they were "broken", and should be a gamble that "will constantly cost you all your mana".
+
+**Rejected:**
+- *Reflect for 120 s* (Claude, so that a player can't have it up all the time): Remmy said "keep 300sg".
+- *Reflect at 25% per step:* Remmy lowered the chances twice.
+- *Resist Poison at 50, 70 and 90%:* the sum had to be 100 or 125%.
+- *A script against full immunity:* it was possible before too, for more magicka.
+
+*Known costs:*
+- The setting counts for every elemental shield in the game, also on enchanted items, homemade spells and enemies.
+- One Resist Poison protects less than before (30 to 55%, was 50 to 90%).
+- No spell gives a high chance to reflect any more. The scrolls still do.
+- Wild Reflect and Wild Spelldrinker are worse than the 8% spells for the same magicka. They only make sense as one more roll.
+- Cheap hindering spells stack: three Blinds or two Sounds can nearly stop one enemy. Enemies pay less for them too.
+- Three spells of the Tamriel Rebuilt patch (Force Wall, Weight of Guilt, Mephala's Web Bloom) follow that mod's costs and now look dear.
+
+**Not part of this:** new spells for creatures. Those ideas wait for Remmy's choice.

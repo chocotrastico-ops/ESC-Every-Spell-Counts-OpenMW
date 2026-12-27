@@ -6,10 +6,11 @@
 
 In vanilla Morrowind most spells for sale are too weak or too short to matter (the best Resist Common Disease spell gave 30% for 10 seconds), so players go straight to spellmaking. ESC keeps vanilla where it works and fixes what doesn't:
 
-- **Every spell has a purpose.** Buffs last long enough to use (most 300 s), harmful spells hit hard enough to beat casting damage twice, and no spell is matched or beaten by another for the same magicka. A few are odd or useless on purpose, and cost next to nothing.
+- **Every spell has a purpose.** Buffs last long enough to use (most 300 s), harmful spells hit hard enough to beat casting damage twice, and no spell is matched or beaten by another for the same magicka, except two gambles. A few are odd or useless on purpose, and cost next to nothing.
 - **Spells have a personality.** Fire burns on after the hit, frost lingers, shock hits a little harder, poison is slow and long, a threat worth preparing for. Curses last a whole fight. Vanilla's identical twins became creative variants.
 - **Magicka stays scarce, and spells can fail.** Costs are set by hand (auto-calc is off), mostly near vanilla. Cost is still the skill gate.
 - **Names that sort themselves.** `[DF1] Fireball` is Destruction, Fire, tier 1, and `[DF3+] Fire Storm` has a large area. Your spell list groups by school, then by what a spell does. [How to read a name](docs/SPELLS.md#how-to-read-a-name).
+- **Protection has two jobs.** Resistances last 5 minutes or more and prepare you for a dungeon. Elemental shields really hurt whoever hits you. The first steps are cheap, so warriors have something to cast too.
 - **Strong spells are earned.** Spells cost twice as much gold, making your own costs even more, and Paralyze, Absorb Health and Invisibility cost more magicka to put in your own spells.
 - **Antidotes are cheap and light:** 3 gold, weight 0.1.
 - **Scrolls are for using.** Most cost 40-120 gold and do one clear job; a few very powerful ones stay expensive.
@@ -19,14 +20,14 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 ## Status
 
-**Testing phase.** The plugin holds 495 spells (eleven of them new), 125 scrolls, 71 creatures, three antidotes, two game settings (spell and spellmaking prices) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
+**Testing phase.** The plugin holds 543 spells (eleven of them new), 125 scrolls, 71 creatures, three antidotes, three game settings (spell prices, spellmaking prices and the damage of elemental shields) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
 
 ## Versions
 
 | Part | Version |
 | --- | --- |
-| Installer (FOMOD) | 0.22.0 |
-| ESC - Every Spell Counts | 0.22.0 |
+| Installer (FOMOD) | 0.23.0 |
+| ESC - Every Spell Counts | 0.23.0 |
 
 The [patches](#patches-for-other-mods) have the same number since 0.21.0. Everything becomes 1.0.0 after Remmy has played it.
 
@@ -48,11 +49,11 @@ Each folder in `patches/` is a small separate mod. Install it only if you use th
 
 | Patch | Version | Made for | Needs, besides ESC | Spells |
 | --- | --- | --- | --- | --- |
-| [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | 0.22.0 | TR_Mainland 26.11a, Tamriel_Data 26.08 | `TR_Mainland.esm`, `Tamriel_Data.esm` | [72, sold by its vendors, and 10 creatures](patches/Tamriel%20Rebuilt/SPELLS.md) |
-| [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | 0.22.0 | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies, and 19 creatures](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
-| [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.22.0 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [150, cast by its enemies, and 18 creatures](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
-| [More Deadly Morrowind Denizens + Beware the Sixth House](patches/More%20Deadly%20Morrowind%20Denizens%20%2B%20Beware%20the%20Sixth%20House/) | 0.22.0 | both mods, same versions | both of their plugins | the same 168, and 37 creatures |
-| [All Patches](patches/All%20Patches/) | 0.22.0 | all three mods, same versions | all four of their plugins | the same 240, and 47 creatures |
+| [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | 0.23.0 | TR_Mainland 26.11a, Tamriel_Data 26.08 | `TR_Mainland.esm`, `Tamriel_Data.esm` | [72, sold by its vendors, and 10 creatures](patches/Tamriel%20Rebuilt/SPELLS.md) |
+| [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | 0.23.0 | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies, and 19 creatures](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
+| [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.23.0 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [150, cast by its enemies, and 18 creatures](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
+| [More Deadly Morrowind Denizens + Beware the Sixth House](patches/More%20Deadly%20Morrowind%20Denizens%20%2B%20Beware%20the%20Sixth%20House/) | 0.23.0 | both mods, same versions | both of their plugins | the same 168, and 37 creatures |
+| [All Patches](patches/All%20Patches/) | 0.23.0 | all three mods, same versions | all four of their plugins | the same 240, and 47 creatures |
 
 To install one by hand, add its folder as a data directory and enable its ESP **below** ESC and the mod it is for. The game doesn't start with a patch if one of the plugins it needs is missing. You can use all three together, or a merged patch **instead of** the separate ones that are in it.
 

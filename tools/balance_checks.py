@@ -19,7 +19,11 @@ from gen_npc_spell_data import APPLIED_ONCE, HARDCODED_FLAGS, NO_DURATION, NO_MA
 # spell ID -> why it may cost more than its homemade version
 DEARER_THAN_HOMEMADE: dict[str, str] = {}
 # (worse spell ID, better spell ID) -> why it may stay
-WORSE_COPIES: dict[tuple[str, str], str] = {}
+WORSE_COPIES: dict[tuple[str, str], str] = {
+    # Remmy's numbers (decision 37). OpenMW rolls each spell separately, so a second one is still worth casting.
+    ("wild reflect", "reflect"): "one more roll next to the other Reflect spells",
+    ("wild spelldrinker", "vivec's feast"): "one more roll next to the other Spell Absorption spells",
+}
 
 # scrolls outside the comparison: a test copy that is not in the game, and quest items
 SCROLLS_LEFT_ALONE = {"sc_chappy_sniper_test", "sc_hiddenkiller", "sc_chridittepanacea"}
@@ -49,6 +53,7 @@ OWN_STRENGTH: dict[tuple[str, str], str] = {
         ("sc_drathissoulrot", "DamageAttribute"), ("sc_blackdeath", "DamageHealth"), ("sc_reddeath", "AbsorbHealth"))},
     **{(i, e): "exceptional, and priced for it" for i, e in (
         ("sc_windwalker", "Levitate"), ("sc_ninthbarrier", "Shield"),
+        ("sc_ninthbarrier", "ResistFire"), ("sc_ninthbarrier", "ResistFrost"), ("sc_ninthbarrier", "ResistShock"),
         ("sc_greaterdomination", "CommandCreature"), ("sc_greaterdomination", "CommandHumanoid"),
         ("sc_supremedomination", "CommandCreature"), ("sc_supremedomination", "CommandHumanoid"))},
     **{("sc_black" + i, "DamageAttribute"): "5 is a scratch; a scroll has one try"
@@ -62,6 +67,9 @@ OWN_STRENGTH: dict[tuple[str, str], str] = {
     ("sc_gamblersprayer", "FortifyAttribute"): "the gamble",
     ("sc_bloodfire", "FortifyAttackBonus"): "a small bonus",
     ("sc_galmsesseal", "Lock"): "a door that stays shut",
+    **{(i, e): "the strength before decision 37: a scroll works once, a spell all day" for i, e in (
+        ("sc_selisfieryward", "FireShield"), ("sc_radiyasicymask", "FrostShield"), ("sc_stormward", "LightningShield"),
+        ("sc_salensvivication", "ResistPoison"))},
     ("sc_drathissoulrot", "Poison"): "3 per second, from before the poison rule for spells (decision 27); scrolls kept theirs",
 }
 

@@ -32,7 +32,7 @@ local function spawnGroup()
             -- Like a person from an older save, who still has a curse and an extra spell: ESC must take them away.
             if withEsc and types.NPC.record(npc).isAutocalc then
                 types.Actor.spells(npc):add('blood curse: fatigue')
-                types.Actor.spells(npc):add('touchdrain alteration')
+                types.Actor.spells(npc):add('touchdrain conjuration')
             end
             local angle, distance = (i - nextId) * 0.6, 400 + i - nextId
             npc:teleport(player.cell, player.position

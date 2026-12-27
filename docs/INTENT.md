@@ -139,6 +139,8 @@
 
 > "All creatures should be able to cast their spells." (2026-12-24)
 
+> "This is problematic; this mod [ESC] should address all harmful spells (such as blindness, burden, or paralysis) as well as those that deal damage. Elemental shields—even though their names might not suggest it—actually deal damage to the attacker." (2026-12-27, about spells that nobody sells)
+
 > "These are supposed to be mini-bosses, but I didn’t even know they could cast spells—it’s just poor design. […] redesign all these spells and give each one a creative gimmick (or at least something unique—the whole point is that "every spell should count," and right now, these clearly don’t)." (2026-12-24, about the seven Ash Vampires)
 
 > "[…] "Wrath" needs to be a debuff that lasts for the entire fight" (2026-12-24)
@@ -212,6 +214,18 @@
 > "I feel it's only a problem if it was intentional for those NPCs to cast those spells and they can no longer do so because of ESC." (2026-12-26, about people who fail their spells)
 
 > "make them last 5 sg insted. also 95% all of them [...] now the funtion of the spell is or stop a especific spell or pass a especific obsta like a lava river o a trap" (2026-12-26, about the wards)
+
+> "They need to be cheap enough in terms of Magicka to actually be worth using" and "right now, they're just a worse version of the elemental resistance spells" (2026-12-27, about the elemental shields)
+
+> "if you add them all together, they total 90% (not 100%), with each spell lasting 5 minutes", so that "you might choose to cast one or two before entering a dungeon" (2026-12-27, about Resist Fire, Frost and Shock)
+
+> "to give Warrior and Knight characters something to cast" (2026-12-27, why the first step of each kind of protection is so cheap)
+
+> "a way to indirectly boost magic damage" (2026-12-27, why Resist Magicka is only half as strong)
+
+> "I have an idea: some rather unusual spells. They're extremely powerful, but practically useless unless you stack them" (2026-12-27, about Reflect and Spell Absorption, after "nah this spell is broken, make no so usefull")
+
+> "I like the idea that a mage has a 1/20, 1/10, or even 3/20 chance to negate a spell—but if you want to play that gambling game, it will constantly cost you all your mana and require a high level of mysticism." (2026-12-27, about the same spells; the final chances are a little lower)
 
 ## 13. Sound
 
@@ -319,6 +333,8 @@
 
 > "In [ESC], you should reduce the gold cost of antidotes (poison-curing potions) to 3 gold, and also reduce their weight to 0.1. If you can find an in-game icon that looks good—perhaps a special bottle—that would be great; if not, that’s fine too (only if you happen to find an appropriate icon)." (2026-12-26)
 
+> It should "always be very good and inexpensive, as it functions as a preparation check" (2026-12-27, about Resist Poison)
+
 ## 18. Curses and the dead
 
 > "With the exception of "Ash Curse," you should redesign all curses to be long-duration effects (300 seconds). […] Each one would also deal a one-time attribute-damage effect upon impact (ranging from minor to severe)" (2026-12-24)
@@ -368,6 +384,10 @@
 > "should alos apply as the magika reduction is universal outside of magika exepcions" (2026-12-26, about the cost rule)
 
 > "Do not confuse this with the "potent poison" gimmick" (2026-12-25, about spells with several kinds of damage, which get no damage over time)
+
+> "make this 60%" (2026-12-27, about the part of an elemental shield that hurts whoever hits you)
+
+> "do not sound to intimidating, subtract 5 points from the Magika costs" (2026-12-27, about the weak drains)
 
 *Claude: the formulas that came out of this are in DESIGN §4.4 and §6.3. Remmy approved the poison rules by themselves and the rest with the whole list.*
 
