@@ -2,6 +2,17 @@
 
 Notable project and release changes are recorded here.
 
+## 0.19.0 — Fair Illusion costs, quick wards, and the Denizens' own design (2026-12-26)
+
+Decisions 32 and 33. ESC and the installer are 0.19.0. The patch for More Deadly Morrowind Denizens and the two merged patches are 0.14.0; the other two don't change.
+
+- **Invisibility** costs about what it did in vanilla: Brevusa's Averted Eyes 10 (was 20), Invisibility 30 (was 60), Concealment 80 (was 120), Hide 40 (was 80).
+- **Sanctuary** is stronger and cheaper, for 60 s: Sotha's Grace 10 for 3 magicka (was 1-20 for 10), Sanctuary 25 for 15 (was 20 for 25), Father's Hand 5-25 for 5 (was 5-40 for 30 s, 20 magicka).
+- **Blind** spells that are for sale are all by touch: Crying Eye 25 for 2 magicka (was 20 at range for 5), Alad's Caliginy 50 for 30 (was 25), Erelvam's Wild Sty 5-75 for 10 (was 20-60 for 15). Elevram's Sty and Baleful Suffering, two scrolls, follow them.
+- **Paralysis** lasts 3 s for 10 magicka (was 5 s for 25) and **Medusa's Gaze** 8 s for 40 (was 15 s for 75).
+- **Wards** block 95% for 5 seconds, to stop one spell or pass one trap: Flameguard, Frostguard and Shockguard for 7 magicka (were 30 s for 75), Poisonguard for 3 (was 600 s for 25), Magickguard for 4 (was 50% for 300 s, 45 magicka).
+- **More Deadly Morrowind Denizens:** the enemies' spells have the mod's own effects again, except for four that Remmy redesigned and two poisonous ones. Fights are more dangerous: paralysis lasts up to 10 s and can come again at once. Paralysis spells no longer fail because of a drain that the patch had added.
+
 ## 0.18.0 — Fair Sound and cheaper Silence (2026-12-26)
 
 Decision 31. ESC and the installer are 0.18.0. The patches don't change.

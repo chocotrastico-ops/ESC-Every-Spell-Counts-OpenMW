@@ -220,12 +220,12 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 
 | Spell | Effect | Range | Magicka | Skill | Gold |
 | --- | --- | --- | --- | --- | --- |
-| [IA1] Sotha's Grace | Sanctuary 1-20 for 60 s | Self | 10 | 31 | 200 |
-| [IA2] Sanctuary | Sanctuary 20 for 60 s | Self | 25 | 39 | 500 |
-| [IA?] Father's Hand | Sanctuary 5-40 for 30 s | Self | 20 | 36 | 400 |
-| [IB1] Crying Eye | Blind 20% for 30 s | Target | 5 | 29 | 100 |
-| [IBT2] Alad's Caliginy | Blind 50% for 30 s | Touch | 25 | 39 | 500 |
-| [IBT?] Erelvam's Wild Sty | Blind 20-60% for 30 s | Touch | 15 | 34 | 300 |
+| [IA1] Sotha's Grace | Sanctuary 10 for 60 s | Self | 3 | 28 | 60 |
+| [IA2] Sanctuary | Sanctuary 25 for 60 s | Self | 15 | 34 | 300 |
+| [IA?] Father's Hand | Sanctuary 5-25 for 60 s | Self | 5 | 29 | 100 |
+| [IBT1] Crying Eye | Blind 25% for 30 s | Touch | 2 | 27 | 40 |
+| [IBT2] Alad's Caliginy | Blind 50% for 30 s | Touch | 30 | 41 | 600 |
+| [IBT?] Erelvam's Wild Sty | Blind 5-75% for 30 s | Touch | 10 | 31 | 200 |
 | [IC&] Shadow Weave | Chameleon 20% for 60 s + Sanctuary 20 for 60 s | Self | 35 | 44 | 700 |
 | [IC1] Chameleon | Chameleon 10% for 30 s | Self | 10 | 31 | 200 |
 | [IC2] Shadow Form | Chameleon 6-15% for 40 s | Self | 15 | 34 | 300 |
@@ -237,18 +237,18 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [IF] Frenzy Creature | Frenzy Creature 55 for 10 s | Target | 10 | 31 | 200 |
 | [IFT] Frenzy Beast | Frenzy Creature 55 for 10 s | Touch | 5 | 29 | 100 |
 | [IGT] Frenzying Touch | Frenzy Humanoid 55 for 10 s | Touch | 15 | 34 | 300 |
-| [II&] Hide | Invisibility for 30 s + Chameleon 10% for 60 s | Self | 80 | 66 | 1,600 |
-| [II1] Brevusa's Averted Eyes | Invisibility for 10 s | Self | 20 | 36 | 400 |
-| [II2] Invisibility | Invisibility for 30 s | Self | 60 | 56 | 1,200 |
-| [II3] Concealment | Invisibility for 90 s | Self | 120 | 86 | 2,400 |
+| [II&] Hide | Invisibility for 30 s + Chameleon 10% for 60 s | Self | 40 | 46 | 800 |
+| [II1] Brevusa's Averted Eyes | Invisibility for 10 s | Self | 10 | 31 | 200 |
+| [II2] Invisibility | Invisibility for 30 s | Self | 30 | 41 | 600 |
+| [II3] Concealment | Invisibility for 90 s | Self | 80 | 66 | 1,600 |
 | [IK] Calm Humanoid | Calm Humanoid 30 for 10 s | Target | 23 | 38 | 460 |
 | [IKT] Calming Touch | Calm Humanoid 30 for 10 s | Touch | 15 | 34 | 300 |
 | [IL] Light | Light 20 for 300 s | Self | 5 | 29 | 100 |
 | [IM1] Charm Mortal | Charm 10 for 5 s | Target | 20 | 36 | 400 |
 | [IMT2] Charming Touch | Charm 20 for 5 s | Touch | 30 | 41 | 600 |
 | [IN] Night-Eye | Night Eye 20 for 300 s | Self | 10 | 31 | 200 |
-| [IP2] Medusa's Gaze | Paralyze for 15 s | Target | 75 | 64 | 1,500 |
-| [IPT1] Paralysis | Paralyze for 5 s | Touch | 25 | 39 | 500 |
+| [IP2] Medusa's Gaze | Paralyze for 8 s | Target | 40 | 46 | 800 |
+| [IPT1] Paralysis | Paralyze for 3 s | Touch | 10 | 31 | 200 |
 | [IQ1] Silence | Silence for 10 s | Target | 15 | 34 | 300 |
 | [IQ2] Far Silence | Silence for 20 s | Target | 30 | 41 | 600 |
 | [IR&] Rally Humanoid | Rally Humanoid 85 for 30 s + Restore Fatigue 5 for 30 s | Target | 10 | 31 | 200 |
@@ -358,7 +358,7 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [RH2] Strong Resist Fire | Resist Fire 50% for 300 s | Self | 60 | 56 | 1,200 |
 | [RH3] Great Resist Fire | Resist Fire 75% for 300 s | Self | 110 | 81 | 2,200 |
 | [RH?] Variable Resist Fire | Resist Fire 25-50% for 30 s | Self | 20 | 36 | 400 |
-| [RH^] Flameguard | Resist Fire 95% for 30 s | Self | 75 | 64 | 1,500 |
+| [RH^] Flameguard | Resist Fire 95% for 5 s | Self | 7 | 30 | 140 |
 | [RKA1] Fortify Alchemy | Fortify Alchemy 5 for 300 s | Self | 20 | 36 | 400 |
 | [RKA2] Sublime Wisdom | Fortify Alchemy 10 for 300 s | Self | 40 | 46 | 800 |
 | [RKA3] Sublime Wisdom | Fortify Alchemy 20 for 300 s | Self | 80 | 66 | 1,600 |
@@ -386,14 +386,14 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [RM1] Resist Magicka | Resist Magicka 10% for 300 s | Self | 5 | 29 | 100 |
 | [RM2] Strong Resist Magicka | Resist Magicka 20% for 300 s | Self | 15 | 34 | 300 |
 | [RM3] Great Resist Magicka | Resist Magicka 30% for 300 s | Self | 25 | 39 | 500 |
-| [RM4] Magickguard | Resist Magicka 50% for 300 s | Self | 45 | 49 | 900 |
 | [RM?] Variable Resist Magicka | Resist Magicka 10-85% for 20 s | Self | 10 | 31 | 200 |
+| [RM^] Magickguard | Resist Magicka 95% for 5 s | Self | 4 | 28 | 80 |
 | [RN] Powerwell | Fortify Magicka 50 for 300 s | Self | 25 | 39 | 500 |
 | [RO1] Resist Poison | Resist Poison 50% for 600 s | Self | 5 | 29 | 100 |
 | [RO2] Strong Resist Poison | Resist Poison 70% for 600 s | Self | 10 | 31 | 200 |
 | [RO3] Greater Resist Poison | Resist Poison 90% for 600 s | Self | 20 | 36 | 400 |
-| [RO4^] Poisonguard | Resist Poison 95% for 600 s | Self | 25 | 39 | 500 |
 | [RO?] Variable Resist Poison | Resist Poison 25-95% for 30 s | Self | 10 | 31 | 200 |
+| [RO^] Poisonguard | Resist Poison 95% for 5 s | Self | 3 | 28 | 60 |
 | [RP1] Cure Poison | Cure Poison | Self | 5 | 29 | 100 |
 | [RP2&] Balyna's Antidote | Cure Poison + Resist Poison 50% for 60 s | Self | 10 | 31 | 200 |
 | [RP3&] Panacea | Cure Poison + Cure Common Disease + Cure Blight Disease | Self | 70 | 61 | 1,400 |
@@ -418,7 +418,7 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [RW2] Strong Resist Frost | Resist Frost 50% for 300 s | Self | 60 | 56 | 1,200 |
 | [RW3] Great Resist Frost | Resist Frost 75% for 300 s | Self | 110 | 81 | 2,200 |
 | [RW?] Variable Resist Frost | Resist Frost 25-50% for 30 s | Self | 20 | 36 | 400 |
-| [RW^] Frostguard | Resist Frost 95% for 30 s | Self | 75 | 64 | 1,500 |
+| [RW^] Frostguard | Resist Frost 95% for 5 s | Self | 7 | 30 | 140 |
 | [RX1] Strong Resist Corprus | Resist Corprus 45% for 600 s | Self | 50 | 51 | 1,000 |
 | [RX2] Great Resist Corprus | Resist Corprus 75% for 600 s | Self | 75 | 64 | 1,500 |
 | [RX?] Variable Resist Corprus | Resist Corprus 35-70% for 60 s | Self | 39 | 46 | 780 |
@@ -426,4 +426,4 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [RZ2] Strong Resist Shock | Resist Shock 50% for 300 s | Self | 60 | 56 | 1,200 |
 | [RZ3] Great Resist Shock | Resist Shock 75% for 300 s | Self | 110 | 81 | 2,200 |
 | [RZ?] Variable Resist Shock | Resist Shock 25-50% for 30 s | Self | 20 | 36 | 400 |
-| [RZ^] Shockguard | Resist Shock 95% for 30 s | Self | 75 | 64 | 1,500 |
+| [RZ^] Shockguard | Resist Shock 95% for 5 s | Self | 7 | 30 | 140 |
