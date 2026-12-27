@@ -627,6 +627,38 @@ Remmy's order of steps, "a complex, intellectual, and creative design process", 
 
 **Tested** in OpenMW 0.51 for both decisions: every spell and scroll works, the spells that people know didn't change, and all patches load and match their tables. By calculation, no Denizen fails a spell of the mod more often than without the patch. **Not tested:** real play, and any fight.
 
+## 34. No useless spells for enemies, and less poison (2026-12-27)
+
+For ESC 0.20.0. In a test, 65 people of the main game fought the player until their magicka ran out. Three things stood out, and Remmy decided about each:
+
+1. **Two Blinds that add up to 90%** (Blind and Alad's Caliginy). Remmy: "Intentional—this is great". No change.
+2. **Magicka spent on lowering Willpower or Personality.** Remmy: "it would be a good idea to remove those spells that are useless in combat from the pool", and then: "remove all absorve skill or atribute". The pool has no spell that absorbs a skill.
+3. **Two or three long poisons in a row.** Remmy: "it would be good to remove one of the poison spells from the pool". Claude chose **Viperbolt**: Poisonbloom does nearly the same, and Deadly Poison differs because it is by touch.
+
+**The rule:** auto-stat people who don't sell spells never get the spells in the list `USELESS` in `npc_spells.lua`: all Absorb Attribute, whatever lowers Willpower or Personality, five drains of skills that no fight needs, and Viperbolt. Sellers and hand-written lists keep them.
+
+**How the places are filled:** the script picks twice, with and without these spells, and gives both results minus the list. *Why twice:* vanilla's rules drop the cheapest spell of all schools when a school is full, so picking only without them took Daedric Bite or Vivec's Wrath from 32 people each.
+
+**In the main game** 207 kinds of people change. They lose 3.0 spells each on average and get 3.3 others, most often Detect Creature, Lightning Bolt, Daedric Bite, Vivec's Feast and Summon Scamp. Nobody loses a spell that isn't on the list, and nobody ends up without spells.
+
+**Fire and resistances.** Remmy asked whether enemies choose fire by your resistances, and wanted a small buff for fire if they don't. They do. In 80 fights in OpenMW 0.51, eight people fought a player of each race. All of them know fire spells:
+
+| The player's race | Resistance to fire | Fire spells cast | Frost |
+| --- | --- | --- | --- |
+| Dark Elf | 75 | 0 | 9 |
+| High Elf | -50 (also frost and shock -25) | 9 | 7 |
+| Nord | 0 (frost 100, shock 50) | 11 | 0 |
+| the seven others | 0 | 7 or 8 | 2 to 8 |
+
+Fire also hurts as it should: people of eight races took what the spells promise, Dark Elves about a quarter of it, and High Elves about one and a half times as much. **So fire got no buff.**
+
+**Known costs**
+- **Poison stays common:** whoever knew all three poisons still knows two.
+- **Enemies are a bit stronger,** because they waste less magicka. *Seen in the engine:* the same 65 people fought once with 0.19.0 and once with the new pool. Damage spells got 26% of the magicka instead of 23%, poison 22% instead of 29%. Useless spells were cast only by the two people with a hand-written list. Nine kinds of people still cast two poisons in a row, before it was 13.
+- Absorbing Strength, Speed or Agility did have some use. Enemies can still lower these with spells such as Strength Leech and Torpor.
+
+**Tested** in OpenMW 0.51: all 3,040 people of the main game against 0.19.0, the engine tests, and the fights above. In the fights the test itself rolled the hits of thrown spells, because the game's models are missing there. **Not tested:** real play, a real old save, and Tamriel Rebuilt's people.
+
 ## Parked
 
 - **Random strengths that hardly vary** (DESIGN §2.15): about 98 effects have a range and vanilla's 1 s. Writing 0 s would make them real gambles, for you and for enemies. Found while testing the curses; not decided.
@@ -654,3 +686,4 @@ Remmy's order of steps, "a complex, intellectual, and creative design process", 
 | 2026-12-26 | Decision 31 added: Sound and Silence at vanilla's costs, one Sound effect per spell. |
 | 2026-12-26 | Decision 32 added: Invisibility, Sanctuary, Blind and Paralyze at vanilla's costs, and wards for 5 s. Replaces the dearer costs of decision 9 for them. |
 | 2026-12-26 | Decision 33 added: the Denizens keep their author's design (replaces part of 27). |
+| 2026-12-27 | Decision 34 added: enemies lose spells that are useless in a fight, and Viperbolt. |
