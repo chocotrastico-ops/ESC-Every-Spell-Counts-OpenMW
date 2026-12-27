@@ -343,6 +343,8 @@
 
 > "fix the numbres balance nerf/buff logicaly per tier" (2026-12-26, about the curses)
 
+> "Make sure all curses are ranged (as they should be)." (2026-12-27, because it also stops "ghosts wasting time chasing")
+
 ## 19. Damage and cost
 
 > "Fire damage: +20% of the original damage, applied as an additional effect over 5 seconds." "Frost damage: +10% of the original damage, applied as an additional effect over 3 seconds." "Poison damage: Disregard the vanilla damage values; instead, apply 1–3 points (depending on the tier) over a long duration" (2026-12-25, "for vanilla damage spells only")
@@ -370,5 +372,7 @@
 > "Create two additional versions of the patch: one that merges MDMD and BWO6, and another that merges all three patches, including the patch for TR." (2026-12-26)
 
 > "add al patch options on the first page and no "do this" page as is not necesary" (2026-12-26, about the installer)
+
+> "Make sure all patches are up to date with .20" (2026-12-27)
 
 *Claude: "BWO6" is read as Beware the Sixth House.*

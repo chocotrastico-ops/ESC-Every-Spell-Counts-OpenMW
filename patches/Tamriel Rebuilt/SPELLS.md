@@ -39,7 +39,7 @@ The 72 spells that Tamriel Rebuilt's vendors sell, as they are in **[ESC] - [Tam
 | [DS4] Lightning | Shock Damage 1-25 for 5 s | Target | 25 | 500 | TR's damage. 25, like the shock spells for sale. |
 | [DST6+] Conduction | Shock Damage 47-102, area 10 + Shock Damage 23-48, area 20 + Shock Damage 12-25, area 30 | Touch | 40 | 800 | TR's damage. 0s: it rolls once, as in TR. Only the cost follows ESC. |
 | [DST&] Light that Burns | Shock Damage 1-10 for 10 s + Light 20 for 10 s | Touch | 20 | 400 | TR's damage. Only the cost follows ESC. |
-| [DST&] Thunderclap | Shock Damage 35-45 for 2 s, area 10 + Sound 80% for 5 s, area 10 | Touch | 50 | 1000 | TR's damage. Sound 80, the top step in ESC. |
+| [DST&] Thunderclap | Shock Damage 35-45 for 2 s, area 10 + Sound 60% for 5 s, area 10 | Touch | 50 | 1000 | TR's damage and TR's Sound 60. It was 80 while that was ESC's top step. |
 | [DS&] Sigillah's Mind Blast | Shock Damage 68-124, area 15 + Absorb Health 10-27, area 15 + Absorb Intelligence 40 for 3 s, area 15 | Target | 60 | 1200 | TR's damage. 0s: it rolls once, as in TR. The absorb is TR's 3 s: a longer one stopped the next cast. |
 | [DPT&] Poison Sting | Poison 6 for 4 s + Paralyze for 2 s | Touch | 15 | 300 | TR's numbers: a slow poison stopped the skyrender's next sting. |
 | [DPT!] Poison of Mephala | Poison 1 for 120 s + Blind 25% for 120 s | Touch | 25 | 500 | Remmy: a potent poison. Poison 1 and Blind 25, both for 120 s (Remmy's numbers). |
@@ -53,13 +53,13 @@ The 72 spells that Tamriel Rebuilt's vendors sell, as they are in **[ESC] - [Tam
 | --- | --- | --- | --- | --- | --- |
 | [IL~] Azura's Light | Light 50 for 300 s | Self | 10 | 200 | Adventure length, and brighter than ESC's Light (20 for 5 magicka). |
 | [IN~] Orc's Eye | Night Eye 50 for 300 s | Self | 15 | 300 | Stronger than Night-Eye (20), and 300 s like it. |
-| [IBT3] Blindfold | Blind 100% for 30 s | Touch | 60 | 1200 | The gimmick is total blindness, so it stays 100. 30 s like ESC's Blind. TR's cost. |
-| [IBT&] Arvs' Confounding | Sound 40% for 30 s + Blind 50% for 30 s + Damage Agility 10 | Touch | 60 | 1200 | TR's numbers, but as long as ESC's Sound and Blind. TR's cost. |
-| [IB&] Light that Blinds | Blind 80% for 30 s, area 15 + Light 50 for 30 s, area 15 | Target | 90 | 1800 | 30 s like ESC's Blind. |
-| [IPT2] Living Statue | Paralyze for 15 s | Touch | 45 | 900 | Slightly shorter (was 20 s) and dearer (was 30). ESC's price for 20 s would be 85. |
-| [IP1] Halt | Paralyze for 12 s, area 15 | Target | 75 | 1500 | Slightly shorter (was 15 s) and dearer (was 60). |
-| [IP&] Light that Holds | Paralyze for 15 s, area 10 + Light 50 for 15 s, area 10 | Target | 75 | 1500 | Slightly shorter (was 20 s) and dearer (was 60). |
-| [IP&+] Dazzling Flourish | Paralyze for 5 s, area 10 + Light 50 for 10 s, area 25 + Sound 40% for 5 s, area 25 | Target | 65 | 1300 | Almost the same, with ESC's Sound step. |
+| [IBT3] Blindfold | Blind 100% for 30 s | Touch | 50 | 1000 | The gimmick is total blindness, so it stays 100. 30 s like ESC's Blind. ESC's Illusion formula of 0.19.0 on TR's cost (60). |
+| [IBT&] Arvs' Confounding | Sound 40% for 30 s + Blind 50% for 30 s + Damage Agility 10 | Touch | 50 | 1000 | TR's numbers, but as long as ESC's Sound and Blind. ESC's Illusion formula of 0.19.0 on TR's cost (60). |
+| [IB&] Light that Blinds | Blind 80% for 30 s, area 15 + Light 50 for 30 s, area 15 | Target | 80 | 1600 | 30 s like ESC's Blind. ESC's Illusion formula of 0.19.0 on TR's cost (90). |
+| [IPT2] Living Statue | Paralyze for 15 s | Touch | 30 | 600 | Slightly shorter (was 20 s). ESC's Illusion formula of 0.19.0 on TR's cost (30). |
+| [IP1] Halt | Paralyze for 12 s, area 15 | Target | 50 | 1000 | Slightly shorter (was 15 s). ESC's Illusion formula of 0.19.0 on TR's cost (60). |
+| [IP&] Light that Holds | Paralyze for 15 s, area 10 + Light 50 for 15 s, area 10 | Target | 50 | 1000 | Slightly shorter (was 20 s). ESC's Illusion formula of 0.19.0 on TR's cost (60). |
+| [IP&+] Dazzling Flourish | Paralyze for 5 s, area 10 + Light 50 for 10 s, area 25 + Sound 40% for 5 s, area 25 | Target | 50 | 1000 | Almost the same, with ESC's Sound step. ESC's Illusion formula of 0.19.0 on TR's cost (62). |
 | [IMT3] Alluring Speech | Charm 60 for 5 s | Touch | 80 | 1600 | The strongest Charm for sale, three times Charming Touch (20 for 30 magicka). 5 s is one talk. TR's cost. |
 | [IET] Serene Nature | Calm Creature 30 for 10 s | Touch | 15 | 300 | The same as Calming Touch, for creatures. 10 calmed almost nothing. |
 | [IRT~+] Steadfast | Rally Humanoid 85 for 30 s, area 20 | Touch | 10 | 200 | ESC's Rally strength, for a whole group. |
@@ -68,9 +68,9 @@ The 72 spells that Tamriel Rebuilt's vendors sell, as they are in **[ESC] - [Tam
 | [IDT&] Skein of Convulsion | Demoralize Creature 85 for 30 s + Demoralize Humanoid 85 for 30 s | Touch | 75 | 1500 | A long panic: 30 s as in TR, where ESC's fear lasts 10. TR's cost. |
 | [ID&] Light that Scatters | Demoralize Creature 85 for 10 s, area 15 + Demoralize Humanoid 85 for 10 s, area 15 + Turn Undead 85 for 10 s, area 15 + Light 50 for 10 s, area 15 | Target | 45 | 900 | 85, for creatures, people and undead. Near TR's cost. |
 | [IDT&] Confusion | Rally Creature 10-100 for 20 s + Demoralize Creature 10-100 for 20 s + Rally Humanoid 10-100 for 20 s + Demoralize Humanoid 10-100 for 20 s + Frenzy Creature 10-100 for 20 s + Frenzy Humanoid 10-100 for 20 s | Touch | 25 | 500 | The gamble: fear, rage or nothing. At 1-10 it did almost nothing. TR's length and cost. |
-| [IA3^] Etherealness | Sanctuary 100 for 10 s | Self | 50 | 1000 | Unchanged: the gimmick is being perfect. |
+| [IA3^] Etherealness | Sanctuary 100 for 10 s | Self | 40 | 800 | The gimmick is being perfect. ESC's Illusion formula of 0.19.0 on TR's cost (50). |
 | [IC^] Dravayn's Obscure Visage | Chameleon 100% for 20 s | Self | 80 | 1600 | Unchanged: the gimmick is being perfect. One letter shorter to fit. |
-| [II&] Spider's Crawl | Invisibility for 150 s + Drain Speed 40 for 150 s | Self | 65 | 1300 | Slightly shorter (was 180 s) and dearer (was 50), but you really crawl. |
+| [II&] Spider's Crawl | Invisibility for 150 s + Drain Speed 40 for 150 s | Self | 40 | 800 | Slightly shorter (was 180 s), but you really crawl. ESC's Illusion formula of 0.19.0 on TR's cost (50). |
 
 ## Mysticism
 

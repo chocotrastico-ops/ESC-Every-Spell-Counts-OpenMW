@@ -687,3 +687,21 @@ Fire also hurts as it should: people of eight races took what the spells promise
 | 2026-12-26 | Decision 32 added: Invisibility, Sanctuary, Blind and Paralyze at vanilla's costs, and wards for 5 s. Replaces the dearer costs of decision 9 for them. |
 | 2026-12-26 | Decision 33 added: the Denizens keep their author's design (replaces part of 27). |
 | 2026-12-27 | Decision 34 added: enemies lose spells that are useless in a fight, and Viperbolt. |
+
+## 35. All curses are ranged, and one version for everything (2026-12-27)
+
+For ESC and all patches 0.21.0. Remmy met Ancestor Ghosts that used only one of their two spells, with the merged patch for the Denizens and the Sixth House.
+
+**What was wrong:** no patch changes a ghost or a curse. It was ESC itself. Ghost Curse was by touch, and the AI rates a curse of 300 s far above Ghostly Chill. So the ghost ran after the player until the curse landed, and only then threw Chill. This follows from the code of OpenMW 0.51; it wasn't seen in a test fight.
+
+**Curses** (Remmy: "Make sure all curses are ranged (as they should be)"): 24 were by touch and are ranged now: Ghost Curse, ten Curses, ten Dread Curses and the three Ash Curses. Their effects and magicka stay. The tags lose the T.
+
+- *Known cost:* you can't avoid a curse any more by keeping your distance, only by dodging, resisting or dispelling it. Undead and Daedra with touch curses open their fights from afar.
+
+**The patches against ESC 0.20.0:**
+
+- **Tamriel Rebuilt** was behind. Nine of its Illusion spells still followed the dear costs that Remmy took back in decision 32, and Thunderclap's Sound followed a step that ESC no longer has. The costs now follow the formula of decision 32, with TR's cost as C. Their strength and duration stay. Thunderclap has TR's own Sound 60 again.
+- **Beware the Sixth House** and **More Deadly Morrowind Denizens** needed no change of a spell or a creature.
+- **All parts share one version number now,** so that you see at once whether they fit together.
+
+**Not covered:** the mod's own touch curses in Tamriel Rebuilt keep their reach (DESIGN §17). *MDMD - Creatures Add-On* gives ghosts, bonewalkers, bonelords, Dremora and Hungers its own spells instead of ESC's when it loads below ESC.
