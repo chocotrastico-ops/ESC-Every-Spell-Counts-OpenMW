@@ -9,6 +9,7 @@ Decision 39. ESC, the installer and all patches are 0.25.0.
 - **Enemies get their spells from ESC's own table** instead of vanilla's rules. A mage knows the best spell for each job of the schools of their class, about 9 instead of 24, and every one has a use in a fight. No spell costs more than a third of their magicka.
 - **Similar mages differ:** up to four equal spells share a job, and each person always gets the same one.
 - **Every enemy with Destruction as a class skill knows a poison.**
+- **Three new spells that only enemies know,** for mages who are too weak for the better ones: the poisons Netch Sting (1-2 for 60 s, 25 magicka) and Scathebloom (1-2 for 75 s, 30), and Blood Tithe (Absorb Health 5-25 by touch, 15).
 - **Elemental shields are back for enemies,** one for each mage of Alteration. So is Viperbolt.
 - **Only Toxic Cloud poisons an area.** Poison, Poisonbloom, Viperbolt and Corruption (Denizens patch) hit one target. Enemies whose spells the game picks no longer get Toxic Cloud, because it hit their friends.
 - **No enemy knows Rapid Regenerate** any more, not even the 11 whose spells Bethesda chose by hand. Those people keep the rest of their list as in 0.24.0.

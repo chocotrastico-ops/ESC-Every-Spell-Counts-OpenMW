@@ -350,6 +350,8 @@
 
 *Claude: "always on the receiving end of a poison spell" is read as: an enemy mage with Destruction always gets a poison spell to cast.*
 
+> "Create two poison spells of a similar tier, with comparable damage—slightly weaker and cheaper—so that NPCs can use a poison spell without depleting all their mana. While you're at it, you could do the same for various other spells that might be underrepresented or too weak (or to powerfull) for the mage casting them (this is just a suggestion)." (2026-12-27, about mages who can't pay for Poisonbloom)
+
 > "In [ESC], you should reduce the gold cost of antidotes (poison-curing potions) to 3 gold, and also reduce their weight to 0.1. If you can find an in-game icon that looks good—perhaps a special bottle—that would be great; if not, that’s fine too (only if you happen to find an appropriate icon)." (2026-12-26)
 
 > It should "always be very good and inexpensive, as it functions as a preparation check" (2026-12-27, about Resist Poison)

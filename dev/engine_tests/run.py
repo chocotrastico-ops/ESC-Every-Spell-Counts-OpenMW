@@ -200,7 +200,7 @@ def test_npcs(args, work: Path) -> bool:
         elif npc.auto:
             enemies += 1
             extra, missing = wrong_picks(npc, table)
-            others.update({s: others.get(s, 0) + 1 for s in extra - pool if "curse" not in s})  # given by a script, such as the vampires'
+            others.update({s: others.get(s, 0) + 1 for s in extra - known if "curse" not in s})  # given by a script, such as the vampires'
             extra = {s for s in extra if s in pool or "curse" in s}
             if npc.unsure:  # the test sees other skills than ESC did, so it only checks that the spells are from the table
                 unsure += 1

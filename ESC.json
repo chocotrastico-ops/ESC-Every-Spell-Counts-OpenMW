@@ -6,7 +6,7 @@
     "file_type": "Esp",
     "author": "chocotrastico-ops",
     "description": "ESC - Every Spell Counts 0.25.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
-    "num_objects": 847,
+    "num_objects": 850,
     "masters": [
       [
         "Morrowind.esm",
@@ -4977,6 +4977,29 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "esc_blood_tithe",
+    "name": "[MHT~] Blood Tithe",
+    "effects": [
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 5,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "esc_deadlands_brand",
     "name": "[DF&] Deadlands Brand",
     "effects": [
@@ -5358,6 +5381,52 @@
     "data": {
       "spell_type": "Spell",
       "cost": 90,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_netch_sting",
+    "name": "[DP2] Netch Sting",
+    "effects": [
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 25,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_scathebloom",
+    "name": "[DP2] Scathebloom",
+    "effects": [
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 75,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 30,
       "flags": ""
     }
   },

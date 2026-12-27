@@ -810,13 +810,22 @@ For ESC and all patches 0.25.0. Remmy wanted "more control over which spells NPC
 - **One poison cloud** (Remmy): Poison, Poisonbloom and Viperbolt hit one target (they had 5, 20 and 5 ft), and so does Corruption in the Denizens patch (10 ft). *Why:* they "end up poisoning fellow bandits". Toxic Cloud keeps its 35 ft, and enemies no longer get it for the same reason. Power, time and magicka don't change.
 - **Rapid Regenerate** goes from the 11 hand-written lists of enemies who have it. ESC had raised it from 38 to 85 magicka, and three of them couldn't cast it at all.
 
+**Three new spells for the gaps** (same day). In the first version of the table, 62 of the 234 mages with Destruction only had the weak Poison or Poisonous Touch, because Poisonbloom needs skill 50 and 40 magicka. Remmy asked for two poisons, "slightly weaker and cheaper", and suggested the same for other spells that are too weak, too rare or too strong for their mage. The numbers are in DESIGN §9.8.
+
+- **Netch Sting and Scathebloom** (Remmy's idea; numbers and names are Claude's): 50 of the 62 get one. It takes a quarter of their magicka on average, at most 30%. The poison is now one of the first three spells of 220 mages instead of 179.
+- **Blood Tithe** (Claude): 103 of the 334 mages had Righteousness as their health drain, the weakest one, and 41 of them repeated it four times or more in a fight. 82 now get Blood Tithe, half as strong again per cast and equally good for its magicka. They still repeat it, because they have little else.
+- **Looked at and left alone:** no spell costs more than a third, so none is too strong in that sense. The dearest are Viperbolt, Poisonbloom and Summon Clannfear, around 30%. The other jobs have a fitting spell at each step.
+- **Not filled:** a specialist in Alteration below 65 has no spell that hinders you, only shields. A weaker Burden would fit, but Remmy only wants the strongest one, for experts, and the AI would cast it before any poison.
+- *Rejected: letting poison cost up to half of the magicka.* That was Claude's first offer. Remmy preferred cheaper spells.
+
 **Rejected:**
 - *Only taking out the spells that are never cast:* nearly every mage would have a threat, but Nightblades would still fight like Destruction mages.
 - *A maximum skill:* not needed, because an enemy only gets the best spell for each job.
 
 *Known costs:*
-- A poison is the first spell of 123 of 201 mages who specialize in Destruction. It was 128 of 187 of those who had one. The rest have weak poisons, or a summon or Crushing Burden that the AI rates higher.
-- 62 of the 234 mages with Destruction only get the weak Poison or Poisonous Touch, because Poisonbloom is too hard or too dear for them. The AI rates these two low, so they come late in a fight. Claude offered Remmy a higher cost limit for poison.
+- A poison is the first spell of 123 of 201 mages who specialize in Destruction. It was 128 of 187 of those who had one. The rest start with a shield, a summon, a Blind or Crushing Burden, which the AI rates higher.
+- 12 of the 234 mages with Destruction only get the weak Poison or Poisonous Touch, because their skill is below 40. The AI rates these two low, so they come late in a fight.
+- Netch Sting and Scathebloom do 90 and 112 damage over their time. A few enemies of level 4 to 6 know them, so a new character without a cure can die of them.
 - Weak mages know fewer and weaker spells than before.
 - Nine people who aren't mages, such as three Knights with a small heal, lose the few weak spells they had, because their class has no school of magic or their skill is too low.
 - Poisonbloom costs as much as before and hits only one target, so for a player it lost something. Claude left the price alone, because Remmy only asked for the area.

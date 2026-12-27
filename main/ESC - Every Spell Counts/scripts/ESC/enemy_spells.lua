@@ -30,6 +30,7 @@ return {
             { 70, 'deadly poison [ranged]', 'potent poison' },
             { 60, 'deadly poison' },
             { 50, 'poisonbloom', 'viperbolt' },
+            { 40, 'esc_scathebloom', 'esc_netch_sting' }, -- ESC's own, cheaper than Poisonbloom
             { 20, 'poison', 'poisonous touch' }, -- low, so that nobody with this school goes without
         } },
         { job = 'fire', school = 'destruction', rows = {
@@ -107,6 +108,7 @@ return {
         -- Mysticism
         { job = 'drain life', school = 'mysticism', minor = true, rows = {
             { 50, 'absorb health', 'absorb health [ranged]' },
+            { 40, 'esc_blood_tithe' }, -- ESC's own, between the other two
             { 35, 'righteousness' },
         } },
         { job = 'remove effects', school = 'mysticism', rows = {
