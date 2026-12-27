@@ -87,7 +87,7 @@ local function report(npc)
         npc.recordId, table.concat(spells, ','), table.concat(schools, ','),
         dynamic.magicka(npc).base + dynamic.magicka(npc).modifier,
         table.concat(powers, ','), record.isAutocalc and 'auto' or 'by hand',
-        offers.Spells and 'spells' or offers.Barter and 'goods' or '', isVampire and 'vampire' or '',
+        offers.Spells and 'spells' or offers.Barter and 'goods' or '', (isVampire or not npc.enabled) and 'unsure' or '',
     }, '|'))
 end
 

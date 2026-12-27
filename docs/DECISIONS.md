@@ -816,6 +816,7 @@ For ESC and all patches 0.25.0. Remmy wanted "more control over which spells NPC
 
 *Known costs:*
 - A poison is the first spell of 123 of 201 mages who specialize in Destruction. It was 128 of 187 of those who had one. The rest have weak poisons, or a summon or Crushing Burden that the AI rates higher.
+- 62 of the 234 mages with Destruction only get the weak Poison or Poisonous Touch, because Poisonbloom is too hard or too dear for them. The AI rates these two low, so they come late in a fight. Claude offered Remmy a higher cost limit for poison.
 - Weak mages know fewer and weaker spells than before.
 - Nine people who aren't mages, such as three Knights with a small heal, lose the few weak spells they had, because their class has no school of magic or their skill is too low.
 - Poisonbloom costs as much as before and hits only one target, so for a player it lost something. Claude left the price alone, because Remmy only asked for the area.

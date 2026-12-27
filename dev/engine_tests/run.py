@@ -96,7 +96,7 @@ class Npc(NamedTuple):
     powers: set[str]  # the spells of the race
     auto: bool
     sells: str  # "spells", "goods" or nothing
-    vampire: bool  # scripts raise a vampire's skills after ESC chose its spells
+    unsure: bool  # its script raises its skills later (vampires) or hides it before its stats are complete
 
 
 class Row(NamedTuple):
@@ -124,10 +124,10 @@ def npc_spells(args, work: Path, with_esc: bool) -> tuple[dict[str, Npc], list[s
     names = lambda text: {s for s in text.split(",") if s}
     for line in lines:
         if line.startswith("NPC "):
-            npc, spells, schools, magicka, powers, stats, sells, vampire = line[4:].split("|")
+            npc, spells, schools, magicka, powers, stats, sells, unsure = line[4:].split("|")
             schools = [s.split("=") for s in schools.split(",")]
             result[npc] = Npc(names(spells), {s: float(v) for s, v, _ in schools}, {s: rank for s, _, rank in schools},
-                              float(magicka), names(powers), stats == "auto", sells, bool(vampire))
+                              float(magicka), names(powers), stats == "auto", sells, bool(unsure))
     return result, [line for line in dict.fromkeys(lines) if line.startswith(("TABLE ", "ROW "))]
 
 
@@ -189,9 +189,10 @@ def test_npcs(args, work: Path) -> bool:
                                       "have Destruction as a class skill and no poison", "know a hand-written spell that enemies may not know",
                                       "are wrong about Bandit's Cure")}
     lost, picks, no_poison, by_hand, cure = problems.values()
-    others, emptied, enemies, vampires = {}, [], 0, 0
+    others, emptied, enemies, unsure = {}, [], 0, 0
     for name, npc in sorted(esc.items()):
-        if (BANDITS_CURE in npc.spells) != (npc.skills["restoration"] >= 20 and not npc.sells):
+        knows_cure, should = BANDITS_CURE in npc.spells, npc.skills["restoration"] >= 20 and not npc.sells
+        if knows_cure != should and not (npc.unsure and should):  # a script may raise a vampire's Restoration too late
             cure.append(name)
         if npc.sells == "spells":
             if name in vanilla and vanilla[name].spells - npc.spells:
@@ -201,8 +202,8 @@ def test_npcs(args, work: Path) -> bool:
             extra, missing = wrong_picks(npc, table)
             others.update({s: others.get(s, 0) + 1 for s in extra - pool if "curse" not in s})  # given by a script, such as the vampires'
             extra = {s for s in extra if s in pool or "curse" in s}
-            if npc.vampire:  # the test sees other skills than ESC did, so it only checks that the spells are from the table
-                vampires += 1
+            if npc.unsure:  # the test sees other skills than ESC did, so it only checks that the spells are from the table
+                unsure += 1
                 extra, missing = extra - {s for rows in table[2].values() for row in rows for s in row.costs}, []
             if extra or missing:
                 picks.append(f"{name}: extra {', '.join(sorted(extra)) or 'none'}; missing {'; '.join(missing) or 'none'}")
@@ -216,7 +217,7 @@ def test_npcs(args, work: Path) -> bool:
                 by_hand.append(f"{name}: {', '.join(sorted(npc.spells & limits))}")
 
     print(f"npcs: {len(esc)} NPCs: {sum(npc.sells == 'spells' for npc in esc.values())} sell spells, {enemies} are enemies whose spells ESC picks, "
-          f"{vampires} of them vampires, who are checked less strictly")
+          f"{unsure} of them checked less strictly (vampires, and people whom a script hides)")
     for what, found in problems.items():
         print("".join(f"  {line}\n" for line in found[:20]), end="")
         print(f"npcs: {'FAILED' if found else 'ok'}, {len(found)} {what}")
