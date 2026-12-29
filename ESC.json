@@ -5,8 +5,8 @@
     "version": 1.3,
     "file_type": "Esp",
     "author": "chocotrastico-ops",
-    "description": "ESC - Every Spell Counts 0.25.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
-    "num_objects": 850,
+    "description": "ESC - Every Spell Counts 0.26.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
+    "num_objects": 967,
     "masters": [
       [
         "Morrowind.esm",
@@ -140,7 +140,7 @@
     "type": "Spell",
     "flags": "",
     "id": "Aryon_rest",
-    "name": "[DT4&] Aryon's Rest",
+    "name": "[DT2&] Aryon's Rest",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -165,7 +165,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -239,7 +239,7 @@
     "type": "Spell",
     "flags": "",
     "id": "Dratha_Spite",
-    "name": "[DD5&] Dratha's Spite",
+    "name": "[DD4&] Dratha's Spite",
     "effects": [
       {
         "magic_effect": "DamageAttribute",
@@ -272,15 +272,15 @@
     "type": "Spell",
     "flags": "",
     "id": "Fireball_large",
-    "name": "[DF2] Greater Fireball",
+    "name": "[DF2] Lesser Flamebolt",
     "effects": [
       {
         "magic_effect": "FireDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
-        "duration": 1,
+        "area": 1,
+        "duration": 0,
         "min_magnitude": 2,
         "max_magnitude": 40
       },
@@ -289,7 +289,7 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
+        "area": 1,
         "duration": 5,
         "min_magnitude": 1,
         "max_magnitude": 2
@@ -305,15 +305,15 @@
     "type": "Spell",
     "flags": "",
     "id": "Frostball_large",
-    "name": "[DC2] Greater Frostball",
+    "name": "[DC2] Lesser Frost Bolt",
     "effects": [
       {
         "magic_effect": "FrostDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
-        "duration": 1,
+        "area": 1,
+        "duration": 0,
         "min_magnitude": 2,
         "max_magnitude": 40
       },
@@ -322,7 +322,7 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
+        "area": 1,
         "duration": 3,
         "min_magnitude": 1,
         "max_magnitude": 1
@@ -457,7 +457,7 @@
     "type": "Spell",
     "flags": "",
     "id": "SP_HVaultTrap",
-    "name": "[DST6] Electrical Discharge",
+    "name": "[DST5] Electrical Discharge",
     "effects": [
       {
         "magic_effect": "ShockDamage",
@@ -1088,7 +1088,7 @@
     "type": "Spell",
     "flags": "",
     "id": "alit bite",
-    "name": "[DPT1] Alit Bite",
+    "name": "[DPT] Alit Bite",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -1096,15 +1096,15 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
+        "duration": 10,
         "min_magnitude": 1,
-        "max_magnitude": 1
+        "max_magnitude": 2
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 3,
-      "flags": ""
+      "cost": 5,
+      "flags": "ALWAYS_SUCCEEDS"
     }
   },
   {
@@ -1223,7 +1223,7 @@
     "type": "Spell",
     "flags": "",
     "id": "ash curse: fatigue",
-    "name": "[DT5&] Ash Curse: Fatigue",
+    "name": "[DT4&] Ash Curse: Fatigue",
     "effects": [
       {
         "magic_effect": "DamageFatigue",
@@ -1256,7 +1256,7 @@
     "type": "Spell",
     "flags": "",
     "id": "ash curse: health",
-    "name": "[DD6&] Ash Curse: Health",
+    "name": "[DD7&] Ash Curse: Health",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -1470,7 +1470,7 @@
     "type": "Spell",
     "flags": "",
     "id": "black hand",
-    "name": "[DDT1&] Black Hand",
+    "name": "[DDT2&] Black Hand",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -1478,7 +1478,7 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 10,
+        "duration": 30,
         "min_magnitude": 1,
         "max_magnitude": 1
       },
@@ -1488,14 +1488,14 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 10,
+        "duration": 30,
         "min_magnitude": 1,
         "max_magnitude": 2
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -1614,13 +1614,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "min_magnitude": 60,
+        "max_magnitude": 60
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -1983,7 +1983,7 @@
     "type": "Spell",
     "flags": "",
     "id": "brittlewind",
-    "name": "[DC5&] Brittlewind",
+    "name": "[DC7&] Brittlewind",
     "effects": [
       {
         "magic_effect": "FrostDamage",
@@ -2344,13 +2344,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -2367,13 +2367,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -2542,32 +2542,32 @@
     "type": "Spell",
     "flags": "",
     "id": "cruel firebloom",
-    "name": "[DF1] Cruel Firebloom",
+    "name": "[DF3&] Scorch",
     "effects": [
       {
         "magic_effect": "FireDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
-        "duration": 1,
-        "min_magnitude": 10,
-        "max_magnitude": 16
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 15,
+        "max_magnitude": 75
       },
       {
-        "magic_effect": "FireDamage",
+        "magic_effect": "WeaknessToFire",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
+        "area": 1,
         "duration": 5,
-        "min_magnitude": 1,
-        "max_magnitude": 1
+        "min_magnitude": 50,
+        "max_magnitude": 50
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -3178,15 +3178,15 @@
     "type": "Spell",
     "flags": "",
     "id": "daedric bite",
-    "name": "[DD3] Daedric Bite",
+    "name": "[DD3] Heartbolt",
     "effects": [
       {
         "magic_effect": "DamageHealth",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 0,
-        "duration": 1,
+        "area": 1,
+        "duration": 0,
         "min_magnitude": 50,
         "max_magnitude": 50
       }
@@ -3293,7 +3293,7 @@
     "type": "Spell",
     "flags": "",
     "id": "deadly poison",
-    "name": "[DPT3!] Deadly Poison",
+    "name": "[DPT4!] Greater Viperbite",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -3316,7 +3316,7 @@
     "type": "Spell",
     "flags": "",
     "id": "deadly poison [ranged]",
-    "name": "[DP3!] Deadly Poison",
+    "name": "[DP4!] Deadly Poison",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -3546,7 +3546,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dire shockball",
-    "name": "[DS5] Dire Shockball",
+    "name": "[DS3] Deathly Shock",
     "effects": [
       {
         "magic_effect": "ShockDamage",
@@ -3569,7 +3569,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dire weakness to fire",
-    "name": "[DI2] Dire Weakness to Fire",
+    "name": "[DI1&] Weakness to Elements",
     "effects": [
       {
         "magic_effect": "WeaknessToFire",
@@ -3577,14 +3577,34 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 60,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "WeaknessToFrost",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "WeaknessToShock",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -3592,15 +3612,35 @@
     "type": "Spell",
     "flags": "",
     "id": "dire weakness to frost",
-    "name": "[DY] Dire Weakness to Frost",
+    "name": "[DI2&] Weakness to Elements",
     "effects": [
+      {
+        "magic_effect": "WeaknessToFire",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
       {
         "magic_effect": "WeaknessToFrost",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 60,
+        "duration": 30,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "WeaknessToShock",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
         "min_magnitude": 50,
         "max_magnitude": 50
       }
@@ -3615,7 +3655,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dire weakness to magicka",
-    "name": "[DX] Dire Weakness to Magicka",
+    "name": "[DX3] Weakness to Magicka",
     "effects": [
       {
         "magic_effect": "WeaknessToMagicka",
@@ -3623,14 +3663,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 60,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "duration": 30,
+        "min_magnitude": 30,
+        "max_magnitude": 30
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -3638,7 +3678,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dire weakness to poison",
-    "name": "[DW] Dire Weakness to Poison",
+    "name": "[DW3] Weakness to Poison",
     "effects": [
       {
         "magic_effect": "WeaknessToPoison",
@@ -3646,7 +3686,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 60,
+        "duration": 30,
         "min_magnitude": 200,
         "max_magnitude": 200
       }
@@ -3661,22 +3701,42 @@
     "type": "Spell",
     "flags": "",
     "id": "dire weakness to shock",
-    "name": "[DV] Dire Weakness to Shock",
+    "name": "[DI3&] Weakness to Elements",
     "effects": [
+      {
+        "magic_effect": "WeaknessToFire",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      },
+      {
+        "magic_effect": "WeaknessToFrost",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      },
       {
         "magic_effect": "WeaknessToShock",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 60,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "duration": 30,
+        "min_magnitude": 100,
+        "max_magnitude": 100
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -3897,8 +3957,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 100,
-        "max_magnitude": 100
+        "min_magnitude": 200,
+        "max_magnitude": 200
       }
     ],
     "data": {
@@ -3926,7 +3986,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -3949,7 +4009,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -3972,7 +4032,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -3995,7 +4055,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -4018,7 +4078,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -4035,8 +4095,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 30,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "min_magnitude": 30,
+        "max_magnitude": 30
       },
       {
         "magic_effect": "DrainMagicka",
@@ -4074,7 +4134,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -4097,7 +4157,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -4120,7 +4180,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -4143,7 +4203,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -4209,7 +4269,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -4232,7 +4292,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -4255,7 +4315,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -4278,7 +4338,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -4301,7 +4361,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -4324,7 +4384,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -4347,7 +4407,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -4370,7 +4430,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -4393,7 +4453,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -4852,13 +4912,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -4977,6 +5037,39 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "esc_black_bolt",
+    "name": "[DD2&] Black Bolt",
+    "effects": [
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 20,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 20,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "esc_blood_tithe",
     "name": "[MHT~] Blood Tithe",
     "effects": [
@@ -4995,6 +5088,646 @@
       "spell_type": "Spell",
       "cost": 15,
       "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_catch_breath",
+    "name": "[RE1] Catch Breath",
+    "effects": [
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 2,
+        "min_magnitude": 25,
+        "max_magnitude": 75
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 2,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_cinderbrand",
+    "name": "[DF&+] Cinderbrand",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToFire",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 20,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 20,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 25,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_cryolysis",
+    "name": "[DP4&] Cryolysis",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 30,
+        "min_magnitude": 2,
+        "max_magnitude": 4
+      },
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 30,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_curse_of_madness",
+    "name": "[DAX!] Curse of Madness",
+    "effects": [
+      {
+        "magic_effect": "DamageAttribute",
+        "skill": "None",
+        "attribute": "Intelligence",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 0,
+        "max_magnitude": 3
+      },
+      {
+        "magic_effect": "DamageAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 0,
+        "max_magnitude": 3
+      },
+      {
+        "magic_effect": "DamageAttribute",
+        "skill": "None",
+        "attribute": "Personality",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 0,
+        "max_magnitude": 3
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 0,
+        "max_magnitude": 2
+      },
+      {
+        "magic_effect": "DamageMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 0,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_daedric_black_bolt",
+    "name": "[DD6&] Daedric Black Bolt",
+    "effects": [
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 60,
+        "min_magnitude": 2,
+        "max_magnitude": 2
+      },
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 60,
+        "min_magnitude": 2,
+        "max_magnitude": 4
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 95,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_daedric_black_hand",
+    "name": "[DDT6!] Daedric Black Hand",
+    "effects": [
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 90,
+        "min_magnitude": 2,
+        "max_magnitude": 2
+      },
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 90,
+        "min_magnitude": 2,
+        "max_magnitude": 4
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 80,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_daedric_fire_bite",
+    "name": "[DFT6] Daedric Fire Bite",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 300,
+        "max_magnitude": 600
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 12,
+        "max_magnitude": 24
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 95,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_daedric_fireball",
+    "name": "[DF6+] Daedric Fireball",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 35,
+        "duration": 0,
+        "min_magnitude": 50,
+        "max_magnitude": 400
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 35,
+        "duration": 5,
+        "min_magnitude": 2,
+        "max_magnitude": 16
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 95,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_daedric_flamebolt",
+    "name": "[DF6] Daedric Flamebolt",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 100,
+        "max_magnitude": 500
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 5,
+        "min_magnitude": 4,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 95,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_daedric_frost_bolt",
+    "name": "[DC6] Daedric Frost Bolt",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 100,
+        "max_magnitude": 500
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 3,
+        "min_magnitude": 3,
+        "max_magnitude": 17
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 95,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_daedric_frostball",
+    "name": "[DC6+] Daedric Frostball",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 35,
+        "duration": 0,
+        "min_magnitude": 50,
+        "max_magnitude": 400
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 35,
+        "duration": 3,
+        "min_magnitude": 2,
+        "max_magnitude": 13
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 95,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_daedric_frostbite",
+    "name": "[DCT6] Daedric Frostbite",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 300,
+        "max_magnitude": 600
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 10,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 95,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_daedric_heartbite",
+    "name": "[DDT6] Daedric Heartbite",
+    "effects": [
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 150,
+        "max_magnitude": 300
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 80,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_daedric_heartbolt",
+    "name": "[DD6] Daedric Heartbolt",
+    "effects": [
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 120,
+        "max_magnitude": 240
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 90,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_daedric_lightning_bolt",
+    "name": "[DS6] Daedric Lightning Bolt",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 70,
+        "max_magnitude": 420
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 110,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_daedric_shockball",
+    "name": "[DS6+] Daedric Shockball",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 35,
+        "duration": 0,
+        "min_magnitude": 50,
+        "max_magnitude": 400
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 110,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_daedric_shockbite",
+    "name": "[DST6] Daedric Shockbite",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 240,
+        "max_magnitude": 480
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 105,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_daedric_shockblast",
+    "name": "[DS6&] Daedric Shockblast",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 15,
+        "duration": 0,
+        "min_magnitude": 50,
+        "max_magnitude": 100
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 15,
+        "duration": 0,
+        "min_magnitude": 60,
+        "max_magnitude": 120
+      },
+      {
+        "magic_effect": "Silence",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 15,
+        "duration": 3,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 85,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_daedric_viperbolt",
+    "name": "[DP6!] Daedric Viperbolt",
+    "effects": [
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 150,
+        "min_magnitude": 3,
+        "max_magnitude": 4
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 100,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dawn",
+    "name": "[AH&] Dawn",
+    "effects": [
+      {
+        "magic_effect": "FireShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 2,
+        "max_magnitude": 2
+      },
+      {
+        "magic_effect": "Sanctuary",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 30,
+      "flags": "ALWAYS_SUCCEEDS"
     }
   },
   {
@@ -5129,6 +5862,418 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "esc_dire_fire_bite",
+    "name": "[DFT5] Dire Fire Bite",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 200,
+        "max_magnitude": 400
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 8,
+        "max_magnitude": 16
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 65,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dire_fireball",
+    "name": "[DF5+] Dire Fireball",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 30,
+        "duration": 0,
+        "min_magnitude": 35,
+        "max_magnitude": 280
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 30,
+        "duration": 5,
+        "min_magnitude": 1,
+        "max_magnitude": 11
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 70,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dire_flamebolt",
+    "name": "[DF5] Dire Flamebolt",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 70,
+        "max_magnitude": 350
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 5,
+        "min_magnitude": 3,
+        "max_magnitude": 14
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 70,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dire_frost_bolt",
+    "name": "[DC5] Dire Frost Bolt",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 70,
+        "max_magnitude": 350
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 3,
+        "min_magnitude": 2,
+        "max_magnitude": 12
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 70,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dire_frostball",
+    "name": "[DC5+] Dire Frostball",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 30,
+        "duration": 0,
+        "min_magnitude": 35,
+        "max_magnitude": 280
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 30,
+        "duration": 3,
+        "min_magnitude": 1,
+        "max_magnitude": 9
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 70,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dire_frostbite",
+    "name": "[DCT5] Dire Frostbite",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 200,
+        "max_magnitude": 400
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 7,
+        "max_magnitude": 13
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 65,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dire_heartbite",
+    "name": "[DDT5] Dire Heartbite",
+    "effects": [
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 100,
+        "max_magnitude": 200
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 50,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dire_heartbolt",
+    "name": "[DD5] Dire Heartbolt",
+    "effects": [
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 75,
+        "max_magnitude": 150
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 55,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dire_lightning_bolt",
+    "name": "[DS5] Dire Lightning Bolt",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 50,
+        "max_magnitude": 300
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 75,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dire_shockball",
+    "name": "[DS5+] Dire Shockball",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 30,
+        "duration": 0,
+        "min_magnitude": 35,
+        "max_magnitude": 280
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 70,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dire_shockbite",
+    "name": "[DST5] Dire Shockbite",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 160,
+        "max_magnitude": 320
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 70,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dire_viperbite",
+    "name": "[DPT5!] Dire Viperbite",
+    "effects": [
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 1,
+        "max_magnitude": 3
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 55,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dire_viperbolt",
+    "name": "[DP5!] Dire Viperbolt",
+    "effects": [
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 150,
+        "min_magnitude": 2,
+        "max_magnitude": 3
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 75,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_dusk",
+    "name": "[DRX!] Dusk",
+    "effects": [
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Speed",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "Sound",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "Blind",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 30,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "esc_dwemer_chill",
     "name": "[DC&] Dwemer Chill",
     "effects": [
@@ -5210,6 +6355,300 @@
       "spell_type": "Spell",
       "cost": 20,
       "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_electrolysis",
+    "name": "[DP4&] Electrolysis",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 30,
+        "min_magnitude": 2,
+        "max_magnitude": 4
+      },
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 30,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_endless_march",
+    "name": "[RE4] Endless March",
+    "effects": [
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 75,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_enemies_explode",
+    "name": "[DF6+] Enemies Explode",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 35,
+        "duration": 0,
+        "min_magnitude": 200,
+        "max_magnitude": 500
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 35,
+        "duration": 5,
+        "min_magnitude": 8,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 115,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_fire_azalea",
+    "name": "[DF] Fire Azalea",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 13,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 8
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 8,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 8
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 8
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 3,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 8
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 2,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 8
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 10,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_fire_bite",
+    "name": "[DFT3] Fire Bite",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 70,
+        "max_magnitude": 140
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 3,
+        "max_magnitude": 6
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 25,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_flash_freeze",
+    "name": "[DC5&] Flash Freeze",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 50,
+        "max_magnitude": 250
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 100,
+        "max_magnitude": 200
+      },
+      {
+        "magic_effect": "Paralyze",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 1,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 70,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_frostbite",
+    "name": "[DCT3] Frostbite",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 70,
+        "max_magnitude": 140
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 2,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 25,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_fury_of_azura",
+    "name": "[DF&] Fury of Azura",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 1,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 1,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 30,
+      "flags": "ALWAYS_SUCCEEDS"
     }
   },
   {
@@ -5387,9 +6826,751 @@
   {
     "type": "Spell",
     "flags": "",
-    "id": "esc_netch_sting",
-    "name": "[DP2] Netch Sting",
+    "id": "esc_greater_fire_bite",
+    "name": "[DFT4] Greater Fire Bite",
     "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 120,
+        "max_magnitude": 240
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 5,
+        "max_magnitude": 10
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_greater_fireball",
+    "name": "[DF4+] Greater Fireball",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 25,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 160
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 25,
+        "duration": 5,
+        "min_magnitude": 1,
+        "max_magnitude": 6
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_greater_fireblast",
+    "name": "[DF4&] Greater Fireblast",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 35,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_greater_flamebolt",
+    "name": "[DF4] Greater Flamebolt",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 40,
+        "max_magnitude": 200
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 5,
+        "min_magnitude": 2,
+        "max_magnitude": 8
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_greater_frost_bolt",
+    "name": "[DC4] Greater Frost Bolt",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 40,
+        "max_magnitude": 200
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 3,
+        "min_magnitude": 1,
+        "max_magnitude": 7
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_greater_frostball",
+    "name": "[DC4+] Greater Frostball",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 25,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 160
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 25,
+        "duration": 3,
+        "min_magnitude": 1,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_greater_frostbite",
+    "name": "[DCT4] Greater Frostbite",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 120,
+        "max_magnitude": 240
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 4,
+        "max_magnitude": 8
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_greater_frostblast",
+    "name": "[DC4&] Greater Frostblast",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 35,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_greater_heartbite",
+    "name": "[DDT4] Greater Heartbite",
+    "effects": [
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 70,
+        "max_magnitude": 140
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 35,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_greater_heartbolt",
+    "name": "[DD4] Greater Heartbolt",
+    "effects": [
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 50,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_greater_hearth_heal",
+    "name": "[RR3] Greater Hearth Heal",
+    "effects": [
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 60,
+        "max_magnitude": 140
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 25,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_greater_lightning_bolt",
+    "name": "[DS4] Greater Lightning Bolt",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 30,
+        "max_magnitude": 180
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_greater_shockbite",
+    "name": "[DST4] Greater Shockbite",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 100,
+        "max_magnitude": 200
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_heartbite",
+    "name": "[DDT3] Heartbite",
+    "effects": [
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 35,
+        "max_magnitude": 70
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 20,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_ice_anemone",
+    "name": "[DC] Ice Anemone",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 13,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 8
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 8,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 8
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 8
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 3,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 8
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 2,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 8
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 10,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_immolate",
+    "name": "[DF5&] Immolate",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 50,
+        "max_magnitude": 250
+      },
+      {
+        "magic_effect": "WeaknessToFire",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 5,
+        "min_magnitude": 75,
+        "max_magnitude": 75
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 70,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_kwama_spark",
+    "name": "[DS] Kwama Spark",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 2,
+        "max_magnitude": 15
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 5,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_lesser_fire_bite",
+    "name": "[DFT2] Lesser Fire Bite",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_lesser_frostbite",
+    "name": "[DCT2] Lesser Frostbite",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 3,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_lesser_shockbite",
+    "name": "[DST2] Lesser Shockbite",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 40
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_lesser_viperbite",
+    "name": "[DPT2] Lesser Viperbite",
+    "effects": [
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 90,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 20,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_major_stun_attack",
+    "name": "[DST&] Major Stun Attack",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 20
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 15,
+        "max_magnitude": 60
+      },
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 1,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 10
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 30,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_minor_heartbolt",
+    "name": "[DD1] Minor Heartbolt",
+    "effects": [
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 5,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_netch_sting",
+    "name": "[DP2] Lesser Viperbolt",
+    "effects": [
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 25,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_netch_venom",
+    "name": "[DP] Bull Netch's Venom",
+    "effects": [
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 30,
+        "max_magnitude": 30
+      },
       {
         "magic_effect": "Poison",
         "skill": "None",
@@ -5403,8 +7584,296 @@
     ],
     "data": {
       "spell_type": "Spell",
+      "cost": 40,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_numbing_cold",
+    "name": "[DC3&] Numbing Cold",
+    "effects": [
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 15,
+        "max_magnitude": 75
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 50,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
       "cost": 25,
       "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_ogre_regeneration",
+    "name": "[RR&] Ogre Regeneration",
+    "effects": [
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_overload",
+    "name": "[DS5&] Overload",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 35,
+        "max_magnitude": 210
+      },
+      {
+        "magic_effect": "DamageMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 40,
+        "max_magnitude": 80
+      },
+      {
+        "magic_effect": "WeaknessToShock",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 3,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 75,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_pyrolysis",
+    "name": "[DP4&] Pyrolysis",
+    "effects": [
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 30,
+        "min_magnitude": 2,
+        "max_magnitude": 4
+      },
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 30,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_rimebrand",
+    "name": "[DC&+] Rimebrand",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToFrost",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 20,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 20,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 25,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_saints_malison",
+    "name": "[DHT&] Saint's Malison",
+    "effects": [
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "LongBlade",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 0,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "Destruction",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 0,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "DrainSkill",
+        "skill": "Restoration",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 0,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "DrainHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 0,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Strength",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 0,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Agility",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 0,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "DrainAttribute",
+        "skill": "None",
+        "attribute": "Willpower",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 0,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "Blind",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 0,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "Sound",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 10,
+        "min_magnitude": 0,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 0,
+        "max_magnitude": 10
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 100,
+      "flags": "ALWAYS_SUCCEEDS"
     }
   },
   {
@@ -5427,6 +7896,455 @@
     "data": {
       "spell_type": "Spell",
       "cost": 30,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_second_wind",
+    "name": "[RE3] Second Wind",
+    "effects": [
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 45,
+        "max_magnitude": 80
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 8,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_sheogoraths_protection",
+    "name": "[AH&] Sheogorath's Protection",
+    "effects": [
+      {
+        "magic_effect": "FireShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 0,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "FrostShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 0,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "LightningShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 0,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "SpellAbsorption",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 0,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "Reflect",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 0,
+        "max_magnitude": 5
+      },
+      {
+        "magic_effect": "Shield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 0,
+        "max_magnitude": 30
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 20,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_slug_bomb",
+    "name": "[DP] Slug Bomb",
+    "effects": [
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 20,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 5,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_stamina",
+    "name": "[RE2] Stamina",
+    "effects": [
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 9,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_static_shock",
+    "name": "[DS3&] Static Shock",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 15,
+        "max_magnitude": 90
+      },
+      {
+        "magic_effect": "DamageMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 40
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 25,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_steam_barrier",
+    "name": "[AH&] Steam Barrier",
+    "effects": [
+      {
+        "magic_effect": "FireShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 10,
+        "max_magnitude": 10
+      },
+      {
+        "magic_effect": "LightningShield",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 60,
+        "min_magnitude": 5,
+        "max_magnitude": 5
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 20,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_storm_orchid",
+    "name": "[DS] Storm Orchid",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 13,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 15
+      },
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 8,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 15
+      },
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 5,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 15
+      },
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 3,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 15
+      },
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 2,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 15
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 20,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_stormbrand",
+    "name": "[DS&+] Stormbrand",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToShock",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 20,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 20,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 30,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_stun_attack",
+    "name": "[DST&] Stun Attack",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 3,
+        "max_magnitude": 12
+      },
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      },
+      {
+        "magic_effect": "DamageFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 5,
+        "min_magnitude": 1,
+        "max_magnitude": 4
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 5,
+      "flags": "ALWAYS_SUCCEEDS"
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_tireless",
+    "name": "[RE3] Tireless",
+    "effects": [
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 300,
+        "min_magnitude": 3,
+        "max_magnitude": 3
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 25,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_toxic_cloud",
+    "name": "[DP3+] Toxic Cloud",
+    "effects": [
+      {
+        "magic_effect": "Poison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 20,
+        "duration": 60,
+        "min_magnitude": 1,
+        "max_magnitude": 2
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 35,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_veloths_mercy",
+    "name": "[RR4] Veloth's Mercy",
+    "effects": [
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 150,
+        "max_magnitude": 250
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_vigor_surge",
+    "name": "[RE3] Vigor Surge",
+    "effects": [
+      {
+        "magic_effect": "RestoreFatigue",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 2,
+        "min_magnitude": 95,
+        "max_magnitude": 154
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 8,
       "flags": ""
     }
   },
@@ -5466,8 +8384,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 10,
-        "min_magnitude": 200,
-        "max_magnitude": 200
+        "min_magnitude": 300,
+        "max_magnitude": 300
       }
     ],
     "data": {
@@ -5495,7 +8413,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -5733,7 +8651,7 @@
     "type": "Spell",
     "flags": "",
     "id": "fire bite",
-    "name": "[DFT1] Fire Bite",
+    "name": "[DFT1] Minor Fire Bite",
     "effects": [
       {
         "magic_effect": "FireDamage",
@@ -5741,7 +8659,7 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 15,
         "max_magnitude": 30
       },
@@ -5789,22 +8707,32 @@
     "type": "Spell",
     "flags": "",
     "id": "fire storm",
-    "name": "[DF3+] Fire Storm",
+    "name": "[DF3+] Fireball",
     "effects": [
       {
         "magic_effect": "FireDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 35,
-        "duration": 10,
+        "area": 20,
+        "duration": 0,
+        "min_magnitude": 10,
+        "max_magnitude": 80
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 20,
+        "duration": 5,
         "min_magnitude": 1,
-        "max_magnitude": 10
+        "max_magnitude": 3
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -5812,15 +8740,15 @@
     "type": "Spell",
     "flags": "",
     "id": "fireball",
-    "name": "[DF1] Fireball",
+    "name": "[DF1] Minor Flamebolt",
     "effects": [
       {
         "magic_effect": "FireDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 5,
-        "duration": 1,
+        "area": 1,
+        "duration": 0,
         "min_magnitude": 2,
         "max_magnitude": 20
       },
@@ -5829,7 +8757,7 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 5,
+        "area": 1,
         "duration": 5,
         "min_magnitude": 1,
         "max_magnitude": 1
@@ -5894,22 +8822,22 @@
     "name": "[DFT2&] Firefist",
     "effects": [
       {
-        "magic_effect": "DamageHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTouch",
-        "area": 0,
-        "duration": 1,
-        "min_magnitude": 10,
-        "max_magnitude": 24
-      },
-      {
         "magic_effect": "FireDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 1,
+        "duration": 0,
+        "min_magnitude": 10,
+        "max_magnitude": 24
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
         "min_magnitude": 10,
         "max_magnitude": 24
       }
@@ -6050,17 +8978,17 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
-        "duration": 2,
-        "min_magnitude": 10,
-        "max_magnitude": 50
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 100
       },
       {
         "magic_effect": "FireDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
+        "area": 1,
         "duration": 5,
         "min_magnitude": 1,
         "max_magnitude": 4
@@ -6108,13 +9036,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 40,
-        "max_magnitude": 40
+        "min_magnitude": 12,
+        "max_magnitude": 24
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 6,
       "flags": ""
     }
   },
@@ -6131,13 +9059,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 40,
-        "max_magnitude": 40
+        "min_magnitude": 12,
+        "max_magnitude": 24
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 7,
       "flags": ""
     }
   },
@@ -6154,13 +9082,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "min_magnitude": 100,
+        "max_magnitude": 100
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -6168,7 +9096,7 @@
     "type": "Spell",
     "flags": "",
     "id": "force bolt",
-    "name": "[DH7&] Force Bolt",
+    "name": "[DH5&] Force Bolt",
     "effects": [
       {
         "magic_effect": "DrainHealth",
@@ -6563,17 +9491,17 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
-        "duration": 2,
-        "min_magnitude": 10,
-        "max_magnitude": 50
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 100
       },
       {
         "magic_effect": "FrostDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
+        "area": 1,
         "duration": 3,
         "min_magnitude": 1,
         "max_magnitude": 3
@@ -6612,22 +9540,32 @@
     "type": "Spell",
     "flags": "",
     "id": "frost storm",
-    "name": "[DC3+] Frost Storm",
+    "name": "[DC3+] Frostball",
     "effects": [
       {
         "magic_effect": "FrostDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 35,
-        "duration": 10,
+        "area": 20,
+        "duration": 0,
+        "min_magnitude": 10,
+        "max_magnitude": 80
+      },
+      {
+        "magic_effect": "FrostDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 20,
+        "duration": 3,
         "min_magnitude": 1,
-        "max_magnitude": 10
+        "max_magnitude": 3
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -6658,15 +9596,15 @@
     "type": "Spell",
     "flags": "",
     "id": "frostball",
-    "name": "[DC1] Frostball",
+    "name": "[DC1] Minor Frost Bolt",
     "effects": [
       {
         "magic_effect": "FrostDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 5,
-        "duration": 1,
+        "area": 1,
+        "duration": 0,
         "min_magnitude": 2,
         "max_magnitude": 20
       },
@@ -6675,7 +9613,7 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 5,
+        "area": 1,
         "duration": 3,
         "min_magnitude": 1,
         "max_magnitude": 1
@@ -6691,7 +9629,7 @@
     "type": "Spell",
     "flags": "",
     "id": "frostbite",
-    "name": "[DCT1] Frostbite",
+    "name": "[DCT1] Minor Frostbite",
     "effects": [
       {
         "magic_effect": "FrostDamage",
@@ -6699,7 +9637,7 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 15,
         "max_magnitude": 30
       },
@@ -6750,22 +9688,22 @@
     "name": "[DCT2&] Frostfist",
     "effects": [
       {
-        "magic_effect": "DamageHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTouch",
-        "area": 0,
-        "duration": 1,
-        "min_magnitude": 10,
-        "max_magnitude": 24
-      },
-      {
         "magic_effect": "FrostDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 1,
+        "duration": 0,
+        "min_magnitude": 10,
+        "max_magnitude": 24
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
         "min_magnitude": 10,
         "max_magnitude": 24
       }
@@ -6834,14 +9772,14 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "duration": 60,
+        "min_magnitude": 8,
+        "max_magnitude": 12
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -6857,14 +9795,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "duration": 60,
+        "min_magnitude": 8,
+        "max_magnitude": 12
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -6925,22 +9863,42 @@
     "type": "Spell",
     "flags": "",
     "id": "god's fire",
-    "name": "[DF4+] God's Fire",
+    "name": "[DF6&] Daedric Fireblast",
     "effects": [
       {
         "magic_effect": "FireDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 40,
-        "duration": 10,
-        "min_magnitude": 11,
-        "max_magnitude": 60
+        "area": 15,
+        "duration": 0,
+        "min_magnitude": 60,
+        "max_magnitude": 120
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 15,
+        "duration": 0,
+        "min_magnitude": 60,
+        "max_magnitude": 120
+      },
+      {
+        "magic_effect": "FireDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 15,
+        "duration": 3,
+        "min_magnitude": 5,
+        "max_magnitude": 10
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 120,
+      "cost": 85,
       "flags": ""
     }
   },
@@ -6948,22 +9906,42 @@
     "type": "Spell",
     "flags": "",
     "id": "god's frost",
-    "name": "[DC4+] God's Frost",
+    "name": "[DC6&] Daedric Frostblast",
     "effects": [
       {
         "magic_effect": "FrostDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 40,
-        "duration": 10,
-        "min_magnitude": 11,
-        "max_magnitude": 60
+        "area": 15,
+        "duration": 0,
+        "min_magnitude": 60,
+        "max_magnitude": 120
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 15,
+        "duration": 0,
+        "min_magnitude": 60,
+        "max_magnitude": 120
+      },
+      {
+        "magic_effect": "Blind",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 15,
+        "duration": 3,
+        "min_magnitude": 50,
+        "max_magnitude": 50
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 120,
+      "cost": 85,
       "flags": ""
     }
   },
@@ -7445,6 +10423,29 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "great heal companion",
+    "name": "[RRT2] Great Heal Companion",
+    "effects": [
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 6,
+        "max_magnitude": 45
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 6,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "great levitate",
     "name": "[AL3] Great Levitate",
     "effects": [
@@ -7673,7 +10674,7 @@
     "type": "Spell",
     "flags": "",
     "id": "hand of decay",
-    "name": "[DHT5] Hand of Decay",
+    "name": "[DHT4] Hand of Decay",
     "effects": [
       {
         "magic_effect": "DrainHealth",
@@ -7681,14 +10682,14 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 1,
-        "min_magnitude": 1,
-        "max_magnitude": 100
+        "duration": 60,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 13,
       "flags": ""
     }
   },
@@ -7830,7 +10831,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 1,
       "flags": ""
     }
   },
@@ -8053,7 +11054,7 @@
     "type": "Spell",
     "flags": "",
     "id": "heartbite",
-    "name": "[DDT2] Heartbite",
+    "name": "[DDT2] Lesser Heartbite",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -8061,7 +11062,7 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 10,
         "max_magnitude": 50
       }
@@ -8289,8 +11290,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 1,
-        "min_magnitude": 150,
-        "max_magnitude": 150
+        "min_magnitude": 300,
+        "max_magnitude": 300
       }
     ],
     "data": {
@@ -8403,15 +11404,15 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 60,
+        "duration": 30,
         "min_magnitude": 1,
         "max_magnitude": 2
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
-      "flags": ""
+      "cost": 5,
+      "flags": "ALWAYS_SUCCEEDS"
     }
   },
   {
@@ -8464,17 +11465,17 @@
     "type": "Spell",
     "flags": "",
     "id": "lightning bolt",
-    "name": "[DS5] Lightning Bolt",
+    "name": "[DS3] Lightning Bolt",
     "effects": [
       {
         "magic_effect": "ShockDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 15,
-        "duration": 2,
-        "min_magnitude": 10,
-        "max_magnitude": 60
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 120
       }
     ],
     "data": {
@@ -8510,22 +11511,32 @@
     "type": "Spell",
     "flags": "",
     "id": "lightning storm",
-    "name": "[DS5+] Lightning Storm",
+    "name": "[DS4&] Greater Shockblast",
     "effects": [
       {
         "magic_effect": "ShockDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 35,
-        "duration": 10,
-        "min_magnitude": 2,
-        "max_magnitude": 10
+        "area": 10,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 40
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 10,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 50
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 35,
       "flags": ""
     }
   },
@@ -8565,8 +11576,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 60,
-        "max_magnitude": 60
+        "min_magnitude": 85,
+        "max_magnitude": 125
       }
     ],
     "data": {
@@ -8864,13 +11875,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -9025,13 +12036,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 10,
-        "min_magnitude": 300,
-        "max_magnitude": 300
+        "min_magnitude": 400,
+        "max_magnitude": 400
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -9128,14 +12139,14 @@
     "type": "Spell",
     "flags": "",
     "id": "poison",
-    "name": "[DP1] Poison",
+    "name": "[DP1] Minor Viperbolt",
     "effects": [
       {
         "magic_effect": "Poison",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 0,
+        "area": 1,
         "duration": 25,
         "min_magnitude": 1,
         "max_magnitude": 1
@@ -9151,14 +12162,14 @@
     "type": "Spell",
     "flags": "",
     "id": "poison_powerful",
-    "name": "[DP4!+] Toxic Cloud",
+    "name": "[DP5!+] Dire Toxic Cloud",
     "effects": [
       {
         "magic_effect": "Poison",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 35,
+        "area": 30,
         "duration": 150,
         "min_magnitude": 1,
         "max_magnitude": 3
@@ -9174,14 +12185,14 @@
     "type": "Spell",
     "flags": "",
     "id": "poisonbloom",
-    "name": "[DP3] Poisonbloom",
+    "name": "[DP3] Viperbolt",
     "effects": [
       {
         "magic_effect": "Poison",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 0,
+        "area": 1,
         "duration": 90,
         "min_magnitude": 1,
         "max_magnitude": 2
@@ -9220,7 +12231,7 @@
     "type": "Spell",
     "flags": "",
     "id": "poisonous touch",
-    "name": "[DPT1] Poisonous Touch",
+    "name": "[DPT1] Minor Viperbite",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -9243,7 +12254,7 @@
     "type": "Spell",
     "flags": "",
     "id": "potent poison",
-    "name": "[DPT5!] Potent Poison",
+    "name": "[DPT6!] Daedric Viperbite",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -9266,7 +12277,7 @@
     "type": "Spell",
     "flags": "",
     "id": "potent poison [ranged]",
-    "name": "[DP5!] Potent Poison",
+    "name": "[DP6!] Potent Poison",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -9763,7 +12774,7 @@
     "type": "Spell",
     "flags": "",
     "id": "rest of st. merris",
-    "name": "[RE1] Rest of St. Merris",
+    "name": "[RE2] Rest of St. Merris",
     "effects": [
       {
         "magic_effect": "RestoreFatigue",
@@ -9771,14 +12782,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 1,
-        "min_magnitude": 100,
-        "max_magnitude": 100
+        "duration": 0,
+        "min_magnitude": 80,
+        "max_magnitude": 140
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -10120,7 +13131,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 10,
       "flags": "PC_START_SPELL"
     }
   },
@@ -10153,7 +13164,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -10301,7 +13312,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 35,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -10457,7 +13468,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shock",
-    "name": "[DST1] Shock",
+    "name": "[DST1] Minor Shockbite",
     "effects": [
       {
         "magic_effect": "ShockDamage",
@@ -10465,14 +13476,14 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 1,
-        "min_magnitude": 1,
+        "duration": 0,
+        "min_magnitude": 10,
         "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 3,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -10526,15 +13537,15 @@
     "type": "Spell",
     "flags": "",
     "id": "shockball",
-    "name": "[DS3] Shockball",
+    "name": "[DS2] Lesser Lightning Bolt",
     "effects": [
       {
         "magic_effect": "ShockDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 15,
-        "duration": 1,
+        "area": 1,
+        "duration": 0,
         "min_magnitude": 2,
         "max_magnitude": 45
       }
@@ -10549,22 +13560,22 @@
     "type": "Spell",
     "flags": "",
     "id": "shockball_large",
-    "name": "[DS4] Greater Shockball",
+    "name": "[DS3+] Shockball",
     "effects": [
       {
         "magic_effect": "ShockDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 15,
-        "duration": 1,
-        "min_magnitude": 2,
-        "max_magnitude": 60
+        "area": 20,
+        "duration": 0,
+        "min_magnitude": 10,
+        "max_magnitude": 80
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 25,
       "flags": ""
     }
   },
@@ -10572,7 +13583,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shockbite",
-    "name": "[DST5] Shockbite",
+    "name": "[DST3] Shockbite",
     "effects": [
       {
         "magic_effect": "ShockDamage",
@@ -10580,9 +13591,9 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 2,
-        "min_magnitude": 35,
-        "max_magnitude": 50
+        "duration": 0,
+        "min_magnitude": 60,
+        "max_magnitude": 120
       }
     ],
     "data": {
@@ -10595,22 +13606,22 @@
     "type": "Spell",
     "flags": "",
     "id": "shockbloom",
-    "name": "[DS6+] Shockbloom",
+    "name": "[DS4+] Greater Shockball",
     "effects": [
       {
         "magic_effect": "ShockDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 20,
-        "duration": 5,
-        "min_magnitude": 1,
-        "max_magnitude": 25
+        "area": 25,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 160
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 40,
       "flags": ""
     }
   },
@@ -10674,7 +13685,7 @@
     "type": "Spell",
     "flags": "",
     "id": "shocking touch",
-    "name": "[DST2] Shocking Touch",
+    "name": "[DST1] Shocking Touch",
     "effects": [
       {
         "magic_effect": "ShockDamage",
@@ -10752,8 +13763,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 10,
-        "min_magnitude": 100,
-        "max_magnitude": 100
+        "min_magnitude": 200,
+        "max_magnitude": 200
       }
     ],
     "data": {
@@ -10789,7 +13800,7 @@
     "type": "Spell",
     "flags": "",
     "id": "smite the ungodly",
-    "name": "[DS3] Smite the Ungodly",
+    "name": "[DS2] Smite the Ungodly",
     "effects": [
       {
         "magic_effect": "ShockDamage",
@@ -10926,16 +13937,39 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "sp_rangedheal",
+    "name": "[RRR2] Healing Word",
+    "effects": [
+      {
+        "magic_effect": "RestoreHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 30
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 20,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "spark",
-    "name": "[DS2] Spark",
+    "name": "[DS1] Minor Lightning Bolt",
     "effects": [
       {
         "magic_effect": "ShockDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 5,
-        "duration": 1,
+        "area": 1,
+        "duration": 0,
         "min_magnitude": 2,
         "max_magnitude": 25
       }
@@ -10982,13 +14016,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 40,
-        "max_magnitude": 40
+        "min_magnitude": 12,
+        "max_magnitude": 24
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 7,
       "flags": ""
     }
   },
@@ -10996,22 +14030,22 @@
     "type": "Spell",
     "flags": "",
     "id": "sphere of negation",
-    "name": "[DH3] Sphere of Negation",
+    "name": "[DH3+] Sphere of Negation",
     "effects": [
       {
         "magic_effect": "DrainHealth",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
-        "duration": 1,
+        "area": 25,
+        "duration": 60,
         "min_magnitude": 15,
-        "max_magnitude": 26
+        "max_magnitude": 15
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -11042,7 +14076,7 @@
     "type": "Spell",
     "flags": "",
     "id": "spirit knife",
-    "name": "[DDT1] Spirit Knife",
+    "name": "[DDT1] Minor Heartbite",
     "effects": [
       {
         "magic_effect": "DamageHealth",
@@ -11050,7 +14084,7 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 1,
         "max_magnitude": 20
       }
@@ -11080,7 +14114,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -11103,7 +14137,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 1,
       "flags": ""
     }
   },
@@ -11111,7 +14145,7 @@
     "type": "Spell",
     "flags": "",
     "id": "stamina",
-    "name": "[RE2] Stamina",
+    "name": "[RE4] Resurgence Rush",
     "effects": [
       {
         "magic_effect": "RestoreFatigue",
@@ -11119,14 +14153,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 1,
-        "min_magnitude": 400,
-        "max_magnitude": 400
+        "duration": 2,
+        "min_magnitude": 140,
+        "max_magnitude": 255
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 14,
       "flags": ""
     }
   },
@@ -11157,32 +14191,32 @@
     "type": "Spell",
     "flags": "",
     "id": "stormhand",
-    "name": "[DST2&] Stormhand",
+    "name": "[DST2&] Stormfist",
     "effects": [
-      {
-        "magic_effect": "DamageHealth",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTouch",
-        "area": 0,
-        "duration": 1,
-        "min_magnitude": 5,
-        "max_magnitude": 12
-      },
       {
         "magic_effect": "ShockDamage",
         "skill": "None",
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 1,
-        "min_magnitude": 5,
-        "max_magnitude": 12
+        "duration": 0,
+        "min_magnitude": 10,
+        "max_magnitude": 24
+      },
+      {
+        "magic_effect": "DamageHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 10,
+        "max_magnitude": 24
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -11199,13 +14233,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -11222,13 +14256,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -11251,7 +14285,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -12119,13 +15153,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -12142,13 +15176,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -12156,17 +15190,17 @@
     "type": "Spell",
     "flags": "",
     "id": "test_spell",
-    "name": "[DD2] Test Spell",
+    "name": "[DD2] Lesser Heartbolt",
     "effects": [
       {
         "magic_effect": "DamageHealth",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 0,
-        "duration": 1,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "area": 1,
+        "duration": 0,
+        "min_magnitude": 10,
+        "max_magnitude": 30
       }
     ],
     "data": {
@@ -12257,13 +15291,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -12280,13 +15314,13 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -12309,7 +15343,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -12332,7 +15366,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -12355,7 +15389,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 1,
       "flags": ""
     }
   },
@@ -12378,7 +15412,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 1,
       "flags": ""
     }
   },
@@ -12498,7 +15532,7 @@
     "type": "Spell",
     "flags": "",
     "id": "trap_poison_killer",
-    "name": "[DPT5!] Master Poison Trap",
+    "name": "[DPT6!] Master Poison Trap",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -12876,7 +15910,7 @@
     "type": "Spell",
     "flags": "",
     "id": "viperbite",
-    "name": "[DPT1] Viperbite",
+    "name": "[DPT3!] Viperbite",
     "effects": [
       {
         "magic_effect": "Poison",
@@ -12884,14 +15918,14 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
+        "duration": 150,
         "min_magnitude": 1,
-        "max_magnitude": 1
+        "max_magnitude": 2
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 30,
       "flags": ""
     }
   },
@@ -12899,14 +15933,14 @@
     "type": "Spell",
     "flags": "",
     "id": "viperbolt",
-    "name": "[DP3!] Viperbolt",
+    "name": "[DP4!] Greater Viperbolt",
     "effects": [
       {
         "magic_effect": "Poison",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 0,
+        "area": 1,
         "duration": 120,
         "min_magnitude": 1,
         "max_magnitude": 2
@@ -13214,7 +16248,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -13314,22 +16348,22 @@
     "type": "Spell",
     "flags": "",
     "id": "weakness to fire",
-    "name": "[DI1] Weakness to Fire",
+    "name": "[DW2] Weakness to Poison",
     "effects": [
       {
-        "magic_effect": "WeaknessToFire",
+        "magic_effect": "WeaknessToPoison",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 60,
-        "min_magnitude": 25,
-        "max_magnitude": 25
+        "duration": 30,
+        "min_magnitude": 100,
+        "max_magnitude": 100
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 2,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -13337,22 +16371,22 @@
     "type": "Spell",
     "flags": "",
     "id": "weakness to frost",
-    "name": "[DY1] Weakness to Frost",
+    "name": "[DX2] Weakness to Magicka",
     "effects": [
       {
-        "magic_effect": "WeaknessToFrost",
+        "magic_effect": "WeaknessToMagicka",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 5,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 30,
+        "min_magnitude": 20,
+        "max_magnitude": 20
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -13368,14 +16402,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 5,
+        "duration": 30,
         "min_magnitude": 10,
         "max_magnitude": 10
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 1,
       "flags": ""
     }
   },
@@ -13391,14 +16425,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 5,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 30,
+        "min_magnitude": 50,
+        "max_magnitude": 50
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -13516,14 +16550,14 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "duration": 10,
+        "min_magnitude": 100,
+        "max_magnitude": 100
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -13531,7 +16565,7 @@
     "type": "Spell",
     "flags": "",
     "id": "weeping wound",
-    "name": "[DH3] Weeping Wound",
+    "name": "[DH2] Weeping Wound",
     "effects": [
       {
         "magic_effect": "DrainHealth",
@@ -13539,8 +16573,8 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 3,
-        "min_magnitude": 1,
+        "duration": 60,
+        "min_magnitude": 10,
         "max_magnitude": 10
       }
     ],
@@ -13563,13 +16597,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 5,
-        "max_magnitude": 40
+        "min_magnitude": 20,
+        "max_magnitude": 60
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -13632,13 +16666,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 10,
-        "min_magnitude": 50,
-        "max_magnitude": 300
+        "min_magnitude": 100,
+        "max_magnitude": 500
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 25,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -13654,14 +16688,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 30,
-        "min_magnitude": 20,
-        "max_magnitude": 60
+        "duration": 25,
+        "min_magnitude": 0,
+        "max_magnitude": 125
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -13793,13 +16827,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 5,
-        "max_magnitude": 40
+        "min_magnitude": 20,
+        "max_magnitude": 60
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 15,
       "flags": ""
     }
   },
@@ -13816,13 +16850,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -13830,22 +16864,22 @@
     "type": "Spell",
     "flags": "",
     "id": "wild weeping wound",
-    "name": "[DH?] Wild Weeping Wound",
+    "name": "[DHT?] Wild Weeping Wound",
     "effects": [
       {
         "magic_effect": "DrainHealth",
         "skill": "None",
         "attribute": "None",
-        "range": "OnTarget",
+        "range": "OnTouch",
         "area": 0,
-        "duration": 1,
-        "min_magnitude": 1,
-        "max_magnitude": 20
+        "duration": 25,
+        "min_magnitude": 2,
+        "max_magnitude": 15
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 3,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -13917,14 +16951,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 1,
-        "min_magnitude": 16,
-        "max_magnitude": 35
+        "duration": 60,
+        "min_magnitude": 15,
+        "max_magnitude": 15
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -13963,9 +16997,9 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 1,
-        "min_magnitude": 1,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 6,
+        "max_magnitude": 6
       }
     ],
     "data": {
@@ -13978,7 +17012,7 @@
     "type": "Spell",
     "flags": "",
     "id": "wounding touch",
-    "name": "[DHT2] Wounding Touch",
+    "name": "[DHT1] Wounding Touch",
     "effects": [
       {
         "magic_effect": "DrainHealth",
@@ -13986,14 +17020,14 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 3,
-        "min_magnitude": 1,
-        "max_magnitude": 10
+        "duration": 60,
+        "min_magnitude": 6,
+        "max_magnitude": 6
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 3,
+      "cost": 1,
       "flags": ""
     }
   },
@@ -14840,6 +17874,83 @@
   {
     "type": "Creature",
     "flags": "",
+    "id": "alit",
+    "name": "Alit",
+    "script": "",
+    "mesh": "r\\DuskyAlit.NIF",
+    "inventory": [
+      [
+        1,
+        "random_alit_hide"
+      ]
+    ],
+    "spells": [
+      "alit bite"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 30,
+      "alarm": 0,
+      "services": "0xa00000"
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 30,
+        "idle3": 50,
+        "idle4": 30,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 3,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 40,
+      "agility": 50,
+      "speed": 42,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 30,
+      "magicka": 75,
+      "fatigue": 400,
+      "soul": 20,
+      "combat": 30,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        1,
+        9
+      ],
+      "attack2": [
+        1,
+        9
+      ],
+      "attack3": [
+        1,
+        9
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
     "id": "ancestor_ghost",
     "name": "Ancestor Ghost",
     "script": "",
@@ -15550,6 +18661,415 @@
   {
     "type": "Creature",
     "flags": "",
+    "id": "atronach_flame",
+    "name": "Flame Atronach",
+    "script": "",
+    "mesh": "r\\Atronach_Fire.NIF",
+    "inventory": [
+      [
+        1,
+        "random_fire_salts"
+      ]
+    ],
+    "spells": [
+      "weakness frost_60",
+      "immune to fire",
+      "esc_cinderbrand",
+      "reflect_20",
+      "immune to normal weapons",
+      "fire shield",
+      "esc_fire_azalea"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 20,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 7,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 70,
+      "agility": 50,
+      "speed": 32,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 75,
+      "magicka": 105,
+      "fatigue": 600,
+      "soul": 105,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        7,
+        21
+      ],
+      "attack2": [
+        7,
+        21
+      ],
+      "attack3": [
+        7,
+        21
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "atronach_flame_az",
+    "name": "Flame Atronach",
+    "script": "",
+    "mesh": "r\\Atronach_Fire.NIF",
+    "inventory": [
+      [
+        1,
+        "random_fire_salts"
+      ]
+    ],
+    "spells": [
+      "weakness frost_60",
+      "immune to fire",
+      "esc_cinderbrand",
+      "reflect_20",
+      "immune to normal weapons",
+      "fire shield",
+      "esc_fire_azalea"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "atronach_flame",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 7,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 70,
+      "agility": 50,
+      "speed": 32,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 75,
+      "magicka": 105,
+      "fatigue": 600,
+      "soul": 105,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        7,
+        21
+      ],
+      "attack2": [
+        7,
+        21
+      ],
+      "attack3": [
+        7,
+        21
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "atronach_flame_summon",
+    "name": "Flame Atronach",
+    "script": "",
+    "mesh": "r\\Atronach_Fire.NIF",
+    "inventory": [],
+    "spells": [
+      "weakness frost_60",
+      "immune to fire",
+      "esc_cinderbrand",
+      "reflect_20",
+      "immune to normal weapons",
+      "fire shield",
+      "esc_fire_azalea"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 50,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 20,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "atronach_flame",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 7,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 70,
+      "agility": 50,
+      "speed": 32,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 75,
+      "magicka": 105,
+      "fatigue": 600,
+      "soul": 105,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        7,
+        21
+      ],
+      "attack2": [
+        7,
+        21
+      ],
+      "attack3": [
+        7,
+        21
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "atronach_flame_ttmk",
+    "name": "Flame Atronach",
+    "script": "atronachMountKand",
+    "mesh": "r\\Atronach_Fire.NIF",
+    "inventory": [
+      [
+        1,
+        "random_fire_salts"
+      ]
+    ],
+    "spells": [
+      "esc_cinderbrand",
+      "immune to fire",
+      "weakness frost_60",
+      "immune to normal weapons",
+      "fire shield",
+      "esc_fire_azalea"
+    ],
+    "ai_data": {
+      "hello": 30,
+      "fight": 0,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "atronach_flame",
+    "creature_flags": "RESPAWN | IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 7,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 70,
+      "agility": 50,
+      "speed": 32,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 100,
+      "magicka": 105,
+      "fatigue": 600,
+      "soul": 105,
+      "combat": 50,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        7,
+        21
+      ],
+      "attack2": [
+        7,
+        21
+      ],
+      "attack3": [
+        7,
+        21
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "atronach_frost",
+    "name": "Frost  Atronach",
+    "script": "",
+    "mesh": "r\\Atronach_Frost.NIF",
+    "inventory": [
+      [
+        1,
+        "random_frost_salts"
+      ]
+    ],
+    "spells": [
+      "weakness fire_50",
+      "immune to frost",
+      "esc_rimebrand",
+      "reflect_20",
+      "immune to normal weapons",
+      "frost shield",
+      "esc_ice_anemone"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 9,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 80,
+      "agility": 50,
+      "speed": 14,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 105,
+      "magicka": 135,
+      "fatigue": 600,
+      "soul": 138,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        9,
+        27
+      ],
+      "attack2": [
+        9,
+        27
+      ],
+      "attack3": [
+        9,
+        27
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
     "id": "atronach_frost_gwai_uni",
     "name": "Nomeg Gwai",
     "script": "nomeggwaiScript",
@@ -15562,7 +19082,9 @@
     ],
     "spells": [
       "immune to normal weapons",
-      "frostbloom"
+      "esc_rimebrand",
+      "frost shield",
+      "esc_ice_anemone"
     ],
     "ai_data": {
       "hello": 0,
@@ -15618,6 +19140,493 @@
       "attack3": [
         10,
         30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "atronach_frost_summon",
+    "name": "Frost  Atronach",
+    "script": "",
+    "mesh": "r\\Atronach_Frost.NIF",
+    "inventory": [],
+    "spells": [
+      "weakness fire_50",
+      "immune to frost",
+      "esc_rimebrand",
+      "reflect_20",
+      "immune to normal weapons",
+      "frost shield",
+      "esc_ice_anemone"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 50,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "atronach_frost",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 9,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 80,
+      "agility": 50,
+      "speed": 14,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 105,
+      "magicka": 135,
+      "fatigue": 600,
+      "soul": 138,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        9,
+        27
+      ],
+      "attack2": [
+        9,
+        27
+      ],
+      "attack3": [
+        9,
+        27
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "atronach_frost_ttmk",
+    "name": "Frost  Atronach",
+    "script": "atronachMountKand",
+    "mesh": "r\\Atronach_Frost.NIF",
+    "inventory": [
+      [
+        1,
+        "random_frost_salts"
+      ]
+    ],
+    "spells": [
+      "esc_rimebrand",
+      "immune to frost",
+      "weakness fire_50",
+      "immune to normal weapons",
+      "frost shield",
+      "esc_ice_anemone"
+    ],
+    "ai_data": {
+      "hello": 30,
+      "fight": 0,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "atronach_frost",
+    "creature_flags": "RESPAWN | IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 9,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 14,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 140,
+      "magicka": 135,
+      "fatigue": 600,
+      "soul": 138,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        9,
+        27
+      ],
+      "attack2": [
+        9,
+        27
+      ],
+      "attack3": [
+        9,
+        27
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "atronach_storm",
+    "name": "Storm Atronach",
+    "script": "",
+    "mesh": "r\\Atronach_Storm.NIF",
+    "inventory": [
+      [
+        1,
+        "random_void_salts"
+      ]
+    ],
+    "spells": [
+      "resist poison_75",
+      "esc_stormbrand",
+      "reflect_20",
+      "immune to normal weapons",
+      "immune to shock",
+      "lightning shield",
+      "esc_storm_orchid"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 15,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 90,
+      "agility": 50,
+      "speed": 9,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 195,
+      "fatigue": 600,
+      "soul": 150,
+      "combat": 70,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        15,
+        45
+      ],
+      "attack2": [
+        15,
+        45
+      ],
+      "attack3": [
+        15,
+        45
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "atronach_storm_az",
+    "name": "Storm Atronach",
+    "script": "",
+    "mesh": "r\\Atronach_Storm.NIF",
+    "inventory": [
+      [
+        1,
+        "random_void_salts"
+      ]
+    ],
+    "spells": [
+      "resist poison_75",
+      "esc_stormbrand",
+      "reflect_20",
+      "immune to normal weapons",
+      "immune to shock",
+      "lightning shield",
+      "esc_storm_orchid"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "atronach_storm",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 15,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 90,
+      "agility": 50,
+      "speed": 9,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 195,
+      "fatigue": 600,
+      "soul": 150,
+      "combat": 70,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        15,
+        45
+      ],
+      "attack2": [
+        15,
+        45
+      ],
+      "attack3": [
+        15,
+        45
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "atronach_storm_summon",
+    "name": "Storm Atronach",
+    "script": "",
+    "mesh": "r\\Atronach_Storm.NIF",
+    "inventory": [],
+    "spells": [
+      "resist poison_75",
+      "esc_stormbrand",
+      "reflect_20",
+      "immune to normal weapons",
+      "immune to shock",
+      "lightning shield",
+      "esc_storm_orchid"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 50,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "atronach_storm",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 15,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 90,
+      "agility": 50,
+      "speed": 9,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 195,
+      "fatigue": 600,
+      "soul": 150,
+      "combat": 70,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        15,
+        45
+      ],
+      "attack2": [
+        15,
+        45
+      ],
+      "attack3": [
+        15,
+        45
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "atronach_storm_ttmk",
+    "name": "Storm Atronach",
+    "script": "atronachMountKand",
+    "mesh": "r\\Atronach_Storm.NIF",
+    "inventory": [
+      [
+        1,
+        "random_void_salts"
+      ]
+    ],
+    "spells": [
+      "esc_stormbrand",
+      "resist poison_75",
+      "immune to normal weapons",
+      "immune to shock",
+      "reflect_20",
+      "lightning shield",
+      "esc_storm_orchid"
+    ],
+    "ai_data": {
+      "hello": 30,
+      "fight": 0,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 32,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "atronach_storm",
+    "creature_flags": "RESPAWN | IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 13,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 9,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 200,
+      "magicka": 195,
+      "fatigue": 600,
+      "soul": 150,
+      "combat": 70,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        15,
+        45
+      ],
+      "attack2": [
+        15,
+        45
+      ],
+      "attack3": [
+        15,
+        45
       ],
       "gold": 0
     }
@@ -16407,6 +20416,428 @@
   {
     "type": "Creature",
     "flags": "",
+    "id": "centurion_Mudan_unique",
+    "name": "Steam Guardian",
+    "script": "",
+    "mesh": "r\\Steam_Centurions.NIF",
+    "inventory": [
+      [
+        1,
+        "ingred_scrap_metal_01"
+      ],
+      [
+        1,
+        "random_scrap_metal"
+      ],
+      [
+        1,
+        "key_Mudan_Dragon"
+      ]
+    ],
+    "spells": [
+      "resist frost_75",
+      "resist poison_75",
+      "resist shock_75",
+      "resist fire_75",
+      "esc_steam_barrier"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 100,
+      "flee": 0,
+      "alarm": 60,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Travel",
+        "location": [
+          826.0,
+          -899.0,
+          33.0
+        ],
+        "reset": 1
+      },
+      {
+        "type": "Travel",
+        "location": [
+          -535.0,
+          -854.0,
+          33.0
+        ],
+        "reset": 1
+      },
+      {
+        "type": "Travel",
+        "location": [
+          -560.0,
+          -248.0,
+          33.0
+        ],
+        "reset": 1
+      },
+      {
+        "type": "Travel",
+        "location": [
+          826.0,
+          -251.0,
+          33.0
+        ],
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "centurion_steam",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 2,
+    "data": {
+      "creature_type": "Normal",
+      "level": 18,
+      "strength": 75,
+      "intelligence": 75,
+      "willpower": 75,
+      "agility": 75,
+      "speed": 12,
+      "endurance": 75,
+      "personality": 75,
+      "luck": 75,
+      "health": 280,
+      "magicka": 60,
+      "fatigue": 700,
+      "soul": 0,
+      "combat": 70,
+      "magic": 100,
+      "stealth": 40,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        10,
+        30
+      ],
+      "attack3": [
+        10,
+        30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "centurion_sphere",
+    "name": "Centurion Sphere",
+    "script": "",
+    "mesh": "r\\Sphere_Centurions.NIF",
+    "inventory": [
+      [
+        1,
+        "random_scrap_metal"
+      ]
+    ],
+    "spells": [
+      "shock shield",
+      "esc_major_stun_attack"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 83,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 20,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 50,
+        "idle6": 20,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 2,
+    "data": {
+      "creature_type": "Normal",
+      "level": 5,
+      "strength": 75,
+      "intelligence": 25,
+      "willpower": 70,
+      "agility": 75,
+      "speed": 70,
+      "endurance": 75,
+      "personality": 10,
+      "luck": 50,
+      "health": 75,
+      "magicka": 70,
+      "fatigue": 800,
+      "soul": 0,
+      "combat": 50,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        5,
+        15
+      ],
+      "attack2": [
+        5,
+        15
+      ],
+      "attack3": [
+        5,
+        15
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "centurion_sphere_hts2",
+    "name": "Centurion Sphere",
+    "script": "Strong3_Complete",
+    "mesh": "r\\Sphere_Centurions.NIF",
+    "inventory": [
+      [
+        1,
+        "random_scrap_metal"
+      ]
+    ],
+    "spells": [
+      "shock shield",
+      "esc_major_stun_attack"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 20,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 20,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 50,
+        "idle6": 20,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "centurion_sphere",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 2,
+    "data": {
+      "creature_type": "Normal",
+      "level": 5,
+      "strength": 75,
+      "intelligence": 25,
+      "willpower": 70,
+      "agility": 75,
+      "speed": 70,
+      "endurance": 75,
+      "personality": 10,
+      "luck": 50,
+      "health": 75,
+      "magicka": 70,
+      "fatigue": 800,
+      "soul": 0,
+      "combat": 50,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        5,
+        15
+      ],
+      "attack2": [
+        5,
+        15
+      ],
+      "attack3": [
+        5,
+        15
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "centurion_sphere_nchur",
+    "name": "Centurion Sphere",
+    "script": "BILL_FG_Nchurdamz_Centurions",
+    "mesh": "r\\Sphere_Centurions.NIF",
+    "inventory": [
+      [
+        1,
+        "random_scrap_metal"
+      ]
+    ],
+    "spells": [
+      "shock shield",
+      "esc_major_stun_attack"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 83,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 20,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 50,
+        "idle6": 20,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "centurion_sphere",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 2,
+    "data": {
+      "creature_type": "Normal",
+      "level": 5,
+      "strength": 75,
+      "intelligence": 25,
+      "willpower": 70,
+      "agility": 75,
+      "speed": 70,
+      "endurance": 75,
+      "personality": 10,
+      "luck": 50,
+      "health": 75,
+      "magicka": 70,
+      "fatigue": 800,
+      "soul": 0,
+      "combat": 50,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        5,
+        15
+      ],
+      "attack2": [
+        5,
+        15
+      ],
+      "attack3": [
+        5,
+        15
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "centurion_sphere_summon",
+    "name": "Centurion Sphere",
+    "script": "",
+    "mesh": "r\\Sphere_Centurions.NIF",
+    "inventory": [
+      [
+        1,
+        "random_scrap_metal"
+      ]
+    ],
+    "spells": [
+      "shock shield",
+      "esc_major_stun_attack"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 50,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 20,
+        "idle3": 20,
+        "idle4": 20,
+        "idle5": 50,
+        "idle6": 20,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "centurion_sphere",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 2,
+    "data": {
+      "creature_type": "Normal",
+      "level": 5,
+      "strength": 75,
+      "intelligence": 25,
+      "willpower": 70,
+      "agility": 75,
+      "speed": 70,
+      "endurance": 75,
+      "personality": 10,
+      "luck": 50,
+      "health": 75,
+      "magicka": 70,
+      "fatigue": 800,
+      "soul": 0,
+      "combat": 50,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        5,
+        15
+      ],
+      "attack2": [
+        5,
+        15
+      ],
+      "attack3": [
+        5,
+        15
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
     "id": "centurion_spider",
     "name": "Centurion Spider",
     "script": "",
@@ -16418,8 +20849,9 @@
       ]
     ],
     "spells": [
-      "poison",
-      "immune to poison"
+      "esc_stun_attack",
+      "immune to poison",
+      "esc_slug_bomb"
     ],
     "ai_data": {
       "hello": 0,
@@ -16496,8 +20928,9 @@
       ]
     ],
     "spells": [
-      "poison",
-      "immune to poison"
+      "esc_stun_attack",
+      "immune to poison",
+      "esc_slug_bomb"
     ],
     "ai_data": {
       "hello": 0,
@@ -16574,8 +21007,9 @@
       ]
     ],
     "spells": [
-      "poison",
-      "immune to poison"
+      "esc_stun_attack",
+      "immune to poison",
+      "esc_slug_bomb"
     ],
     "ai_data": {
       "hello": 0,
@@ -16652,8 +21086,9 @@
       ]
     ],
     "spells": [
-      "poison",
-      "immune to poison"
+      "esc_stun_attack",
+      "immune to poison",
+      "esc_slug_bomb"
     ],
     "ai_data": {
       "hello": 0,
@@ -16730,8 +21165,9 @@
       ]
     ],
     "spells": [
-      "poison",
-      "immune to poison"
+      "esc_stun_attack",
+      "immune to poison",
+      "esc_slug_bomb"
     ],
     "ai_data": {
       "hello": 0,
@@ -16790,6 +21226,302 @@
       "attack3": [
         3,
         9
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "centurion_steam",
+    "name": "Steam Centurion",
+    "script": "",
+    "mesh": "r\\Steam_Centurions.NIF",
+    "inventory": [
+      [
+        1,
+        "random_scrap_metal"
+      ]
+    ],
+    "spells": [
+      "resist frost_75",
+      "resist poison_75",
+      "resist shock_75",
+      "resist fire_75",
+      "esc_steam_barrier"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 0,
+      "alarm": 60,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 2,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 100,
+      "intelligence": 25,
+      "willpower": 70,
+      "agility": 50,
+      "speed": 12,
+      "endurance": 100,
+      "personality": 25,
+      "luck": 50,
+      "health": 150,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 0,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        10,
+        30
+      ],
+      "attack3": [
+        10,
+        30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "centurion_steam_exhibit",
+    "name": "Steam Centurion",
+    "script": "",
+    "mesh": "r\\Steam_Centurions.NIF",
+    "inventory": [
+      [
+        1,
+        "random_scrap_metal"
+      ]
+    ],
+    "spells": [
+      "resist frost_75",
+      "resist poison_75",
+      "resist shock_75",
+      "resist fire_75",
+      "esc_steam_barrier"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 30,
+      "flee": 0,
+      "alarm": 60,
+      "services": ""
+    },
+    "ai_packages": [],
+    "travel_destinations": [],
+    "sound": "centurion_steam",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 2,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 70,
+      "agility": 50,
+      "speed": 12,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 150,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 0,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        10,
+        30
+      ],
+      "attack3": [
+        10,
+        30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "centurion_steam_hts",
+    "name": "Steam Centurion",
+    "script": "Strong3_Complete",
+    "mesh": "r\\Steam_Centurions.NIF",
+    "inventory": [
+      [
+        1,
+        "random_scrap_metal"
+      ]
+    ],
+    "spells": [
+      "resist frost_75",
+      "resist poison_75",
+      "resist shock_75",
+      "resist fire_75",
+      "esc_steam_barrier"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 20,
+      "flee": 0,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 0,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "centurion_steam",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 2,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 100,
+      "intelligence": 25,
+      "willpower": 70,
+      "agility": 50,
+      "speed": 12,
+      "endurance": 100,
+      "personality": 25,
+      "luck": 50,
+      "health": 150,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 0,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        10,
+        30
+      ],
+      "attack3": [
+        10,
+        30
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "centurion_steam_nchur",
+    "name": "Steam Centurion",
+    "script": "BILL_FG_Nchurdamz_Centurions",
+    "mesh": "r\\Steam_Centurions.NIF",
+    "inventory": [
+      [
+        1,
+        "ingred_scrap_metal_01"
+      ],
+      [
+        1,
+        "random_scrap_metal"
+      ]
+    ],
+    "spells": [
+      "resist frost_75",
+      "resist poison_75",
+      "resist shock_75",
+      "resist fire_75",
+      "esc_steam_barrier"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 0,
+      "alarm": 60,
+      "services": ""
+    },
+    "ai_packages": [],
+    "travel_destinations": [],
+    "sound": "centurion_steam",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 2,
+    "data": {
+      "creature_type": "Normal",
+      "level": 10,
+      "strength": 100,
+      "intelligence": 25,
+      "willpower": 70,
+      "agility": 50,
+      "speed": 12,
+      "endurance": 100,
+      "personality": 25,
+      "luck": 50,
+      "health": 150,
+      "magicka": 30,
+      "fatigue": 1000,
+      "soul": 0,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        10,
+        30
+      ],
+      "attack2": [
+        10,
+        30
+      ],
+      "attack3": [
+        10,
+        30
       ],
       "gold": 0
     }
@@ -18504,11 +23236,12 @@
       "resist fire_50",
       "resist shock_50",
       "resist frost_50",
-      "shock shield",
+      "esc_curse_of_madness",
       "dispel",
       "reflect_20",
       "immune to normal weapons",
-      "curse intelligence"
+      "esc_saints_malison",
+      "esc_sheogoraths_protection"
     ],
     "ai_data": {
       "hello": 0,
@@ -18573,6 +23306,87 @@
   },
   {
     "type": "Creature",
+    "flags": "BLOCKED",
+    "id": "golden saint_staada",
+    "name": "Staada",
+    "script": "staadaScript",
+    "mesh": "r\\Golden Saint.NIF",
+    "inventory": [
+      [
+        1,
+        "Sheogorath's Signet Ring"
+      ],
+      [
+        1,
+        "ingred_daedras_heart_01"
+      ],
+      [
+        1,
+        "random_Golden_saint_weapon"
+      ],
+      [
+        1,
+        "random_Golden_saint_shield"
+      ]
+    ],
+    "spells": [
+      "dispel",
+      "resist fire_50",
+      "resist frost_50",
+      "resist shock_50",
+      "esc_curse_of_madness",
+      "reflect_20",
+      "immune to normal weapons",
+      "esc_saints_malison",
+      "esc_sheogoraths_protection"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [],
+    "travel_destinations": [],
+    "sound": "golden saint",
+    "creature_flags": "BIPED | WEAPON_AND_SHIELD | IS_BASE",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 22,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 100,
+      "agility": 50,
+      "speed": 50,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 350,
+      "magicka": 755,
+      "fatigue": 700,
+      "soul": 400,
+      "combat": 90,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        25,
+        65
+      ],
+      "attack2": [
+        25,
+        65
+      ],
+      "attack3": [
+        25,
+        65
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
     "flags": "",
     "id": "golden saint_summon",
     "name": "Golden Saint",
@@ -18592,11 +23406,12 @@
       "resist fire_50",
       "resist shock_50",
       "resist frost_50",
-      "shock shield",
+      "esc_curse_of_madness",
       "dispel",
       "reflect_20",
       "immune to normal weapons",
-      "curse intelligence"
+      "esc_saints_malison",
+      "esc_sheogoraths_protection"
     ],
     "ai_data": {
       "hello": 0,
@@ -18684,11 +23499,12 @@
       "resist fire_50",
       "resist shock_50",
       "resist frost_50",
-      "shock shield",
+      "esc_curse_of_madness",
       "dispel",
       "reflect_20",
       "immune to normal weapons",
-      "curse intelligence"
+      "esc_saints_malison",
+      "esc_sheogoraths_protection"
     ],
     "ai_data": {
       "hello": 0,
@@ -18776,11 +23592,12 @@
       "resist fire_50",
       "resist shock_50",
       "resist frost_50",
-      "shock shield",
+      "esc_curse_of_madness",
       "dispel",
       "reflect_20",
       "immune to normal weapons",
-      "curse intelligence"
+      "esc_saints_malison",
+      "esc_sheogoraths_protection"
     ],
     "ai_data": {
       "hello": 0,
@@ -19266,6 +24083,242 @@
   {
     "type": "Creature",
     "flags": "",
+    "id": "kwama warrior",
+    "name": "Kwama Warrior",
+    "script": "",
+    "mesh": "r\\Kwama Warior.NIF",
+    "inventory": [
+      [
+        1,
+        "random_kwama_cuttle"
+      ]
+    ],
+    "spells": [
+      "kwama_poison",
+      "esc_kwama_spark"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 3,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 18,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 45,
+      "magicka": 12,
+      "fatigue": 400,
+      "soul": 20,
+      "combat": 50,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        3,
+        9
+      ],
+      "attack2": [
+        3,
+        9
+      ],
+      "attack3": [
+        3,
+        9
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "kwama warrior blighted",
+    "name": "Kwama Warrior",
+    "script": "diseaseAshChancre",
+    "mesh": "r\\Kwama Warior.NIF",
+    "inventory": [
+      [
+        1,
+        "random_kwama_cuttle"
+      ]
+    ],
+    "spells": [
+      "esc_kwama_spark",
+      "ash-chancre",
+      "kwama_poison"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "kwama warrior",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 7,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 18,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 60,
+      "magicka": 30,
+      "fatigue": 400,
+      "soul": 30,
+      "combat": 70,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        7,
+        21
+      ],
+      "attack2": [
+        7,
+        21
+      ],
+      "attack3": [
+        7,
+        21
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "kwama warrior shurdan",
+    "name": "Blighted Kwama Warrior",
+    "script": "kwamaShurdan1",
+    "mesh": "r\\Kwama Warior.NIF",
+    "inventory": [
+      [
+        1,
+        "random_kwama_cuttle"
+      ]
+    ],
+    "spells": [
+      "esc_kwama_spark",
+      "chanthrax blight",
+      "kwama_poison"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 512,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "kwama warrior",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 7,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 18,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 60,
+      "magicka": 30,
+      "fatigue": 400,
+      "soul": 30,
+      "combat": 70,
+      "magic": 80,
+      "stealth": 20,
+      "attack1": [
+        7,
+        21
+      ],
+      "attack2": [
+        7,
+        21
+      ],
+      "attack3": [
+        7,
+        21
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
     "id": "lich",
     "name": "Lich",
     "script": "",
@@ -19624,6 +24677,320 @@
       "attack3": [
         20,
         50
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "netch_bull",
+    "name": "Bull Netch",
+    "script": "",
+    "mesh": "r\\Netch_Bull.NIF",
+    "inventory": [
+      [
+        4,
+        "random_netch_leather"
+      ]
+    ],
+    "spells": [
+      "esc_netch_venom"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 80,
+      "flee": 30,
+      "alarm": 0,
+      "services": "0xa00000"
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 2000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 50,
+        "idle4": 0,
+        "idle5": 0,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | FLIES",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Normal",
+      "level": 4,
+      "strength": 50,
+      "intelligence": 50,
+      "willpower": 50,
+      "agility": 50,
+      "speed": 100,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 45,
+      "magicka": 100,
+      "fatigue": 400,
+      "soul": 50,
+      "combat": 50,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        4,
+        12
+      ],
+      "attack2": [
+        4,
+        12
+      ],
+      "attack3": [
+        4,
+        12
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "ogrim",
+    "name": "Ogrim",
+    "script": "",
+    "mesh": "r\\Clannfear_Daddy.NIF",
+    "inventory": [
+      [
+        1,
+        "random_daedra_heart"
+      ]
+    ],
+    "spells": [
+      "regenerate [ability]",
+      "immune to normal weapons",
+      "esc_ogre_regeneration"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 20,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 11,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 80,
+      "agility": 50,
+      "speed": 20,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 170,
+      "magicka": 165,
+      "fatigue": 1000,
+      "soul": 165,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        11,
+        33
+      ],
+      "attack2": [
+        11,
+        33
+      ],
+      "attack3": [
+        11,
+        33
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "ogrim titan",
+    "name": "Ogrim Titan",
+    "script": "",
+    "mesh": "r\\Clannfear_Daddy.NIF",
+    "inventory": [
+      [
+        1,
+        "random_daedra_heart"
+      ]
+    ],
+    "spells": [
+      "regenerate [ability]",
+      "immune to normal weapons",
+      "esc_ogre_regeneration"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 20,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "ogrim",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 15,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 90,
+      "agility": 50,
+      "speed": 20,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 220,
+      "magicka": 180,
+      "fatigue": 1000,
+      "soul": 70,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        12,
+        40
+      ],
+      "attack2": [
+        12,
+        40
+      ],
+      "attack3": [
+        12,
+        40
+      ],
+      "gold": 0
+    }
+  },
+  {
+    "type": "Creature",
+    "flags": "",
+    "id": "ogrim_az",
+    "name": "Ogrim",
+    "script": "",
+    "mesh": "r\\Clannfear_Daddy.NIF",
+    "inventory": [
+      [
+        1,
+        "random_daedra_heart"
+      ]
+    ],
+    "spells": [
+      "regenerate [ability]",
+      "immune to normal weapons",
+      "esc_ogre_regeneration"
+    ],
+    "ai_data": {
+      "hello": 0,
+      "fight": 90,
+      "flee": 20,
+      "alarm": 0,
+      "services": ""
+    },
+    "ai_packages": [
+      {
+        "type": "Wander",
+        "distance": 1000,
+        "duration": 5,
+        "game_hour": 0,
+        "idle2": 50,
+        "idle3": 20,
+        "idle4": 10,
+        "idle5": 20,
+        "idle6": 0,
+        "idle7": 0,
+        "idle8": 0,
+        "idle9": 0,
+        "reset": 1
+      }
+    ],
+    "travel_destinations": [],
+    "sound": "ogrim",
+    "creature_flags": "IS_BASE | WALKS",
+    "blood_type": 0,
+    "data": {
+      "creature_type": "Daedra",
+      "level": 11,
+      "strength": 100,
+      "intelligence": 50,
+      "willpower": 80,
+      "agility": 50,
+      "speed": 20,
+      "endurance": 50,
+      "personality": 50,
+      "luck": 50,
+      "health": 170,
+      "magicka": 165,
+      "fatigue": 1000,
+      "soul": 165,
+      "combat": 60,
+      "magic": 90,
+      "stealth": 20,
+      "attack1": [
+        11,
+        33
+      ],
+      "attack2": [
+        11,
+        33
+      ],
+      "attack3": [
+        11,
+        33
       ],
       "gold": 0
     }
@@ -20085,7 +25452,9 @@
       "resist poison_75",
       "resist shock_50",
       "reflect_20",
-      "curse luck"
+      "esc_dusk",
+      "esc_dawn",
+      "esc_fury_of_azura"
     ],
     "ai_data": {
       "hello": 0,
@@ -20163,7 +25532,9 @@
     ],
     "spells": [
       "reflect_20",
-      "curse personality"
+      "esc_dusk",
+      "esc_dawn",
+      "esc_fury_of_azura"
     ],
     "ai_data": {
       "hello": 0,
@@ -20245,7 +25616,9 @@
       "resist poison_75",
       "resist shock_50",
       "reflect_20",
-      "curse luck"
+      "esc_dusk",
+      "esc_dawn",
+      "esc_fury_of_azura"
     ],
     "ai_data": {
       "hello": 0,

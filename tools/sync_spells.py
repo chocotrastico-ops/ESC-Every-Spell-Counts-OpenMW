@@ -48,6 +48,7 @@ from gen_npc_spell_data import (  # noqa: E402  (shared helpers and engine data)
     HARDCODED_FLAGS, NO_DURATION, NO_MAGNITUDE, TES3CONV_ALIASES, to_json,
 )
 import balance_checks  # noqa: E402
+import check_rules  # noqa: E402
 import spell_tags  # noqa: E402
 
 OUTPUT = ROOT / "ESC.json"
@@ -110,8 +111,9 @@ def effect_text(effect: dict) -> str:
     if not flags & NO_MAGNITUDE:
         a, b = effect["min_magnitude"], effect["max_magnitude"]
         text += f" {a}" + (f"-{b}" if b != a else "")
-    if effect["duration"] > 1 or (effect["duration"] == 0 and not flags & NO_DURATION):
-        text += f" {effect['duration']}s"  # 0s: the game rolls the magnitude once (docs/DESIGN.md §2)
+    # 0s: the game rolls the magnitude once (docs/DESIGN.md §2). 1s: only for effects such as Paralyze, where it isn't "at once".
+    if effect["duration"] > 1 or not flags & NO_DURATION and (effect["duration"] == 0 or flags & NO_MAGNITUDE):
+        text += f" {effect['duration']}s"
     if effect["area"]:
         text += f" area {effect['area']}"
     return text + " " + RANGE_NAMES[effect["range"]]
@@ -261,7 +263,7 @@ def build_potions(path: Path, potions: dict[str, dict], errors: list[str]) -> li
 
 
 def read_creatures(path: Path) -> list[dict]:
-    """The creatures of a table: id, the spell they lose (or None), those they get, their Intelligence and Speed (or None)."""
+    """The creatures of a table: id, the spells they lose, those they get, their Intelligence and Speed (or None)."""
     rows, columns = [], None
     for line in path.read_text(encoding="utf-8").splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
@@ -273,7 +275,7 @@ def read_creatures(path: Path) -> list[dict]:
             if len(cells) != len(columns):
                 raise ValueError(f"{path.name}: row has {len(cells)} cells instead of {len(columns)}: {line[:80]}")
             row = dict(zip(columns, cells))
-            rows.append({"name": row["Creature"], "id": row["ID"].strip("`"), "loses": row["Loses"].strip("`") or None,
+            rows.append({"name": row["Creature"], "id": row["ID"].strip("`"), "loses": re.findall(r"`([^`]+)`", row["Loses"]),
                          "gets": re.findall(r"`([^`]+)`", row["Gets"]), "why": row["Why"],
                          **{stat: int(row.get(stat.title()) or 0) or None for stat in CREATURE_STATS}})
     return rows
@@ -296,12 +298,13 @@ def build_creatures(rows: list[dict], creatures: dict[str, dict], spell_ids: set
         if unknown:
             errors.append(f"{where}: there is no spell {unknown[0]!r}, or it already knows it")
             continue
-        if row["loses"]:
-            if known.count(row["loses"].lower()) != 1 or not row["gets"]:
-                errors.append(f"{where}: it doesn't know {row['loses']!r}, or gets nothing for it")
+        lost = [s.lower() for s in row["loses"]]
+        if lost:
+            if any(known.count(s) != 1 for s in lost) or not row["gets"]:
+                errors.append(f"{where}: it doesn't know {' and '.join(row['loses'])}, or gets nothing for it")
                 continue
-            at = known.index(row["loses"].lower())
-            new["spells"] = [*new["spells"][:at], row["gets"][0], *new["spells"][at + 1:], *row["gets"][1:]]
+            new["spells"][known.index(lost[0])] = row["gets"][0]  # the first new spell takes the place of the first lost one
+            new["spells"] = [s for s in new["spells"] if s.lower() not in lost] + row["gets"][1:]
         else:
             new["spells"] += row["gets"]
         new["data"].update({stat: row[stat] for stat in CREATURE_STATS if row[stat] is not None})
@@ -457,8 +460,8 @@ def main() -> int:
         again = [parse_effect(effect_text(e), index, default_duration) for e in effects]
         if again != effects:
             errors.append(f"{where}: effects do not round-trip")
-        if len(effects) > 8:
-            errors.append(f"{where}: {len(effects)} effects (the game allows 8)")
+        if len(effects) > check_rules.most_effects(sid):
+            errors.append(f"{where}: {len(effects)} effects (at most {check_rules.most_effects(sid)})")
         errors += [f"{where}: {p}" for p in spell_tags.check_name(row["name"], effects)]
         if "Skill band" in row["cells"]:  # not in the creature table
             stale = [col for col, want in derived_columns(row["cost"]).items() if row["cells"].get(col) != want]

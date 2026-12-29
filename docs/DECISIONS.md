@@ -423,6 +423,8 @@ The seven Hands of the Ash Vampires go back from ranged to touch, in ESC 0.12.1.
 
 ## 27. Remmy's damage and cost rules, and spells for the dead (2026-12-26)
 
+*Since 0.26.0 the damage spells for sale have their own six tiers. The rules here still hold for the spells that nobody sells (decision 40).*
+
 For ESC 0.14.0 and two patches. The rules are in DESIGN §4.4, §6.3, §9.3, §9.7 and §17, Remmy's words in INTENT §18 and §19. Remmy read one list of all changes and answered "YES TO EVERYTHING; I approve your changes, and I trust your judgment—make whatever changes you deem necessary."
 
 **What went wrong before.** Claude had added a rule of its own, "enemy spells are never weaker per magicka than the sold ones". It raised 18 enemy spells by up to 60%, Remmy saw odd numbers in the game files and asked why. That rule is removed, and those spells follow the same rules as all others. The lesson: a rule that changes numbers needs Remmy's yes, even inside a rule that Remmy approved.
@@ -699,6 +701,8 @@ Fire also hurts as it should: people of eight races took what the spells promise
 | 2026-12-27 | Decision 36 added: fire spells for the Dremora, and the Creatures Add-On in the Denizens patch (replaces "left out" in 16). |
 | 2026-12-27 | Decision 37 added: harmful spells that nobody sells, shields, resistances and cheaper hindering spells. Narrows decision 8, replaces the costs of 31 and part of 32, and Resist Poison of 18. |
 | 2026-12-27 | Decision 38 added: weaker and cheaper Reflect and Spell Absorption (replaces those numbers of 37), and enemies lose protection spells they never cast. |
+| 2026-12-27 | Decision 39 added: ESC's own table decides which spells enemies know, and one poison cloud. |
+| 2026-12-29 | Decision 40 added: six tiers of damage and who sells them, drains, Restore Fatigue, and spell sets for 42 creatures. Replaces the numbers of 37 for weaknesses, drains and fatigue, the names, areas and storms of the damage spells for sale in 27, and Sleep and the storms in 39. |
 
 ## 35. All curses are ranged, and one version for everything (2026-12-27)
 
@@ -735,6 +739,8 @@ For ESC and all patches 0.22.0.
 - *Known costs:* everyone with the patch gets these creatures, also people who left the add-on out on purpose. A Hunger can paralyze you from a distance for 5 s, several times. If the add-on is used, it has to load above the patch.
 
 ## 37. Harmful spells that nobody sells, and protection worth casting (2026-12-27)
+
+*Since 0.26.0 weaknesses, drains, and the spells that take fatigue or magicka have new numbers (decision 40).*
 
 For ESC and all patches 0.23.0. Remmy designed this in a shared document, corrected Claude's numbers there and then said: "I approve all the changes that I haven't rejected. Include the 60% damage return. Apply everything". The numbers are in the tables and in DESIGN §7. Changed: 132 spells of ESC, 48 vanilla spells that it didn't touch before, one scroll and one game setting.
 
@@ -789,6 +795,8 @@ For ESC and all patches 0.24.0. Both are Remmy's edits, a few hours after decisi
 
 ## 39. ESC decides which spells enemies know, and one poison cloud (2026-12-27)
 
+*Since 0.26.0 the table has other fire, frost and shock spells, enemies get Wearying Touch instead of Sleep, and two of the three new spells are for sale (decision 40).*
+
 For ESC and all patches 0.25.0. Remmy wanted "more control over which spells NPCs possess", with three goals (INTENT §8). Claude reviewed the 260 spells that enemies could get, and Remmy approved the plan: "Address that first, then implement the changes we discussed."
 
 **What was wrong** (calculated for the 334 enemy mages of the main game):
@@ -831,3 +839,47 @@ For ESC and all patches 0.25.0. Remmy wanted "more control over which spells NPC
 - Poisonbloom costs as much as before and hits only one target, so for a player it lost something. Claude left the price alone, because Remmy only asked for the area.
 - Toxic Cloud stays in the hand-written lists of about 17 enemies, such as Edd Theman, and 14 Dagoths. They can still hit their friends with it.
 - It also changes everyone in Tamriel Rebuilt whose spells the game picks, and people met in an older save.
+
+## 40. Missing tiers, fair drains, and spells for creatures (2026-12-29)
+
+For ESC and all patches 0.26.0. Remmy designed this in three shared documents over two days, and then said: "compile all the changes, and apply them. You have my approval, and I approve all the changes. Be careful with the touch and ranged effects." The numbers are in the tables, in SPELLS.md and in DESIGN §6.3, §7 and §9.12.
+
+**1. Drains, Damage Fatigue and Sanctuary.** *Why (Remmy):* they "should be worth casting in a fight, providing an effect that is fair in relation to their Magicka cost". Stronger or cheaper, or both.
+
+- Tested first in the engine: Damage Fatigue never knocks anyone out, Drain Fatigue does; an attribute drain can cost a strong creature most of its fatigue or magicka (DESIGN §2.17 and §2.22).
+- Drain Health has four steps with fixed numbers instead of ranges (Remmy: 6, 10, 15 and 20 for 60 s).
+- Enemies get Wearying Touch, not the stronger Sleep.
+
+**2. The missing tiers.** *Why (Remmy):* "I've noticed that tiers 4, 5, and 6 are missing for several spells". A mage had nothing to buy after tier 3 except a few storms.
+
+- **97 damage spells in five ladders** (29 of these kinds were for sale), 9 weaknesses instead of 10, eight Restore Fatigue spells instead of two, and four more heals. SPELLS.md has 443 spells, was 359.
+- **Existing spells first:** 37 damage spells took over the ID of an old one. *Why:* so whoever sold or knew the old spell has the new one, and nothing has to change on people.
+- **Names:** Bite, Bolt, Ball, Blast with Minor to Daedric are Claude's; Pyrolysis, Cryolysis, Electrolysis, Enemies Explode and the names of the fatigue spells are Remmy's.
+- **No storms** (Remmy: they have "no actual storm animation"). Vanilla's Fire Storm and Frost Storm became Fireball and Frostball, because an Ascended Sleeper and 14 Dagoths cast them, and Remmy wanted those two for them. Lightning Storm became Greater Shockblast, God's Fire and God's Frost the Daedric Blasts (Claude's choice).
+- **Firebloom and Frostbloom** stay as they were. Nobody sells them; a few enemies know them.
+- Vanilla's unsold Dire Shockball, which the Lich casts, is called Deathly Shock now, because the name was needed (Claude).
+
+**3. Who sells them.** A fixed list in the small file `merchant_spells.lua`: 23 people who sell spells already, by their own rank in the guild or the Temple (DESIGN §9.13).
+
+- *Rejected by Remmy:* spells that appear with the **player's** rank ("I don't like that at all"), and teachers who aren't merchants, such as the leaders of the guild.
+- *Rejected: changing the merchants' records in the plugin.* Every other mod that touches one of them would conflict. The list costs one table lookup per person.
+- *Claude's choices, approved with the list or named in the pull request:* which merchant gets which tier; Aunius Autrus and Felara Andrethi for the two Absorb Health spells.
+
+**4. What enemies cast.** Remmy approved Claude's advice: no Blasts, because they'd hit their friends and half of the damage ignores your resistance. So the table in `enemy_spells.lua` stops at the bolts and balls of tier 3, and about 50 people with a hand-written list lose the Blasts, Dire Toxic Cloud and Sleep for a weaker spell of the same kind (DESIGN §9.8).
+
+**5. Creatures.** Sets for the Atronachs, Golden Saints, Winged Twilights, Alits, Kwama Warriors, the Bull Netch, Centurions and Ogrims, the same for every version of a creature. *Why (Remmy):* "I'm struck by the lack of consistency among these creatures", and Golden Saints have "720 Magicka that I'd like them to actually use".
+
+- Saint's Malison has 10 effects. The game's own spells have at most 8, but OpenMW casts it (tested). The build allows it for this spell only.
+- Three Centurion Spiders of a quest, which the document doesn't name, got the same set (Claude, for consistency).
+- *Not changed:* the undead, and Remmy saw "no other creatures that need attention". The Centurion Spiders of Tamriel Rebuilt keep their poison, because the sets are for the base game.
+
+*Known costs:*
+- Old names mean something new: "Fireball" is now a strong spell with a large area, and vanilla's Fireball is Minor Flamebolt. Guides and wikis will confuse people.
+- Spells of tier 1 and 2 have no area any more, so a bolt must hit.
+- No fire, frost or shock spell burns a large group for 10 s any more, and the Blasts do less than God's Fire did (about 200 against 355), for less magicka.
+- Instant damage is dangerous both ways: an enemy's Flamebolt can do up to 100 at once.
+- Tiers 5 and 6 kill nearly anyone in one cast. Magicka, skill and the short reach of a touch hold them back.
+- Tiers 1 to 4 are for sale to anyone from the first day. Only gold, magicka and skill stop you.
+- Weaknesses add up: about four times the fire damage for 44 magicka in weaknesses.
+- Heal True of the Tamriel Rebuilt patch costs 35 (was 45), or Veloth's Mercy would be better in every way.
+- Sanctuary costs 10, so a few more new characters start with it.

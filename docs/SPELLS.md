@@ -1,13 +1,13 @@
 # The spells for sale
 
-All 359 spells you can buy, with ESC's values. This list is made by `tools/make_spell_list.py` from the plugin itself, so don't edit it by hand. The rules behind the numbers are in [DESIGN.md](DESIGN.md).
+All 443 spells you can buy, with ESC's values. This list is made by `tools/make_spell_list.py` from the plugin itself, so don't edit it by hand. The rules behind the numbers are in [DESIGN.md](DESIGN.md).
 
 - **Skill** is the skill at which the spell works 80% of the time, with Willpower 40, Luck 40 and full fatigue.
 - **Gold** is the base price. Haggling changes it.
 
 ## How to read a name
 
-`[DF1] Fireball` is **D**estruction, **F**ire, tier **1**. `[RCT3&] Rilm's Gift` is **R**estoration, **C**ure Common Disease, **T**ouch, tier **3**, and it does something more. Scrolls use the same letters. The tag only tells you the spell's main effect.
+`[DF1] Minor Flamebolt` is **D**estruction, **F**ire, tier **1**. `[RCT3&] Rilm's Gift` is **R**estoration, **C**ure Common Disease, **T**ouch, tier **3**, and it does something more. Scrolls use the same letters. The tag only tells you the spell's main effect.
 
 1. **School:** **A** Alteration, **C** Conjuration, **D** Destruction, **I** Illusion, **M** Mysticism, **R** Restoration.
 2. **Effect:** one letter, that no other effect of the school has. See the table below. It is the effect's own first letter where that is free. The same letter can mean something else in another school.
@@ -131,7 +131,7 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [CW] Bound Mace | Bound Mace for 60 s | Self | 5 | 29 | 100 |
 | [CW] Bound Spear | Bound Spear for 60 s | Self | 5 | 29 | 100 |
 
-## Destruction (80)
+## Destruction (152)
 
 | Spell | Effect | Range | Magicka | Skill | Gold |
 | --- | --- | --- | --- | --- | --- |
@@ -143,90 +143,162 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [DAPT] Evil Eye | Damage Personality 5 | Touch | 5 | 29 | 100 |
 | [DAWT] Woe | Damage Willpower 5 | Touch | 5 | 29 | 100 |
 | [DBT] Armor Eater | Disintegrate Armor 10-30 | Touch | 5 | 29 | 100 |
-| [DC2] Greater Frostball | Frost Damage 2-40, area 10 + Frost Damage 1 for 3 s, area 10 | Target | 10 | 31 | 200 |
-| [DC3+] Frost Storm | Frost Damage 1-10 for 10 s, area 35 | Target | 20 | 36 | 400 |
-| [DC4+] God's Frost | Frost Damage 11-60 for 10 s, area 40 | Target | 120 | 86 | 2,400 |
-| [DCT1] Frostbite | Frost Damage 15-30 + Frost Damage 1 for 3 s | Touch | 5 | 29 | 100 |
-| [DD3] Daedric Bite | Damage Health 50 | Target | 30 | 41 | 600 |
-| [DDT1&] Black Hand | Damage Health 1 for 10 s + Poison 1-2 for 10 s | Touch | 5 | 29 | 100 |
-| [DDT1] Spirit Knife | Damage Health 1-20 | Touch | 4 | 28 | 80 |
-| [DDT2] Heartbite | Damage Health 10-50 | Touch | 10 | 31 | 200 |
-| [DE2] Sleep | Drain Fatigue 100 for 10 s | Target | 15 | 34 | 300 |
-| [DE?] Wild Exhaustion | Drain Fatigue 50-300 for 10 s | Target | 25 | 39 | 500 |
-| [DET1] Wearying Touch | Drain Fatigue 50 for 30 s | Touch | 10 | 31 | 200 |
-| [DET3] Exhausting Touch | Drain Fatigue 200 for 10 s | Touch | 20 | 36 | 400 |
-| [DET4] Ordeal of St. Olms | Drain Fatigue 300 for 10 s | Touch | 30 | 41 | 600 |
-| [DF1] Cruel Firebloom | Fire Damage 10-16, area 10 + Fire Damage 1 for 5 s, area 10 | Target | 5 | 29 | 100 |
-| [DF1] Fireball | Fire Damage 2-20, area 5 + Fire Damage 1 for 5 s, area 5 | Target | 5 | 29 | 100 |
-| [DF2] Greater Fireball | Fire Damage 2-40, area 10 + Fire Damage 1-2 for 5 s, area 10 | Target | 10 | 31 | 200 |
-| [DF3+] Fire Storm | Fire Damage 1-10 for 10 s, area 35 | Target | 20 | 36 | 400 |
-| [DF4+] God's Fire | Fire Damage 11-60 for 10 s, area 40 | Target | 120 | 86 | 2,400 |
-| [DFT1] Fire Bite | Fire Damage 15-30 + Fire Damage 1 for 5 s | Touch | 5 | 29 | 100 |
+| [DC1] Minor Frost Bolt | Frost Damage 2-20, area 1 + Frost Damage 1 for 3 s, area 1 | Target | 5 | 29 | 100 |
+| [DC2] Lesser Frost Bolt | Frost Damage 2-40, area 1 + Frost Damage 1 for 3 s, area 1 | Target | 10 | 31 | 200 |
+| [DC3&] Numbing Cold | Frost Damage 15-75, area 1 + Damage Fatigue 50-100, area 1 | Target | 25 | 39 | 500 |
+| [DC3+] Frostball | Frost Damage 10-80, area 20 + Frost Damage 1-3 for 3 s, area 20 | Target | 25 | 39 | 500 |
+| [DC3] Frost Bolt | Frost Damage 20-100, area 1 + Frost Damage 1-3 for 3 s, area 1 | Target | 25 | 39 | 500 |
+| [DC4&] Greater Frostblast | Frost Damage 25-50, area 10 + Damage Health 25-50, area 10 | Target | 35 | 44 | 700 |
+| [DC4+] Greater Frostball | Frost Damage 20-160, area 25 + Frost Damage 1-5 for 3 s, area 25 | Target | 40 | 46 | 800 |
+| [DC4] Greater Frost Bolt | Frost Damage 40-200, area 1 + Frost Damage 1-7 for 3 s, area 1 | Target | 40 | 46 | 800 |
+| [DC5&] Flash Freeze | Frost Damage 50-250, area 1 + Damage Fatigue 100-200, area 1 + Paralyze, area 1 | Target | 70 | 61 | 1,400 |
+| [DC5+] Dire Frostball | Frost Damage 35-280, area 30 + Frost Damage 1-9 for 3 s, area 30 | Target | 70 | 61 | 1,400 |
+| [DC5] Dire Frost Bolt | Frost Damage 70-350, area 1 + Frost Damage 2-12 for 3 s, area 1 | Target | 70 | 61 | 1,400 |
+| [DC6&] Daedric Frostblast | Frost Damage 60-120, area 15 + Damage Health 60-120, area 15 + Blind 50% for 3 s, area 15 | Target | 85 | 69 | 1,700 |
+| [DC6+] Daedric Frostball | Frost Damage 50-400, area 35 + Frost Damage 2-13 for 3 s, area 35 | Target | 95 | 74 | 1,900 |
+| [DC6] Daedric Frost Bolt | Frost Damage 100-500, area 1 + Frost Damage 3-17 for 3 s, area 1 | Target | 95 | 74 | 1,900 |
+| [DCT1] Minor Frostbite | Frost Damage 15-30 + Frost Damage 1 for 3 s | Touch | 5 | 29 | 100 |
+| [DCT2&] Frostfist | Frost Damage 10-24 + Damage Health 10-24 | Touch | 10 | 31 | 200 |
+| [DCT2] Lesser Frostbite | Frost Damage 25-50 + Frost Damage 1-2 for 3 s | Touch | 10 | 31 | 200 |
+| [DCT3] Frostbite | Frost Damage 70-140 + Frost Damage 2-5 for 3 s | Touch | 25 | 39 | 500 |
+| [DCT4] Greater Frostbite | Frost Damage 120-240 + Frost Damage 4-8 for 3 s | Touch | 40 | 46 | 800 |
+| [DCT5] Dire Frostbite | Frost Damage 200-400 + Frost Damage 7-13 for 3 s | Touch | 65 | 59 | 1,300 |
+| [DCT6] Daedric Frostbite | Frost Damage 300-600 + Frost Damage 10-20 for 3 s | Touch | 95 | 74 | 1,900 |
+| [DD1] Minor Heartbolt | Damage Health 1-20, area 1 | Target | 5 | 29 | 100 |
+| [DD2&] Black Bolt | Damage Health 1 for 20 s, area 1 + Poison 1-2 for 20 s, area 1 | Target | 10 | 31 | 200 |
+| [DD2] Lesser Heartbolt | Damage Health 10-30, area 1 | Target | 10 | 31 | 200 |
+| [DD3&+] Vivec's Wrath | Damage Health 10-20, area 25 + Fire Damage 10-20, area 25 + Fire Damage 1-2 for 2 s, area 25 + Frost Damage 10-20, area 25 + Frost Damage 1-2 for 2 s, area 25 + Shock Damage 10-20, area 25 + Shock Damage 1-2 for 2 s, area 25 | Target | 30 | 41 | 600 |
+| [DD3] Heartbolt | Damage Health 50, area 1 | Target | 30 | 41 | 600 |
+| [DD4] Greater Heartbolt | Damage Health 50-100, area 1 | Target | 40 | 46 | 800 |
+| [DD5] Dire Heartbolt | Damage Health 75-150, area 1 | Target | 55 | 54 | 1,100 |
+| [DD6&] Daedric Black Bolt | Damage Health 2 for 60 s, area 1 + Poison 2-4 for 60 s, area 1 | Target | 95 | 74 | 1,900 |
+| [DD6] Daedric Heartbolt | Damage Health 120-240, area 1 | Target | 90 | 71 | 1,800 |
+| [DDT1] Minor Heartbite | Damage Health 1-20 | Touch | 4 | 28 | 80 |
+| [DDT2&] Black Hand | Damage Health 1 for 30 s + Poison 1-2 for 30 s | Touch | 10 | 31 | 200 |
+| [DDT2] Lesser Heartbite | Damage Health 10-50 | Touch | 10 | 31 | 200 |
+| [DDT3] Heartbite | Damage Health 35-70 | Touch | 20 | 36 | 400 |
+| [DDT4] Greater Heartbite | Damage Health 70-140 | Touch | 35 | 44 | 700 |
+| [DDT5] Dire Heartbite | Damage Health 100-200 | Touch | 50 | 51 | 1,000 |
+| [DDT6!] Daedric Black Hand | Damage Health 2 for 90 s + Poison 2-4 for 90 s | Touch | 80 | 66 | 1,600 |
+| [DDT6] Daedric Heartbite | Damage Health 150-300 | Touch | 80 | 66 | 1,600 |
+| [DE2] Sleep | Drain Fatigue 200 for 10 s | Target | 15 | 34 | 300 |
+| [DE?] Wild Exhaustion | Drain Fatigue 100-500 for 10 s | Target | 20 | 36 | 400 |
+| [DET1] Wearying Touch | Drain Fatigue 100 for 10 s | Touch | 5 | 29 | 100 |
+| [DET3] Exhausting Touch | Drain Fatigue 300 for 10 s | Touch | 20 | 36 | 400 |
+| [DET4] Ordeal of St. Olms | Drain Fatigue 400 for 10 s | Touch | 25 | 39 | 500 |
+| [DF1] Minor Flamebolt | Fire Damage 2-20, area 1 + Fire Damage 1 for 5 s, area 1 | Target | 5 | 29 | 100 |
+| [DF2] Lesser Flamebolt | Fire Damage 2-40, area 1 + Fire Damage 1-2 for 5 s, area 1 | Target | 10 | 31 | 200 |
+| [DF3&] Scorch | Fire Damage 15-75, area 1 + Weakness To Fire 50% for 5 s, area 1 | Target | 25 | 39 | 500 |
+| [DF3+] Fireball | Fire Damage 10-80, area 20 + Fire Damage 1-3 for 5 s, area 20 | Target | 25 | 39 | 500 |
+| [DF3] Flamebolt | Fire Damage 20-100, area 1 + Fire Damage 1-4 for 5 s, area 1 | Target | 25 | 39 | 500 |
+| [DF4&] Greater Fireblast | Fire Damage 25-50, area 10 + Damage Health 25-50, area 10 | Target | 35 | 44 | 700 |
+| [DF4+] Greater Fireball | Fire Damage 20-160, area 25 + Fire Damage 1-6 for 5 s, area 25 | Target | 40 | 46 | 800 |
+| [DF4] Greater Flamebolt | Fire Damage 40-200, area 1 + Fire Damage 2-8 for 5 s, area 1 | Target | 40 | 46 | 800 |
+| [DF5&] Immolate | Fire Damage 50-250, area 1 + Weakness To Fire 75% for 5 s, area 1 | Target | 70 | 61 | 1,400 |
+| [DF5+] Dire Fireball | Fire Damage 35-280, area 30 + Fire Damage 1-11 for 5 s, area 30 | Target | 70 | 61 | 1,400 |
+| [DF5] Dire Flamebolt | Fire Damage 70-350, area 1 + Fire Damage 3-14 for 5 s, area 1 | Target | 70 | 61 | 1,400 |
+| [DF6&] Daedric Fireblast | Fire Damage 60-120, area 15 + Damage Health 60-120, area 15 + Fire Damage 5-10 for 3 s, area 15 | Target | 85 | 69 | 1,700 |
+| [DF6+] Daedric Fireball | Fire Damage 50-400, area 35 + Fire Damage 2-16 for 5 s, area 35 | Target | 95 | 74 | 1,900 |
+| [DF6+] Enemies Explode | Fire Damage 200-500, area 35 + Fire Damage 8-20 for 5 s, area 35 | Target | 115 | 84 | 2,300 |
+| [DF6] Daedric Flamebolt | Fire Damage 100-500, area 1 + Fire Damage 4-20 for 5 s, area 1 | Target | 95 | 74 | 1,900 |
+| [DFT1] Minor Fire Bite | Fire Damage 15-30 + Fire Damage 1 for 5 s | Touch | 5 | 29 | 100 |
+| [DFT2&] Firefist | Fire Damage 10-24 + Damage Health 10-24 | Touch | 10 | 31 | 200 |
+| [DFT2] Lesser Fire Bite | Fire Damage 25-50 + Fire Damage 1-2 for 5 s | Touch | 10 | 31 | 200 |
+| [DFT3] Fire Bite | Fire Damage 70-140 + Fire Damage 3-6 for 5 s | Touch | 25 | 39 | 500 |
+| [DFT4] Greater Fire Bite | Fire Damage 120-240 + Fire Damage 5-10 for 5 s | Touch | 40 | 46 | 800 |
+| [DFT5] Dire Fire Bite | Fire Damage 200-400 + Fire Damage 8-16 for 5 s | Touch | 65 | 59 | 1,300 |
+| [DFT6] Daedric Fire Bite | Fire Damage 300-600 + Fire Damage 12-24 for 5 s | Touch | 95 | 74 | 1,900 |
 | [DGT] Weapon Eater | Disintegrate Weapon 6-25 | Touch | 5 | 29 | 100 |
-| [DHT&] Drain Blood | Drain Health 10 for 30 s + Drain Magicka 20 for 30 s | Touch | 10 | 31 | 200 |
-| [DI1] Weakness to Fire | Weakness To Fire 25% for 60 s | Target | 2 | 27 | 40 |
-| [DI2] Dire Weakness to Fire | Weakness To Fire 50% for 60 s | Target | 10 | 31 | 200 |
-| [DKA] Drain Alchemy | Drain Alchemy 25 for 60 s | Target | 15 | 34 | 300 |
-| [DKB] Drain Block | Drain Block 25 for 60 s | Target | 15 | 34 | 300 |
-| [DKD] Drain Destruction | Drain Destruction 25 for 60 s | Target | 15 | 34 | 300 |
-| [DKE] Drain Restoration | Drain Restoration 25 for 60 s | Target | 15 | 34 | 300 |
-| [DKH] Drain Athletics | Drain Athletics 25 for 60 s | Target | 15 | 34 | 300 |
-| [DKJ] Drain Conjuration | Drain Conjuration 25 for 60 s | Target | 15 | 34 | 300 |
-| [DKL] Drain Alteration | Drain Alteration 25 for 60 s | Target | 15 | 34 | 300 |
-| [DKM] Drain Mysticism | Drain Mysticism 25 for 60 s | Target | 15 | 34 | 300 |
-| [DKU] Drain Unarmored | Drain Unarmored 25 for 60 s | Target | 15 | 34 | 300 |
-| [DKX] Scourge Blade | Drain Long Blade 25 for 60 s + Drain Short Blade 25 for 60 s | Target | 35 | 44 | 700 |
+| [DHT&] Drain Blood | Drain Health 30 for 30 s + Drain Magicka 20 for 30 s | Touch | 10 | 31 | 200 |
+| [DI1&] Weakness to Elements | Weakness To Fire 25% for 30 s + Weakness To Frost 25% for 30 s + Weakness To Shock 25% for 30 s | Target | 5 | 29 | 100 |
+| [DI2&] Weakness to Elements | Weakness To Fire 50% for 30 s + Weakness To Frost 50% for 30 s + Weakness To Shock 50% for 30 s | Target | 10 | 31 | 200 |
+| [DI3&] Weakness to Elements | Weakness To Fire 100% for 30 s + Weakness To Frost 100% for 30 s + Weakness To Shock 100% for 30 s | Target | 20 | 36 | 400 |
+| [DKA] Drain Alchemy | Drain Alchemy 25 for 60 s | Target | 2 | 27 | 40 |
+| [DKB] Drain Block | Drain Block 25 for 60 s | Target | 5 | 29 | 100 |
+| [DKD] Drain Destruction | Drain Destruction 25 for 60 s | Target | 5 | 29 | 100 |
+| [DKE] Drain Restoration | Drain Restoration 25 for 60 s | Target | 5 | 29 | 100 |
+| [DKH] Drain Athletics | Drain Athletics 25 for 60 s | Target | 2 | 27 | 40 |
+| [DKJ] Drain Conjuration | Drain Conjuration 25 for 60 s | Target | 5 | 29 | 100 |
+| [DKL] Drain Alteration | Drain Alteration 25 for 60 s | Target | 5 | 29 | 100 |
+| [DKM] Drain Mysticism | Drain Mysticism 25 for 60 s | Target | 5 | 29 | 100 |
+| [DKU] Drain Unarmored | Drain Unarmored 25 for 60 s | Target | 5 | 29 | 100 |
+| [DKX] Scourge Blade | Drain Long Blade 25 for 60 s + Drain Short Blade 25 for 60 s | Target | 15 | 34 | 300 |
 | [DMT] Soulpinch | Damage Magicka 20 | Touch | 10 | 31 | 200 |
-| [DN1] Gash Spirit | Drain Magicka 20 for 30 s | Target | 10 | 31 | 200 |
-| [DN?] Wild Flay Spirit | Drain Magicka 20-60 for 30 s | Target | 15 | 34 | 300 |
-| [DNT1] Gash Spirit | Drain Magicka 20 for 30 s | Touch | 5 | 29 | 100 |
-| [DNT2] Flay Spirit | Drain Magicka 40 for 60 s | Touch | 15 | 34 | 300 |
-| [DNT3] Magicka Leech | Drain Magicka 60 for 60 s | Touch | 25 | 39 | 500 |
-| [DP1] Poison | Poison 1 for 25 s | Target | 5 | 29 | 100 |
-| [DP3!] Viperbolt | Poison 1-2 for 120 s | Target | 45 | 49 | 900 |
-| [DP3] Poisonbloom | Poison 1-2 for 90 s | Target | 40 | 46 | 800 |
-| [DP4!+] Toxic Cloud | Poison 1-3 for 150 s, area 35 | Target | 60 | 56 | 1,200 |
-| [DPT1] Poisonous Touch | Poison 1 for 45 s | Touch | 5 | 29 | 100 |
-| [DPT3!] Deadly Poison | Poison 1-2 for 300 s | Touch | 45 | 49 | 900 |
-| [DPT5!] Potent Poison | Poison 2-4 for 300 s | Touch | 70 | 61 | 1,400 |
-| [DRAT] Clumsy Touch | Drain Agility 20 for 60 s | Touch | 15 | 34 | 300 |
-| [DRD] Torpor | Drain Speed 20 for 60 s | Target | 20 | 36 | 400 |
-| [DRE] Enervate | Drain Endurance 20 for 60 s | Target | 20 | 36 | 400 |
+| [DN1] Gash Spirit | Drain Magicka 8-12 for 60 s | Target | 3 | 28 | 60 |
+| [DN?] Wild Flay Spirit | Drain Magicka 0-125 for 25 s | Target | 10 | 31 | 200 |
+| [DNT1] Gash Spirit | Drain Magicka 8-12 for 60 s | Touch | 2 | 27 | 40 |
+| [DNT2] Flay Spirit | Drain Magicka 12-24 for 60 s | Touch | 6 | 29 | 120 |
+| [DNT3] Magicka Leech | Drain Magicka 85-125 for 60 s | Touch | 25 | 39 | 500 |
+| [DP1] Minor Viperbolt | Poison 1 for 25 s, area 1 | Target | 5 | 29 | 100 |
+| [DP2] Lesser Viperbolt | Poison 1-2 for 60 s, area 1 | Target | 25 | 39 | 500 |
+| [DP3+] Toxic Cloud | Poison 1-2 for 60 s, area 20 | Target | 35 | 44 | 700 |
+| [DP3] Viperbolt | Poison 1-2 for 90 s, area 1 | Target | 40 | 46 | 800 |
+| [DP4!] Greater Viperbolt | Poison 1-2 for 120 s, area 1 | Target | 45 | 49 | 900 |
+| [DP4&] Cryolysis | Frost Damage 2-4 for 30 s, area 1 + Poison 1-2 for 30 s, area 1 | Target | 40 | 46 | 800 |
+| [DP4&] Electrolysis | Shock Damage 2-4 for 30 s, area 1 + Poison 1-2 for 30 s, area 1 | Target | 40 | 46 | 800 |
+| [DP4&] Pyrolysis | Fire Damage 2-4 for 30 s, area 1 + Poison 1-2 for 30 s, area 1 | Target | 40 | 46 | 800 |
+| [DP5!+] Dire Toxic Cloud | Poison 1-3 for 150 s, area 30 | Target | 60 | 56 | 1,200 |
+| [DP5!] Dire Viperbolt | Poison 2-3 for 150 s, area 1 | Target | 75 | 64 | 1,500 |
+| [DP6!] Daedric Viperbolt | Poison 3-4 for 150 s, area 1 | Target | 100 | 76 | 2,000 |
+| [DPT1] Minor Viperbite | Poison 1 for 45 s | Touch | 5 | 29 | 100 |
+| [DPT2] Lesser Viperbite | Poison 1-2 for 90 s | Touch | 20 | 36 | 400 |
+| [DPT3!] Viperbite | Poison 1-2 for 150 s | Touch | 30 | 41 | 600 |
+| [DPT4!] Greater Viperbite | Poison 1-2 for 300 s | Touch | 45 | 49 | 900 |
+| [DPT5!] Dire Viperbite | Poison 1-3 for 300 s | Touch | 55 | 54 | 1,100 |
+| [DPT6!] Daedric Viperbite | Poison 2-4 for 300 s | Touch | 70 | 61 | 1,400 |
+| [DRAT] Clumsy Touch | Drain Agility 40 for 60 s | Touch | 10 | 31 | 200 |
+| [DRD] Torpor | Drain Speed 40 for 60 s | Target | 10 | 31 | 200 |
+| [DRE] Enervate | Drain Endurance 40 for 60 s | Target | 10 | 31 | 200 |
 | [DRI?] Wild Distraction | Drain Intelligence 5-40 for 60 s | Target | 20 | 36 | 400 |
 | [DRI] Distraction | Drain Intelligence 20 for 60 s | Target | 20 | 36 | 400 |
 | [DRIT] Distracting Touch | Drain Intelligence 20 for 60 s | Touch | 15 | 34 | 300 |
-| [DRP] Spite | Drain Personality 20 for 60 s | Target | 20 | 36 | 400 |
-| [DRST] Strength Leech | Drain Strength 30 for 60 s | Touch | 30 | 41 | 600 |
-| [DRW1] Temptation | Drain Willpower 20 for 60 s | Target | 20 | 36 | 400 |
-| [DRW2] Blood Despair | Drain Willpower 30 for 60 s | Target | 40 | 46 | 800 |
-| [DS2] Spark | Shock Damage 2-25, area 5 | Target | 5 | 29 | 100 |
-| [DS3] Shockball | Shock Damage 2-45, area 15 | Target | 15 | 34 | 300 |
-| [DS4] Greater Shockball | Shock Damage 2-60, area 15 | Target | 20 | 36 | 400 |
-| [DS5+] Lightning Storm | Shock Damage 2-10 for 10 s, area 35 | Target | 25 | 39 | 500 |
-| [DS5] Lightning Bolt | Shock Damage 10-60 for 2 s, area 15 | Target | 25 | 39 | 500 |
-| [DS6+] Shockbloom | Shock Damage 1-25 for 5 s, area 20 | Target | 30 | 41 | 600 |
-| [DST1] Shock | Shock Damage 1-20 | Touch | 3 | 28 | 60 |
-| [DST2&] Stormhand | Damage Health 5-12 + Shock Damage 5-12 | Touch | 5 | 29 | 100 |
-| [DTT1] Fleabite | Damage Fatigue 50 | Touch | 5 | 29 | 100 |
-| [DTT2] Doze | Damage Fatigue 100 | Touch | 10 | 31 | 200 |
-| [DTT3] Hornhand | Damage Fatigue 150 | Touch | 15 | 34 | 300 |
+| [DRP] Spite | Drain Personality 20 for 60 s | Target | 2 | 27 | 40 |
+| [DRST] Strength Leech | Drain Strength 30 for 60 s | Touch | 10 | 31 | 200 |
+| [DRW1] Temptation | Drain Willpower 40 for 60 s | Target | 10 | 31 | 200 |
+| [DRW2] Blood Despair | Drain Willpower 60 for 60 s | Target | 15 | 34 | 300 |
+| [DS1] Minor Lightning Bolt | Shock Damage 2-25, area 1 | Target | 5 | 29 | 100 |
+| [DS2] Lesser Lightning Bolt | Shock Damage 2-45, area 1 | Target | 15 | 34 | 300 |
+| [DS3&] Static Shock | Shock Damage 15-90, area 1 + Damage Magicka 20-40, area 1 | Target | 25 | 39 | 500 |
+| [DS3+] Shockball | Shock Damage 10-80, area 20 | Target | 25 | 39 | 500 |
+| [DS3] Lightning Bolt | Shock Damage 20-120, area 1 | Target | 25 | 39 | 500 |
+| [DS4&] Greater Shockblast | Shock Damage 20-40, area 10 + Damage Health 25-50, area 10 | Target | 35 | 44 | 700 |
+| [DS4+] Greater Shockball | Shock Damage 20-160, area 25 | Target | 40 | 46 | 800 |
+| [DS4] Greater Lightning Bolt | Shock Damage 30-180, area 1 | Target | 40 | 46 | 800 |
+| [DS5&] Overload | Shock Damage 35-210, area 1 + Damage Magicka 40-80, area 1 + Weakness To Shock 50% for 3 s, area 1 | Target | 75 | 64 | 1,500 |
+| [DS5+] Dire Shockball | Shock Damage 35-280, area 30 | Target | 70 | 61 | 1,400 |
+| [DS5] Dire Lightning Bolt | Shock Damage 50-300, area 1 | Target | 75 | 64 | 1,500 |
+| [DS6&] Daedric Shockblast | Shock Damage 50-100, area 15 + Damage Health 60-120, area 15 + Silence for 3 s, area 15 | Target | 85 | 69 | 1,700 |
+| [DS6+] Daedric Shockball | Shock Damage 50-400, area 35 | Target | 110 | 81 | 2,200 |
+| [DS6] Daedric Lightning Bolt | Shock Damage 70-420, area 1 | Target | 110 | 81 | 2,200 |
+| [DST1] Minor Shockbite | Shock Damage 10-20 | Touch | 4 | 28 | 80 |
+| [DST2&] Stormfist | Shock Damage 10-24 + Damage Health 10-24 | Touch | 15 | 34 | 300 |
+| [DST2] Lesser Shockbite | Shock Damage 20-40 | Touch | 10 | 31 | 200 |
+| [DST3] Shockbite | Shock Damage 60-120 | Touch | 30 | 41 | 600 |
+| [DST4] Greater Shockbite | Shock Damage 100-200 | Touch | 40 | 46 | 800 |
+| [DST5] Dire Shockbite | Shock Damage 160-320 | Touch | 70 | 61 | 1,400 |
+| [DST6] Daedric Shockbite | Shock Damage 240-480 | Touch | 105 | 79 | 2,100 |
+| [DTT1] Fleabite | Damage Fatigue 100 | Touch | 3 | 28 | 60 |
+| [DTT2] Doze | Damage Fatigue 200 | Touch | 10 | 31 | 200 |
+| [DTT3] Hornhand | Damage Fatigue 300 | Touch | 15 | 34 | 300 |
 | [DU!] Weakness to Disease | Weakness To Common Disease 90% for 300 s | Target | 2 | 27 | 40 |
-| [DV] Dire Weakness to Shock | Weakness To Shock 50% for 60 s | Target | 10 | 31 | 200 |
-| [DW] Dire Weakness to Poison | Weakness To Poison 200% for 60 s | Target | 10 | 31 | 200 |
-| [DX] Dire Weakness to Magicka | Weakness To Magicka 50% for 60 s | Target | 10 | 31 | 200 |
-| [DY] Dire Weakness to Frost | Weakness To Frost 50% for 60 s | Target | 10 | 31 | 200 |
+| [DW1] Weakness to Poison | Weakness To Poison 50% for 30 s | Target | 2 | 27 | 40 |
+| [DW2] Weakness to Poison | Weakness To Poison 100% for 30 s | Target | 5 | 29 | 100 |
+| [DW3] Weakness to Poison | Weakness To Poison 200% for 30 s | Target | 10 | 31 | 200 |
+| [DX1] Weakness to Magicka | Weakness To Magicka 10% for 30 s | Target | 1 | 27 | 20 |
+| [DX2] Weakness to Magicka | Weakness To Magicka 20% for 30 s | Target | 3 | 28 | 60 |
+| [DX3] Weakness to Magicka | Weakness To Magicka 30% for 30 s | Target | 5 | 29 | 100 |
 
 ## Illusion (42)
 
 | Spell | Effect | Range | Magicka | Skill | Gold |
 | --- | --- | --- | --- | --- | --- |
 | [IA1] Sotha's Grace | Sanctuary 10 for 60 s | Self | 3 | 28 | 60 |
-| [IA2] Sanctuary | Sanctuary 25 for 60 s | Self | 15 | 34 | 300 |
+| [IA2] Sanctuary | Sanctuary 25 for 60 s | Self | 10 | 31 | 200 |
 | [IA?] Father's Hand | Sanctuary 5-25 for 60 s | Self | 5 | 29 | 100 |
 | [IBT1] Crying Eye | Blind 25% for 30 s | Touch | 2 | 27 | 40 |
 | [IBT2] Alad's Caliginy | Blind 50% for 30 s | Touch | 10 | 31 | 200 |
 | [IBT?] Erelvam's Wild Sty | Blind 5-75% for 30 s | Touch | 5 | 29 | 100 |
-| [IC&] Shadow Weave | Chameleon 20% for 60 s + Sanctuary 20 for 60 s | Self | 35 | 44 | 700 |
+| [IC&] Shadow Weave | Chameleon 20% for 60 s + Sanctuary 20 for 60 s | Self | 20 | 36 | 400 |
 | [IC1] Chameleon | Chameleon 10% for 30 s | Self | 10 | 31 | 200 |
 | [IC2] Shadow Form | Chameleon 6-15% for 40 s | Self | 15 | 34 | 300 |
 | [IC3] Shadowmask | Chameleon 40-70% for 60 s | Self | 90 | 71 | 1,800 |
@@ -263,7 +335,7 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [IY&] Rally Beast | Rally Creature 85 for 30 s, area 10 + Restore Fatigue 5 for 30 s, area 10 | Target | 15 | 34 | 300 |
 | [IY&] Rally Creature | Rally Creature 85 for 30 s + Restore Fatigue 5 for 30 s | Target | 10 | 31 | 200 |
 
-## Mysticism (44)
+## Mysticism (46)
 
 | Spell | Effect | Range | Magicka | Skill | Gold |
 | --- | --- | --- | --- | --- | --- |
@@ -287,8 +359,10 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [MF] Absorb Fatigue | Absorb Fatigue 5-20 for 30 s | Target | 25 | 39 | 500 |
 | [MFT&] Energy Leech | Absorb Fatigue 5-10 for 30 s + Absorb Magicka 1 for 30 s | Touch | 35 | 44 | 700 |
 | [MFT] Absorb Fatigue | Absorb Fatigue 5-20 for 30 s | Touch | 15 | 34 | 300 |
+| [MH2] Absorb Health | Absorb Health 5-15 | Target | 20 | 36 | 400 |
 | [MHT1] Righteousness | Absorb Health 10 | Touch | 10 | 31 | 200 |
 | [MHT2] Absorb Health | Absorb Health 5-40 | Touch | 30 | 41 | 600 |
+| [MHT~] Blood Tithe | Absorb Health 5-25 | Touch | 15 | 34 | 300 |
 | [MI] Almsivi Intervention | Almsivi Intervention | Self | 10 | 31 | 200 |
 | [MK1] Tevral's Hawkshaw | Detect Key 50 for 5 s | Self | 5 | 29 | 100 |
 | [MK2] Detect Key | Detect Key 150 for 5 s | Self | 10 | 31 | 200 |
@@ -312,7 +386,7 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [MT] Telekinesis | Telekinesis 25 for 5 s | Self | 5 | 29 | 100 |
 | [MV] Divine Intervention | Divine Intervention | Self | 10 | 31 | 200 |
 
-## Restoration (111)
+## Restoration (121)
 
 | Spell | Effect | Range | Magicka | Skill | Gold |
 | --- | --- | --- | --- | --- | --- |
@@ -335,8 +409,14 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [RD2] Seryn's Blessing | Resist Common Disease 70% for 600 s | Self | 5 | 29 | 100 |
 | [RD3^] Great Resist Disease | Resist Common Disease 95% for 600 s | Self | 10 | 31 | 200 |
 | [RD?] Variable Resist Disease | Resist Common Disease 50-85% for 600 s | Self | 4 | 28 | 80 |
-| [RE1] Rest of St. Merris | Restore Fatigue 100 | Self | 5 | 29 | 100 |
-| [RE2] Stamina | Restore Fatigue 400 | Self | 15 | 34 | 300 |
+| [RE1] Catch Breath | Restore Fatigue 25-75 for 2 s | Self | 2 | 27 | 40 |
+| [RE2] Rest of St. Merris | Restore Fatigue 80-140 | Self | 4 | 28 | 80 |
+| [RE2] Stamina | Restore Fatigue 1 for 300 s | Self | 9 | 31 | 180 |
+| [RE3] Second Wind | Restore Fatigue 45-80 for 5 s | Self | 8 | 30 | 160 |
+| [RE3] Tireless | Restore Fatigue 3 for 300 s | Self | 25 | 39 | 500 |
+| [RE3] Vigor Surge | Restore Fatigue 95-154 for 2 s | Self | 8 | 30 | 160 |
+| [RE4] Endless March | Restore Fatigue 5 for 300 s | Self | 75 | 64 | 1,500 |
+| [RE4] Resurgence Rush | Restore Fatigue 140-255 for 2 s | Self | 14 | 33 | 280 |
 | [RFA] Nimbleness | Fortify Agility 10 for 300 s | Self | 25 | 39 | 500 |
 | [RFD1] Quicksilver | Fortify Speed 40 for 300 s | Self | 25 | 39 | 500 |
 | [RFD2] Feet of Notorgo | Fortify Speed 80 for 300 s | Self | 50 | 51 | 1,000 |
@@ -405,9 +485,13 @@ All 359 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [RR1] Veloth's Benison | Restore Health 15 | Self | 3 | 28 | 60 |
 | [RR1] Veloth's Grace | Restore Health 20 | Self | 5 | 29 | 100 |
 | [RR2] Hearth Heal | Restore Health 30-80 | Self | 13 | 33 | 260 |
+| [RR3] Greater Hearth Heal | Restore Health 60-140 | Self | 25 | 39 | 500 |
 | [RR3] Regenerate | Restore Health 1 for 300 s | Self | 40 | 46 | 800 |
 | [RR4] Rapid Regenerate | Restore Health 3 for 300 s | Self | 85 | 69 | 1,700 |
+| [RR4] Veloth's Mercy | Restore Health 150-250 | Self | 40 | 46 | 800 |
+| [RRR2] Healing Word | Restore Health 20-30 | Target | 20 | 36 | 400 |
 | [RRT1] Heal Companion | Restore Health 9-15 | Touch | 3 | 28 | 60 |
+| [RRT2] Great Heal Companion | Restore Health 6-45 | Touch | 6 | 29 | 120 |
 | [RS1] Vigor | Fortify Fatigue 200 for 300 s | Self | 10 | 31 | 200 |
 | [RS2] Enrichment | Fortify Fatigue 300 for 300 s | Self | 15 | 34 | 300 |
 | [RS3] Daedric Fatigue | Fortify Fatigue 500 for 300 s | Self | 30 | 41 | 600 |

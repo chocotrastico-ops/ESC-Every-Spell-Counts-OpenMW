@@ -6,7 +6,8 @@
           NPCs too, and gives the auto-stat ones some spells of an older save. The auto-stat enemies must know
           exactly what enemy_spells.lua gives them, by class, skill and magicka, and every one with
           Destruction as a class skill a poison (decision 39). The enemies with a hand-written list must not know the
-          spells that npc_spells.lua takes from them. Bandit's Cure must go to everyone with Restoration 20
+          spells that npc_spells.lua takes from them, Toxic Clouds and Blasts among them. The merchants of
+          merchant_spells.lua must sell everything on their lists (decision 40). Bandit's Cure must go to everyone with Restoration 20
           or more who isn't a vendor. --with adds plugins of --mods, such as Tamriel Rebuilt.
   spells  Applies every spell with a hand-set cost (all of ESC's, plus vanilla's own)
           to an NPC and fails on any error.
@@ -163,13 +164,28 @@ def wrong_picks(npc: Npc, table: tuple) -> tuple[set[str], list[str]]:
     return npc.spells - expected - npc.powers - {BANDITS_CURE}, missing
 
 
+def lua_strings(text: str) -> list[str]:
+    return [a or b for a, b in re.findall(r"\"([^\"]+)\"|'([^']+)'", text)]
+
+
+def merchant_lists() -> dict[str, set[str]]:
+    """merchant_spells.lua: what each merchant must sell."""
+    text = re.sub(r"--.*", "", (MAIN / "scripts/ESC/merchant_spells.lua").read_text(encoding="utf-8"))
+    lists = {}
+    for merchants, spells in re.findall(r"merchants = \{(.*?)\}, spells = \{(.*?)\}", text, re.S):
+        for merchant in lua_strings(merchants):
+            lists.setdefault(merchant, set()).update(lua_strings(spells))
+    return lists
+
+
 def not_by_hand() -> tuple[set[str], dict[str, str], int]:
     """From npc_spells.lua: the spells that enemies with a hand-written list lose, the ones for experts with their skill, and the skill needed."""
     script = (MAIN / "scripts/ESC/npc_spells.lua").read_text(encoding="utf-8")
     block = re.sub(r"--.*", "", re.search(r"NOT_FOR_ENEMIES = \{(.*?)\n\}", script, re.S)[1])
     rows = re.search(r"EXPERTS_ONLY = \{(.*?)\}\n", script)[1]
-    experts = {quoted or bare: skill for quoted, bare, skill in re.findall(r"(?:\['([^']+)'\]|(\w+)) = '(\w+)'", rows)}
-    return {a or b for a, b in re.findall(r"\"([^\"]+)\"|'([^']+)'", block)}, experts, int(re.search(r"EXPERT_SKILL = (\d+)", script)[1])
+    pairs = lambda text: {a or b or c: value for a, b, c, value in re.findall(r"(?:\['([^']+)'\]|\[\"([^\"]+)\"\]|(\w+)) = '([^']+)'", text)}
+    experts, instead = pairs(rows), pairs(re.search(r"INSTEAD = \{(.*?)\n\}", script, re.S)[1])
+    return set(lua_strings(block)) | instead.keys(), experts, int(re.search(r"EXPERT_SKILL = (\d+)", script)[1])
 
 
 def test_npcs(args, work: Path) -> bool:
@@ -187,8 +203,11 @@ def test_npcs(args, work: Path) -> bool:
     unknown = [*table[3], *sorted((forbidden | experts.keys()) - known)]
     problems = {what: [] for what in ("lost a spell they sell", "know a spell that enemy_spells.lua doesn't give them, or miss one that it gives",
                                       "have Destruction as a class skill and no poison", "know a hand-written spell that enemies may not know",
-                                      "are wrong about Bandit's Cure")}
-    lost, picks, no_poison, by_hand, cure = problems.values()
+                                      "are wrong about Bandit's Cure", "don't sell a spell of merchant_spells.lua")}
+    lost, picks, no_poison, by_hand, cure, unsold = problems.values()
+    lists = merchant_lists()
+    unsold += [f"{name}: {', '.join(sorted(spells - (esc[name].spells if name in esc and esc[name].sells == 'spells' else set())))}"
+               for name, spells in sorted(lists.items()) if name not in esc or esc[name].sells != "spells" or spells - esc[name].spells]
     others, emptied, enemies, unsure = {}, [], 0, 0
     for name, npc in sorted(esc.items()):
         knows_cure, should = BANDITS_CURE in npc.spells, npc.skills["restoration"] >= 20 and not npc.sells
@@ -218,6 +237,7 @@ def test_npcs(args, work: Path) -> bool:
 
     print(f"npcs: {len(esc)} NPCs: {sum(npc.sells == 'spells' for npc in esc.values())} sell spells, {enemies} are enemies whose spells ESC picks, "
           f"{unsure} of them checked less strictly (vampires, and people whom a script hides)")
+    print(f"npcs: {len(lists)} merchants have a list in merchant_spells.lua, {len(set().union(*lists.values()))} spells in all")
     for what, found in problems.items():
         print("".join(f"  {line}\n" for line in found[:20]), end="")
         print(f"npcs: {'FAILED' if found else 'ok'}, {len(found)} {what}")

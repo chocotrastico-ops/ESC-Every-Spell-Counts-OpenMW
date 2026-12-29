@@ -25,36 +25,37 @@ return {
     },
 
     jobs = {
-        -- Destruction. Every enemy with this school gets a poison. Toxic Cloud isn't here: it would hit their friends.
+        -- Destruction. Every enemy with this school gets a poison. The Toxic Clouds and the Blasts
+        -- aren't here: they would hit their friends. Fireball, Frostball and Shockball are the only spells with a large area.
         { job = 'poison', school = 'destruction', minor = true, rows = {
-            { 70, 'deadly poison [ranged]', 'potent poison' },
-            { 60, 'deadly poison' },
-            { 50, 'poisonbloom', 'viperbolt' },
-            { 40, 'esc_scathebloom', 'esc_netch_sting' }, -- ESC's own, cheaper than Poisonbloom
-            { 20, 'poison', 'poisonous touch' }, -- low, so that nobody with this school goes without
+            { 70, 'deadly poison [ranged]', 'potent poison' }, -- Daedric Viperbite
+            { 60, 'deadly poison' }, -- Greater Viperbite
+            { 50, 'poisonbloom', 'viperbolt' }, -- Viperbolt, Greater Viperbolt
+            { 40, 'esc_scathebloom', 'esc_netch_sting' }, -- ESC's own, cheaper than Viperbolt: the second is Lesser Viperbolt
+            { 20, 'poison', 'poisonous touch' }, -- Minor Viperbolt, Minor Viperbite: low, so that nobody with this school goes without
         } },
         { job = 'fire', school = 'destruction', rows = {
-            { 50, 'flamebolt', 'firebloom' },
-            { 40, 'fireball_large' },
-            { 35, 'fireball', 'cruel firebloom' },
+            { 50, 'flamebolt', 'fire storm', 'cruel firebloom' }, -- Flamebolt, Fireball, Scorch
+            { 40, 'fireball_large' }, -- Lesser Flamebolt
+            { 35, 'fireball' }, -- Minor Flamebolt
         } },
         { job = 'frost', school = 'destruction', rows = {
-            { 50, 'frost bolt', 'frostbloom' },
-            { 40, 'frostball_large' },
-            { 35, 'frostball', 'shard' },
+            { 50, 'frost bolt', 'frost storm' }, -- Frost Bolt, Frostball
+            { 40, 'frostball_large' }, -- Lesser Frost Bolt
+            { 35, 'frostball', 'shard' }, -- Minor Frost Bolt
         } },
         { job = 'shock', school = 'destruction', rows = {
-            { 50, 'lightning bolt', 'shockbloom' },
-            { 40, 'shockball', 'shockball_large' },
-            { 35, 'spark' },
+            { 50, 'lightning bolt', 'shockball_large' }, -- Lightning Bolt, Shockball
+            { 40, 'shockball' }, -- Lesser Lightning Bolt
+            { 35, 'spark' }, -- Minor Lightning Bolt
         } },
         { job = 'wound', school = 'destruction', rows = {
-            { 60, 'daedric bite' },
-            { 40, 'heartbite', 'blood sacrifice', 'firefist', 'frostfist' },
-            { 35, 'spirit knife', 'stormhand' },
+            { 60, 'daedric bite' }, -- Heartbolt
+            { 40, 'heartbite', 'blood sacrifice', 'firefist', 'frostfist', 'stormhand' }, -- the first is Lesser Heartbite, the last Stormfist
+            { 35, 'spirit knife' }, -- Minor Heartbite
         } },
         { job = 'weaken', school = 'destruction', rows = {
-            { 65, 'sleep' },
+            { 65, 'wearying touch' }, -- not Sleep, which is stronger (Remmy)
             { 50, 'strength leech', 'enervate', 'clumsiness', 'torpor' },
         } },
 
