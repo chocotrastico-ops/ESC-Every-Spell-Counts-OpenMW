@@ -444,6 +444,14 @@
 
 > "working as intended" (2026-12-28, about two casts of Catch Breath being better than the next spell)
 
+> "There were supposed to be 3 separate spells (9 in total)—one for each element, with three tiers per element—rather than a single spell combining all of them. (This is an unexpected scenario; perhaps we could add it as an additional spell (3).)" (2026-12-29)
+
+> "Tier 1 "Elemental Resistance" spells are ridiculously hard to find. While Sharn gra-Muzgob *should* logically carry 2 or 3 of them, it’s surprising that no one seems to have them." (2026-12-29)
+
+> "I can’t find anyone selling the Tier 1 versions, though logically, Marayn Dren should be the one to offer them." (2026-12-29, about elemental shields)
+
+> "the "Detect" spells have an excessively high Magicka cost." (2026-12-29)
+
 *Claude: the formulas that came out of this are in DESIGN §4.4 and §6.3. Remmy approved the poison rules by themselves and the rest with the whole list.*
 
 ## 20. Files and downloads

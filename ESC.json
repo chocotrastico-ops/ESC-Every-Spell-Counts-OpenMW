@@ -5,8 +5,8 @@
     "version": 1.3,
     "file_type": "Esp",
     "author": "chocotrastico-ops",
-    "description": "ESC - Every Spell Counts 0.26.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
-    "num_objects": 967,
+    "description": "ESC - Every Spell Counts 0.26.1: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
+    "num_objects": 975,
     "masters": [
       [
         "Morrowind.esm",
@@ -3446,7 +3446,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -3469,7 +3469,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 3,
       "flags": "PC_START_SPELL"
     }
   },
@@ -3492,7 +3492,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -3569,7 +3569,7 @@
     "type": "Spell",
     "flags": "",
     "id": "dire weakness to fire",
-    "name": "[DI1&] Weakness to Elements",
+    "name": "[DI3] Weakness to Fire",
     "effects": [
       {
         "magic_effect": "WeaknessToFire",
@@ -3578,33 +3578,13 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 30,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "WeaknessToFrost",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 0,
-        "duration": 30,
-        "min_magnitude": 25,
-        "max_magnitude": 25
-      },
-      {
-        "magic_effect": "WeaknessToShock",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 0,
-        "duration": 30,
-        "min_magnitude": 25,
-        "max_magnitude": 25
+        "min_magnitude": 100,
+        "max_magnitude": 100
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -3612,18 +3592,8 @@
     "type": "Spell",
     "flags": "",
     "id": "dire weakness to frost",
-    "name": "[DI2&] Weakness to Elements",
+    "name": "[DY3] Weakness to Frost",
     "effects": [
-      {
-        "magic_effect": "WeaknessToFire",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 0,
-        "duration": 30,
-        "min_magnitude": 50,
-        "max_magnitude": 50
-      },
       {
         "magic_effect": "WeaknessToFrost",
         "skill": "None",
@@ -3631,18 +3601,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 30,
-        "min_magnitude": 50,
-        "max_magnitude": 50
-      },
-      {
-        "magic_effect": "WeaknessToShock",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 0,
-        "duration": 30,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "min_magnitude": 100,
+        "max_magnitude": 100
       }
     ],
     "data": {
@@ -3701,28 +3661,8 @@
     "type": "Spell",
     "flags": "",
     "id": "dire weakness to shock",
-    "name": "[DI3&] Weakness to Elements",
+    "name": "[DV3] Weakness to Shock",
     "effects": [
-      {
-        "magic_effect": "WeaknessToFire",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 0,
-        "duration": 30,
-        "min_magnitude": 100,
-        "max_magnitude": 100
-      },
-      {
-        "magic_effect": "WeaknessToFrost",
-        "skill": "None",
-        "attribute": "None",
-        "range": "OnTarget",
-        "area": 0,
-        "duration": 30,
-        "min_magnitude": 100,
-        "max_magnitude": 100
-      },
       {
         "magic_effect": "WeaknessToShock",
         "skill": "None",
@@ -3736,7 +3676,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 10,
       "flags": ""
     }
   },
@@ -8345,6 +8285,250 @@
     "data": {
       "spell_type": "Spell",
       "cost": 8,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_weakness_to_elements_1",
+    "name": "[DI1&] Weakness to Elements",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToFire",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "WeaknessToFrost",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      },
+      {
+        "magic_effect": "WeaknessToShock",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 5,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_weakness_to_elements_2",
+    "name": "[DI2&] Weakness to Elements",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToFire",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "WeaknessToFrost",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      },
+      {
+        "magic_effect": "WeaknessToShock",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 10,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_weakness_to_elements_3",
+    "name": "[DI3&] Weakness to Elements",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToFire",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      },
+      {
+        "magic_effect": "WeaknessToFrost",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      },
+      {
+        "magic_effect": "WeaknessToShock",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 20,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_weakness_to_fire_2",
+    "name": "[DI2] Weakness to Fire",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToFire",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 5,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_weakness_to_frost_2",
+    "name": "[DY2] Weakness to Frost",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToFrost",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 5,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_weakness_to_magicka_2",
+    "name": "[DX2] Weakness to Magicka",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToMagicka",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 20,
+        "max_magnitude": 20
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 3,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_weakness_to_poison_2",
+    "name": "[DW2] Weakness to Poison",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToPoison",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 100,
+        "max_magnitude": 100
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 5,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_weakness_to_shock_2",
+    "name": "[DV2] Weakness to Shock",
+    "effects": [
+      {
+        "magic_effect": "WeaknessToShock",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 50,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 5,
       "flags": ""
     }
   },
@@ -15228,7 +15412,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 1,
       "flags": ""
     }
   },
@@ -16348,22 +16532,22 @@
     "type": "Spell",
     "flags": "",
     "id": "weakness to fire",
-    "name": "[DW2] Weakness to Poison",
+    "name": "[DI1] Weakness to Fire",
     "effects": [
       {
-        "magic_effect": "WeaknessToPoison",
+        "magic_effect": "WeaknessToFire",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
         "duration": 30,
-        "min_magnitude": 100,
-        "max_magnitude": 100
+        "min_magnitude": 25,
+        "max_magnitude": 25
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -16371,22 +16555,22 @@
     "type": "Spell",
     "flags": "",
     "id": "weakness to frost",
-    "name": "[DX2] Weakness to Magicka",
+    "name": "[DY1] Weakness to Frost",
     "effects": [
       {
-        "magic_effect": "WeaknessToMagicka",
+        "magic_effect": "WeaknessToFrost",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
         "duration": 30,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 25,
+        "max_magnitude": 25
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 3,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -16448,14 +16632,14 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 5,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 30,
+        "min_magnitude": 25,
+        "max_magnitude": 25
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 2,
       "flags": ""
     }
   },

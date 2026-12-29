@@ -1,6 +1,6 @@
 # The spells for sale
 
-All 443 spells you can buy, with ESC's values. This list is made by `tools/make_spell_list.py` from the plugin itself, so don't edit it by hand. The rules behind the numbers are in [DESIGN.md](DESIGN.md).
+All 452 spells you can buy, with ESC's values. This list is made by `tools/make_spell_list.py` from the plugin itself, so don't edit it by hand. The rules behind the numbers are in [DESIGN.md](DESIGN.md).
 
 - **Skill** is the skill at which the spell works 80% of the time, with Willpower 40, Luck 40 and full fatigue.
 - **Gold** is the base price. Haggling changes it.
@@ -131,7 +131,7 @@ All 443 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [CW] Bound Mace | Bound Mace for 60 s | Self | 5 | 29 | 100 |
 | [CW] Bound Spear | Bound Spear for 60 s | Self | 5 | 29 | 100 |
 
-## Destruction (152)
+## Destruction (161)
 
 | Spell | Effect | Range | Magicka | Skill | Gold |
 | --- | --- | --- | --- | --- | --- |
@@ -211,8 +211,11 @@ All 443 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [DGT] Weapon Eater | Disintegrate Weapon 6-25 | Touch | 5 | 29 | 100 |
 | [DHT&] Drain Blood | Drain Health 30 for 30 s + Drain Magicka 20 for 30 s | Touch | 10 | 31 | 200 |
 | [DI1&] Weakness to Elements | Weakness To Fire 25% for 30 s + Weakness To Frost 25% for 30 s + Weakness To Shock 25% for 30 s | Target | 5 | 29 | 100 |
+| [DI1] Weakness to Fire | Weakness To Fire 25% for 30 s | Target | 2 | 27 | 40 |
 | [DI2&] Weakness to Elements | Weakness To Fire 50% for 30 s + Weakness To Frost 50% for 30 s + Weakness To Shock 50% for 30 s | Target | 10 | 31 | 200 |
+| [DI2] Weakness to Fire | Weakness To Fire 50% for 30 s | Target | 5 | 29 | 100 |
 | [DI3&] Weakness to Elements | Weakness To Fire 100% for 30 s + Weakness To Frost 100% for 30 s + Weakness To Shock 100% for 30 s | Target | 20 | 36 | 400 |
+| [DI3] Weakness to Fire | Weakness To Fire 100% for 30 s | Target | 10 | 31 | 200 |
 | [DKA] Drain Alchemy | Drain Alchemy 25 for 60 s | Target | 2 | 27 | 40 |
 | [DKB] Drain Block | Drain Block 25 for 60 s | Target | 5 | 29 | 100 |
 | [DKD] Drain Destruction | Drain Destruction 25 for 60 s | Target | 5 | 29 | 100 |
@@ -281,12 +284,18 @@ All 443 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [DTT2] Doze | Damage Fatigue 200 | Touch | 10 | 31 | 200 |
 | [DTT3] Hornhand | Damage Fatigue 300 | Touch | 15 | 34 | 300 |
 | [DU!] Weakness to Disease | Weakness To Common Disease 90% for 300 s | Target | 2 | 27 | 40 |
+| [DV1] Weakness to Shock | Weakness To Shock 25% for 30 s | Target | 2 | 27 | 40 |
+| [DV2] Weakness to Shock | Weakness To Shock 50% for 30 s | Target | 5 | 29 | 100 |
+| [DV3] Weakness to Shock | Weakness To Shock 100% for 30 s | Target | 10 | 31 | 200 |
 | [DW1] Weakness to Poison | Weakness To Poison 50% for 30 s | Target | 2 | 27 | 40 |
 | [DW2] Weakness to Poison | Weakness To Poison 100% for 30 s | Target | 5 | 29 | 100 |
 | [DW3] Weakness to Poison | Weakness To Poison 200% for 30 s | Target | 10 | 31 | 200 |
 | [DX1] Weakness to Magicka | Weakness To Magicka 10% for 30 s | Target | 1 | 27 | 20 |
 | [DX2] Weakness to Magicka | Weakness To Magicka 20% for 30 s | Target | 3 | 28 | 60 |
 | [DX3] Weakness to Magicka | Weakness To Magicka 30% for 30 s | Target | 5 | 29 | 100 |
+| [DY1] Weakness to Frost | Weakness To Frost 25% for 30 s | Target | 2 | 27 | 40 |
+| [DY2] Weakness to Frost | Weakness To Frost 50% for 30 s | Target | 5 | 29 | 100 |
+| [DY3] Weakness to Frost | Weakness To Frost 100% for 30 s | Target | 10 | 31 | 200 |
 
 ## Illusion (42)
 
@@ -351,11 +360,11 @@ All 443 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [MAST] Absorb Strength | Absorb Strength 20 for 60 s | Touch | 30 | 41 | 600 |
 | [MAW] Crimson Despair | Absorb Willpower 30 for 60 s | Target | 65 | 59 | 1,300 |
 | [MAWT] Absorb Willpower | Absorb Willpower 20 for 60 s | Touch | 30 | 41 | 600 |
-| [MC] Detect Creature | Detect Animal 150 for 5 s | Self | 20 | 36 | 400 |
+| [MC] Detect Creature | Detect Animal 150 for 5 s | Self | 3 | 28 | 60 |
 | [MD1] Almalexia's Grace | Dispel 50% | Self | 5 | 29 | 100 |
 | [MD2] Dispel | Dispel 100% | Self | 10 | 31 | 200 |
 | [MDR1] Purge Magic | Dispel 50% | Target | 5 | 29 | 100 |
-| [ME] Detect Enchantment | Detect Enchantment 150 for 5 s | Self | 5 | 29 | 100 |
+| [ME] Detect Enchantment | Detect Enchantment 150 for 5 s | Self | 4 | 28 | 80 |
 | [MF] Absorb Fatigue | Absorb Fatigue 5-20 for 30 s | Target | 25 | 39 | 500 |
 | [MFT&] Energy Leech | Absorb Fatigue 5-10 for 30 s + Absorb Magicka 1 for 30 s | Touch | 35 | 44 | 700 |
 | [MFT] Absorb Fatigue | Absorb Fatigue 5-20 for 30 s | Touch | 15 | 34 | 300 |
@@ -364,8 +373,8 @@ All 443 spells you can buy, with ESC's values. This list is made by `tools/make_
 | [MHT2] Absorb Health | Absorb Health 5-40 | Touch | 30 | 41 | 600 |
 | [MHT~] Blood Tithe | Absorb Health 5-25 | Touch | 15 | 34 | 300 |
 | [MI] Almsivi Intervention | Almsivi Intervention | Self | 10 | 31 | 200 |
-| [MK1] Tevral's Hawkshaw | Detect Key 50 for 5 s | Self | 5 | 29 | 100 |
-| [MK2] Detect Key | Detect Key 150 for 5 s | Self | 10 | 31 | 200 |
+| [MK1] Tevral's Hawkshaw | Detect Key 50 for 5 s | Self | 1 | 27 | 20 |
+| [MK2] Detect Key | Detect Key 150 for 5 s | Self | 2 | 27 | 40 |
 | [ML] Recall | Recall | Self | 20 | 36 | 400 |
 | [MM] Mark | Mark | Self | 20 | 36 | 400 |
 | [MOT] Soul Trap | Soul Trap for 60 s | Touch | 5 | 29 | 100 |
