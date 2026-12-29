@@ -10,7 +10,7 @@ In vanilla Morrowind most spells for sale are too weak or too short to matter (t
 - **Spells have a personality.** Fire burns on after the hit, frost lingers, shock hits at once and costs more, poison is slow and long, a threat worth preparing for. Curses last a whole fight. Vanilla's identical twins became creative variants.
 - **Magicka stays scarce, and spells can fail.** Costs are set by hand (auto-calc is off), mostly near vanilla. Cost is still the skill gate.
 - **Names that sort themselves.** `[DF1] Minor Flamebolt` is Destruction, Fire, tier 1, and `[DF3+] Fireball` has a large area. Your spell list groups by school, then by what a spell does. [How to read a name](docs/SPELLS.md#how-to-read-a-name).
-- **Something to buy at every level.** Damage has six tiers, each with a touch, a bolt for one target and from tier 3 on a ball for a group. 443 spells are for sale, 69 of them new. The higher a merchant's rank in the guild or the Temple, the stronger what they teach.
+- **Something to buy at every level.** Damage has six tiers, each with a touch, a bolt for one target and from tier 3 on a ball for a group. 452 spells are for sale, 77 of them new. The higher a merchant's rank in the guild or the Temple, the stronger what they teach.
 - **Protection has two jobs.** Resistances last 5 minutes or more and prepare you for a dungeon. Elemental shields really hurt whoever hits you. The first steps are cheap, so warriors have something to cast too.
 - **Strong spells are earned.** Spells cost twice as much gold, making your own costs even more, and Paralyze, Absorb Health and Invisibility cost more magicka to put in your own spells.
 - **Antidotes are cheap and light:** 3 gold, weight 0.1.
@@ -21,14 +21,14 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 ## Status
 
-**Testing phase.** The plugin holds 634 spells (100 of them new), 125 scrolls, 100 creatures, three antidotes, three game settings (spell prices, spellmaking prices and the damage of elemental shields) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
+**Testing phase.** The plugin holds 642 spells (108 of them new), 125 scrolls, 100 creatures, three antidotes, three game settings (spell prices, spellmaking prices and the damage of elemental shields) and three magic effect base costs. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
 
 ## Versions
 
 | Part | Version |
 | --- | --- |
-| Installer (FOMOD) | 0.26.0 |
-| ESC - Every Spell Counts | 0.26.0 |
+| Installer (FOMOD) | 0.26.1 |
+| ESC - Every Spell Counts | 0.26.1 |
 
 The [patches](#patches-for-other-mods) have the same number since 0.21.0. Everything becomes 1.0.0 after Remmy has played it.
 
@@ -50,11 +50,11 @@ Each folder in `patches/` is a small separate mod. Install it only if you use th
 
 | Patch | Version | Made for | Needs, besides ESC | Spells |
 | --- | --- | --- | --- | --- |
-| [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | 0.26.0 | TR_Mainland 26.11a, Tamriel_Data 26.08 | `TR_Mainland.esm`, `Tamriel_Data.esm` | [72, sold by its vendors, and 10 creatures](patches/Tamriel%20Rebuilt/SPELLS.md) |
-| [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | 0.26.0 | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies, and 19 creatures](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
-| [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.26.0 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [150, cast by its enemies, and 18 creatures](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
-| [More Deadly Morrowind Denizens + Beware the Sixth House](patches/More%20Deadly%20Morrowind%20Denizens%20%2B%20Beware%20the%20Sixth%20House/) | 0.26.0 | both mods, same versions | both of their plugins | the same 168, and 37 creatures |
-| [All Patches](patches/All%20Patches/) | 0.26.0 | all three mods, same versions | all four of their plugins | the same 240, and 47 creatures |
+| [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | 0.26.1 | TR_Mainland 26.11a, Tamriel_Data 26.08 | `TR_Mainland.esm`, `Tamriel_Data.esm` | [72, sold by its vendors, and 10 creatures](patches/Tamriel%20Rebuilt/SPELLS.md) |
+| [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | 0.26.1 | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies, and 19 creatures](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
+| [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.26.1 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [150, cast by its enemies, and 18 creatures](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
+| [More Deadly Morrowind Denizens + Beware the Sixth House](patches/More%20Deadly%20Morrowind%20Denizens%20%2B%20Beware%20the%20Sixth%20House/) | 0.26.1 | both mods, same versions | both of their plugins | the same 168, and 37 creatures |
+| [All Patches](patches/All%20Patches/) | 0.26.1 | all three mods, same versions | all four of their plugins | the same 240, and 47 creatures |
 
 To install one by hand, add its folder as a data directory and enable its ESP **below** ESC and the mod it is for. The game doesn't start with a patch if one of the plugins it needs is missing. You can use all three together, or a merged patch **instead of** the separate ones that are in it.
 
@@ -138,7 +138,7 @@ ESC turns auto-calc off on the spells it changes so it can set its own costs. Op
 - Works out each NPC's stats from its race, class and level, like the engine does, instead of reading them. The vampires' own scripts raise their stats after the engine has picked, so reading them gave 17 vampires the wrong spells.
 - **Enemies get their spells from ESC's own table,** `enemy_spells.lua`. An enemy is everyone who doesn't sell spells. By the class, skill and magicka of an enemy, the table gives the best spell for each job of its schools, such as poison, fire, blind or summon ([the rules](docs/DESIGN.md#9-npcs-and-creatures)). **You can edit the table** with a text editor; it explains itself. People you met before you installed this version change too.
 - **Enemies with hand-made lists keep them,** except for a few spells: the Burden and Weary spells, the strong Drain Fatigue spells, weaknesses, most elemental shields and Rapid Regenerate. Crushing Burden needs 65 in Alteration. Instead of Sleep, the Blasts and Dire Toxic Cloud they get a weaker spell of the same kind. Enemies wasted their magicka on these instead of attacking.
-- **Merchants get new spells to sell** from a fixed list, `merchant_spells.lua`: 23 people who sell spells already ([who sells what](docs/DESIGN.md#9-npcs-and-creatures)). ESC doesn't change their records, so other mods can. **You can edit the list** like the table.
+- **Merchants get new spells to sell** from a fixed list, `merchant_spells.lua`: 30 people who sell spells already ([who sells what](docs/DESIGN.md#9-npcs-and-creatures)). ESC doesn't change their records, so other mods can. **You can edit the list** like the table.
 - Also gives **Bandit's Cure**, a new spell, to every NPC with Restoration 20 or more who isn't a vendor (810 people in the main game). It cures their own poison, so you can't poison someone and wait out of reach.
 - Runs once per NPC type per session; after that, each NPC load is one table lookup and one check per spell that the NPC knows or gets. Stores nothing in the save itself; the game remembers which spells each NPC knows.
 - If `[ESC] - [Every Spell Counts].ESP` is not loaded, the script says so once in the log (`openmw.log`) and does nothing.

@@ -2,6 +2,16 @@
 
 Notable project and release changes are recorded here.
 
+## 0.26.1 — Weaknesses for each element, and easier shopping (2026-12-29)
+
+Decision 41. ESC, the installer and all patches are 0.26.1.
+
+- **Weakness to Fire, Frost and Shock are separate spells,** three tiers each: 25, 50 and 100% for 30 s, for 2, 5 and 10 magicka. Weakness to Elements, all three in one, stays as an extra for 5, 10 and 20. 452 spells are for sale (were 443).
+- **The first Resist Fire, Frost and Shock are easier to find:** Sharn gra-Muzgob (Balmora), Lloros Sarano (Ald-ruhn), Ygfa (Pelagiad), Elynu Saren (Suran), Idonea Munia (Vivec) and Eldrilu Dalen (Vos) sell them. Scelian Plebo (Wolverine Hall) also sells the one for shock.
+- **So are Fire, Frost and Shock Barrier:** Marayn Dren (Balmora), Orrent Geontene (Ald-ruhn) and Medila Indaren (Caldera). Malven Romori (Vivec) also sells the one for shock.
+- **Detect** costs 2 magicka for keys (was 10), 3 for creatures (was 20) and 4 for enchantments (was 5). Tevral's Hawkshaw, the weaker one for keys, costs 1 (was 5).
+- **Weakness spells you bought in 0.26.0 change:** Weakness to Elements becomes the strongest one for fire, frost or shock, and the second tier for Magicka and Poison becomes the first for frost and fire.
+
 ## 0.26.0 — The missing tiers, fair drains, and spells for creatures (2026-12-29)
 
 Decision 40. ESC, the installer and all patches are 0.26.0.

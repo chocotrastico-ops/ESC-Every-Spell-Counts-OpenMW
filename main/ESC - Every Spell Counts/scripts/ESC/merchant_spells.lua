@@ -78,15 +78,31 @@ return {
     -- Absorb Health by touch and from a distance: people who sell Absorb Health already.
     { merchants = { 'aunius autrus', 'felara andrethi' }, spells = { 'esc_blood_tithe', 'absorb health [ranged]' } },
 
-    -- WEAKNESSES: whoever sold the old ones sells the new ones
+    -- RESISTANCES AND ELEMENTAL SHIELDS, the first step: hard to find in vanilla
+    -- Resist Fire, Frost and Shock: one healer each in Balmora, Ald-ruhn, Pelagiad, Suran, Vivec and Vos.
+    { merchants = { 'sharn gra-muzgob', 'lloros sarano', 'ygfa', 'elynu saren', 'idonea munia', 'eldrilu dalen' }, spells = {
+        'resist fire', 'resist frost', 'resist shock',
+    } },
+    { merchants = { 'scelian plebo' }, spells = { 'resist shock' } }, -- sells the other two already
+    -- Fire, Frost and Shock Barrier. The Mages Guild in Balmora, Ald-ruhn and Caldera.
+    { merchants = { 'marayn dren', 'orrent geontene', 'medila indaren' }, spells = { 'fire barrier', 'frost barrier', 'shock barrier' } },
+    { merchants = { 'malven romori' }, spells = { 'shock barrier' } }, -- sells the other two already
+
+    -- WEAKNESSES, three tiers each: whoever sold an old one sells the new ones
     { merchants = {
         'ervona barys', 'elynu saren', 'eraamion', 'estoril', 'marayn dren', 'mertisi andavel', 'urtiso faryon', 'tinaso alan',
     }, spells = {
-        'dire weakness to fire', 'dire weakness to frost', 'dire weakness to shock', -- Weakness to Elements 25, 50, 100
-        'weakness to magicka', 'weakness to frost', 'dire weakness to magicka', -- Weakness to Magicka 10, 20, 30
-        'weakness to poison', 'weakness to fire', 'dire weakness to poison', -- Weakness to Poison 50, 100, 200
+        'weakness to fire', 'esc_weakness_to_fire_2', 'dire weakness to fire',
+        'weakness to frost', 'esc_weakness_to_frost_2', 'dire weakness to frost',
+        'weakness to shock', 'esc_weakness_to_shock_2', 'dire weakness to shock',
+        'esc_weakness_to_elements_1', 'esc_weakness_to_elements_2', 'esc_weakness_to_elements_3', -- fire, frost and shock in one
+        'weakness to magicka', 'esc_weakness_to_magicka_2', 'dire weakness to magicka',
+        'weakness to poison', 'esc_weakness_to_poison_2', 'dire weakness to poison',
     } },
-    { merchants = { 'malven romori' }, spells = { 'dire weakness to fire', 'dire weakness to frost', 'dire weakness to shock' } },
-    { merchants = { 'felen maryon' }, spells = { 'weakness to magicka', 'weakness to frost', 'dire weakness to magicka' } },
-    { merchants = { 'salam andrethi' }, spells = { 'weakness to poison', 'weakness to fire', 'dire weakness to poison' } },
+    { merchants = { 'malven romori' }, spells = {
+        'weakness to fire', 'esc_weakness_to_fire_2', 'dire weakness to fire',
+        'esc_weakness_to_elements_1', 'esc_weakness_to_elements_2', 'esc_weakness_to_elements_3',
+    } },
+    { merchants = { 'felen maryon' }, spells = { 'weakness to magicka', 'esc_weakness_to_magicka_2', 'dire weakness to magicka' } },
+    { merchants = { 'salam andrethi' }, spells = { 'weakness to poison', 'esc_weakness_to_poison_2', 'dire weakness to poison' } },
 }

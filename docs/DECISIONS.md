@@ -703,6 +703,7 @@ Fire also hurts as it should: people of eight races took what the spells promise
 | 2026-12-27 | Decision 38 added: weaker and cheaper Reflect and Spell Absorption (replaces those numbers of 37), and enemies lose protection spells they never cast. |
 | 2026-12-27 | Decision 39 added: ESC's own table decides which spells enemies know, and one poison cloud. |
 | 2026-12-29 | Decision 40 added: six tiers of damage and who sells them, drains, Restore Fatigue, and spell sets for 42 creatures. Replaces the numbers of 37 for weaknesses, drains and fatigue, the names, areas and storms of the damage spells for sale in 27, and Sleep and the storms in 39. |
+| 2026-12-29 | Decision 41 added: a weakness for each element (corrects 40), first resistances and shields at more merchants, cheap Detect spells. |
 
 ## 35. All curses are ranged, and one version for everything (2026-12-27)
 
@@ -842,6 +843,8 @@ For ESC and all patches 0.25.0. Remmy wanted "more control over which spells NPC
 
 ## 40. Missing tiers, fair drains, and spells for creatures (2026-12-29)
 
+*Since 0.26.1 fire, frost and shock have weaknesses of their own (decision 41).*
+
 For ESC and all patches 0.26.0. Remmy designed this in three shared documents over two days, and then said: "compile all the changes, and apply them. You have my approval, and I approve all the changes. Be careful with the touch and ranged effects." The numbers are in the tables, in SPELLS.md and in DESIGN §6.3, §7 and §9.12.
 
 **1. Drains, Damage Fatigue and Sanctuary.** *Why (Remmy):* they "should be worth casting in a fight, providing an effect that is fair in relation to their Magicka cost". Stronger or cheaper, or both.
@@ -883,3 +886,24 @@ For ESC and all patches 0.26.0. Remmy designed this in three shared documents ov
 - Weaknesses add up: about four times the fire damage for 44 magicka in weaknesses.
 - Heal True of the Tamriel Rebuilt patch costs 35 (was 45), or Veloth's Mercy would be better in every way.
 - Sanctuary costs 10, so a few more new characters start with it.
+
+## 41. A weakness for each element, and first steps you can find (2026-12-29)
+
+For ESC and all patches 0.26.1, after Remmy played 0.26.0.
+
+**1. Nine elemental weaknesses.** *What went wrong:* Remmy asked for three spells per tier, one for each element. Claude read "Elemental" as one spell for all three, asked once, got no answer to that point, and built it from the approved table. Remmy: "There were supposed to be 3 separate spells (9 in total)—one for each element, with three tiers per element".
+
+- The combined spell stays as "an additional spell", in three tiers (Remmy's idea).
+- Prices (Claude): 2, 5 and 10 for one element, so the combined one costs twice as much and does three.
+- The old IDs hold the weakness of their name again. *Why:* the vanilla spell of that name does the same, for guides and other mods. *Cost:* whoever bought one in 0.26.0 now has another weakness.
+
+**2. First resistances and shields.** *Why (Remmy):* the first Resist Fire, Frost and Shock are "ridiculously hard to find". Two people sold the ones for fire and frost, one the one for shock. That comes from vanilla. Now a healer in six more places sells all three, Sharn gra-Muzgob first. Marayn Dren sells the three Barriers, who "should be the one to offer them" (Remmy), and so do two more guild mages.
+
+- Remmy offered two ways: swap them with the wards, or add them. They are added, through `merchant_spells.lua`. *Why:* a swap changes the merchants' records, and other mods change those too. *Cost:* the wards stay as common as they were, 8 or 9 merchants each.
+- The people besides Sharn and Marayn are Claude's choice. All have a rank below 5, so they sell to everyone.
+
+**3. Detect** costs 2 for keys, 3 for creatures and 4 for enchantments (Remmy: "an excessively high Magicka cost"). Tevral's Hawkshaw goes to 1 (Claude), or it would cost more than the better Detect Key.
+
+*Known costs:*
+- More weaknesses add up: all nine that work on fire make it hit about 6.6 times as hard, for 61 magicka and nine casts. It was about four times for 44.
+- Detect Creature is a free starting spell in vanilla, for characters good enough at it. At 3 magicka more new characters start with it.
