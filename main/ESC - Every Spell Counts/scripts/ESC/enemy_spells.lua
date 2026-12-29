@@ -1,6 +1,7 @@
 -- ESC - Every Spell Counts: which spells enemies get. EDIT THIS FILE to change that; npc_spells.lua reads it.
 --
--- For everyone whose spells the game picks and who doesn't sell spells (docs/DESIGN.md, chapter 9, number 8).
+-- The jobs are for everyone whose spells the game picks and who doesn't sell spells (docs/DESIGN.md, chapter 9, number 8).
+-- The part 'handWritten' at the end is for enemies who have their own spell list in the game's files.
 -- Every school of magic has a few jobs. An enemy whose class has the school as a MAJOR skill gets one spell
 -- for each of its jobs. With the school as a MINOR skill it gets one spell, for the job marked "minor".
 -- Other schools give nothing.
@@ -9,6 +10,7 @@
 -- row that it is good enough for and can afford. The spells in one row are equals: the enemy's name decides which one it gets,
 -- always the same one, so two similar mages can differ.
 --
+-- Write the IDs in small letters. openmw.log names an ID that the game doesn't know.
 -- Curses don't belong here: they are for the undead and the Daedra (Remmy).
 
 return {
@@ -122,5 +124,36 @@ return {
             { 50, 'hearth heal' },
             { 35, "balyna's perfect balm", "mother's kiss", "veloth's grace", "troll's blood" },
         } },
+    },
+
+    -- Enemies with a hand-written spell list keep it, except for these spells. They wasted their magicka on them instead
+    -- of using their real attacks, poison above all, and most of these spells only get in the player's way.
+    handWritten = {
+        -- Nobody keeps these.
+        never = {
+            'exhausting touch', 'ordeal of st. olms', 'wild exhaustion',
+            'burden', 'burden touch', 'burden of sin', 'heavy burden', 'heavy burden touch',
+            'great burden of sin', 'crushing burden touch', 'crushing burden of sin',
+            'weary', 'cruel weary', 'dire weary',
+            'dire weakness to fire', 'dire weakness to frost', 'dire weakness to shock',
+            'dire weakness to magicka', 'dire weakness to poison',
+            'fire shield', 'frost shield', 'lightning shield',
+            'strong fire shield', 'strong frost shield', 'strong shock shield',
+            "seryn's gift", 'cure poison touch', -- a poisoned enemy casts these on you, not on itself (decision 30)
+            'rapid regenerate', -- ESC made it cost 85, up to all the magicka they have (decision 39)
+        },
+        -- The one spell of each kind that they may keep, if they have at least this skill in its school.
+        expertSkill = 65,
+        expertsOnly = { ['wearying touch'] = 'destruction', ['crushing burden'] = 'alteration' },
+        -- These they lose too, but they get the second spell for it, if they may keep that one (decision 40): Wearying Touch
+        -- for Sleep, which is stronger; Shockball, Fireball and Frostball for the Blasts; Viperbolt for Dire Toxic Cloud.
+        -- Blasts and clouds would hit their own friends.
+        instead = {
+            ['sleep'] = 'wearying touch',
+            ['lightning storm'] = 'shockball_large',
+            ["god's fire"] = 'fire storm',
+            ["god's frost"] = 'frost storm',
+            ['poison_powerful'] = 'poisonbloom',
+        },
     },
 }

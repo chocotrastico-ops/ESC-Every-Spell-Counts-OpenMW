@@ -704,6 +704,7 @@ Fire also hurts as it should: people of eight races took what the spells promise
 | 2026-12-27 | Decision 39 added: ESC's own table decides which spells enemies know, and one poison cloud. |
 | 2026-12-29 | Decision 40 added: six tiers of damage and who sells them, drains, Restore Fatigue, and spell sets for 42 creatures. Replaces the numbers of 37 for weaknesses, drains and fatigue, the names, areas and storms of the damage spells for sale in 27, and Sleep and the storms in 39. |
 | 2026-12-29 | Decision 41 added: a weakness for each element (corrects 40), first resistances and shields at more merchants, cheap Detect spells. |
+| 2026-12-29 | Decision 42 added: checks for the script's tables, all enemy rules in one file, and a seller for five spells that nobody sold. |
 
 ## 35. All curses are ranged, and one version for everything (2026-12-27)
 
@@ -907,3 +908,17 @@ For ESC and all patches 0.26.1, after Remmy played 0.26.0.
 *Known costs:*
 - More weaknesses add up: all nine that work on fire make it hit about 6.6 times as hard, for 61 magicka and nine casts. It was about four times for 44.
 - Detect Creature is a free starting spell in vanilla, for characters good enough at it. At 3 magicka more new characters start with it.
+
+## 42. The script's tables check themselves, and every listed spell has a seller (2026-12-29)
+
+From a technical audit that Remmy asked for. No new version number yet, so it reaches players with the next release.
+
+**1. A check for the tables that people edit.** `tools/check_script_tables.py` runs on GitHub for `enemy_spells.lua` and `merchant_spells.lua`. *Why:* nothing checked them, and a mistake there is silent. In a test copy, one capital letter in an ID made an enemy gain and lose a spell every other time it loaded. The script now turns IDs into small letters and names unknown spells, merchants and schools in the log. *Limit:* GitHub can't check whether a merchant exists, because that needs the game's master files. The log and the engine test do.
+
+**2. All rules for enemies are in one file.** The spells that enemies with a hand-written list lose moved from `npc_spells.lua` to `enemy_spells.lua`, under `handWritten`. *Why:* half of what enemies know was hidden in the program, and the engine test searched the program's text for it. *Cost:* somebody's own copy of `enemy_spells.lua` from 0.26.1 or older lacks this part. Then those enemies keep all their spells, and the log says so.
+
+**3. Merchants sell the five spells that nobody sold.** `docs/SPELLS.md` said that you can buy Noise, Cruel Earwig, the first Fortify Alchemy, Assured Unseen Wisdom and Great Resist Shock. Without Tamriel Rebuilt nobody sold them. Remmy chose to sell all five, instead of three or none. This replaces "NPC only, not sold" for Noise and Cruel Earwig. Each merchant already sells other steps of the same ladder. The engine test now fails if a listed spell has no seller.
+
+- *Known cost:* Nerile Andaren has rank 5 in the Temple, and so only serves members of rank 2 or more. In practice the first Fortify Alchemy and Assured Unseen Wisdom are for Temple members who reach Mournhold.
+
+**Looked at and turned down:** rewriting the script for speed. The first meeting with an enemy costs 0.1 to 0.25 ms, and later ones almost nothing. **Dropping the copy of OpenMW's picking rules:** it serves only three sellers of the main game, but sellers of this kind in other mods would lose their spells.

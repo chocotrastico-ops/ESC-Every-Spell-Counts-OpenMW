@@ -1,6 +1,6 @@
 -- Spawns NPCs in groups and prints the spells each one knows, its magic skills, its magicka and what it sells.
 -- Without ESC only the auto-stat NPCs, with it all of them, because ESC's rules are for the others too.
--- With ESC it also prints the table in enemy_spells.lua, as the game reads it.
+-- With ESC it also prints what enemy_spells.lua and merchant_spells.lua say, as the game reads them.
 -- PART and PARTS split the list, so several copies of the game can share the work.
 local world = require('openmw.world')
 local core = require('openmw.core')
@@ -25,7 +25,7 @@ do
     end
 end
 
-local function printTable()
+local function printTables()
     local enemy, records = require('scripts.ESC.enemy_spells'), core.magic.spells.records
     print('[ESC test] TABLE ' .. enemy.costLimit .. '|' .. table.concat(enemy.beforePoison, ';'))
     for _, job in ipairs(enemy.jobs) do
@@ -38,6 +38,15 @@ local function printTable()
             print('[ESC test] ROW ' .. table.concat({
                 job.job, job.school, job.minor and 'minor' or '', row[1], table.concat(spells, ';'),
             }, '|'))
+        end
+    end
+    local rules = enemy.handWritten
+    for _, id in ipairs(rules.never) do print('[ESC test] NEVER ' .. id) end
+    for id, other in pairs(rules.instead) do print('[ESC test] NEVER ' .. id .. '|' .. other) end
+    for id, school in pairs(rules.expertsOnly) do print('[ESC test] EXPERT ' .. id .. '|' .. school .. '|' .. rules.expertSkill) end
+    for _, group in ipairs(require('scripts.ESC.merchant_spells')) do
+        for _, merchant in ipairs(group.merchants) do
+            print('[ESC test] SELLS ' .. merchant .. '|' .. table.concat(group.spells, ';'))
         end
     end
 end
@@ -96,7 +105,7 @@ return {
         onUpdate = function()
             frame = frame + 1
             if frame < 5 then return end
-            if frame == 5 and withEsc then printTable() end
+            if frame == 5 and withEsc then printTables() end
             if #live == 0 then
                 if nextId > #ids then
                     print('[ESC test] DONE ' .. #ids)

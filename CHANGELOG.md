@@ -2,6 +2,14 @@
 
 Notable project and release changes are recorded here.
 
+## Not released yet
+
+Decision 42.
+
+- **Merchants sell five spells that nobody sold:** Great Resist Shock (Fanildil, Ebonheart), Fortify Alchemy and Assured Unseen Wisdom (Nerile Andaren, Mournhold), Noise and Cruel Earwig (Estirdalin, Balmora). Now all 452 spells in the list can be bought.
+- **All rules for enemies are in `enemy_spells.lua`,** also the spells that enemies with their own list lose. If you edited this file, make your changes again in the new one.
+- **Mistakes in `enemy_spells.lua` and `merchant_spells.lua` are easier to find:** capital letters no longer matter, and `openmw.log` names unknown spells, merchants and schools.
+
 ## 0.26.1 — Weaknesses for each element, and easier shopping (2026-12-29)
 
 Decision 41. ESC, the installer and all patches are 0.26.1.
