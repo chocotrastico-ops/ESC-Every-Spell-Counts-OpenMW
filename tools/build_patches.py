@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the patches in patches/: ESC's name tags and numbers for the spells of other mods.
 
-Every patch has a folder with about.json (its version, its plugin and the mod it is for).
+Every patch has a folder with about.json (its plugin and the mod it is for).
   1. With --design and --data: the patch's private table and the master files -> spells.json and SPELLS.md.
      This is where the rules for patches are checked (docs/DESIGN.md §17): the other mod's effects, reach and area
      stay, and no patch needs the NPC spell script's table. Beware the Sixth House and More Deadly Morrowind Denizens

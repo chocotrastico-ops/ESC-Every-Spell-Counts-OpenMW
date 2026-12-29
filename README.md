@@ -25,12 +25,7 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 ## Versions
 
-| Part | Version |
-| --- | --- |
-| Installer (FOMOD) | 0.26.1 |
-| ESC - Every Spell Counts | 0.26.1 |
-
-The [patches](#patches-for-other-mods) have the same number since 0.21.0. Everything becomes 1.0.0 after Remmy has played it.
+ESC, its installer and all patches are version **0.26.1**. They have shared one number since 0.21.0. Everything becomes 1.0.0 after Remmy has played it.
 
 ## Installation (OpenMW 0.51 or newer)
 
@@ -48,13 +43,13 @@ Requires Morrowind, Tribunal and Bloodmoon.
 
 Each folder in `patches/` is a small separate mod. Install it only if you use the mod it is for. The installer offers all of them. The last two are **merged patches**: several patches in one file, which play the same as the separate ones.
 
-| Patch | Version | Made for | Needs, besides ESC | Spells |
-| --- | --- | --- | --- | --- |
-| [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | 0.26.1 | TR_Mainland 26.11a, Tamriel_Data 26.08 | `TR_Mainland.esm`, `Tamriel_Data.esm` | [72, sold by its vendors, and 10 creatures](patches/Tamriel%20Rebuilt/SPELLS.md) |
-| [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | 0.26.1 | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies, and 19 creatures](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
-| [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | 0.26.1 | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [150, cast by its enemies, and 18 creatures](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
-| [More Deadly Morrowind Denizens + Beware the Sixth House](patches/More%20Deadly%20Morrowind%20Denizens%20%2B%20Beware%20the%20Sixth%20House/) | 0.26.1 | both mods, same versions | both of their plugins | the same 168, and 37 creatures |
-| [All Patches](patches/All%20Patches/) | 0.26.1 | all three mods, same versions | all four of their plugins | the same 240, and 47 creatures |
+| Patch | Made for | Needs, besides ESC | Spells |
+| --- | --- | --- | --- |
+| [Tamriel Rebuilt](patches/Tamriel%20Rebuilt/) | TR_Mainland 26.11a, Tamriel_Data 26.08 | `TR_Mainland.esm`, `Tamriel_Data.esm` | [72, sold by its vendors, and 10 creatures](patches/Tamriel%20Rebuilt/SPELLS.md) |
+| [Beware the Sixth House](patches/Beware%20the%20Sixth%20House/) | version 3.0.2, by mort | `Beware the Sixth House.ESP` | [18, cast by its enemies, and 19 creatures](patches/Beware%20the%20Sixth%20House/SPELLS.md) |
+| [More Deadly Morrowind Denizens](patches/More%20Deadly%20Morrowind%20Denizens/) | version 1.05 | `MDMD - More Deadly Morrowind Denizens.ESP` | [150, cast by its enemies, and 18 creatures](patches/More%20Deadly%20Morrowind%20Denizens/SPELLS.md) |
+| [More Deadly Morrowind Denizens + Beware the Sixth House](patches/More%20Deadly%20Morrowind%20Denizens%20%2B%20Beware%20the%20Sixth%20House/) | both mods, same versions | both of their plugins | the same 168, and 37 creatures |
+| [All Patches](patches/All%20Patches/) | all three mods, same versions | all four of their plugins | the same 240, and 47 creatures |
 
 To install one by hand, add its folder as a data directory and enable its ESP **below** ESC and the mod it is for. The game doesn't start with a patch if one of the plugins it needs is missing. You can use all three together, or a merged patch **instead of** the separate ones that are in it.
 
@@ -90,7 +85,7 @@ The working tables, which also hold every spell's vanilla values, are kept priva
 
 | Path | Purpose |
 | --- | --- |
-| `main/ESC - Every Spell Counts/` | **The mod**: everything a player installs. The ESP is built from `ESC.json`; don't edit it by hand. The `.omwscripts` file and `scripts/ESC/` are OpenMW Lua and give auto-stat NPCs their spells, and merchants the new ones. `about.json` holds the version. |
+| `main/ESC - Every Spell Counts/` | **The mod**: everything a player installs. The ESP is built from `ESC.json`; don't edit it by hand. The `.omwscripts` file and `scripts/ESC/` are OpenMW Lua and give auto-stat NPCs their spells, and merchants the new ones. `about.json` holds its name and files. |
 | `ESC.json` | The plugin's source (tes3conv JSON), generated from the spell and scroll tables by `tools/sync_spells.py`. |
 | `tools/sync_spells.py` | Spell and scroll tables, `economy.md` and master files → `ESC.json`, with consistency checks. |
 | `tools/balance_checks.py` | Two balance rules that `sync_spells.py` checks: no worse copies (spells and scrolls), and no spell much dearer than a homemade version. |
@@ -99,34 +94,32 @@ The working tables, which also hold every spell's vanilla values, are kept priva
 | `tools/check_rules.py` | Checks `ESC.json`: structure, masters, and spell rules (no auto-calc, 1–8 effects with one exception, names of at most 31 characters, valid effect fields), and scroll rules. |
 | `tools/check_script_tables.py` | Checks `enemy_spells.lua` and `merchant_spells.lua`: every spell exists, IDs are in small letters, schools are real, rows go from strong to weak, merchants only get spells that are for sale. Needs `luajit`. |
 | `tools/build_esc.py` | `ESC.json` → ESP, with a JSON → ESP → JSON round-trip check; `--check` verifies the committed ESP is up to date. |
-| `patches/` | Patches for other mods, one folder each: the plugin, its source (`spells.json`), its spell list, and `about.json` (version, and the mod it is for). A merged patch has only the plugin and an `about.json` that names its parts. |
+| `patches/` | Patches for other mods, one folder each: the plugin, its source (`spells.json`), its spell list, and `about.json` (its name, and the mod it is for). A merged patch has only the plugin and an `about.json` that names its parts. |
 | `tools/build_patches.py` | The patches: private tables and the other mods' files → `spells.json` and `SPELLS.md` → ESPs, with the rules for patches (DESIGN §17). It also builds the merged patches from the separate ones. `--check` verifies the committed ESPs. |
-| `VERSION`, `tools/build_fomod.py` | The installer's version, and the tool that builds its zip from `main/` and `patches/`. It checks that the versions here and in the changelog agree, and plays every combination of choices. |
+| `VERSION` | The version of ESC, the installer and all patches: the only place where the number is written by hand. |
+| `tools/build.py` | Runs the tools below in the right order: one command for everything. `--check` only looks. GitHub runs it too. |
+| `tools/build_fomod.py` | Builds the installer's zip from `main/` and `patches/`. It checks that the versions here and in the changelog agree, and plays every combination of choices. |
 | `tools/gen_npc_spell_data.py` | Generates `npc_spell_data.lua` from the three master files. |
 | `tools/hardcoded_effect_flags.txt` | Magic effect flags the engine keeps outside the ESM (from OpenMW 0.51.0). |
 | `dev/engine_tests/` | Tests that run ESC in the real OpenMW 0.51, without a screen. See its [README](dev/engine_tests/README.md). |
-| `.github/workflows/ci.yml` | CI: Python and Lua syntax, `check_script_tables.py`, `check_rules.py`, the round-trip build and the up-to-date checks; builds the installer and publishes it after a merge. |
+| `.github/workflows/ci.yml` | CI: Python and Lua syntax, then `tools/build.py --check`; publishes the installer after a merge. |
 
 ## Building
 
 Needs Python 3.10+ and [`tes3conv` v0.4.1](https://github.com/Greatness7/tes3conv/releases/tag/v0.4.1) on `PATH` (or pass `--converter`).
 
 ```sh
-# 1. Spell and scroll tables -> ESC.json (needs the private tables and the three master files)
-python3 tools/sync_spells.py --design /path/to/spells Morrowind.esm Tribunal.esm Bloodmoon.esm
-# 2. Check the source
-python3 tools/check_rules.py
-# 3. Build "[ESC] - [Every Spell Counts].ESP" in main/
-python3 tools/build_esc.py
-# 4. Update the public spell and scroll lists
-python3 tools/make_spell_list.py
-# 5. Build the patches. Add --design and --data to read the private tables again.
-python3 tools/build_patches.py
-# 6. Build the installer in dist/
-python3 tools/build_fomod.py
+# Everything: ESC, the spell and scroll lists, the patches, and the installer in dist/
+python3 tools/build.py
+# The same after a change to the private tables. DATA holds the three master files, and the other mods' plugins if you have them.
+python3 tools/build.py --design /path/to/spells --data DATA
+# Only look whether everything is up to date
+python3 tools/build.py --check
 ```
 
-**A new version:** change the number in every `about.json` and in `VERSION` (all the same), in the README's tables and in the changelog, and run steps 1 to 6. After the merge, GitHub makes the release.
+It also needs `luajit`. It runs the other tools in the right order and stops at the first problem. Each tool still works alone.
+
+**A new version:** change the number in `VERSION`, add a section to the changelog, and run `tools/build.py`. It writes the number everywhere else, also into the plugins. This needs no private tables or master files. After the merge, GitHub makes the release.
 
 `build_esc.py --check` rebuilds in a temporary folder and fails if the committed ESP differs (tes3conv's output is deterministic). These checks prove the data is consistent, not that the balance is right or that it plays well in game.
 

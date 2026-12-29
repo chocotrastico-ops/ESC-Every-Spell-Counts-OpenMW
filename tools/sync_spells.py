@@ -61,7 +61,7 @@ CREATURE_HEADERS = ["| Creature | ID | Loses | Gets | Intelligence | Why |", "| 
 CREATURE_STATS = ["intelligence", "speed"]  # what a creature table may change
 POTION_HEADER = "| Potion | ID | Gold before | Gold | Weight before | Weight | Why |"
 SCROLL_HEADER = "| New name | Scroll | ID | Vanilla | ESC | Gold before | Gold | Why |"
-VERSION = json.loads((ROOT / "main" / "ESC - Every Spell Counts" / "about.json").read_text(encoding="utf-8"))["version"]
+VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 DESCRIPTION = (
     f"ESC - Every Spell Counts {VERSION}: every vanilla spell and scroll reworked so it is usable, useful and worth casting. "
     "OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too."

@@ -35,30 +35,15 @@ jobs:
           install -m 755 "$binary" "$RUNNER_TEMP/tes3conv-bin"
 
       - name: Check Python source
-        run: python -m py_compile tools/balance_checks.py tools/build_esc.py tools/build_fomod.py tools/build_patches.py tools/check_rules.py tools/check_script_tables.py tools/gen_npc_spell_data.py tools/make_spell_list.py tools/spell_tags.py tools/sync_spells.py dev/engine_tests/run.py
+        run: python -m py_compile tools/balance_checks.py tools/build.py tools/build_esc.py tools/build_fomod.py tools/build_patches.py tools/check_rules.py tools/check_script_tables.py tools/gen_npc_spell_data.py tools/make_spell_list.py tools/spell_tags.py tools/sync_spells.py dev/engine_tests/run.py
 
       - name: Check Lua syntax
         run: |
           sudo apt-get install -y -qq luajit > /dev/null
           for f in main/*/scripts/ESC/*.lua dev/engine_tests/mod/scripts/esc_test/*.lua; do luajit -b "$f" /dev/null; done
 
-      - name: Check the enemy and merchant tables of the NPC script
-        run: python tools/check_script_tables.py
-
-      - name: Check ESC.json rules
-        run: python tools/check_rules.py
-
-      - name: Check that the public spell and scroll lists are up to date
-        run: python tools/make_spell_list.py --check
-
-      - name: Check the patches and that their ESPs are up to date
-        run: python tools/build_patches.py --converter "$RUNNER_TEMP/tes3conv-bin" --check
-
-      - name: Build the ESP, verify the round-trip, and check the committed ESP is up to date
-        run: python tools/build_esc.py --converter "$RUNNER_TEMP/tes3conv-bin" --check
-
-      - name: Build the installer and play every combination of choices
-        run: python tools/build_fomod.py
+      - name: Check that everything is right and up to date, and build the installer
+        run: python tools/build.py --check --converter "$RUNNER_TEMP/tes3conv-bin"
 
       - uses: actions/upload-artifact@v7
         with:

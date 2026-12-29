@@ -420,15 +420,12 @@ What each file of this repository is for is in the [README](../README.md#reposit
 **How to change a spell:** edit its row in the spell table (the ESC and Magicka cells, and the New name with its tag), then rebuild the plugin:
 
 ```sh
-python3 tools/sync_spells.py --design /mnt/project-files/esc/spells Morrowind.esm Tribunal.esm Bloodmoon.esm
-python3 tools/check_rules.py
-python3 tools/build_esc.py
-python3 tools/make_spell_list.py
+python3 tools/build.py --design /mnt/project-files/esc/spells --data DATA   # DATA: a folder with the three master files
 ```
 
 `sync_spells.py` stops with an error if a row's ID is unknown, an effect can't be read, or the Vanilla column (or a vanilla value in `economy.md`) no longer matches the master files, or a tag doesn't fit its spell (§8), or a spell for sale breaks a rule of §3.3 or §3.4, and warns when the derived columns are out of date. The old generators (`tools/design_<school>.py`, `rebuild.sh` in the project folder) rewrite the tables from scratch, so **running them would erase hand edits**; they are kept for reference only.
 
-**How to change a scroll:** edit its New name, its ESC cell ("unchanged" keeps the vanilla effect) or its Gold cell in `design-scrolls.md`, then run the same four commands.
+**How to change a scroll:** edit its New name, its ESC cell ("unchanged" keeps the vanilla effect) or its Gold cell in `design-scrolls.md`, then run the same command.
 
 **A spell that can't fail:** "always" behind its magicka ("315 always"). Only for spells that nobody sells.
 
@@ -529,13 +526,13 @@ The goal: the other mod's spells fit next to ESC's and stay what their authors m
    - **The Creatures Add-On is part of the patch,** "even if the add-on is not active" (Remmy, decision 36). *Why:* loaded below ESC, it took ESC's spells from the undead, the Dremora and the Hungers. The undead keep ESC's version: "my mechanics are more dangerous for the player" (Remmy). Dremora, Dremora Lords and Hungers have the spells of both. The patch copies ESC's version of these creatures, so build it again when ESC changes one; the check stops if you forget.
 10. **No patch needs the NPC spell script's table** (§1.5), because mods write their spells on the NPCs themselves. The build stops if a patch would take an auto-calculated spell away from NPCs.
 11. **A creature that ESC changes too** has to be in the patch, or ESC's plugin would undo the other mod's version. The seven Ash Vampires and three ash ghouls are in the patch for Beware the Sixth House, built from that mod's version.
-12. **Every patch has the same version as ESC** since 0.21.0 (Claude, after Remmy asked for patches that are "up to date"), in its `about.json` and in the plugin's description. *Why:* you see at once that they belong together. A new version of ESC checks every patch against its new rules.
+12. **Every patch has the same version as ESC** since 0.21.0 (Claude, after Remmy asked for patches that are "up to date"), also in the plugin's description. *Why:* you see at once that they belong together. A new version of ESC checks every patch against its new rules.
 13. **A merged patch** (decision 28) is one plugin with the records of several patches. Its `about.json` names the parts and nothing else is written for it, so it can't differ from them. Two parts may never change the same record; the build stops if they do.
 
 ## 18. Installer and versions (2026-12-23)
 
 1. **A folder per download.** `main/<name>/` is a complete version of the mod, and the player gets one. `patches/<name>/` is an extra for another mod, and the player picks any number.
-2. **`about.json` in each folder** gives the name, version, description and files. The installer's pages come from it, so nobody edits the installer by hand.
+2. **`about.json` in each folder** gives the name, description and files. The installer's pages come from it, so nobody edits the installer by hand.
 3. **The installer suggests, it never decides** (decision 17). It has one page, with all patches, separate and merged (Remmy, decision 29).
 4. **File names** (Remmy, decision 28): `[ESC] - [Every Spell Counts]` for the mod, `[ESC] - [patch name]` for a patch, with the brackets.
-5. **Versions** have three numbers. Everything below 1.0.0 is a test version. ESC, the patches and the installer share one number since 0.21.0. How to release is in the [README](../README.md#building).
+5. **Versions** have three numbers. Everything below 1.0.0 is a test version. ESC, the patches and the installer share one number since 0.21.0. It is written by hand only in `VERSION`; `tools/build.py` puts it everywhere else (decision 43). How to release is in the [README](../README.md#building).

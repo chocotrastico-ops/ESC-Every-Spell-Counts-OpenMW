@@ -220,7 +220,7 @@ Remmy asked for a FOMOD installer that GitHub builds on every update, with a fol
 - **No question while there is one main version.** A page with one answer only costs a click.
 - **It suggests, it never decides.** A patch is ticked beforehand when the mod manager sees the other mod. No patch is blocked or installed silently, because managers don't always see every plugin.
 - **The last page says to enable the `.omwscripts` file** (gone since decision 29)**.** *Why:* it is the easiest mistake to make, and then about 520 NPCs lose their spells.
-- **Every part has its own version:** the installer (`VERSION`), ESC and each patch (`about.json`). *Why:* a patch can change without a new ESC. The build stops if the README, the changelog or a plugin says something else.
+- **Every part has its own version** (replaced by decisions 35 and 43)**:** the installer (`VERSION`), ESC and each patch (`about.json`). *Why:* a patch can change without a new ESC. The build stops if the README, the changelog or a plugin says something else.
 - **Two downloads.** "Latest test build" is replaced after every merge, for Remmy's tests. A new number in `VERSION` makes a release that stays. **Known cost:** the repository is public, so every merge is public too. Before 1.0.0 both are marked as pre-releases.
 - **0.9.0 for everything,** and 1.0.0 after Remmy has played it. *Why:* a test in the engine isn't a played game.
 
@@ -705,6 +705,7 @@ Fire also hurts as it should: people of eight races took what the spells promise
 | 2026-12-29 | Decision 40 added: six tiers of damage and who sells them, drains, Restore Fatigue, and spell sets for 42 creatures. Replaces the numbers of 37 for weaknesses, drains and fatigue, the names, areas and storms of the damage spells for sale in 27, and Sleep and the storms in 39. |
 | 2026-12-29 | Decision 41 added: a weakness for each element (corrects 40), first resistances and shields at more merchants, cheap Detect spells. |
 | 2026-12-29 | Decision 42 added: checks for the script's tables, all enemy rules in one file, and a seller for five spells that nobody sold. |
+| 2026-12-29 | Decision 43 added: one version number, one build command. Replaces "Every part has its own version" of 17. |
 
 ## 35. All curses are ranged, and one version for everything (2026-12-27)
 
@@ -922,3 +923,13 @@ From a technical audit that Remmy asked for. No new version number yet, so it re
 - *Known cost:* Nerile Andaren has rank 5 in the Temple, and so only serves members of rank 2 or more. In practice the first Fortify Alchemy and Assured Unseen Wisdom are for Temple members who reach Mournhold.
 
 **Looked at and turned down:** rewriting the script for speed. The first meeting with an enemy costs 0.1 to 0.25 ms, and later ones almost nothing. **Dropping the copy of OpenMW's picking rules:** it serves only three sellers of the main game, but sellers of this kind in other mods would lose their spells.
+
+## 43. One version number and one build command (2026-12-29)
+
+From the same audit as decision 42.
+
+**`VERSION` is the only place where the version is written by hand.** Before, a new number meant 15 edits: `VERSION`, six `about.json` files, seven rows of the README and the changelog. `ESC.json` holds the number too, so even a release that only changed the script needed the private tables and the master files. Now `tools/build.py` writes it into `ESC.json`, the README and the plugins. The README has one line for it instead of seven rows, because everything shares one number since decision 35.
+
+**`tools/build.py` runs every step in the right order.** *Why:* six commands by hand, and two of them can only be checked with the master files. `--check` changes nothing, and GitHub runs the same command, so it can't differ from what we run here.
+
+*Known costs:* a patch can't have its own number any more without undoing this. Six files fewer to edit, but one more tool.

@@ -9,7 +9,8 @@ Each folder has an about.json. A new version or patch is a new folder. A merged 
 Usage:
     python3 tools/build_fomod.py [--output dist]
 
-It stops if a folder lacks its about.json or a file, if a plugin was built as another version, or if VERSION, README.md and CHANGELOG.md disagree. Then it
+It stops if a folder lacks its about.json or a file, if a plugin was built as another version, or if README.md or CHANGELOG.md
+has another number than VERSION, the only place where the version is written by hand. Then it
 plays the installer for every combination of choices and compares the installed files with the originals.
 Uses only the Python standard library.
 """
@@ -19,6 +20,7 @@ from __future__ import annotations
 import argparse
 import itertools
 import json
+import re
 import sys
 import xml.etree.ElementTree as ET
 import zipfile
@@ -34,9 +36,14 @@ ALSO = ("CHANGELOG.md", "LICENSE")
 STAMP = (2026, 1, 1, 0, 0, 0)  # the same files always give the same zip
 
 
+def read_version(root: Path) -> str:
+    return (root / "VERSION").read_text(encoding="utf-8").strip()
+
+
 def read_about(folder: Path) -> dict:
-    """A folder's about.json. A merged patch gets what it needs, and what it is made for, from its parts."""
+    """A folder's about.json, with the version that everything shares. A merged patch gets what it needs, and what it is made for, from its parts."""
     data = json.loads((folder / "about.json").read_text(encoding="utf-8"))
+    data["version"] = read_version(folder.parent.parent)
     if "merges" in data:
         parts = [read_about(folder.parent / name) for name in data["merges"]]
         data["needs"] = [need for part in parts for need in part["needs"]]
@@ -57,20 +64,19 @@ def read_folders(kind: str, fields: tuple[str, ...], root: Path) -> list[tuple[P
         for name in (data[f] for f in ("plugin", "scripts") if f in data):
             if not (folder / name).is_file():
                 sys.exit(f"{kind}/{folder.name}: {name} is missing.")
-        if data["version"].encode() not in (folder / data["plugin"]).read_bytes()[:400]:  # the plugin's description
+        number = rf"(?<![\d.]){re.escape(data['version'])}(?!\.?\d)"  # so that 0.26.1 isn't found in 0.26.10
+        if not re.search(number.encode(), (folder / data["plugin"]).read_bytes()[:400]):  # the plugin's description
             sys.exit(f"{kind}/{folder.name}: the plugin wasn't built as version {data['version']}. Build it again.")
         found.append((folder, data))
     return found
 
 
-def check_versions(version: str, folders: list[tuple[Path, dict]], root: Path) -> None:
-    """VERSION, the changelog and the README's tables must agree."""
+def check_versions(version: str, root: Path) -> None:
+    """The changelog and the README must agree with VERSION."""
     if not any(line.startswith(f"## {version} ") for line in (root / "CHANGELOG.md").read_text(encoding="utf-8").splitlines()):
         sys.exit(f"CHANGELOG.md has no section '## {version} ...', but VERSION says {version}.")
-    rows = [line for line in (root / "README.md").read_text(encoding="utf-8").splitlines() if line.startswith("|")]
-    for name, number in [("Installer", version)] + [(data["name"], data["version"]) for _, data in folders]:
-        if not any(name in row.split("|")[1] and row.split("|")[2].strip() == number for row in rows):
-            sys.exit(f"README.md has no table row with {name} and version {number}.")
+    if f"version **{version}**" not in (root / "README.md").read_text(encoding="utf-8"):
+        sys.exit(f"README.md doesn't say version {version}: run tools/build.py")
 
 
 def add(parent: ET.Element, tag: str, text: str = "", **attributes: str) -> ET.Element:
@@ -207,12 +213,12 @@ def files_of(folder: Path) -> list[Path]:
 
 
 def build(output: Path, root: Path = ROOT) -> Path:
-    version = (root / "VERSION").read_text(encoding="utf-8").strip()
-    mains = read_folders("main", ("name", "version", "plugin", "scripts", "summary"), root)
-    patches = read_folders("patches", ("name", "version", "plugin", "summary", "made_for", "needs"), root)
+    version = read_version(root)
+    mains = read_folders("main", ("name", "plugin", "scripts", "summary"), root)
+    patches = read_folders("patches", ("name", "plugin", "summary", "made_for", "needs"), root)
     if not mains:
         sys.exit("main/ is empty.")
-    check_versions(version, mains + patches, root)
+    check_versions(version, root)
     content = {"fomod/info.xml": as_bytes(info_xml(version, mains[0][1]["summary"])),
                "fomod/ModuleConfig.xml": as_bytes(config_xml(mains, patches)),
                FIRST: read_me(version, mains, patches).encode("utf-8")}
