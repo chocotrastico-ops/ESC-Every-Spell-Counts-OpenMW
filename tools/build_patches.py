@@ -189,7 +189,7 @@ def sync(patch: Patch, design: Path, data: Path, converter: str) -> None:
         text += ["", "## Creatures", "", "Only what is listed here changes." + (" The rest is as in ESC." if patch.add_on else ""), "",
                  "| Creature | ID | Change | Why |", "| --- | --- | --- | --- |"]
         for row in creature_rows:
-            change = f"knows {row['gets'][0]} instead of {row['loses']}" if row["loses"] else f"also knows {' and '.join(row['gets'])}" if row["gets"] else "none, as in ESC" if patch.add_on else "none"
+            change = f"knows {' and '.join(row['gets'])} instead of {' and '.join(row['loses'])}" if row["loses"] else f"also knows {' and '.join(row['gets'])}" if row["gets"] else "none, as in ESC" if patch.add_on else "none"
             for stat in CREATURE_STATS:
                 if row[stat] is not None:
                     change = f"{stat.title()} {creatures[row['id'].lower()]['data'][stat]} to {row[stat]}"

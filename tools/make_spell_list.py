@@ -36,7 +36,7 @@ All {count} spells you can buy, with ESC's values. This list is made by `tools/m
 
 ## How to read a name
 
-`[DF1] Fireball` is **D**estruction, **F**ire, tier **1**. `[RCT3&] Rilm's Gift` is **R**estoration, **C**ure Common Disease, **T**ouch, tier **3**, and it does something more. Scrolls use the same letters. The tag only tells you the spell's main effect.
+`[DF1] Minor Flamebolt` is **D**estruction, **F**ire, tier **1**. `[RCT3&] Rilm's Gift` is **R**estoration, **C**ure Common Disease, **T**ouch, tier **3**, and it does something more. Scrolls use the same letters. The tag only tells you the spell's main effect.
 
 1. **School:** {schools}.
 2. **Effect:** one letter, that no other effect of the school has. See the table below. It is the effect's own first letter where that is free. The same letter can mean something else in another school.

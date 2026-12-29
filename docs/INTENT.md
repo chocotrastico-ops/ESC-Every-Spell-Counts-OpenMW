@@ -180,7 +180,25 @@
 
 > "Curses intended for the undead and otherworldly creatures cannot be lifted, however." (2026-12-27)
 
-*Claude: the four quotes above come after the ones about what to remove from the pool, and replace them where they differ.*
+> "Only give the spells to people who are already spell merchants; they don't necessarily have to be members of the Mages' Guild." (2026-12-28, about who sells the new spells)
+
+> "If a player wants to cast the spells, let them—whether they're actually able to do so is another matter." (2026-12-28, against a script that looks at the player's rank)
+
+> "I'm not entirely keen on increasing the size of the script any further." (2026-12-28; after Claude's answer that a fixed list costs very little: "implement it via script")
+
+> "I realize this sounds odd—since it's hard to visualize—but it will be layered, much like a flower." (2026-12-28, about the Atronachs' second spell; then: "refine the areas so they look nicer—more like a flower")
+
+> "[…] I set the minimum range for the numbers to zero—partly because of the "madness" aspect; I like the idea of inconsistency being a core feature." (2026-12-29, about the Golden Saint)
+
+> "Golden Saints are already quite powerful in melee combat, yet they have 720 Magicka that I'd like them to actually use." (2026-12-29)
+
+> "I'm struck by the lack of consistency among these creatures." (2026-12-29, about Alits, Kwama Warriors, Centurions and others whose versions know different spells)
+
+> "They look intimidating, but they're practically harmless compared to other Daedra." (2026-12-29, about Ogrims)
+
+> "Remember to mark these spells as "never fails," because they are designed to be creature-only spells." (2026-12-29)
+
+*Claude: the four quotes of 2026-12-27 about enemy mages come after the ones about what to remove from the pool, and replace them where they differ.*
 
 *Claude: "it's better to buff them (without overdoing it)" is about leaning, not a rule that enemy spells need more damage. Claude had read it that way, and Remmy removed that rule in §19.*
 
@@ -409,6 +427,22 @@
 > "make this 60%" (2026-12-27, about the part of an elemental shield that hurts whoever hits you)
 
 > "do not sound to intimidating, subtract 5 points from the Magika costs" (2026-12-27, about the weak drains)
+
+> "They should be worth casting in a fight, providing an effect that is fair in relation to their Magicka cost." (2026-12-28, about Damage Fatigue, the drains and Sanctuary)
+
+> "[…] I've noticed that tiers 4, 5, and 6 are missing for several spells" (2026-12-28; also: "It strikes me that some of these spells already exist, but they simply aren't being sold.")
+
+> "(I see "weakness" spells as—paradoxically—being "weak" themselves; casting one spell just to make the next one stronger feels odd.)" (2026-12-28)
+
+> "Damage Health: This functions as "true damage." […] we are intentionally keeping [magic resistance] weak to ensure this effect remains powerful. However, it shouldn't be *too* dominant; elemental damage should remain the preferred path for most players. […] The goal is simply for it to be functional." (2026-12-28)
+
+> "I love it, though I'm not a fan of the significant inconsistency among these spells—though that's more on Bethesda." (2026-12-28, about vanilla's damage spells)
+
+> "Single-target spells should have the smallest possible area of effect." "Unless a spell's specific gimmick is damage-over-time (DoT), the damage should be instantaneous" (2026-12-28)
+
+> "Elemental + health damage: a small, instantaneous explosion—no buff-based damage, no ESC (extra/secondary effects)…" (2026-12-28, about what replaces the storms, which have no "actual storm animation")
+
+> "working as intended" (2026-12-28, about two casts of Catch Breath being better than the next spell)
 
 *Claude: the formulas that came out of this are in DESIGN §4.4 and §6.3. Remmy approved the poison rules by themselves and the rest with the whole list.*
 

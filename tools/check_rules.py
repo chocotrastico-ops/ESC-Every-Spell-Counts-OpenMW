@@ -5,7 +5,7 @@ Structure: one Header record first, the declared object count, record IDs, and t
 three masters in load order; only game settings, magic effects (whole records, positive
 values), spells, scrolls (Book and Enchanting records), potions and whole Creature records.
 Spell records: no auto-calc (docs/DECISIONS.md, decision 4),
-1 to 8 effects, whole non-negative costs, names the game can show (at most 31
+1 to 8 effects (one spell has 10), whole non-negative costs, names the game can show (at most 31
 characters, Windows-1252), a tag that fits the effects (spell_tags.py), no name used twice,
 valid effect fields. Scrolls: the same for names, still scrolls, still single-use,
 a price of at least 1, valid effect fields. Potions: a price of at least 1, a weight above 0,
@@ -33,6 +33,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "ESC.json"
 MASTERS = ["Morrowind.esm", "Tribunal.esm", "Bloodmoon.esm"]
 RANGES = {"OnSelf", "OnTouch", "OnTarget"}
+MOST_EFFECTS = 8  # as many as any spell of the game has
+MORE_EFFECTS = {"esc_saints_malison": 10}  # tested in OpenMW: all ten work (decision 40)
 
 
 def check(records: Any) -> tuple[list[str], Counter[str]]:
@@ -212,7 +214,7 @@ def check_spell(record: dict[str, Any]) -> list[str]:
     cost = data.get("cost")
     if not isinstance(cost, int) or isinstance(cost, bool) or cost < 0:
         errors.append(f"{where}: cost must be a whole number of at least 0; found {cost!r}.")
-    return errors + check_effects(where, record.get("effects"))
+    return errors + check_effects(where, record.get("effects"), most_effects(record["id"]))
 
 
 def check_creature(record: dict[str, Any]) -> list[str]:
@@ -227,10 +229,14 @@ def check_creature(record: dict[str, Any]) -> list[str]:
     return errors
 
 
-def check_effects(where: str, effects: Any) -> list[str]:
+def most_effects(spell_id: str) -> int:
+    return MORE_EFFECTS.get(spell_id.lower(), MOST_EFFECTS)
+
+
+def check_effects(where: str, effects: Any, most: int = MOST_EFFECTS) -> list[str]:
     errors: list[str] = []
-    if not isinstance(effects, list) or not 1 <= len(effects) <= 8:
-        errors.append(f"{where}: must have 1 to 8 effects.")
+    if not isinstance(effects, list) or not 1 <= len(effects) <= most:
+        errors.append(f"{where}: must have 1 to {most} effects.")
         return errors
     for i, e in enumerate(effects, start=1):
         if e.get("range") not in RANGES:

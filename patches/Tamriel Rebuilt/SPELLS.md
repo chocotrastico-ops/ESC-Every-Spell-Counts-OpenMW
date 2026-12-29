@@ -27,17 +27,17 @@ The 72 spells that Tamriel Rebuilt's vendors sell, as they are in **[ESC] - [Tam
 
 | Spell | Effect | Range | Magicka | Gold | Why |
 | --- | --- | --- | --- | --- | --- |
-| [DF3] Ignite Foe | Fire Damage 1-5 for 60 s, area 1 | Target | 55 | 1100 | TR's own damage: Remmy wants this one left alone. Only the cost follows ESC. |
-| [DF3+] Flameblast | Fire Damage 54-134, area 25 + Fire Damage 4-8 for 8 s, area 25 | Target | 45 | 900 | TR's damage. 0s: the hit rolls once, as in TR. Only the cost follows ESC. |
+| [DF4] Ignite Foe | Fire Damage 1-5 for 60 s, area 1 | Target | 55 | 1100 | TR's own damage: Remmy wants this one left alone. Only the cost follows ESC. |
+| [DF4+] Flameblast | Fire Damage 54-134, area 25 + Fire Damage 4-8 for 8 s, area 25 | Target | 45 | 900 | TR's damage. 0s: the hit rolls once, as in TR. Only the cost follows ESC. |
 | [DF&] Renesa's Binding Flames | Fire Damage 21-39 for 3 s, area 15 + Fire Damage 5-9 for 10 s, area 15 + Burden 300 for 5 s, area 15 | Target | 60 | 1200 | TR's own fire. Burden 300 for 5 s holds people while they burn (150 didn't). Name shortened to fit. |
 | [DF&] Power of Oblivion | Weakness To Fire 50% for 5 s, area 5 + Fire Damage 40-60 for 5 s, area 5 | Target | 105 | 2100 | TR's damage: the fire already lasts, so nothing comes on top. |
 | [DF&] Light that Engulfs | Weakness To Fire 25% for 20 s, area 15 + Fire Damage 5 for 20 s, area 15 + Light 50 for 20 s, area 15 | Target | 85 | 1700 | TR's damage: the fire already lasts, so nothing comes on top. |
 | [DF&] Judgement Ordained | Fire Damage 2 for 15 s + Shock Damage 2 for 15 s + Drain Agility 15 for 10 s + Drain Speed 15 for 10 s | Target | 40 | 800 | TR's damage: two kinds of damage, so no burn. Only the cost follows ESC. |
 | [DF&] Mother's Ire | Damage Health 2 for 15 s + Fire Damage 2 for 15 s + Damage Fatigue 20 + Drain Strength 15 for 10 s | Target | 40 | 800 | TR's damage: two kinds of damage, so no burn. Only the cost follows ESC. |
-| [DC3+] Freezing Gale | Frost Damage 18-46 for 4 s, area 25 | Target | 40 | 800 | TR's damage. Only the cost follows ESC. |
+| [DC4+] Freezing Gale | Frost Damage 18-46 for 4 s, area 25 | Target | 40 | 800 | TR's damage. Only the cost follows ESC. |
 | [DC&] Mountain Wind | Frost Damage 5-10 for 5 s, area 5 + Paralyze for 5 s, area 5 | Target | 30 | 600 | TR's damage: the frost already lasts, so nothing comes on top. Only the cost follows ESC. |
-| [DS4] Lightning | Shock Damage 1-25 for 5 s | Target | 25 | 500 | TR's damage. 25, like the shock spells for sale. |
-| [DST6+] Conduction | Shock Damage 47-102, area 10 + Shock Damage 23-48, area 20 + Shock Damage 12-25, area 30 | Touch | 40 | 800 | TR's damage. 0s: it rolls once, as in TR. Only the cost follows ESC. |
+| [DS3] Lightning | Shock Damage 1-25 for 5 s | Target | 25 | 500 | TR's damage. 25, like the shock spells for sale. |
+| [DST4+] Conduction | Shock Damage 47-102, area 10 + Shock Damage 23-48, area 20 + Shock Damage 12-25, area 30 | Touch | 40 | 800 | TR's damage. 0s: it rolls once, as in TR. Only the cost follows ESC. |
 | [DST&] Light that Burns | Shock Damage 1-10 for 10 s + Light 20 for 10 s | Touch | 20 | 400 | TR's damage. Only the cost follows ESC. |
 | [DST&] Thunderclap | Shock Damage 35-45 for 2 s, area 10 + Sound 60% for 5 s, area 10 | Touch | 50 | 1000 | TR's damage and TR's Sound 60. It was 80 while that was ESC's top step. |
 | [DS&] Sigillah's Mind Blast | Shock Damage 68-124, area 15 + Absorb Health 10-27, area 15 + Absorb Intelligence 40 for 3 s, area 15 | Target | 60 | 1200 | TR's damage. 0s: it rolls once, as in TR. The absorb is TR's 3 s: a longer one stopped the next cast. |
@@ -91,7 +91,7 @@ The 72 spells that Tamriel Rebuilt's vendors sell, as they are in **[ESC] - [Tam
 | Spell | Effect | Range | Magicka | Gold | Why |
 | --- | --- | --- | --- | --- | --- |
 | [RR1] Heal Wound | Restore Health 18 | Self | 4 | 80 | Raised by 50%, like ESC's heals. At 12 it was weaker than Veloth's Benison. |
-| [RR2] Heal True | Restore Health 150-200 | Self | 45 | 900 | At once, and near TR's total (125-250). TR's cost. The NPCs who know it already healed that much. |
+| [RR3] Heal True | Restore Health 150-200 | Self | 35 | 700 | At once, and near TR's total (125-250). 35 since 0.26.0 (was 45, TR has 47): ESC's new Veloth's Mercy heals 150-250 for 40, so at 45 nobody would buy this one. |
 | [RR&] Purify | Restore Health 100 + Cure Poison + Sanctuary 10-30 for 20 s | Self | 45 | 900 | TR's Sanctuary. ESC's 20 for 60 s made it the hardest part of the spell, so it used Illusion instead of Restoration. |
 | [RR&] Jucilian's Rejuvenator | Restore Health 15-70 + Cure Common Disease | Self | 20 | 400 | The lowest heal raised by 50%, like all ESC's heals. |
 | [RR&] Light that Purifies | Cure Common Disease + Cure Poison + Restore Health 200 + Restore Fatigue 250 + Light 50 for 5 s | Self | 75 | 1500 | TR's totals, at once. TR's cost. |
@@ -110,9 +110,9 @@ Only what is listed here changes.
 
 | Creature | ID | Change | Why |
 | --- | --- | --- | --- |
-| Centurion Spider | `T_Dwe_Cre_Spider_01_s` | knows poison instead of poisonbloom | 20 magicka: 4 casts of 25 damage, as in ESC. |
-| Centurion Spider | `TR_m4_cr_AndoDwemer_02` | knows poison instead of poisonbloom | 20 magicka: 4 casts of 25 damage, as in ESC. |
-| Centurion Spider | `TR_m4_cr_AndoDwemer_03` | knows poison instead of poisonbloom | 20 magicka: 4 casts of 25 damage, as in ESC. |
+| Centurion Spider | `T_Dwe_Cre_Spider_01_s` | knows poison instead of poisonbloom | 20 magicka: 4 casts of 25 damage. ESC's own spiders have Stun Attack and Slug Bomb since 0.26.0; these stay as they were. |
+| Centurion Spider | `TR_m4_cr_AndoDwemer_02` | knows poison instead of poisonbloom | 20 magicka: 4 casts of 25 damage. ESC's own spiders have Stun Attack and Slug Bomb since 0.26.0; these stay as they were. |
+| Centurion Spider | `TR_m4_cr_AndoDwemer_03` | knows poison instead of poisonbloom | 20 magicka: 4 casts of 25 damage. ESC's own spiders have Stun Attack and Slug Bomb since 0.26.0; these stay as they were. |
 | Vermai | `TR_m1_Vermai_PT` | knows veloth's grace instead of regenerate | ESC's Regenerate costs 40 and it has 20 magicka. Now it heals 20, up to 4 times. |
 | Plaguebearer Ghost | `T_Dwe_Und_GhstPl_01` | Intelligence 50 to 100 | Its own diseases drain its Intelligence, so its magicka. |
 | Plaguebearer Bonewalker | `T_Mw_Und_BoneWkPl_01` | Intelligence 50 to 80 | The same. |

@@ -17,7 +17,9 @@ from __future__ import annotations
 from gen_npc_spell_data import APPLIED_ONCE, HARDCODED_FLAGS, NO_DURATION, NO_MAGNITUDE, TES3CONV_ALIASES
 
 # spell ID -> why it may cost more than its homemade version
-DEARER_THAN_HOMEMADE: dict[str, str] = {}
+DEARER_THAN_HOMEMADE: dict[str, str] = {
+    "sp_rangedheal": "Healing Word: 20 is the price in the plan that Remmy approved, a round number (vanilla: 19)",
+}
 # (worse spell ID, better spell ID) -> why it may stay
 WORSE_COPIES: dict[tuple[str, str], str] = {}
 
@@ -66,6 +68,8 @@ OWN_STRENGTH: dict[tuple[str, str], str] = {
     **{(i, e): "the strength before decision 37: a scroll works once, a spell all day" for i, e in (
         ("sc_selisfieryward", "FireShield"), ("sc_radiyasicymask", "FrostShield"), ("sc_stormward", "LightningShield"),
         ("sc_salensvivication", "ResistPoison"))},
+    **{("sc_grey" + i, "DrainFatigue"): "the strength before decision 40: here it is only a small bonus"
+       for i in ("weakness", "mind", "despair", "sloth", "scorn", "fate")},
     ("sc_drathissoulrot", "Poison"): "3 per second, from before the poison rule for spells (decision 27); scrolls kept theirs",
 }
 

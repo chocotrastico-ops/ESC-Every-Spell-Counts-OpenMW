@@ -5,9 +5,10 @@
 -- global script re-runs OpenMW 0.51.0's picking rules (mwmechanics/autocalcspell.cpp,
 -- autoCalcNpcSpells) with vanilla's baked costs and record order, so each NPC who sells
 -- spells gets every spell ID it gets in vanilla, except curses. Those IDs carry ESC's effects.
+-- Some sellers also get the spells of merchant_spells.lua (decision 40).
 -- Enemies are everyone who doesn't sell spells. If the game would pick their spells, they get
 -- the ones of enemy_spells.lua instead: by class, skill and magicka (docs/DECISIONS.md, decision 39).
--- Enemies with a hand-written spell list keep it, except for a few spells (decisions 21 and 39).
+-- Enemies with a hand-written spell list keep it, except for a few spells (decisions 21, 39 and 40).
 -- Everyone who knows some Restoration and isn't a vendor also gets Bandit's Cure (decision 18).
 --
 -- Cost: the choice is made once per NPC record per session (cached), then each
@@ -54,7 +55,7 @@ local ATTRIBUTES = { 'strength', 'intelligence', 'willpower', 'agility', 'speed'
 -- Enemies with a hand-written spell list lose these. They wasted their magicka on them instead of
 -- using their real attacks, poison above all, and most of them only get in the player's way.
 local NOT_FOR_ENEMIES = {
-    'wearying touch', 'exhausting touch', 'ordeal of st. olms', 'wild exhaustion',
+    'exhausting touch', 'ordeal of st. olms', 'wild exhaustion',
     'burden', 'burden touch', 'burden of sin', 'heavy burden', 'heavy burden touch',
     'great burden of sin', 'crushing burden touch', 'crushing burden of sin',
     'weary', 'cruel weary', 'dire weary',
@@ -66,8 +67,14 @@ local NOT_FOR_ENEMIES = {
     'rapid regenerate', -- ESC made it cost 85, up to all the magicka they have (decision 39)
 }
 -- The one spell of each kind that they may keep, if they are good enough at its school.
-local EXPERTS_ONLY = { sleep = 'destruction', ['crushing burden'] = 'alteration' }
+local EXPERTS_ONLY = { ['wearying touch'] = 'destruction', ['crushing burden'] = 'alteration' }
 local EXPERT_SKILL = 65
+-- These they lose too, but they get the second spell for it, if they may keep that one (decision 40): Wearying Touch for
+-- Sleep, which is stronger; Shockball, Fireball and Frostball for the Blasts; Viperbolt for Dire Toxic Cloud. Blasts and clouds would hit their own friends.
+local INSTEAD = {
+    sleep = 'wearying touch', ['lightning storm'] = 'shockball_large', ["god's fire"] = 'fire storm',
+    ["god's frost"] = 'frost storm', poison_powerful = 'poisonbloom',
+}
 -- Curses are for the undead and the Daedra (decision 29), so they aren't in npc_spell_data.lua. This list
 -- takes them away from people met in an older save. A curse in a hand-written spell list stays: only
 -- auto-stat NPCs lose theirs, and none of them has a curse of its own.
@@ -101,6 +108,21 @@ for _, job in ipairs(ENEMY.jobs) do
     end
 end
 OLD_SPELLS[TAUGHT] = nil
+
+-- What merchant_spells.lua adds: NPC record ID -> list of spell IDs.
+local FOR_SALE = {}
+for _, group in ipairs(require('scripts.ESC.merchant_spells')) do
+    for _, id in ipairs(group.spells) do
+        if records[id] then
+            for _, merchant in ipairs(group.merchants) do
+                FOR_SALE[merchant] = FOR_SALE[merchant] or {}
+                table.insert(FOR_SALE[merchant], id)
+            end
+        else
+            print("[ESC] merchant_spells.lua: no spell has the ID '" .. id .. "'.")
+        end
+    end
+end
 
 -- Rounds like the engine: halves go to the even number.
 local function round(x)
@@ -323,6 +345,7 @@ end
 local function forbiddenSpells(actor)
     local forbidden = {}
     for _, id in ipairs(NOT_FOR_ENEMIES) do forbidden[id] = true end
+    for id in pairs(INSTEAD) do forbidden[id] = true end
     for id, skill in pairs(EXPERTS_ONLY) do
         if types.NPC.stats.skills[skill](actor).base < EXPERT_SKILL then forbidden[id] = true end
     end
@@ -348,6 +371,9 @@ local function decide(actor, record)
         end
     elseif isEnemy then
         known.forbidden = forbiddenSpells(actor)
+    end
+    if not isEnemy then
+        for _, id in ipairs(FOR_SALE[actor.recordId] or {}) do known.give[#known.give + 1] = id end
     end
     if getsBanditsCure(actor, record) then known.give[#known.give + 1] = BANDITS_CURE end
     return known
@@ -377,7 +403,11 @@ local function onActorActive(actor)
             remove[#remove + 1] = id
         end
     end
-    for _, id in ipairs(remove) do spells:remove(id) end
+    for _, id in ipairs(remove) do
+        spells:remove(id)
+        local other = forbidden and INSTEAD[id]
+        if other and records[other] and not forbidden[other] and not spells[other] then spells:add(other) end
+    end
 end
 
 return {

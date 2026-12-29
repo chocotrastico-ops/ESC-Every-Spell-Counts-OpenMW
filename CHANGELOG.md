@@ -2,6 +2,32 @@
 
 Notable project and release changes are recorded here.
 
+## 0.26.0 — The missing tiers, fair drains, and spells for creatures (2026-12-29)
+
+Decision 40. ESC, the installer and all patches are 0.26.0.
+
+**For sale: 443 spells (were 359)**
+
+- **Damage has six full tiers:** Minor, Lesser, no word, Greater, Dire, Daedric. Fire, frost, shock, poison and Damage Health each have a **Bite** (touch) and a **Bolt** (one target) in every tier. Fire, frost and shock have a **Ball** (area) from tier 3 on, poison has two clouds.
+- **Gimmicks** in tiers 2, 3 and 5, such as Firefist, Scorch, Flash Freeze and Overload. **Blasts**, half element and half true damage, in tiers 4 and 6 instead of the storms. **Pyrolysis, Cryolysis and Electrolysis** mix an element with poison. **Enemies Explode** is the big fire spell of tier 6.
+- **Many old spells have new names.** Vanilla's Fireball is now Minor Flamebolt, and Fire Storm is Fireball. Damage lands at once, and only the balls, blasts and clouds have a large area.
+- **Restore Fatigue has eight spells** (had two), three of them for 300 s. **Four more heals:** Greater Hearth Heal and Veloth's Mercy for you, Great Heal Companion and Healing Word for others.
+- **Nine weaknesses in three tiers,** for 1 to 20 magicka. Weakness to Elements is fire, frost and shock in one.
+- Also for sale: Vivec's Wrath, Blood Tithe and Absorb Health from a distance.
+- **23 spell merchants sell the new spells,** by their own rank in the guild or the Temple. You can edit the list: `scripts/ESC/merchant_spells.lua`.
+
+**Drains and Sanctuary**
+
+- **Damage Fatigue and all Drain spells** are stronger, cheaper, or both. Drain Fatigue is 100 to 400 for 10 s, attributes mostly 40 for 60 s for 10 magicka, skills 25 for 2 to 10.
+- **Sanctuary** costs 10 (was 15) and **Shadow Weave** 20 (was 35).
+
+**Enemies**
+
+- **Creatures have their own sets,** the same for every version: Flame, Frost and Storm Atronachs, Golden Saints, Winged Twilights, Alits, Kwama Warriors, the Bull Netch, Centurion Spiders, Spheres and Steam Centurions, Ogrims. 42 creatures. These spells never fail.
+- **Mages** use the new bolts and balls up to tier 3. They never cast Blasts or clouds, which would hit their friends, and they knock you out with Wearying Touch instead of Sleep. Ascended Sleepers and 14 Dagoths throw Fireball and Frostball instead of the storms.
+
+**Patches:** Heal True (Tamriel Rebuilt) costs 35 instead of 45, and six tags of that patch have new numbers.
+
 ## 0.25.0 — Mages that fight like their class (2026-12-27)
 
 Decision 39. ESC, the installer and all patches are 0.25.0.
