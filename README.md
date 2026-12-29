@@ -97,6 +97,7 @@ The working tables, which also hold every spell's vanilla values, are kept priva
 | `tools/make_spell_list.py`, `tools/spells_for_sale.json`, `tools/scroll_groups.json` | `ESC.json` → `docs/SPELLS.md` and `docs/SCROLLS.md`. |
 | `tools/spell_tags.py` | The letters and symbols of the name tags, and the check that each tag fits its spell. |
 | `tools/check_rules.py` | Checks `ESC.json`: structure, masters, and spell rules (no auto-calc, 1–8 effects with one exception, names of at most 31 characters, valid effect fields), and scroll rules. |
+| `tools/check_script_tables.py` | Checks `enemy_spells.lua` and `merchant_spells.lua`: every spell exists, IDs are in small letters, schools are real, rows go from strong to weak, merchants only get spells that are for sale. Needs `luajit`. |
 | `tools/build_esc.py` | `ESC.json` → ESP, with a JSON → ESP → JSON round-trip check; `--check` verifies the committed ESP is up to date. |
 | `patches/` | Patches for other mods, one folder each: the plugin, its source (`spells.json`), its spell list, and `about.json` (version, and the mod it is for). A merged patch has only the plugin and an `about.json` that names its parts. |
 | `tools/build_patches.py` | The patches: private tables and the other mods' files → `spells.json` and `SPELLS.md` → ESPs, with the rules for patches (DESIGN §17). It also builds the merged patches from the separate ones. `--check` verifies the committed ESPs. |
@@ -104,7 +105,7 @@ The working tables, which also hold every spell's vanilla values, are kept priva
 | `tools/gen_npc_spell_data.py` | Generates `npc_spell_data.lua` from the three master files. |
 | `tools/hardcoded_effect_flags.txt` | Magic effect flags the engine keeps outside the ESM (from OpenMW 0.51.0). |
 | `dev/engine_tests/` | Tests that run ESC in the real OpenMW 0.51, without a screen. See its [README](dev/engine_tests/README.md). |
-| `.github/workflows/ci.yml` | CI: Python and Lua syntax, `check_rules.py`, the round-trip build and the up-to-date checks; builds the installer and publishes it after a merge. |
+| `.github/workflows/ci.yml` | CI: Python and Lua syntax, `check_script_tables.py`, `check_rules.py`, the round-trip build and the up-to-date checks; builds the installer and publishes it after a merge. |
 
 ## Building
 
@@ -137,10 +138,11 @@ ESC turns auto-calc off on the spells it changes so it can set its own costs. Op
 
 - Works out each NPC's stats from its race, class and level, like the engine does, instead of reading them. The vampires' own scripts raise their stats after the engine has picked, so reading them gave 17 vampires the wrong spells.
 - **Enemies get their spells from ESC's own table,** `enemy_spells.lua`. An enemy is everyone who doesn't sell spells. By the class, skill and magicka of an enemy, the table gives the best spell for each job of its schools, such as poison, fire, blind or summon ([the rules](docs/DESIGN.md#9-npcs-and-creatures)). **You can edit the table** with a text editor; it explains itself. People you met before you installed this version change too.
-- **Enemies with hand-made lists keep them,** except for a few spells: the Burden and Weary spells, the strong Drain Fatigue spells, weaknesses, most elemental shields and Rapid Regenerate. Crushing Burden needs 65 in Alteration. Instead of Sleep, the Blasts and Dire Toxic Cloud they get a weaker spell of the same kind. Enemies wasted their magicka on these instead of attacking.
-- **Merchants get new spells to sell** from a fixed list, `merchant_spells.lua`: 30 people who sell spells already ([who sells what](docs/DESIGN.md#9-npcs-and-creatures)). ESC doesn't change their records, so other mods can. **You can edit the list** like the table.
+- **Enemies with hand-made lists keep them,** except for a few spells: the Burden and Weary spells, the strong Drain Fatigue spells, weaknesses, most elemental shields and Rapid Regenerate. Crushing Burden needs 65 in Alteration. Instead of Sleep, the Blasts and Dire Toxic Cloud they get a weaker spell of the same kind. Enemies wasted their magicka on these instead of attacking. This list is in the same file, under `handWritten`.
+- **Merchants get new spells to sell** from a fixed list, `merchant_spells.lua`: 32 people who sell spells already ([who sells what](docs/DESIGN.md#9-npcs-and-creatures)). ESC doesn't change their records, so other mods can. **You can edit the list** like the table.
 - Also gives **Bandit's Cure**, a new spell, to every NPC with Restoration 20 or more who isn't a vendor (810 people in the main game). It cures their own poison, so you can't poison someone and wait out of reach.
 - Runs once per NPC type per session; after that, each NPC load is one table lookup and one check per spell that the NPC knows or gets. Stores nothing in the save itself; the game remembers which spells each NPC knows.
+- If a table names a spell, a merchant or a school that the game doesn't know, the script says so in the log and skips it.
 - If `[ESC] - [Every Spell Counts].ESP` is not loaded, the script says so once in the log (`openmw.log`) and does nothing.
 - Known difference: OpenMW gives auto-calc spells only to the first copy of an auto-stat NPC loaded at the same time; the script gives every copy its spells.
 

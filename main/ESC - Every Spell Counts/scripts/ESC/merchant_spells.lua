@@ -5,7 +5,7 @@
 -- the guild or the Temple decides how strong the spells are. The player's rank is never checked.
 --
 -- Each group: every one of these merchants sells every one of these spells, on top of what they sell in vanilla.
--- Use the IDs in small letters. A merchant may stand in more than one group. A spell that you take out of a group
+-- Write the IDs in small letters. openmw.log names a spell or a merchant that the game doesn't know. A merchant may stand in more than one group. A spell that you take out of a group
 -- stays with that merchant in saves where the player has met them.
 
 return {
@@ -87,6 +87,11 @@ return {
     -- Fire, Frost and Shock Barrier. The Mages Guild in Balmora, Ald-ruhn and Caldera.
     { merchants = { 'marayn dren', 'orrent geontene', 'medila indaren' }, spells = { 'fire barrier', 'frost barrier', 'shock barrier' } },
     { merchants = { 'malven romori' }, spells = { 'shock barrier' } }, -- sells the other two already
+
+    -- SPELLS THAT NOBODY SOLD (decision 42). Each goes to somebody who sells the other steps of its ladder already.
+    { merchants = { 'fanildil' }, spells = { 'great resist shock' } }, -- Ebonheart; sells the ones for fire and frost
+    { merchants = { 'nerile andaren' }, spells = { 'fortify alchemy skill', 'assured unseen wisdom' } }, -- Mournhold, rank 5 in the Temple
+    { merchants = { 'estirdalin' }, spells = { 'noise', 'cruel earwig' } }, -- Balmora; sells Earwig
 
     -- WEAKNESSES, three tiers each: whoever sold an old one sells the new ones
     { merchants = {

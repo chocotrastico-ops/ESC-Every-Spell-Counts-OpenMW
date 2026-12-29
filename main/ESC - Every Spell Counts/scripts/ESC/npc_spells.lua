@@ -52,29 +52,6 @@ local SCHOOL_LIMITS = {
 
 local ATTRIBUTES = { 'strength', 'intelligence', 'willpower', 'agility', 'speed', 'endurance', 'personality', 'luck' }
 
--- Enemies with a hand-written spell list lose these. They wasted their magicka on them instead of
--- using their real attacks, poison above all, and most of them only get in the player's way.
-local NOT_FOR_ENEMIES = {
-    'exhausting touch', 'ordeal of st. olms', 'wild exhaustion',
-    'burden', 'burden touch', 'burden of sin', 'heavy burden', 'heavy burden touch',
-    'great burden of sin', 'crushing burden touch', 'crushing burden of sin',
-    'weary', 'cruel weary', 'dire weary',
-    'dire weakness to fire', 'dire weakness to frost', 'dire weakness to shock',
-    'dire weakness to magicka', 'dire weakness to poison',
-    'fire shield', 'frost shield', 'lightning shield',
-    'strong fire shield', 'strong frost shield', 'strong shock shield',
-    "seryn's gift", 'cure poison touch', -- a poisoned enemy casts these on you, not on itself (decision 30)
-    'rapid regenerate', -- ESC made it cost 85, up to all the magicka they have (decision 39)
-}
--- The one spell of each kind that they may keep, if they are good enough at its school.
-local EXPERTS_ONLY = { ['wearying touch'] = 'destruction', ['crushing burden'] = 'alteration' }
-local EXPERT_SKILL = 65
--- These they lose too, but they get the second spell for it, if they may keep that one (decision 40): Wearying Touch for
--- Sleep, which is stronger; Shockball, Fireball and Frostball for the Blasts; Viperbolt for Dire Toxic Cloud. Blasts and clouds would hit their own friends.
-local INSTEAD = {
-    sleep = 'wearying touch', ['lightning storm'] = 'shockball_large', ["god's fire"] = 'fire storm',
-    ["god's frost"] = 'frost storm', poison_powerful = 'poisonbloom',
-}
 -- Curses are for the undead and the Daedra (decision 29), so they aren't in npc_spell_data.lua. This list
 -- takes them away from people met in an older save. A curse in a hand-written spell list stays: only
 -- auto-stat NPCs lose theirs, and none of them has a curse of its own.
@@ -96,31 +73,71 @@ local OLD_SPELLS = {}
 for _, row in ipairs(DATA) do OLD_SPELLS[row.id] = true end
 for _, id in ipairs(CURSES) do OLD_SPELLS[id] = true end
 
+-- The two tables that people edit. The game ignores capital letters in IDs, but comparing them in Lua doesn't. So
+-- every ID is turned into small letters here, and whatever the game doesn't know is named in the log.
+local function warn(file, text) print('[ESC] ' .. file .. '.lua: ' .. text) end
+
+local function spellId(file, id)
+    id = id:lower()
+    if not records[id] then warn(file, "no spell has the ID '" .. id .. "'.") end
+    return id
+end
+
+local function checkSchool(school, where)
+    if not SCHOOL_LIMITS[school] then warn('enemy_spells', where .. " has the unknown school '" .. tostring(school) .. "'.") end
+end
+
 local ENEMY = require('scripts.ESC.enemy_spells')
 local BEFORE_POISON = {}
-for _, id in ipairs(ENEMY.beforePoison) do BEFORE_POISON[id] = true end
+for _, id in ipairs(ENEMY.beforePoison) do BEFORE_POISON[spellId('enemy_spells', id)] = true end
 for _, job in ipairs(ENEMY.jobs) do
+    checkSchool(job.school, "the job '" .. job.job .. "'")
     for _, row in ipairs(job.rows) do
         for i = 2, #row do
+            row[i] = spellId('enemy_spells', row[i])
             OLD_SPELLS[row[i]] = true
-            if not records[row[i]] then print("[ESC] enemy_spells.lua: no spell has the ID '" .. row[i] .. "'.") end
         end
     end
 end
 OLD_SPELLS[TAUGHT] = nil
 
+-- What enemy_spells.lua says about enemies with a hand-written spell list.
+local NOT_FOR_ENEMIES, EXPERTS_ONLY, INSTEAD = {}, {}, {}
+local HAND_WRITTEN = ENEMY.handWritten
+if not HAND_WRITTEN then -- somebody's own copy of the table, from ESC 0.26.1 or older
+    warn('enemy_spells', "the part 'handWritten' is missing, so enemies with a hand-written list keep all their spells.")
+    HAND_WRITTEN = { never = {}, expertsOnly = {}, instead = {} }
+end
+local EXPERT_SKILL = HAND_WRITTEN.expertSkill
+for _, id in ipairs(HAND_WRITTEN.never) do NOT_FOR_ENEMIES[#NOT_FOR_ENEMIES + 1] = spellId('enemy_spells', id) end
+for id, school in pairs(HAND_WRITTEN.expertsOnly) do
+    checkSchool(school, "'" .. id .. "' in expertsOnly")
+    if SCHOOL_LIMITS[school] then EXPERTS_ONLY[spellId('enemy_spells', id)] = school end
+end
+for id, other in pairs(HAND_WRITTEN.instead) do
+    INSTEAD[spellId('enemy_spells', id)] = spellId('enemy_spells', other)
+end
+
 -- What merchant_spells.lua adds: NPC record ID -> list of spell IDs.
 local FOR_SALE = {}
 for _, group in ipairs(require('scripts.ESC.merchant_spells')) do
+    local ids = {}
     for _, id in ipairs(group.spells) do
-        if records[id] then
-            for _, merchant in ipairs(group.merchants) do
-                FOR_SALE[merchant] = FOR_SALE[merchant] or {}
-                table.insert(FOR_SALE[merchant], id)
+        id = spellId('merchant_spells', id)
+        if records[id] then ids[#ids + 1] = id end
+    end
+    for _, merchant in ipairs(group.merchants) do
+        merchant = merchant:lower()
+        if not FOR_SALE[merchant] then
+            FOR_SALE[merchant] = {}
+            local record = types.NPC.records[merchant]
+            if not record then
+                warn('merchant_spells', "nobody has the ID '" .. merchant .. "'.")
+            elseif not record.servicesOffered.Spells then
+                warn('merchant_spells', "'" .. merchant .. "' doesn't sell spells, so gets none.")
             end
-        else
-            print("[ESC] merchant_spells.lua: no spell has the ID '" .. id .. "'.")
         end
+        for _, id in ipairs(ids) do table.insert(FOR_SALE[merchant], id) end
     end
 end
 
