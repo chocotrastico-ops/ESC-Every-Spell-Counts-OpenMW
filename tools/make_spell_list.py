@@ -16,15 +16,14 @@ import sys
 from pathlib import Path
 
 from gen_npc_spell_data import NO_MAGNITUDE
-from spell_tags import ATTRIBUTES, EFFECTS, LARGE_AREA, LONG, LONG_POISON, SCHOOLS, SKILLS
+from spell_tags import ATTRIBUTES, FAMILIES, LARGE_AREA, LONG, LONG_POISON, MIXED, MOST_CHARACTERS, SCHOOLS, SKILLS
 from sync_spells import FOR_SALE, RANGE_NAMES, ROOT, SCROLL_GROUPS, display_name, flags_of, split_camel
 
 OUTPUT = ROOT / "docs" / "SPELLS.md"
 SCROLL_OUTPUT = ROOT / "docs" / "SCROLLS.md"
 # Where the table of letters says more than the effect's name.
-WORDS = {"Summon": "Summon (all creatures)", "BoundWeapon": "Bound weapon", "BoundArmor": "Bound armor", "DetectAnimal": "Detect Creature",
-         "FrostDamage": "Frost Damage (cold)", "FrostShield": "Frost Shield (cold)", "FireShield": "Fire Shield (heat)",
-         "LightningShield": "Lightning Shield (zap)", "SlowFall": "Slowfall (glide)"}
+WORDS = {"Summon": "Summon (all creatures)", "BoundWeapon": "Bound weapon", "BoundArmor": "Bound armor",
+         "Sound": "Sound (noise)", "DetectAnimal": "Detect Creature", "FrostDamage": "Frost Damage (ice)", "SlowFall": "Slowfall"}
 PERCENT = ("Resist", "Weakness", "Reflect", "SpellAbsorption", "Dispel", "Chameleon", "Blind", "Sound")
 
 INTRO = """# The spells for sale
@@ -36,13 +35,15 @@ All {count} spells you can buy, with ESC's values. This list is made by `tools/m
 
 ## How to read a name
 
-`[DF1] Minor Flamebolt` is **D**estruction, **F**ire, tier **1**. `[RCT3&] Rilm's Gift` is **R**estoration, **C**ure Common Disease, **T**ouch, tier **3**, and it does something more. Scrolls use the same letters. The tag only tells you the spell's main effect.
+`[DHF1] Minor Flamebolt` is **D**estruction, take **H**ealth, **F**ire, tier **1**. `[RCCT3&] Rilm's Gift` is **R**estoration, **C**ure, **C**ommon Disease, **T**ouch, tier **3**, and it does something more. Scrolls use the same letters. The tag only tells you the spell's main effect.
+
+The game sorts your spells by name, so the tag puts spells that do the same job next to each other. In OpenMW you can also type a part of it in the spell window's search box: `[DH` shows everything that takes Health, `[RM` every resistance to damage and magic.
 
 1. **School:** {schools}.
-2. **Effect:** one letter, that no other effect of the school has. See the table below. It is the effect's own first letter where that is free. The same letter can mean something else in another school.
-3. **Attribute or skill**, only for an effect that works on one: `[RFS1] Troll Strength` is Fortify **S**trength.
-4. **Reach**, only if it isn't the obvious one. Without a letter, a spell that helps you is on yourself, and a spell for or against others is ranged. **T** is touch. **R** is a ranged spell that you would expect on yourself, like `[MDR2] Dispel Other`.
-5. **Tier:** higher is stronger. No number means there is only one, or no room: letters and number are at most 4 characters.
+2. **Family:** one letter for the job the spell does. The table below has them all. The same letter can mean something else in another school.
+3. **Effect:** one letter, only if the family has more than one effect. For an effect that works on an attribute or a skill, it is the letter of that: `[RFS1] Troll Strength` is Fortify **S**trength.
+4. **Reach**, only if it isn't the obvious one. Without a letter, a spell that helps you is on yourself, and a spell for or against others is ranged. **T** is touch. **R** is a ranged spell that you would expect on yourself, like `[MNR1] Purge Magic`.
+5. **Tier:** higher is stronger. No number means there is only one, or no room: letters and number are at most {most} characters.
 6. **Symbols**, at most one of the first five:
 
 | Symbol | Meaning |
@@ -93,10 +94,17 @@ def effects_and_range(effects: list[dict]) -> tuple[str, str]:
 
 
 def letter_table() -> str:
-    lines = ["| School | Letters |", "| --- | --- |"]
-    for letter, school in SCHOOLS.items():
-        effects = "; ".join(f"**{code}** {WORDS.get(effect, split_camel(effect)).replace(' To ', ' to ')}" for code, effect in sorted(EFFECTS[letter].items()))
-        lines.append(f"| {letter} {school} | {effects} |")
+    lines = ["| School | Family | Effects |", "| --- | --- | --- |"]
+    for school, families in FAMILIES.items():
+        for family, (title, effects) in families.items():
+            words = {letter: WORDS.get(effect, split_camel(effect)).replace(" To ", " to ") for letter, effect in effects.items()}
+            if "" in words:
+                works_on = next((word for word in ("attribute", "skill") if words[""].lower().endswith(word)), None)
+                text = f"the letter of the {works_on}" if works_on else words[""] if words[""] != title else ""
+            else:
+                text = "; ".join(f"**{letter}** {word}" for letter, word in words.items())
+                text += "; **X** several, equally strong" * (school + family + "X" in MIXED)
+            lines.append(f"| {SCHOOLS[school]} | **{school}{family}** {title} | {text} |")
     return "\n".join(lines)
 
 
@@ -125,7 +133,7 @@ def make_list() -> str:
     schools = json.loads(FOR_SALE.read_text(encoding="utf-8"))
     lines = [INTRO.format(count=sum(map(len, schools.values())), letters=letter_table(), targets=target_table(),
                           schools=", ".join(f"**{k}** {v}" for k, v in SCHOOLS.items()),
-                          long=LONG, long_poison=LONG_POISON, area=LARGE_AREA)]
+                          most=MOST_CHARACTERS, long=LONG, long_poison=LONG_POISON, area=LARGE_AREA)]
     for school, ids in schools.items():
         lines.append(f"## {school.capitalize()} ({len(ids)})\n")
         lines.append("| Spell | Effect | Range | Magicka | Skill | Gold |\n| --- | --- | --- | --- | --- | --- |")

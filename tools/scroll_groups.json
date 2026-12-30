@@ -2,114 +2,114 @@
  "Healing": [
   {
    "id": "sc_healing",
-   "name": "[RR] Healing",
+   "name": "[RRH] Healing",
    "enchantment": "sc_healing_en"
   },
   {
    "id": "sc_vitality",
-   "name": "[RR] Vitality",
+   "name": "[RRH] Vitality",
    "enchantment": "sc_vitality_en"
   },
   {
    "id": "sc_restoration",
-   "name": "[RR&] Restoration",
+   "name": "[RRH&] Restoration",
    "enchantment": "sc_restoration_en"
   },
   {
    "id": "sc_warriorsblessing",
-   "name": "[RR&] Warrior's Blessing",
+   "name": "[RRH&] Warrior's Blessing",
    "enchantment": "sc_warriorsblessing_en"
   },
   {
    "id": "sc_purityofbody",
-   "name": "[RC&] Purity of Body",
+   "name": "[RCC&] Purity of Body",
    "enchantment": "sc_purityofbody_en"
   },
   {
    "id": "sc_argentglow",
-   "name": "[RE&] Argent Glow",
+   "name": "[RRF&] Argent Glow",
    "enchantment": "sc_argentglow_en"
   },
   {
    "id": "sc_salensvivication",
-   "name": "[RP&] Salen's Vivication",
+   "name": "[RCP&] Salen's Vivication",
    "enchantment": "sc_salensvivication_en"
   },
   {
    "id": "sc_daydenespanacea",
-   "name": "[RC] Daydene's Panacea",
+   "name": "[RCC] Daydene's Panacea",
    "enchantment": "sc_daydenespanacea_en"
   },
   {
    "id": "sc_daerirsmiracle",
-   "name": "[RB] Daerir's Miracle",
+   "name": "[RCB] Daerir's Miracle",
    "enchantment": "sc_daerirsmiracle_en"
   },
   {
    "id": "sc_cureblight_ranged",
-   "name": "[RBR] Daerir's Blessing",
+   "name": "[RCBR] Daerir's Blessing",
    "enchantment": "cureblight_ranged_en"
   },
   {
    "id": "sc_vigor",
-   "name": "[RE] Vigor",
+   "name": "[RRF] Vigor",
    "enchantment": "sc_vigor_en"
   },
   {
    "id": "sc_bloodfire",
-   "name": "[RE&] Bloodfire",
+   "name": "[RRF&] Bloodfire",
    "enchantment": "sc_bloodfire_en"
   }
  ],
  "Escape and stealth": [
   {
    "id": "sc_invisibility",
-   "name": "[II] Invisibility",
+   "name": "[IHI] Invisibility",
    "enchantment": "sc_invisibility_en"
   },
   {
    "id": "sc_brevasavertedeyes",
-   "name": "[II&] Breva's Averted Eyes",
+   "name": "[IHI&] Breva's Averted Eyes",
    "enchantment": "sc_brevasavertedeyes_en"
   },
   {
    "id": "sc_golnaraseyemaze",
-   "name": "[IC] Golnara's Eye-Maze",
+   "name": "[IHC] Golnara's Eye-Maze",
    "enchantment": "sc_golnaraseyemaze_en"
   },
   {
    "id": "sc_windform",
-   "name": "[II&] Windform",
+   "name": "[IHI&] Windform",
    "enchantment": "sc_windform_en"
   },
   {
    "id": "sc_uthshandofheaven",
-   "name": "[AL] Uth's Hand of Heaven",
+   "name": "[AVL] Uth's Hand of Heaven",
    "enchantment": "sc_uthshandofheaven_en"
   },
   {
    "id": "sc_tinurshoptoad",
-   "name": "[AJ] Tinur's Hoptoad",
+   "name": "[AVJ] Tinur's Hoptoad",
    "enchantment": "sc_tinurshoptoad_en"
   },
   {
    "id": "sc_divineintervention",
-   "name": "[MV] Divine Intervention",
+   "name": "[MVD] Divine Intervention",
    "enchantment": "divine intervention enchantmen"
   },
   {
    "id": "sc_almsiviintervention",
-   "name": "[MI] Almsivi Intervention",
+   "name": "[MVA] Almsivi Intervention",
    "enchantment": "almsivi intervention enchantmen"
   },
   {
    "id": "sc_mark",
-   "name": "[MM] Mark",
+   "name": "[MVM] Mark",
    "enchantment": "sc_mark_en"
   },
   {
    "id": "sc_leaguestep",
-   "name": "[ML] Leaguestep",
+   "name": "[MVL] Leaguestep",
    "enchantment": "sc_leaguestep_en"
   }
  ],
@@ -146,134 +146,134 @@
   },
   {
    "id": "sc_flameguard",
-   "name": "[RH^] Flameguard",
+   "name": "[RMF^] Flameguard",
    "enchantment": "sc_flameguard_en"
   },
   {
    "id": "sc_frostguard",
-   "name": "[RW^] Frostguard",
+   "name": "[RMI^] Frostguard",
    "enchantment": "sc_frostguard_en"
   },
   {
    "id": "sc_shockguard",
-   "name": "[RZ^] Shockguard",
+   "name": "[RMS^] Shockguard",
    "enchantment": "sc_shockguard_en"
   },
   {
    "id": "sc_selisfieryward",
-   "name": "[AH] Selis' Fiery Ward",
+   "name": "[AEF] Selis' Fiery Ward",
    "enchantment": "sc_selisfieryward_en"
   },
   {
    "id": "sc_radiyasicymask",
-   "name": "[AC] Radiya's Icy Mask",
+   "name": "[AEI] Radiya's Icy Mask",
    "enchantment": "sc_radiyasicymask_en"
   },
   {
    "id": "sc_stormward",
-   "name": "[AZ] Stormward",
+   "name": "[AES] Stormward",
    "enchantment": "sc_stormward_en"
   },
   {
    "id": "sc_tranasasspelltrap",
-   "name": "[MR] Tranasa's Spelltrap",
+   "name": "[MSF] Tranasa's Spelltrap",
    "enchantment": "sc_tranasasspelltrap_en"
   },
   {
    "id": "sc_tranasasspellmire",
-   "name": "[MS] Tranasa's Spellmire",
+   "name": "[MSA] Tranasa's Spellmire",
    "enchantment": "sc_tranasasspellmire_en"
   },
   {
    "id": "sc_tranasasspelltwist",
-   "name": "[MR&] Tranasa's Spelltwist",
+   "name": "[MSF&] Tranasa's Spelltwist",
    "enchantment": "sc_tranasasspelltwist_en"
   },
   {
    "id": "sc_radrenesspellbreaker",
-   "name": "[MD] Radrene's Spellbreaker",
+   "name": "[MN] Radrene's Spellbreaker",
    "enchantment": "sc_radrenesspellbreaker_en"
   }
  ],
  "Damage": [
   {
    "id": "sc_taldamsscorcher",
-   "name": "[DFT] Taldam's Scorcher",
+   "name": "[DHFT] Taldam's Scorcher",
    "enchantment": "sc_taldamsscorcher_en"
   },
   {
    "id": "sc_drathiswinterguest",
-   "name": "[DCT] Drathis' Winter Guest",
+   "name": "[DHIT] Drathis' Winter Guest",
    "enchantment": "sc_drathiswinterguest_en"
   },
   {
    "id": "sc_inaschastening",
-   "name": "[DST] Inas' Chastening",
+   "name": "[DHST] Inas' Chastening",
    "enchantment": "sc_inaschastening_en"
   },
   {
    "id": "sc_elementalburstfire",
-   "name": "[DF] Elemental Burst: Fire",
+   "name": "[DHF] Elemental Burst: Fire",
    "enchantment": "sc_elementalburstfire_en"
   },
   {
    "id": "sc_elementalburstfrost",
-   "name": "[DC] Elemental Burst: Frost",
+   "name": "[DHI] Elemental Burst: Frost",
    "enchantment": "sc_elementalburstfrost_en"
   },
   {
    "id": "sc_elementalburstshock",
-   "name": "[DS] Elemental Burst: Shock",
+   "name": "[DHS] Elemental Burst: Shock",
    "enchantment": "sc_elementalburstshock_en"
   },
   {
    "id": "sc_hellfire",
-   "name": "[DF&] Hellfire",
+   "name": "[DHF&] Hellfire",
    "enchantment": "sc_hellfire_en"
   },
   {
    "id": "sc_blackstorm",
-   "name": "[DS&] Black Storm",
+   "name": "[DHS&] Black Storm",
    "enchantment": "sc_blackstorm_en"
   },
   {
    "id": "sc_illneasbreath",
-   "name": "[DC&] Illnea's Breath",
+   "name": "[DHI&] Illnea's Breath",
    "enchantment": "sc_illneasbreath_en"
   },
   {
    "id": "sc_drathissoulrot",
-   "name": "[DPT&] Drathis' Soulrot",
+   "name": "[DHPT&] Drathis' Soulrot",
    "enchantment": "sc_drathissoulrot_en"
   },
   {
    "id": "sc_blackdeath",
-   "name": "[DDT] Black Death",
+   "name": "[DHDT] Black Death",
    "enchantment": "sc_blackdeath_en"
   },
   {
    "id": "sc_greydeath",
-   "name": "[DH] Grey Death",
+   "name": "[DHE] Grey Death",
    "enchantment": "sc_greydeath_en"
   },
   {
    "id": "sc_reddeath",
-   "name": "[MHT] Red Death",
+   "name": "[MBHT] Red Death",
    "enchantment": "sc_reddeath_en"
   },
   {
    "id": "sc_flamebane",
-   "name": "[DI] Flamebane",
+   "name": "[DWF] Flamebane",
    "enchantment": "sc_flamebane_en"
   },
   {
    "id": "sc_frostbane",
-   "name": "[DY] Frostbane",
+   "name": "[DWI] Frostbane",
    "enchantment": "sc_frostbane_en"
   },
   {
    "id": "sc_shockbane",
-   "name": "[DV] Shockbane",
+   "name": "[DWS] Shockbane",
    "enchantment": "sc_shockbane_en"
   }
  ],
@@ -290,12 +290,12 @@
   },
   {
    "id": "sc_nerusislockjaw",
-   "name": "[IQ] Nerusi's Lockjaw",
+   "name": "[ISS] Nerusi's Lockjaw",
    "enchantment": "sc_nerusislockjaw_en"
   },
   {
    "id": "sc_manarape",
-   "name": "[MN] Manarape",
+   "name": "[MBM] Manarape",
    "enchantment": "sc_manarape_en"
   },
   {
@@ -315,12 +315,12 @@
   },
   {
    "id": "sc_alvusiaswarping",
-   "name": "[MDR] Alvusia's Warping",
+   "name": "[MNR] Alvusia's Warping",
    "enchantment": "sc_alvusiaswarping_en"
   },
   {
    "id": "sc_corruptarcanix",
-   "name": "[MDR&] Corrupt Arcanix",
+   "name": "[MNR&] Corrupt Arcanix",
    "enchantment": "sc_corruptarcanix_en"
   }
  ],
@@ -337,32 +337,32 @@
   },
   {
    "id": "sc_dedresmasterfuleye",
-   "name": "[IE+] Dedres' Masterful Eye",
+   "name": "[ICC+] Dedres' Masterful Eye",
    "enchantment": "sc_dedresmasterfuleye_en"
   },
   {
    "id": "sc_tevilspeace",
-   "name": "[IK&] Tevil's Peace",
+   "name": "[ICH&] Tevil's Peace",
    "enchantment": "sc_tevilspeace_en"
   },
   {
    "id": "sc_mondensinstigator",
-   "name": "[IG] Monden's Instigator",
+   "name": "[IFH] Monden's Instigator",
    "enchantment": "sc_mondensinstigator_en"
   },
   {
    "id": "sc_gonarsgoad",
-   "name": "[IF&] Gonar's Goad",
+   "name": "[IFC&] Gonar's Goad",
    "enchantment": "sc_gonarsgoad_en"
   },
   {
    "id": "sc_telvinscourage",
-   "name": "[IR&] Telvin's Courage",
+   "name": "[IRH&] Telvin's Courage",
    "enchantment": "sc_telvinscourage_en"
   },
   {
    "id": "sc_toususabidingbeast",
-   "name": "[IYT&] Tousu's Abiding Beast",
+   "name": "[IRCT&] Tousu's Abiding Beast",
    "enchantment": "sc_toususabidingbeast_en"
   },
   {
@@ -377,7 +377,7 @@
   },
   {
    "id": "sc_lesserdomination",
-   "name": "[CC1&] Lesser Domination",
+   "name": "[CCC1&] Lesser Domination",
    "enchantment": "sc_lesserdomination_en"
   }
  ],
@@ -419,39 +419,39 @@
   },
   {
    "id": "sc_mageweal",
-   "name": "[RN] Mageweal",
+   "name": "[REM] Mageweal",
    "enchantment": "sc_mageweal_en"
   }
  ],
  "Attributes: enemies": [
   {
    "id": "sc_greyweakness",
-   "name": "[DRS&] Grey Weakness",
+   "name": "[DBS&] Grey Weakness",
    "enchantment": "sc_greyweakness_en"
   },
   {
    "id": "sc_greymind",
-   "name": "[DRI&] Grey Mind",
+   "name": "[DBI&] Grey Mind",
    "enchantment": "sc_greymind_en"
   },
   {
    "id": "sc_greydespair",
-   "name": "[DRW&] Grey Despair",
+   "name": "[DBW&] Grey Despair",
    "enchantment": "sc_greydespair_en"
   },
   {
    "id": "sc_greysloth",
-   "name": "[DRA&] Grey Sloth",
+   "name": "[DBA&] Grey Sloth",
    "enchantment": "sc_greysloth_en"
   },
   {
    "id": "sc_greyscorn",
-   "name": "[DRP&] Grey Scorn",
+   "name": "[DBP&] Grey Scorn",
    "enchantment": "sc_greyscorn_en"
   },
   {
    "id": "sc_greyfate",
-   "name": "[DRL&] Grey Fate",
+   "name": "[DBL&] Grey Fate",
    "enchantment": "sc_greyfate_en"
   },
   {
@@ -543,7 +543,7 @@
   },
   {
    "id": "sc_lordmhasvengeance",
-   "name": "[CB&] Lord Mhas' Vengeance",
+   "name": "[CBA&] Lord Mhas' Vengeance",
    "enchantment": "sc_lordmhasvengeance_en"
   }
  ],
@@ -570,17 +570,17 @@
   },
   {
    "id": "sc_daynarsairybubble",
-   "name": "[AW] Daynar's Airy Bubble",
+   "name": "[AWB] Daynar's Airy Bubble",
    "enchantment": "sc_daynarsairybubble_en"
   },
   {
    "id": "sc_selynsmistslippers",
-   "name": "[AA] Selyn's Mist Slippers",
+   "name": "[AWW] Selyn's Mist Slippers",
    "enchantment": "sc_selynsmistslippers_en"
   },
   {
    "id": "sc_reynosfins",
-   "name": "[AM&] Reynos' Fins",
+   "name": "[AWS&] Reynos' Fins",
    "enchantment": "sc_reynosfins_en"
   },
   {
@@ -590,27 +590,27 @@
   },
   {
    "id": "sc_llirosglowingeye",
-   "name": "[IN] Lliros' Glowing Eye",
+   "name": "[ILN] Lliros' Glowing Eye",
    "enchantment": "sc_llirosglowingeye_en"
   },
   {
    "id": "sc_princeovsbrightball",
-   "name": "[IL] Prince Ov's Brightball",
+   "name": "[ILL] Prince Ov's Brightball",
    "enchantment": "sc_princeovsbrightball_en"
   },
   {
    "id": "sc_mageseye",
-   "name": "[ME] Mage's Eye",
+   "name": "[MDE] Mage's Eye",
    "enchantment": "sc_mageseye_en"
   },
   {
    "id": "sc_reynosbeastfinder",
-   "name": "[MC] Reynos' Beast Finder",
+   "name": "[MDC] Reynos' Beast Finder",
    "enchantment": "sc_reynosbeastfinder_en"
   },
   {
    "id": "sc_tevralshawkshaw",
-   "name": "[MK] Tevral's Hawkshaw",
+   "name": "[MDK] Tevral's Hawkshaw",
    "enchantment": "sc_tevralshawkshaw_en"
   },
   {
@@ -622,7 +622,7 @@
  "Exceptional": [
   {
    "id": "sc_windwalker",
-   "name": "[II&] Windwalker",
+   "name": "[IHI&] Windwalker",
    "enchantment": "sc_windwalker_en"
   },
   {
@@ -637,12 +637,12 @@
   },
   {
    "id": "sc_greaterdomination",
-   "name": "[CC2&] Greater Domination",
+   "name": "[CCC2&] Greater Domination",
    "enchantment": "sc_greaterdomination_en"
   },
   {
    "id": "sc_supremedomination",
-   "name": "[CC3&] Supreme Domination",
+   "name": "[CCC3&] Supreme Domination",
    "enchantment": "sc_supremedomination_en"
   }
  ],

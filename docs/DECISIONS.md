@@ -148,7 +148,7 @@ All 134 vanilla scrolls were audited in the game data and in the running engine.
 
 ## 13. Names start with a tag: school, function, target, reach, tier (2026-12-22)
 
-*The idea of a tag stays. Its letters and symbols were replaced by decision 20.*
+*The idea of a tag stays. Its letters and symbols were replaced by decision 20, and the letters again by decision 44.*
 
 Every spell and scroll in the plugin starts with a tag like `[DFiA1]`: **D**estruction, **Fi**re, **A**rea, tier **1**. `[RRF2]` is **R**estoration, **R**estore, **F**atigue. After it comes the vanilla name again. The rules are in DESIGN §8 and the letters in [SPELLS.md](SPELLS.md#how-to-read-a-name).
 
@@ -291,6 +291,8 @@ Remmy asked for a check of every spell that enemies cast: "All creatures should 
 **Left alone:** the dead Centurion Spider (`centurion_spider_dead`) still knows Poisonbloom.
 
 ## 20. New name tags: one letter per effect, and symbols (2026-12-24)
+
+*The symbols and the reach stay. The letters were replaced by decision 44.*
 
 `[DFiA3] Fire Storm` is now `[DF3+] Fire Storm`. The rules are in DESIGN §8, the letters and symbols in [SPELLS.md](SPELLS.md#how-to-read-a-name), and Remmy's words in INTENT §7. This replaces the letters of decision 13.
 
@@ -706,6 +708,7 @@ Fire also hurts as it should: people of eight races took what the spells promise
 | 2026-12-29 | Decision 41 added: a weakness for each element (corrects 40), first resistances and shields at more merchants, cheap Detect spells. |
 | 2026-12-29 | Decision 42 added: checks for the script's tables, all enemy rules in one file, and a seller for five spells that nobody sold. |
 | 2026-12-29 | Decision 43 added: one version number, one build command. Replaces "Every part has its own version" of 17. |
+| 2026-12-30 | Decision 44 added: a letter for the family in every tag. Replaces the letters of 20 and its limit of 4 characters. |
 
 ## 35. All curses are ranged, and one version for everything (2026-12-27)
 
@@ -933,3 +936,24 @@ From the same audit as decision 42.
 **`tools/build.py` runs every step in the right order.** *Why:* six commands by hand, and two of them can only be checked with the master files. `--check` changes nothing, and GitHub runs the same command, so it can't differ from what we run here.
 
 *Known costs:* a patch can't have its own number any more without undoing this. Six files fewer to edit, but one more tool.
+
+## 44. A letter for the family, so the menu sorts by job (2026-12-30)
+
+For ESC and all patches 0.27.0. `[DF1] Minor Flamebolt` is now `[DHF1] Minor Flamebolt`: Destruction, take Health, Fire, tier 1. The rules are in DESIGN §8, all families in [SPELLS.md](SPELLS.md#how-to-read-a-name), and Remmy's words in INTENT §7. This replaces the letters of decision 20. School, reach, tier, symbols and the names after the tags stay.
+
+*Why (Remmy):* to "organize spells logically and consistently within the game's alphabetical spell menu". Since decision 20 the letter of an effect also decided its place in the list, so spells with the same job were scattered: in the list of spells for sale, attacks on Health stood in 5 places, resistances to damage in 5, elemental shields in 3.
+
+- **99 effects became 52 families.** Remmy named the first ones: Restore Health with Fatigue but apart from attributes and skills, the three elemental shields, the resistances without disease, poison with the damage. Claude proposed the rest by the same rule, and Remmy approved the whole list with a preview of all 1,007 names.
+- **Close calls, decided for now** (Claude): Shield apart from the elemental shields; Cure Poison with the disease cures, because all three remove what you already have; Resist Paralysis alone; heights and water as two families; Drain and Damage Attribute as neighbours instead of one family, because one wears off and the other doesn't.
+- **Weakness to Elements has an X** instead of the letter for fire. It weakens three elements equally, so it stands after the single weaknesses.
+- **`[RRH]` and `[RRF]` are back,** Remmy's own example of a good tag from 2026-12-22.
+
+**Checked:** in all six plugins only the names changed since 0.26.1. Every family and every effect stays together, for spells and for scrolls, with each patch and all of them. No name is over 31 characters or used twice. The build checks this from now on.
+
+*Known costs:*
+- Letters and number take up to 5 characters. Remmy's limit was 4. 78 names need the fifth.
+- 719 of the 1,007 names change, so the letters must be learned again. Twelve pairs of letters mean something else now: `DF` was fire and is Fatigue.
+- An I next to a 1, as in `[DHI1]`, may be hard to read in the game's font. If it is, frost can become G without changing the order.
+- An old patch with the new ESC, or the other way round, shows both kinds of tags.
+
+**Rejected:** *one letter per effect, handed out in family order* (the same list and at most 4 characters, but most letters would mean nothing, nobody could see the family, and Destruction would use 23 of the 26); *Demoralize Humanoid under Illusion* (its tag would name the wrong skill).

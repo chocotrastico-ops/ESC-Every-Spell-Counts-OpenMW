@@ -127,6 +127,18 @@
 
 *Claude: the 2026-12-24 quotes replace the 2026-12-22 ones where they differ: a tag may be short again, because symbols now carry the extra information.*
 
+> "I want you to review and redesign the tagging system used by ESC, with one primary objective: organize spells logically and consistently within the game's alphabetical spell menu." (2026-12-30)
+
+> "The most important distinction is between effects that are technically or thematically related and effects that actually fulfil the same gameplay function. Do not group effects together merely because they share a theme, element, or similar terminology." (2026-12-30)
+
+> "The resulting menu organization is more important than the mnemonic quality of individual letters." (2026-12-30)
+
+> "Do not force artificial groupings. If two effects are genuinely different, keep them separate." (2026-12-30)
+
+> "Think of the tags as a miniature classification system for the player's spellbook, rather than a technical description of the underlying magic effects." (2026-12-30)
+
+*Claude: the 2026-12-30 quotes replace the older ones about which letter an effect gets, and the limit of 4 characters: Remmy approved 5 with the proposal.*
+
 ## 8. NPCs and creatures
 
 > "The idea, obviously, is for players to be affected by the negative spells." (2026-12-17, when turning auto-calc off stripped NPCs of their spells)

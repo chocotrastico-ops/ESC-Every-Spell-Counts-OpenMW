@@ -9,7 +9,7 @@ In vanilla Morrowind most spells for sale are too weak or too short to matter (t
 - **Every spell has a purpose.** Buffs last long enough to use (most 300 s), harmful spells hit hard enough to beat casting damage twice, and no spell is matched or beaten by another for the same magicka. A few are odd or useless on purpose, and cost next to nothing.
 - **Spells have a personality.** Fire burns on after the hit, frost lingers, shock hits at once and costs more, poison is slow and long, a threat worth preparing for. Curses last a whole fight. Vanilla's identical twins became creative variants.
 - **Magicka stays scarce, and spells can fail.** Costs are set by hand (auto-calc is off), mostly near vanilla. Cost is still the skill gate.
-- **Names that sort themselves.** `[DF1] Minor Flamebolt` is Destruction, Fire, tier 1, and `[DF3+] Fireball` has a large area. Your spell list groups by school, then by what a spell does. [How to read a name](docs/SPELLS.md#how-to-read-a-name).
+- **Names that sort themselves.** `[DHF1] Minor Flamebolt` is Destruction, take Health, Fire, tier 1, and `[DHF3+] Fireball` has a large area. Your spell list groups by school, then by the job a spell does: all attacks together, all resistances, all heals. [How to read a name](docs/SPELLS.md#how-to-read-a-name).
 - **Something to buy at every level.** Damage has six tiers, each with a touch, a bolt for one target and from tier 3 on a ball for a group. 452 spells are for sale, 77 of them new. The higher a merchant's rank in the guild or the Temple, the stronger what they teach.
 - **Protection has two jobs.** Resistances last 5 minutes or more and prepare you for a dungeon. Elemental shields really hurt whoever hits you. The first steps are cheap, so warriors have something to cast too.
 - **Strong spells are earned.** Spells cost twice as much gold, making your own costs even more, and Paralyze, Absorb Health and Invisibility cost more magicka to put in your own spells.
@@ -25,7 +25,7 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 ## Versions
 
-ESC, its installer and all patches are version **0.26.1**. They have shared one number since 0.21.0. Everything becomes 1.0.0 after Remmy has played it.
+ESC, its installer and all patches are version **0.27.0**. They have shared one number since 0.21.0. Everything becomes 1.0.0 after Remmy has played it.
 
 ## Installation (OpenMW 0.51 or newer)
 
@@ -90,7 +90,7 @@ The working tables, which also hold every spell's vanilla values, are kept priva
 | `tools/sync_spells.py` | Spell and scroll tables, `economy.md` and master files → `ESC.json`, with consistency checks. |
 | `tools/balance_checks.py` | Two balance rules that `sync_spells.py` checks: no worse copies (spells and scrolls), and no spell much dearer than a homemade version. |
 | `tools/make_spell_list.py`, `tools/spells_for_sale.json`, `tools/scroll_groups.json` | `ESC.json` → `docs/SPELLS.md` and `docs/SCROLLS.md`. |
-| `tools/spell_tags.py` | The letters and symbols of the name tags, and the check that each tag fits its spell. |
+| `tools/spell_tags.py` | The families, letters and symbols of the name tags, and the check that each tag fits its spell. |
 | `tools/check_rules.py` | Checks `ESC.json`: structure, masters, and spell rules (no auto-calc, 1–8 effects with one exception, names of at most 31 characters, valid effect fields), and scroll rules. |
 | `tools/check_script_tables.py` | Checks `enemy_spells.lua` and `merchant_spells.lua`: every spell exists, IDs are in small letters, schools are real, rows go from strong to weak, merchants only get spells that are for sale. Needs `luajit`. |
 | `tools/build_esc.py` | `ESC.json` → ESP, with a JSON → ESP → JSON round-trip check; `--check` verifies the committed ESP is up to date. |

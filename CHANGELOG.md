@@ -2,10 +2,11 @@
 
 Notable project and release changes are recorded here.
 
-## Not released yet
+## 0.27.0 — Spells sorted by what they do (2026-12-30)
 
-Decisions 42 and 43.
+Decisions 42, 43 and 44. ESC, the installer and all patches are 0.27.0. **Update ESC and its patches together,** or your list shows two kinds of tags.
 
+- **New tags, one more letter for the family:** `[DF1] Minor Flamebolt` is now `[DHF1] Minor Flamebolt`. Spells that do the same job stand together in your list: all attacks, poison included, all resistances to damage, the elemental shields, the heals, hiding, detecting, teleporting. 719 of 1,007 names change, patches included. Only the tags: no spell gets another effect, cost or price. [How to read a name](docs/SPELLS.md#how-to-read-a-name).
 - **Merchants sell five spells that nobody sold:** Great Resist Shock (Fanildil, Ebonheart), Fortify Alchemy and Assured Unseen Wisdom (Nerile Andaren, Mournhold), Noise and Cruel Earwig (Estirdalin, Balmora). Now all 452 spells in the list can be bought.
 - **All rules for enemies are in `enemy_spells.lua`,** also the spells that enemies with their own list lose. If you edited this file, make your changes again in the new one.
 - **Mistakes in `enemy_spells.lua` and `merchant_spells.lua` are easier to find:** capital letters no longer matter, and `openmw.log` names unknown spells, merchants and schools.
