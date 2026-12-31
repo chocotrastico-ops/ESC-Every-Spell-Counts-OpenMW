@@ -107,9 +107,9 @@ local function testHealing()
     wait(0.2)
     local before = health(npc)
     read(npc, 'sc_healing', npc)
-    wait(1.2)
+    wait(3.5)
     local after = health(npc)
-    check(math.abs(after - before - 75) < 3, 'Healing heals 75 within a second', string.format('%.0f, then %.0f', before, after))
+    check(after - before > 60 and after - before < 111, 'Healing heals 63 to 108 in 3 seconds', string.format('%.0f, then %.0f', before, after))
     remove({ npc })
 end
 

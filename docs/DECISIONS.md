@@ -985,3 +985,25 @@ For ESC and all patches 0.28.0. The numbers are in DESIGN §15 and the tables, R
 - Someone who has bought one of the four before still has it, but needs 125 magicka to cast it.
 
 **Left out:** the second rework of the scrolls. Remmy parked it for now. **Idea for later (Remmy):** people give you spells when you finish quests of the Mages Guild.
+
+## 46. Scrolls follow the spells of 0.27, 10 to 25% stronger (2026-12-31)
+
+For ESC and all patches 0.29.0. The rules are in DESIGN §16, every value in [SCROLLS.md](SCROLLS.md), Remmy's words in INTENT §15. Remmy edited the proposal and typed many of the numbers. It changes 59 effects, 43 prices and 53 tags of the 125 scrolls.
+
+*Why (Remmy):* the scrolls were made for older versions of the spells and no longer fitted. A scroll is used up and lets people without magic cast, so it should be a little stronger than its spell, but it must not become a mere commodity.
+
+- **Strength:** 10 to 25% above the spell it follows. Before, a scroll had to have the strength of a spell or a VARI potion. Potions don't count any more, because ESC is the new core.
+- **No longer durations:** Claude had proposed 12 s instead of 10 and 75 s instead of 60 for effects that are simply on or off. Remmy: "buff the gold cost or just do nothing".
+- **Tiers:** the number on a scroll is the tier of its spell. Before, it only compared scrolls with each other, so a scroll with a 1 could follow a spell with a 2.
+- **Prices:** about a fifth of the spell's price at magicka × 20, or what Remmy typed: Barriers 6 to 41, Healing 25, the touch scrolls 25, Dispel 10, Night-Eye 12, Light 8, Ondusi's Unhinging 18, Galmes' Seal 8.
+- **Remmy's other numbers:** Healing 21-36 per second for 3 s, First Barrier 11, the three guards 25 s, Hellfire 20 ft, the three weaknesses 200% for 30 s, Ondusi's Unhinging 25, Galmes' Seal 5.
+- **Hellfire's tag** is `[DHF3&+]`, not `[DHF3&]` as in the proposal, because 20 ft counts as a large area.
+
+*Known costs:*
+- Spells cost twice as much since 0.28.0 and these prices were set before. A scroll is now nearer a tenth of its spell than a fifth.
+- 19 scrolls are weaker than before, among them the elemental shields, the touch scrolls, the Red family, Night-Eye and Light.
+- Real rolls can disappoint: Hellfire does 10 to 100, not always about 55.
+- A weakness of 200% triples the damage of that element for 30 s, for 50 gold.
+- Healing takes 3 s now, and 63 to 108 health instead of a sure 75.
+- Until VARI gets its nerf, some potions are as good as a scroll or better: Night-Eye, Light, Resist Magicka and others.
+- Tamriel Rebuilt's own scrolls (182) don't follow these rules.

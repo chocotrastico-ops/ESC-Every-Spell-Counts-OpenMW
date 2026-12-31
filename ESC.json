@@ -5,8 +5,8 @@
     "version": 1.3,
     "file_type": "Esp",
     "author": "chocotrastico-ops",
-    "description": "ESC - Every Spell Counts 0.28.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
-    "num_objects": 975,
+    "description": "ESC - Every Spell Counts 0.29.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
+    "num_objects": 981,
     "masters": [
       [
         "Morrowind.esm",
@@ -26028,8 +26028,8 @@
         "range": "OnTarget",
         "area": 10,
         "duration": 30,
-        "min_magnitude": 25,
-        "max_magnitude": 25
+        "min_magnitude": 30,
+        "max_magnitude": 30
       },
       {
         "magic_effect": "Burden",
@@ -26038,8 +26038,8 @@
         "range": "OnTarget",
         "area": 10,
         "duration": 10,
-        "min_magnitude": 200,
-        "max_magnitude": 200
+        "min_magnitude": 250,
+        "max_magnitude": 250
       },
       {
         "magic_effect": "DemoralizeCreature",
@@ -26100,9 +26100,9 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 1,
-        "min_magnitude": 50,
-        "max_magnitude": 150
+        "duration": 0,
+        "min_magnitude": 85,
+        "max_magnitude": 170
       }
     ],
     "data": {
@@ -26288,9 +26288,9 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 10,
-        "duration": 1,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 50
       },
       {
         "magic_effect": "ShockDamage",
@@ -26398,8 +26398,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 25,
+        "max_magnitude": 25
       },
       {
         "magic_effect": "AbsorbAttribute",
@@ -26408,8 +26408,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 25,
+        "max_magnitude": 25
       },
       {
         "magic_effect": "AbsorbAttribute",
@@ -26418,8 +26418,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 25,
+        "max_magnitude": 25
       },
       {
         "magic_effect": "AbsorbAttribute",
@@ -26428,8 +26428,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 25,
+        "max_magnitude": 25
       }
     ],
     "data": {
@@ -26484,8 +26484,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "min_magnitude": 100,
+        "max_magnitude": 100
       }
     ],
     "data": {
@@ -26531,6 +26531,39 @@
   {
     "type": "Enchanting",
     "flags": "",
+    "id": "sc_daerirsmiracle_en",
+    "effects": [
+      {
+        "magic_effect": "CureBlightDisease",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "ResistBlightDisease",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 600,
+        "min_magnitude": 60,
+        "max_magnitude": 60
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 100,
+      "max_charge": 100,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
     "id": "sc_dawnsprite_en",
     "effects": [
       {
@@ -26548,6 +26581,39 @@
       "enchant_type": "CastOnce",
       "cost": 60,
       "max_charge": 60,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_daydenespanacea_en",
+    "effects": [
+      {
+        "magic_effect": "CureCommonDisease",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      },
+      {
+        "magic_effect": "ResistCommonDisease",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 600,
+        "min_magnitude": 60,
+        "max_magnitude": 60
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 15,
+      "max_charge": 15,
       "flags": "AUTO_CALCULATE"
     }
   },
@@ -26609,8 +26675,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 5,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 25,
+        "max_magnitude": 25
       }
     ],
     "data": {
@@ -26684,8 +26750,8 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 5,
-        "duration": 1,
-        "min_magnitude": 35,
+        "duration": 0,
+        "min_magnitude": 30,
         "max_magnitude": 60
       },
       {
@@ -26716,8 +26782,8 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 15,
-        "duration": 1,
+        "area": 20,
+        "duration": 0,
         "min_magnitude": 40,
         "max_magnitude": 65
       },
@@ -26726,7 +26792,7 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 15,
+        "area": 20,
         "duration": 5,
         "min_magnitude": 2,
         "max_magnitude": 3
@@ -26749,8 +26815,8 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 15,
-        "duration": 1,
+        "area": 20,
+        "duration": 0,
         "min_magnitude": 40,
         "max_magnitude": 65
       },
@@ -26759,7 +26825,7 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 15,
+        "area": 20,
         "duration": 3,
         "min_magnitude": 1,
         "max_magnitude": 2
@@ -26775,6 +26841,29 @@
   {
     "type": "Enchanting",
     "flags": "",
+    "id": "sc_elementalburstshock_en",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 20,
+        "duration": 0,
+        "min_magnitude": 40,
+        "max_magnitude": 70
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 42,
+      "max_charge": 42,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
     "id": "sc_elevramssty_en",
     "effects": [
       {
@@ -26784,8 +26873,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 30,
-        "min_magnitude": 5,
-        "max_magnitude": 75
+        "min_magnitude": 10,
+        "max_magnitude": 90
       }
     ],
     "data": {
@@ -26807,8 +26896,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 10,
-        "min_magnitude": 400,
-        "max_magnitude": 400
+        "min_magnitude": 500,
+        "max_magnitude": 500
       }
     ],
     "data": {
@@ -26876,8 +26965,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "min_magnitude": 11,
+        "max_magnitude": 11
       }
     ],
     "data": {
@@ -26898,9 +26987,9 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 60,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "duration": 30,
+        "min_magnitude": 200,
+        "max_magnitude": 200
       }
     ],
     "data": {
@@ -26921,7 +27010,7 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 25,
         "min_magnitude": 95,
         "max_magnitude": 95
       }
@@ -26967,9 +27056,9 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 60,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "duration": 30,
+        "min_magnitude": 200,
+        "max_magnitude": 200
       }
     ],
     "data": {
@@ -26990,7 +27079,7 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 25,
         "min_magnitude": 95,
         "max_magnitude": 95
       }
@@ -27014,8 +27103,8 @@
         "range": "OnTarget",
         "area": 1,
         "duration": 1,
-        "min_magnitude": 100,
-        "max_magnitude": 100
+        "min_magnitude": 5,
+        "max_magnitude": 5
       }
     ],
     "data": {
@@ -27070,8 +27159,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 30,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "min_magnitude": 60,
+        "max_magnitude": 60
       }
     ],
     "data": {
@@ -27149,8 +27238,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "min_magnitude": 50,
+        "max_magnitude": 50
       },
       {
         "magic_effect": "DrainFatigue",
@@ -27182,8 +27271,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "min_magnitude": 50,
+        "max_magnitude": 50
       },
       {
         "magic_effect": "DrainFatigue",
@@ -27215,8 +27304,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "min_magnitude": 25,
+        "max_magnitude": 25
       },
       {
         "magic_effect": "DrainFatigue",
@@ -27248,8 +27337,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "min_magnitude": 25,
+        "max_magnitude": 25
       },
       {
         "magic_effect": "DrainFatigue",
@@ -27281,8 +27370,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "min_magnitude": 50,
+        "max_magnitude": 50
       },
       {
         "magic_effect": "DrainFatigue",
@@ -27314,8 +27403,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "min_magnitude": 35,
+        "max_magnitude": 35
       },
       {
         "magic_effect": "DrainFatigue",
@@ -27346,9 +27435,9 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 1,
-        "min_magnitude": 75,
-        "max_magnitude": 75
+        "duration": 3,
+        "min_magnitude": 21,
+        "max_magnitude": 36
       }
     ],
     "data": {
@@ -27391,7 +27480,7 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
+        "area": 20,
         "duration": 60,
         "min_magnitude": 25,
         "max_magnitude": 25
@@ -27401,8 +27490,8 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
-        "duration": 1,
+        "area": 20,
+        "duration": 0,
         "min_magnitude": 10,
         "max_magnitude": 100
       },
@@ -27411,7 +27500,7 @@
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 10,
+        "area": 20,
         "duration": 5,
         "min_magnitude": 1,
         "max_magnitude": 4
@@ -27435,7 +27524,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 10,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 20,
         "max_magnitude": 65
       },
@@ -27470,6 +27559,29 @@
   {
     "type": "Enchanting",
     "flags": "",
+    "id": "sc_inaschastening_en",
+    "effects": [
+      {
+        "magic_effect": "ShockDamage",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 5,
+        "duration": 0,
+        "min_magnitude": 25,
+        "max_magnitude": 50
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 18,
+      "max_charge": 18,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
     "id": "sc_inasismysticfinger_en",
     "effects": [
       {
@@ -27479,8 +27591,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 5,
-        "min_magnitude": 25,
-        "max_magnitude": 25
+        "min_magnitude": 30,
+        "max_magnitude": 30
       }
     ],
     "data": {
@@ -27525,8 +27637,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "min_magnitude": 12,
+        "max_magnitude": 12
       },
       {
         "magic_effect": "CommandHumanoid",
@@ -27535,8 +27647,8 @@
         "range": "OnTarget",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "min_magnitude": 12,
+        "max_magnitude": 12
       }
     ],
     "data": {
@@ -27558,8 +27670,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 40,
-        "max_magnitude": 40
+        "min_magnitude": 25,
+        "max_magnitude": 25
       }
     ],
     "data": {
@@ -27581,8 +27693,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 5,
-        "min_magnitude": 150,
-        "max_magnitude": 150
+        "min_magnitude": 180,
+        "max_magnitude": 180
       }
     ],
     "data": {
@@ -27650,8 +27762,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 25,
+        "max_magnitude": 25
       },
       {
         "magic_effect": "AbsorbAttribute",
@@ -27660,8 +27772,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 25,
+        "max_magnitude": 25
       },
       {
         "magic_effect": "AbsorbAttribute",
@@ -27670,8 +27782,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 25,
+        "max_magnitude": 25
       },
       {
         "magic_effect": "AbsorbAttribute",
@@ -27680,8 +27792,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 25,
+        "max_magnitude": 25
       }
     ],
     "data": {
@@ -27799,14 +27911,37 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 25,
+        "max_magnitude": 25
       }
     ],
     "data": {
       "enchant_type": "CastOnce",
       "cost": 60,
       "max_charge": 60,
+      "flags": "AUTO_CALCULATE"
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_ondusisunhinging_en",
+    "effects": [
+      {
+        "magic_effect": "Open",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 1,
+        "min_magnitude": 25,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 15,
+      "max_charge": 15,
       "flags": "AUTO_CALCULATE"
     }
   },
@@ -27822,8 +27957,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "min_magnitude": 25,
+        "max_magnitude": 25
       }
     ],
     "data": {
@@ -27908,8 +28043,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 40,
-        "max_magnitude": 40
+        "min_magnitude": 35,
+        "max_magnitude": 35
       }
     ],
     "data": {
@@ -27953,7 +28088,7 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 25,
         "max_magnitude": 125
       }
@@ -27977,8 +28112,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "min_magnitude": 25,
+        "max_magnitude": 25
       },
       {
         "magic_effect": "AbsorbHealth",
@@ -28010,8 +28145,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "min_magnitude": 25,
+        "max_magnitude": 25
       },
       {
         "magic_effect": "AbsorbHealth",
@@ -28043,8 +28178,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "min_magnitude": 25,
+        "max_magnitude": 25
       },
       {
         "magic_effect": "AbsorbHealth",
@@ -28076,8 +28211,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "min_magnitude": 25,
+        "max_magnitude": 25
       },
       {
         "magic_effect": "AbsorbHealth",
@@ -28109,8 +28244,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "min_magnitude": 25,
+        "max_magnitude": 25
       },
       {
         "magic_effect": "AbsorbHealth",
@@ -28142,8 +28277,8 @@
         "range": "OnTouch",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 30,
-        "max_magnitude": 30
+        "min_magnitude": 25,
+        "max_magnitude": 25
       },
       {
         "magic_effect": "AbsorbHealth",
@@ -28218,8 +28353,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 5,
-        "min_magnitude": 150,
-        "max_magnitude": 150
+        "min_magnitude": 180,
+        "max_magnitude": 180
       }
     ],
     "data": {
@@ -28241,8 +28376,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 80,
-        "max_magnitude": 80
+        "min_magnitude": 100,
+        "max_magnitude": 100
       },
       {
         "magic_effect": "WaterBreathing",
@@ -28373,8 +28508,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 40,
-        "max_magnitude": 40
+        "min_magnitude": 35,
+        "max_magnitude": 35
       }
     ],
     "data": {
@@ -28418,9 +28553,9 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 60,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "duration": 30,
+        "min_magnitude": 200,
+        "max_magnitude": 200
       }
     ],
     "data": {
@@ -28441,7 +28576,7 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 30,
+        "duration": 25,
         "min_magnitude": 95,
         "max_magnitude": 95
       }
@@ -28488,8 +28623,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 40,
-        "max_magnitude": 40
+        "min_magnitude": 35,
+        "max_magnitude": 35
       }
     ],
     "data": {
@@ -28543,8 +28678,8 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 5,
-        "duration": 1,
-        "min_magnitude": 35,
+        "duration": 0,
+        "min_magnitude": 30,
         "max_magnitude": 60
       },
       {
@@ -28686,8 +28821,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 5,
-        "min_magnitude": 150,
-        "max_magnitude": 150
+        "min_magnitude": 180,
+        "max_magnitude": 180
       }
     ],
     "data": {
@@ -28732,8 +28867,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 25,
+        "max_magnitude": 25
       }
     ],
     "data": {
@@ -28821,8 +28956,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 200,
-        "max_magnitude": 200
+        "min_magnitude": 350,
+        "max_magnitude": 350
       },
       {
         "magic_effect": "Jump",
@@ -28831,14 +28966,37 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "min_magnitude": 12,
+        "max_magnitude": 12
       }
     ],
     "data": {
       "enchant_type": "CastOnce",
       "cost": 60,
       "max_charge": 1200,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Enchanting",
+    "flags": "",
+    "id": "sc_uthshandofheaven_en",
+    "effects": [
+      {
+        "magic_effect": "Levitate",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnSelf",
+        "area": 0,
+        "duration": 30,
+        "min_magnitude": 60,
+        "max_magnitude": 60
+      }
+    ],
+    "data": {
+      "enchant_type": "CastOnce",
+      "cost": 75,
+      "max_charge": 150,
       "flags": ""
     }
   },
@@ -28922,7 +29080,7 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 40,
         "max_magnitude": 160
       },
@@ -28932,7 +29090,7 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 1,
+        "duration": 0,
         "min_magnitude": 40,
         "max_magnitude": 160
       },
@@ -29009,7 +29167,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">INVOKE SWIFTLY AND WISELY </FONT><BR>\r\n",
     "data": {
       "weight": 0.2,
-      "value": 63,
+      "value": 50,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 100
@@ -29019,7 +29177,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_alvusiaswarping",
-    "name": "[MNR] Alvusia's Warping",
+    "name": "[MNR2] Alvusia's Warping",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29037,7 +29195,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_argentglow",
-    "name": "[RRF&] Argent Glow",
+    "name": "[RRF2&] Argent Glow",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29073,7 +29231,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_blackdeath",
-    "name": "[DHDT] Black Death",
+    "name": "[DHDT4] Black Death",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29081,7 +29239,7 @@
     "text": "<FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">FATHER, FORGIVE ME.</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 134,
+      "value": 140,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29181,7 +29339,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_blackstorm",
-    "name": "[DHS&] Black Storm",
+    "name": "[DHS3&] Black Storm",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29189,7 +29347,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">LONG LIVE THE PROPHECY</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 120,
+      "value": 150,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29217,7 +29375,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_bloodfire",
-    "name": "[RRF&] Bloodfire",
+    "name": "[RRF4&] Bloodfire",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29253,7 +29411,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_brevasavertedeyes",
-    "name": "[IHI&] Breva's Averted Eyes",
+    "name": "[IHI2&] Breva's Averted Eyes",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29271,7 +29429,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_celerity",
-    "name": "[RFD] Celerity",
+    "name": "[RFD2] Celerity",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29279,7 +29437,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">INVOKE IN THE NAME OF RIGHTEOUSNESS</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 60,
+      "value": 80,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29289,7 +29447,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_corruptarcanix",
-    "name": "[MNR&] Corrupt Arcanix",
+    "name": "[MNR2&] Corrupt Arcanix",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29325,7 +29483,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_daerirsmiracle",
-    "name": "[RCB] Daerir's Miracle",
+    "name": "[RCB2&] Daerir's Miracle",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29361,7 +29519,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_daydenespanacea",
-    "name": "[RCC] Daydene's Panacea",
+    "name": "[RCC2&] Daydene's Panacea",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29379,7 +29537,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_daynarsairybubble",
-    "name": "[AWB] Daynar's Airy Bubble",
+    "name": "[AWB2] Daynar's Airy Bubble",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29415,7 +29573,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_didalasknack",
-    "name": "[IMT1] Didala's Knack",
+    "name": "[IMT2] Didala's Knack",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29423,7 +29581,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">IN THE NAME OF THE GODS!</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 40,
+      "value": 60,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29441,7 +29599,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">FOR THE GODS!</FONT><BR>",
     "data": {
       "weight": 1.0,
-      "value": 63,
+      "value": 50,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 100
@@ -29451,7 +29609,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_drathissoulrot",
-    "name": "[DHPT&] Drathis' Soulrot",
+    "name": "[DHPT2&] Drathis' Soulrot",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29459,7 +29617,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">THAT WHICH DEFINES YOU WILL PROVE TO BE YOUR UNDOING</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 162,
+      "value": 160,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29469,7 +29627,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_drathiswinterguest",
-    "name": "[DHIT] Drathis' Winter Guest",
+    "name": "[DHIT2] Drathis' Winter Guest",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29477,7 +29635,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">GREED EVENTUALLY TRAPS US ALL</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 50,
+      "value": 25,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29487,7 +29645,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_ekashslocksplitter",
-    "name": "[AO2] Ekash's Lock Splitter",
+    "name": "[AO3] Ekash's Lock Splitter",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29505,7 +29663,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_elementalburstfire",
-    "name": "[DHF] Elemental Burst: Fire",
+    "name": "[DHF3+] Elemental Burst: Fire",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29523,7 +29681,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_elementalburstfrost",
-    "name": "[DHI] Elemental Burst: Frost",
+    "name": "[DHI3+] Elemental Burst: Frost",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29541,7 +29699,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_elementalburstshock",
-    "name": "[DHS] Elemental Burst: Shock",
+    "name": "[DHS3+] Elemental Burst: Shock",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29559,7 +29717,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_elevramssty",
-    "name": "[IB] Elevram's Sty",
+    "name": "[IB?] Elevram's Sty",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29577,7 +29735,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_fadersleadenflesh",
-    "name": "[AB] Fader's Leaden Flesh",
+    "name": "[AB3] Fader's Leaden Flesh",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29621,7 +29779,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">ENDLESS PAIN AND SUFFERING</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 120,
+      "value": 35,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29639,7 +29797,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 40,
+      "value": 6,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29649,7 +29807,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_flamebane",
-    "name": "[DWF] Flamebane",
+    "name": "[DWF3] Flamebane",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29657,7 +29815,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 60,
+      "value": 50,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29675,7 +29833,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 80,
+      "value": 65,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29693,7 +29851,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 90,
+      "value": 24,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29721,7 +29879,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_frostbane",
-    "name": "[DWI] Frostbane",
+    "name": "[DWI3] Frostbane",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29729,7 +29887,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 60,
+      "value": 50,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29747,7 +29905,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 80,
+      "value": 65,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29765,7 +29923,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 40,
+      "value": 8,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29793,7 +29951,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_golnaraseyemaze",
-    "name": "[IHC] Golnara's Eye-Maze",
+    "name": "[IHC?] Golnara's Eye-Maze",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29801,7 +29959,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">YOUR LIFE OR YOUR HONOR</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 156,
+      "value": 150,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29865,7 +30023,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_greydespair",
-    "name": "[DBW&] Grey Despair",
+    "name": "[DBW1&] Grey Despair",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29973,7 +30131,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_healing",
-    "name": "[RRH] Healing",
+    "name": "[RRH2] Healing",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29981,7 +30139,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 50,
+      "value": 25,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29991,7 +30149,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_heartwise",
-    "name": "[RFP] Heartwise",
+    "name": "[RFP2] Heartwise",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30009,7 +30167,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_hellfire",
-    "name": "[DHF&] Hellfire",
+    "name": "[DHF3&+] Hellfire",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30027,7 +30185,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_illneasbreath",
-    "name": "[DHI&] Illnea's Breath",
+    "name": "[DHI3&] Illnea's Breath",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30035,7 +30193,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 158,
+      "value": 160,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30045,7 +30203,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_inaschastening",
-    "name": "[DHST] Inas' Chastening",
+    "name": "[DHST2] Inas' Chastening",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30053,7 +30211,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 50,
+      "value": 25,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30099,7 +30257,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_invisibility",
-    "name": "[IHI] Invisibility",
+    "name": "[IHI2] Invisibility",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30125,7 +30283,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 85,
+      "value": 50,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30143,7 +30301,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 150,
+      "value": 200,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30161,7 +30319,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 60,
+      "value": 12,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30251,7 +30409,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 85,
+      "value": 50,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30297,7 +30455,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_nerusislockjaw",
-    "name": "[ISS] Nerusi's Lockjaw",
+    "name": "[ISS2] Nerusi's Lockjaw",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30305,7 +30463,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 112,
+      "value": 120,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30333,7 +30491,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_oathfast",
-    "name": "[RFW&] Oathfast",
+    "name": "[RFW3&] Oathfast",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30359,7 +30517,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 150,
+      "value": 18,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30377,7 +30535,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 60,
+      "value": 8,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30395,7 +30553,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 261,
+      "value": 260,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30413,7 +30571,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 119,
+      "value": 120,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30423,7 +30581,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_radiyasicymask",
-    "name": "[AEI] Radiya's Icy Mask",
+    "name": "[AEI3] Radiya's Icy Mask",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30441,7 +30599,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_radrenesspellbreaker",
-    "name": "[MN] Radrene's Spellbreaker",
+    "name": "[MN2] Radrene's Spellbreaker",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30449,7 +30607,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 40,
+      "value": 10,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30459,7 +30617,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_reddeath",
-    "name": "[MBHT] Red Death",
+    "name": "[MBHT2] Red Death",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30467,7 +30625,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 112,
+      "value": 120,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30585,7 +30743,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_restoration",
-    "name": "[RRH&] Restoration",
+    "name": "[RRH3&] Restoration",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30593,7 +30751,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">I AM THAT IS AND ALWAYS WAS</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 152,
+      "value": 150,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30621,7 +30779,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_reynosfins",
-    "name": "[AWS&] Reynos' Fins",
+    "name": "[AWS2&] Reynos' Fins",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30639,7 +30797,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_salensvivication",
-    "name": "[RCP&] Salen's Vivication",
+    "name": "[RCP3&] Salen's Vivication",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30647,7 +30805,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 101,
+      "value": 25,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30657,7 +30815,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_savagemight",
-    "name": "[RFS] Savage Might",
+    "name": "[RFS2] Savage Might",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30683,7 +30841,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 50,
+      "value": 12,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30693,7 +30851,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_selisfieryward",
-    "name": "[AEF] Selis' Fiery Ward",
+    "name": "[AEF3] Selis' Fiery Ward",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30729,7 +30887,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_sertisesporphyry",
-    "name": "[IP1] Sertises' Porphyry",
+    "name": "[IP2] Sertises' Porphyry",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30747,7 +30905,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_shockbane",
-    "name": "[DWS] Shockbane",
+    "name": "[DWS3] Shockbane",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30755,7 +30913,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 60,
+      "value": 50,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30773,7 +30931,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 80,
+      "value": 65,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30791,7 +30949,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 150,
+      "value": 41,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30801,7 +30959,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_stormward",
-    "name": "[AES] Stormward",
+    "name": "[AES3] Stormward",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30881,7 +31039,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">THE DUST SHALL SERVE ME!</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 25,
+      "value": 20,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30909,7 +31067,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_taldamsscorcher",
-    "name": "[DHFT] Taldam's Scorcher",
+    "name": "[DHFT2] Taldam's Scorcher",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -30917,7 +31075,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">THE DUST SHALL SERVE ME!</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 50,
+      "value": 25,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -30981,7 +31139,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_tevralshawkshaw",
-    "name": "[MDK] Tevral's Hawkshaw",
+    "name": "[MDK2] Tevral's Hawkshaw",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -31007,7 +31165,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 70,
+      "value": 18,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -31107,7 +31265,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_ulmjuicedasfeather",
-    "name": "[AF&] Ulm Juiceda's Feather",
+    "name": "[AF3&] Ulm Juiceda's Feather",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -31115,7 +31273,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 100,
+      "value": 150,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -31125,7 +31283,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_uthshandofheaven",
-    "name": "[AVL] Uth's Hand of Heaven",
+    "name": "[AVL~] Uth's Hand of Heaven",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -31143,7 +31301,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_vaerminaspromise",
-    "name": "[IMT2] Vaermina's Promise",
+    "name": "[IMT3] Vaermina's Promise",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -31151,7 +31309,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 100,
+      "value": 120,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -31161,7 +31319,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_vigor",
-    "name": "[RRF] Vigor",
+    "name": "[RRF2] Vigor",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -31179,7 +31337,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_vitality",
-    "name": "[RRH] Vitality",
+    "name": "[RRH3] Vitality",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -31197,7 +31355,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_warriorsblessing",
-    "name": "[RRH&] Warrior's Blessing",
+    "name": "[RRH3&] Warrior's Blessing",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -31205,7 +31363,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">STRENGTH AND HONOR. DEATH TO OUR ENEMIES.</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 152,
+      "value": 150,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -31215,7 +31373,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_windform",
-    "name": "[IHI&] Windform",
+    "name": "[IHI1&] Windform",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -31233,7 +31391,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_windwalker",
-    "name": "[IHI&] Windwalker",
+    "name": "[IHI2&] Windwalker",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",

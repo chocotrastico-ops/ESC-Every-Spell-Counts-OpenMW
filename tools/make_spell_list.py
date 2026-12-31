@@ -66,7 +66,7 @@ The {count} scrolls in the plugin, with the new values. This list is made by `to
 
 - **vanilla** means that ESC leaves that part as it is in the original game.
 - **Gold** is the base price. Haggling changes it, and you sell for about half.
-- The letters in front of each name are explained in [SPELLS.md](SPELLS.md#how-to-read-a-name). A number on a scroll means there is a weaker or stronger version.
+- The letters in front of each name are explained in [SPELLS.md](SPELLS.md#how-to-read-a-name). The number on a scroll is the tier of the spell it follows. Most scrolls are 10 to 25% stronger than that spell.
 - The other {rest} scrolls are quest items and special finds. They are not in the plugin and stay fully vanilla, name included.
 """
 

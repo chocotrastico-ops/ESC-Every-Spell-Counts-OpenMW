@@ -334,6 +334,18 @@
 
 > "beats a potion as intended, scrolls should be better than potions" (2026-12-22, about the Healing scroll)
 
+> A scroll should be "10%, 20%, or even 25% more powerful (depending on the specific spell) than its spell counterpart", with "a few specific exceptions" (2026-12-30)
+
+> Scrolls must not become "mere commodities for sale". (2026-12-30)
+
+> "yes Scrolls are more powerful than casting a spell (around 10-25%)(though spells remain superior in every other respect), and potions will need to be stacked to reach the effectiveness of a spell." (2026-12-30)
+
+> "This is my mistake; I'll eventually nerf several things in Vari. ESC will be the new core because it's much more refined to the gameplay than Vari was" (2026-12-30, about potions that are better than ESC's spells)
+
+> "If you need to buff with duration, don't do it; buff the gold cost or just do nothing." (2026-12-31)
+
+*Claude: Remmy typed many of the new prices and strengths into the proposal (DECISIONS 46).*
+
 ## 16. Patches for other mods
 
 > "TR patches: the goal is a straightforward approach, consistent with ESC. - Edit the spells to reflect the personality, design, and balance of ESC. - Add tags to the names. - The patch must require both of the involved ESP files to function" (2026-12-23)
