@@ -2,6 +2,19 @@
 
 Notable project and release changes are recorded here.
 
+## 0.29.0 — Scrolls a little stronger than the spells (2026-12-31)
+
+Decision 46. ESC, the installer and all patches are 0.29.0. Only scrolls change. Scrolls you already own change too.
+
+- **A scroll is now 10 to 25% stronger than the spell it follows,** with a few exceptions. 59 of the 125 scrolls get a new effect. All values: [SCROLLS.md](docs/SCROLLS.md).
+- **The number in a scroll's tag is the tier of its spell:** `[DHF3+] Elemental Burst: Fire` follows `[DHF3+] Fireball`. 53 tags change.
+- **43 prices change, most of them down:** Healing 25 gold (was 50), the six Barriers 6 to 41 (were 40 to 150), touch damage 25 (was 50), Radrene's Spellbreaker 10 (was 40), Mark, Leaguestep and both Interventions 50. Lesser Domination 200, Black Storm and Ulm Juiceda's Feather 150 cost more.
+- **Healing** heals 21-36 per second for 3 s, about 85 on average (was 75 at once).
+- **Damage:** the elemental bursts and Hellfire hit 20 ft, like the balls. Most damage is a real roll now. Black Death does 85-170.
+- **Flamebane, Frostbane and Shockbane:** 200% weakness for 30 s (was 50% for 60 s).
+- **Weaker and cheap:** Ondusi's Unhinging opens locks up to 25 for 18 gold (was 40-60 for 150). Galmes' Seal locks at 5 for 8 gold (was 100 for 40). Night-Eye and Light 25 for 12 and 8 gold.
+- **Weaker at the same price:** the elemental shield scrolls 35 (were 40), and the six Red scrolls absorb 25 of an attribute (was 30).
+
 ## 0.28.0 — Vanilla spellmaking, and something to spend gold on (2026-12-31)
 
 Decision 45. ESC, the installer and all patches are 0.28.0. **Update ESC and its patches together.**

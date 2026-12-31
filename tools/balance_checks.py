@@ -31,51 +31,44 @@ WORSE_COPIES: dict[tuple[str, str], str] = {
 # scrolls outside the comparison: a test copy that is not in the game, and quest items
 SCROLLS_LEFT_ALONE = {"sc_chappy_sniper_test", "sc_hiddenkiller", "sc_chridittepanacea"}
 
-# The strengths of VARI's potions, where they add a step to those of the spells for sale.
-VARI_STEPS = {
-    ("FortifyAttribute", "Speed"): (10, 20, 30, 40, 50), ("FortifyAttribute", "Endurance"): (10, 20, 30, 40, 50),
-    **{("FortifyAttribute", a): (5, 10, 20, 30, 40)
-       for a in ("Strength", "Agility", "Intelligence", "Willpower", "Personality", "Luck")},
-    "FortifyMagicka": (25, 50, 100, 150, 200), "Feather": (50, 100, 200, 250), "SwiftSwim": (20, 40, 80, 100),
-    "Light": (10, 20, 30, 40, 50), "NightEye": (5, 10, 20, 30, 40), "Jump": (1, 5, 10, 15, 20),
-    "Chameleon": (5, 10, 20, 30, 40), "Levitate": (10, 20, 30, 40, 50), "RestoreHealth": (1, 2),
-    "Reflect": (5, 10, 20, 30, 40), "SpellAbsorption": (5, 10, 20, 30, 40), "SlowFall": (10,),
-    "FortifyAttackBonus": (25,),
-}
-# (scroll ID, effect) -> why its strength may differ from every spell and potion
+# A scroll is up to this much stronger than a spell for sale (Remmy: 10 to 25%). Some only match their spell.
+SCROLL_BONUS = 1.25
+# (scroll ID, effect) -> why its strength may be anything else
+GREY_RED_BLACK = ("weakness", "mind", "despair", "sloth", "scorn", "fate")
 OWN_STRENGTH: dict[tuple[str, str], str] = {
     **{(i, e): "restoring has its own numbers: a whole use for the gold" for i, e in (
-        ("sc_healing", "RestoreHealth"), ("sc_purityofbody", "RestoreHealth"), ("sc_purityofbody", "RestoreFatigue"),
-        ("sc_restoration", "RestoreMagicka"), ("sc_argentglow", "RestoreFatigue"), ("sc_argentglow", "RestoreMagicka"),
-        ("sc_bloodfire", "RestoreFatigue"), ("sc_vigor", "RestoreFatigue"), ("sc_manarape", "AbsorbMagicka"))},
+        ("sc_vitality", "RestoreHealth"),
+        ("sc_restoration", "RestoreHealth"), ("sc_restoration", "RestoreMagicka"), ("sc_argentglow", "RestoreFatigue"), ("sc_argentglow", "RestoreMagicka"),
+        ("sc_bloodfire", "RestoreFatigue"), ("sc_vigor", "RestoreFatigue"), ("sc_manarape", "AbsorbMagicka"),
+        ("sc_toususabidingbeast", "RestoreHealth"), ("sc_purityofbody", "RestoreHealth"), ("sc_warriorsblessing", "RestoreFatigue"))},
     **{(i, e): "vanilla's strength" for i, e in (
-        ("sc_warriorsblessing", "RestoreHealth"), ("sc_warriorsblessing", "RestoreFatigue"),
-        ("sc_warriorsblessing", "FortifyAttackBonus"), ("sc_golnaraseyemaze", "Chameleon"),
-        ("sc_tranasasspelltrap", "Reflect"), ("sc_tranasasspellmire", "SpellAbsorption"),
-        ("sc_ondusisunhinging", "Open"), ("sc_ekashslocksplitter", "Open"), ("sc_windform", "Levitate"),
-        ("sc_drathissoulrot", "DamageAttribute"), ("sc_blackdeath", "DamageHealth"), ("sc_reddeath", "AbsorbHealth"))},
+        ("sc_golnaraseyemaze", "Chameleon"), ("sc_tranasasspelltrap", "Reflect"), ("sc_tranasasspellmire", "SpellAbsorption"),
+        ("sc_ekashslocksplitter", "Open"), ("sc_windform", "Levitate"), ("sc_drathissoulrot", "DamageAttribute"),
+        ("sc_reddeath", "AbsorbHealth"))},
     **{(i, e): "exceptional, and priced for it" for i, e in (
         ("sc_windwalker", "Levitate"), ("sc_ninthbarrier", "Shield"),
         ("sc_ninthbarrier", "ResistFire"), ("sc_ninthbarrier", "ResistFrost"), ("sc_ninthbarrier", "ResistShock"),
         ("sc_greaterdomination", "CommandCreature"), ("sc_greaterdomination", "CommandHumanoid"),
         ("sc_supremedomination", "CommandCreature"), ("sc_supremedomination", "CommandHumanoid"))},
-    **{("sc_black" + i, "DamageAttribute"): "5 is a scratch; a scroll has one try"
-       for i in ("weakness", "mind", "despair", "sloth", "scorn", "fate")},
-    **{("sc_red" + i, "AbsorbHealth"): "a small bonus" for i in ("weakness", "mind", "despair", "sloth", "scorn", "fate")},
+    **{(i, e): "far above the spell, but only for one fight: a nerfed spell doesn't mean a nerfed scroll (Remmy)" for i, e in (
+        ("sc_savagemight", "FortifyAttribute"), ("sc_dawnsprite", "FortifyAttribute"), ("sc_insight", "FortifyAttribute"),
+        ("sc_oathfast", "FortifyAttribute"), ("sc_heartwise", "FortifyAttribute"), ("sc_mageweal", "FortifyMagicka"),
+        ("sc_tranasasspelltwist", "Reflect"), ("sc_tranasasspelltwist", "SpellAbsorption"))},
+    **{(i, e): "Remmy, 2026-12-31: 200% for half the time" for i, e in (
+        ("sc_flamebane", "WeaknessToFire"), ("sc_frostbane", "WeaknessToFrost"), ("sc_shockbane", "WeaknessToShock"))},
+    **{("sc_black" + i, "DamageAttribute"): "5 is a scratch; a scroll has one try" for i in GREY_RED_BLACK},
     ("sc_dedresmasterfuleye", "CalmCreature"): "85 like the other mind effects; calming a pack must work",
     ("sc_tevilspeace", "CalmHumanoid"): "85 like the other mind effects",
     ("sc_tevilspeace", "CalmCreature"): "85 like the other mind effects",
     ("sc_greydeath", "DrainHealth"): "the finisher: it kills whoever has 60 health or less",
-    ("sc_vaerminaspromise", "Charm"): "the step above the spells' 10 and 20",
+    ("sc_vaerminaspromise", "Charm"): "twice the spell: Charm also gives better prices",
     ("sc_gamblersprayer", "FortifyAttribute"): "the gamble",
-    ("sc_bloodfire", "FortifyAttackBonus"): "a small bonus",
-    ("sc_galmsesseal", "Lock"): "a door that stays shut",
-    **{(i, e): "the strength before decision 37: a scroll works once, a spell all day" for i, e in (
-        ("sc_selisfieryward", "FireShield"), ("sc_radiyasicymask", "FrostShield"), ("sc_stormward", "LightningShield"),
-        ("sc_salensvivication", "ResistPoison"))},
-    **{("sc_grey" + i, "DrainFatigue"): "the strength before decision 40: here it is only a small bonus"
-       for i in ("weakness", "mind", "despair", "sloth", "scorn", "fate")},
-    ("sc_drathissoulrot", "Poison"): "3 per second, from before the poison rule for spells (decision 27); scrolls kept theirs",
+    ("sc_galmsesseal", "Lock"): "Remmy, 2026-12-31: weaker than the spell, and cheap",
+    ("sc_ondusisunhinging", "Open"): "Remmy, 2026-12-31: weaker than the spell and cheap, because it is common in loot",
+    ("sc_windform", "SlowFall"): "a safe landing after 10 s of flight",
+    ("sc_greyfate", "DrainAttribute"): "nobody sells Drain Luck; 25% above the enemies' spell (40)",
+    **{(i, "FortifyAttackBonus"): "no spell for sale raises attack" for i in ("sc_warriorsblessing", "sc_bloodfire", "sc_telvinscourage")},
+    **{("sc_grey" + i, "DrainFatigue"): "only a small bonus" for i in GREY_RED_BLACK},
 }
 
 REACH = {"OnSelf": 0, "OnTouch": 1, "OnTarget": 2}
@@ -134,16 +127,17 @@ def check_scrolls(scrolls: list[dict]) -> list[str]:
 
 def check_scroll_conventions(scrolls: list[dict], sold: list[dict]) -> list[str]:
     """Do the scrolls follow the spells? scrolls: as in check_scrolls, plus "special" (left alone)."""
-    steps: dict[object, set[tuple[int, int]]] = {}
+    steps: dict[object, set[float]] = {}  # the average strengths of the spells for sale
 
-    def key(e: dict) -> object:  # each fortified attribute has its own ladder; harm shares one
-        return (e["magic_effect"], e["attribute"]) if e["magic_effect"] == "FortifyAttribute" else e["magic_effect"]
+    def key(e: dict) -> object:  # each attribute has its own ladder
+        return (e["magic_effect"], e["attribute"]) if e["magic_effect"].endswith("Attribute") else e["magic_effect"]
+
+    def average(e: dict) -> float:
+        return (e["min_magnitude"] + e["max_magnitude"]) / 2
 
     for spell in sold:
         for e in spell["effects"]:
-            steps.setdefault(key(e), set()).add((e["min_magnitude"], e["max_magnitude"]))
-    for k, values in VARI_STEPS.items():
-        steps.setdefault(k, set()).update((v, v) for v in values)
+            steps.setdefault(key(e), set()).add(average(e))
 
     errors, used = [], set()
     for s in scrolls:
@@ -159,14 +153,14 @@ def check_scroll_conventions(scrolls: list[dict], sold: list[dict]) -> list[str]
             if effect in ("DamageHealth", "DamageFatigue", "DamageMagicka", "DamageAttribute", "AbsorbHealth",
                           "AbsorbMagicka") and seconds > 1:
                 errors.append(f"{where} must be instant")
-            if effect in ("RestoreHealth", "RestoreMagicka", "RestoreFatigue") and 1 < seconds < 60:
+            if effect in ("RestoreHealth", "RestoreMagicka", "RestoreFatigue") and 1 < seconds < 60 and s["id"] != "sc_healing":  # Remmy: 3 s
                 errors.append(f"{where} must be instant, or regeneration")
-            if flags_of(e) & NO_MAGNITUDE or (low, high) in steps.get(key(e), ()):
+            if flags_of(e) & NO_MAGNITUDE or any(step <= average(e) <= step * SCROLL_BONUS for step in steps.get(key(e), ())):
                 continue
             used.add((s["id"], effect))
             if (s["id"], effect) not in OWN_STRENGTH:
-                known = sorted(steps.get(key(e), ()))
-                errors.append(f"{where} {low}-{high} is no strength of a spell or potion {known}")
+                known = ", ".join(f"{x:g}" for x in sorted(steps.get(key(e), ())))
+                errors.append(f"{where} {low}-{high} isn't up to 25% above a spell for sale ({known or 'none'})")
         for effect, part, wait in (("FireDamage", 0.20, 5), ("FrostDamage", 0.10, 3)):
             hits = [e for e in s["effects"] if e["magic_effect"] == effect]
             if not hits:
