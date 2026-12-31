@@ -980,7 +980,7 @@ For ESC and all patches 0.28.0. The numbers are in DESIGN §15 and the tables, R
 - Enemies use Absorb Health and Paralyze later in a fight, because the AI multiplies by the base cost (DESIGN §2.16).
 - Items with these effects recharge as fast as in vanilla again, two to three times faster than before.
 - A vampire has Vampire Touch, and with it the effect for free. Claude suggested keeping that as a perk; Remmy knew it before the go.
-- Tamriel Rebuilt's Lifesteal (60 magicka, 2,400 gold) and Amatarya's Repurposing (80) are cheaper ways to unlock the effect. Open: Remmy decides whether Lifesteal goes to 125 as well.
+- Tamriel Rebuilt's Lifesteal (60 magicka, 2,400 gold) and Amatarya's Repurposing (80) are cheaper ways to unlock the effect. Claude suggested 125 for Lifesteal as well; Remmy said no (2026-12-31).
 - Enemies who only knew Righteousness (10 health) now have Leeching Bite (5-25), a little stronger.
 - Someone who has bought one of the four before still has it, but needs 125 magicka to cast it.
 

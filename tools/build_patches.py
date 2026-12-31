@@ -88,7 +88,7 @@ PATCHES = [
                  for theirs in ("tr_m7_sigillahshock", "t_com_mys_lifesteal", "tr_m7_amataryaabsorb")
                  if (ours, theirs) != ("esc_blood_tithe", "tr_m7_amataryaabsorb")},
           },
-          dearer={"t_com_mys_lifesteal": "60 was set for ESC's old base cost; Remmy hasn't decided on a new one (decision 45)"}),
+          dearer={"t_com_mys_lifesteal": "60 was set for ESC's old base cost; Remmy keeps it (decision 45)"}),
     Patch("Beware the Sixth House", "design-btsh.md", "BTSH", "Beware the Sixth House's spells with ESC's numbers",
           "The {count} spells of the ash creatures, the Ash Vampires and Dagoth Ur",
           esc_first=True),
