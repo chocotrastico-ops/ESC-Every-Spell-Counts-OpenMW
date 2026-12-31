@@ -2,6 +2,21 @@
 
 Notable project and release changes are recorded here.
 
+## 0.29.1 — Jump, Levitate and an expensive Paralyze (2026-12-31)
+
+Decision 47. ESC, the installer and all patches are 0.29.1. **Update ESC and its patches together.** Spells and scrolls you already own change too.
+
+- **Paralysis** holds an enemy for 25 s and costs 50 magicka, 2,000 gold (was 3 s for 10 magicka, 400 gold).
+- **Medusa's Gaze** ends a fight: 30 s for everyone within 50 ft, for 150 magicka, 6,000 gold (was 8 s on one target for 40 magicka, 1,600 gold). It hits friends too, but never you. Its tag is now `[IP2+]`.
+- **If you already know them, you need that much magicka to cast them now.**
+- **Enemies paralyze you as before,** with Spider Touch and the new Petrifying Gaze. Nobody sells them.
+- **Tinur's Hoptoad** is short: Jump 20 for 5 s, 5 magicka (was 20 for 300 s, 10 magicka). The landing hurts.
+- **Levitate** 50, 100 and 220 for 5 s, for 20, 40 and 75 magicka (was 25, 50 and 100 for 10, 20 and 40). **Wild Levitate** costs 80 (was 100).
+- **The Jump scrolls** are long and weak: Tinur's Hoptoad 10 (was 25), Ulm Juiceda's Feather 10 (was 12), both for 5 minutes.
+- **Scroll of Celerity:** Speed 40 for 5 minutes (was 100 for 1 minute), and 25 gold (was 80). Its tag is now `[RFD1]`.
+- **Soul Trap** costs 2 magicka (was 4) and lasts 30 s (was 60). **Scroll of Fphyggi's Gem-Feeder** costs 5 gold (was 40).
+- **Tamriel Rebuilt patch:** Jumping and Waft of Lightness have Tamriel Rebuilt's own numbers again.
+
 ## 0.29.0 — Scrolls a little stronger than the spells (2026-12-31)
 
 Decision 46. ESC, the installer and all patches are 0.29.0. Only scrolls change. Scrolls you already own change too.

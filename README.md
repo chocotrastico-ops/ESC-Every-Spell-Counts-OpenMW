@@ -12,7 +12,7 @@ In vanilla Morrowind most spells for sale are too weak or too short to matter (t
 - **Names that sort themselves.** `[DHF1] Minor Flamebolt` is Destruction, take Health, Fire, tier 1, and `[DHF3+] Fireball` has a large area. Your spell list groups by school, then by the job a spell does: all attacks together, all resistances, all heals. [How to read a name](docs/SPELLS.md#how-to-read-a-name).
 - **Something to buy at every level.** Damage has six tiers, each with a touch, a bolt for one target and from tier 3 on a ball for a group. 452 spells are for sale, 77 of them new. The higher a merchant's rank in the guild or the Temple, the stronger what they teach.
 - **Protection has two jobs.** Resistances last 5 minutes or more and prepare you for a dungeon. Elemental shields really hurt whoever hits you. The first steps are cheap, so warriors have something to cast too.
-- **Strong spells are earned.** Spells cost four times as much gold as in vanilla, so there is something to save for. Most first spells are still cheap, 80 to 160 gold. Making your own spells works as in vanilla, but to use Absorb Health in them, you first have to buy a spell for 5,000 gold.
+- **Strong spells are earned.** Spells cost four times as much gold as in vanilla, so there is something to save for. Most first spells are still cheap, 80 to 160 gold. Making your own spells works as in vanilla, but to use Absorb Health in them, you first have to buy a spell for 5,000 gold, and for Paralyze one for 2,000.
 - **Antidotes are cheap and light:** 3 gold, weight 0.1.
 - **Scrolls are for using.** Most are 10 to 25% stronger than the spell they follow and cost 5 to 150 gold; a few very powerful ones stay expensive.
 - **Enemies are worth fighting.** They cast the new versions, and their damage spells follow the same rules as the ones you can buy. Ghosts, bonewalkers and bonelords have a damage spell of their own. People who don't sell spells no longer know the ones that only waste their magicka, so they use their real attacks. The seven Ash Vampires have spells that fit a mini-boss. Creatures that couldn't cast, or had nothing to cast, get a spell, and Atronachs, Golden Saints, Winged Twilights and others a set of their own.
@@ -21,11 +21,11 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 ## Status
 
-**Testing phase.** The plugin holds 646 spells (111 of them new), 125 scrolls, 100 creatures, three antidotes and two game settings (spell prices and the damage of elemental shields). It changes no magic effects, so it works with mods that change how spells look. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
+**Testing phase.** The plugin holds 647 spells (112 of them new), 125 scrolls, 100 creatures, three antidotes and two game settings (spell prices and the damage of elemental shields). It changes no magic effects, so it works with mods that change how spells look. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
 
 ## Versions
 
-ESC, its installer and all patches are version **0.29.0**. They have shared one number since 0.21.0. Everything becomes 1.0.0 after Remmy has played it.
+ESC, its installer and all patches are version **0.29.1**. They have shared one number since 0.21.0. Everything becomes 1.0.0 after Remmy has played it.
 
 ## Installation (OpenMW 0.51 or newer)
 

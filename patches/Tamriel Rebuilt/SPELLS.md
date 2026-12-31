@@ -6,8 +6,8 @@ The 72 spells that Tamriel Rebuilt's vendors sell, as they are in **[ESC] - [Tam
 
 | Spell | Effect | Range | Magicka | Gold | Why |
 | --- | --- | --- | --- | --- | --- |
-| [AVJ~] Waft of Lightness | Jump 10 for 300 s | Self | 5 | 200 | Adventure length. A gentler Tinur's Hoptoad (20 for 10 magicka). |
-| [AVJ~] Jumping | Jump 50 for 5 s | Self | 5 | 200 | TR gave it the same numbers as Waft of Lightness. Now it is the one very high jump. |
+| [AVJ~] Waft of Lightness | Jump 10-30 for 3 s | Self | 5 | 200 | TR's own numbers since 0.29.1 (Remmy: "leave this vanilla"). 10 for 300 s before. |
+| [AVJ~] Jumping | Jump 10-30 for 3 s | Self | 9 | 360 | TR's own numbers since 0.29.1 (Remmy: "leave this vanilla"). 50 for 5 s before. |
 | [AVS~] Slowfalling | Slow Fall 10 for 30 s | Self | 5 | 200 | A fast, safe fall: about 85 m in 30 s. Low numbers fall faster, and any number stops the damage. |
 | [AVS~] Fuchon's Gentle Descent | Slow Fall 20 for 300 s | Self | 10 | 400 | The gentle one: half as fast as Slowfalling, and it lasts an adventure. Name shortened to fit. |
 | [AS~] Falling First Barrier | Shield 10 for 60 s + Shield 50 for 20 s | Self | 15 | 600 | The gimmick: it starts at 60 (Sixth Barrier) and falls to 10 (First Barrier). 15 magicka, because the Sixth Barrier now gives 60 for the whole minute for 30. |

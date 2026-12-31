@@ -9,7 +9,7 @@
 -- Enemies are everyone who doesn't sell spells. If the game would pick their spells, they get
 -- the ones of enemy_spells.lua instead: by class, skill and magicka (docs/DECISIONS.md, decision 39).
 -- Enemies with a hand-written spell list keep it, except for a few spells (decisions 21, 39 and 40).
--- Creatures keep theirs too, but for the Absorb Health spells they get the enemies' versions (decision 45).
+-- Creatures keep theirs too, but for the shop's Absorb Health and Paralyze spells they get the enemies' versions (decisions 45 and 47).
 -- Everyone who knows some Restoration and isn't a vendor also gets Bandit's Cure (decision 18).
 --
 -- Cost: the choice is made once per NPC record per session (cached), then each

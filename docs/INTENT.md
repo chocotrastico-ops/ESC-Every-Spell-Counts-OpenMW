@@ -286,7 +286,7 @@
 
 > "u know what? 3 magika. spell useless" (2026-12-31, about First Barrier)
 
-*Claude: the quotes of 2026-12-31 replace "We will also nerf their base cost" and the wish to make Paralysis, Absorb Health and Invisibility dearer at the spellmaker.*
+*Claude: the quotes of 2026-12-31 also hold for Paralyze (decision 47). They replace "We will also nerf their base cost" and the wish to make Paralysis, Absorb Health and Invisibility dearer at the spellmaker.*
 
 ## 13. Sound
 
@@ -330,7 +330,22 @@
 > "The scrolls don’t follow the conventions used for other spells, aside from their durations.
 > For instance, the *Celerity* scroll shouldn’t last 300 seconds, and it ought to have a magnitude of 50. There are several other cases like this." (2026-12-22)
 
-*Claude: Celerity is 50 for 60 s, the strength of VARI's best Speed potion for the length of a fight.*
+*Claude: Celerity was 50 for 60 s, the strength of VARI's best Speed potion for the length of a fight. Since 2026-12-31 it is 40 for 5 minutes and 25 gold (Remmy, decision 47).*
+
+> "Celerity: I don't know what your obsession is with making this scroll 100 speed, but no. Make it cost 25 and then 40 speed for 5 minutes." (2026-12-31)
+
+> "The Soul Trap spell and its scroll version: Make the spell cost 2 magic and the scroll 5 gold." (2026-12-31)
+
+> "The Jump spell: A bit broken. 10 points in both the spell and the scroll is more than enough (it adjusts all the spells; I don't remember the exact numbers, but it's quite broken)." (2026-12-31)
+
+> "[soul trap] (spell) 30 [seconds] duration as 60 is overkill and feels (but is not) overpower" (2026-12-31)
+
+> "Okay, look—let's set the Jump spell to 5 seconds and the scrolls to a long duration." (2026-12-31)
+
+> "Apply the same treatment to "paralyze" that we applied to "absorb life."" (2026-12-31)
+
+> "Give it a solid Paralysis effect for 50 Magicka (ensure the effect value is rounded in line with vanilla game calculations).
+> Medusa's Gaze: 150 Magicka (give this a strong area-of-effect; improve round up its cost-efficiency based on vanilla calculations—a true "fight-ender" spell)." (2026-12-31, later: this one counts)
 
 > "beats a potion as intended, scrolls should be better than potions" (2026-12-22, about the Healing scroll)
 

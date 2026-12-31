@@ -223,7 +223,7 @@ local function testJump(player)
         end
     end
     for _, npc in ipairs(scroll) do lowest = math.min(lowest, health(npc) / Actor.stats.dynamic.health(npc).base) end
-    check(top[2] > 2 * top[1] and lowest > 0, "Tinur's Hoptoad jumps high", string.format(
+    check(top[2] > 1.5 * top[1] and lowest > 0, "Tinur's Hoptoad jumps high", string.format(
         'up to %.0f, without it %.0f; the worst landing left %.0f%% health', top[2], top[1], lowest * 100))
     remove(bare)
     remove(scroll)

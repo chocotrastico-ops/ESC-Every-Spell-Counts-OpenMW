@@ -14,9 +14,9 @@ local SCHOOLS = { 'destruction', 'alteration', 'illusion', 'conjuration', 'mysti
 -- What a person from an older save may still know: a curse, spells that the game or an older ESC picked, ESC's old Regenerate,
 -- and an Absorb Health that is only for sale now.
 local OLD = { 'blood curse: fatigue', 'touchdrain conjuration', 'frost_shield', 'viperbolt', 'rapid regenerate', 'esc_blood_tithe' }
--- Creatures. No creature of the game itself knows a spell of enemyVersion, so the test gives them all of those.
--- The last three know one in Tamriel Rebuilt.
-local CREATURES = { 'rat', 't_dae_cre_devourer_01', 'tr_worm_king_lich', 'tr_m4_bal_vasrutha' }
+-- Creatures. The test gives them all the spells of enemyVersion. A Hunger knows Paralysis in the game itself, and the
+-- last three know such a spell in Tamriel Rebuilt.
+local CREATURES = { 'rat', 'hunger', 't_dae_cre_devourer_01', 'tr_worm_king_lich', 'tr_m4_bal_vasrutha' }
 local ids = {}
 local withEsc = core.magic.spells.records.esc_bandits_cure ~= nil
 do

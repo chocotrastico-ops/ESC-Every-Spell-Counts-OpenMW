@@ -20,7 +20,6 @@ from gen_npc_spell_data import APPLIED_ONCE, HARDCODED_FLAGS, NO_DURATION, NO_MA
 DEARER_THAN_HOMEMADE: dict[str, str] = {
     **{i: "5,000 gold on purpose: buying it unlocks Absorb Health for spellmaking (decision 45)"
        for i in ("absorb health", "absorb health [ranged]", "esc_blood_tithe", "righteousness")},
-    "medusa's gaze": "Remmy set 40; homemade costs less since vanilla's base costs are back (decision 45)",
     "sp_rangedheal": "Healing Word: 20 is the price in the plan that Remmy approved, a round number (vanilla: 19)",
 }
 # (worse spell ID, better spell ID) -> why it may stay

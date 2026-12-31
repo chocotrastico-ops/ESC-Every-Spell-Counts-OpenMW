@@ -6,7 +6,7 @@ A mistake there doesn't stop the game. An enemy or a merchant just lacks a spell
 Both: only known parts, small letters, no ID twice in a list, and every spell exists (in ESC.json, or in
 npc_spell_data.lua for those that ESC leaves vanilla).
 enemy_spells.lua: the schools are real, every job has its own name, its rows go from the highest skill to the
-lowest, and no enemy gets a curse (docs/DECISIONS.md, decision 29) or an Absorb Health spell from a shop (decision 45).
+lowest, and no enemy gets a curse (docs/DECISIONS.md, decision 29) or an Absorb Health or Paralyze spell from a shop (decisions 45 and 47).
 merchant_spells.lua: every spell is in tools/spells_for_sale.json, so the balance checks and docs/SPELLS.md know it.
 
 Not checked, because it needs the game's master files: whether a merchant exists and sells spells. The script names
