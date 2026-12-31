@@ -1014,13 +1014,13 @@ For ESC and all patches 0.29.1. The numbers in 1 to 5 are Remmy's.
 
 1. **Scroll of Celerity:** Speed 40 for 300 s, 25 gold (was 100 for 60 s, 80 gold). *Why (Remmy):* "I don't know what your obsession is with making this scroll 100 speed, but no." Claude had put it 25% above Feet of Notorgo (80). It now matches Quicksilver.
 2. **Soul Trap** costs 2 magicka (was 4) and its scroll, Fphyggi's Gem-Feeder, 5 gold (was 40). Remmy gave no reason.
-3. **Jump: the spell is short and strong, the scrolls are long and weak.** *Why (Remmy):* 20 for 5 minutes was "a bit broken". Tinur's Hoptoad is 40 for 5 s, 5 magicka: vanilla's total (20 for 10 s) in 5 s. Its scroll is 10 for 300 s (was 25), Scroll of Ulm Juiceda's Feather 10 (was 12). The spell Ulms' Juicedaw's Feather keeps its 10 for 300 s.
+3. **Jump: the spell is short and strong, the scrolls are long and weak.** *Why (Remmy):* 20 for 5 minutes was "a bit broken". Tinur's Hoptoad is 20 for 5 s, 5 magicka: vanilla's strength for half the time. Remmy first said 40, and chose 20 after the test of the landing (below). Its scroll is 10 for 300 s (was 25), Scroll of Ulm Juiceda's Feather 10 (was 12). The spell Ulms' Juicedaw's Feather keeps its 10 for 300 s.
 4. **Levitate:** 50, 100 and 220 for 5 s, for 20, 40 and 75 magicka (was 25, 50 and 100 for 10, 20 and 40). Wild Levitate stays 50 for 60 s and costs 80 (was 100). Claude had suggested 20, 40 and 60.
 5. **Paralyze gets "the same treatment" as Absorb Health** (Remmy; decision 45): you buy the spell to unlock the effect. Paralysis and Medusa's Gaze keep their effects and cost 125 magicka, 5,000 gold. The script gives enemies, creatures included, their own versions: Spider Touch for Paralysis, which was already the same (3 s by touch, 10 magicka), and the new Petrifying Gaze for Medusa's Gaze (8 s at range, 40). The name is Claude's.
 6. **Tamriel Rebuilt's two Jump spells** have their own numbers again, 10 to 30 for 3 s. *Why (Remmy):* "leave this vanilla". Only the tag is ESC's.
 
 *Known costs:*
-- **The landing after Hoptoad can kill.** Measured in OpenMW 0.51 with eight people who carried little: Jump 40 went 31 to 42 m up, and six of the eight died. Jump 20, vanilla's strength, went 10 to 14 m up and cost 16 to 29 health. A heavier load means a lower jump: about 20 m at half load, by calculation.
+- **The landing after Hoptoad hurts.** Measured in OpenMW 0.51 with eight people who carried little: Jump 20 went 10 to 14 m up and cost 16 to 29 health. Jump 40 went 31 to 42 m up, and six of the eight died. A heavier load means a lower jump.
 - Celerity and the two Jump scrolls are an exception to "10 to 25% stronger than the spell" (decision 46).
 - **Cheaper ways to unlock Paralyze stay:** Flash Freeze (70 magicka, 2,800 gold) in ESC, and in Tamriel Rebuilt Living Statue and Mountain Wind (30), Poison Sting (15), Halt, Light that Holds and Dazzling Flourish (50). Claude left them alone, because Remmy had said no to the same change for Lifesteal.
 - Someone who has bought Paralysis or Medusa's Gaze before still has it, but needs 125 magicka to cast it.

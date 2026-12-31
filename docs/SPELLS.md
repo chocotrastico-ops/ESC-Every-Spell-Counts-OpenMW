@@ -127,7 +127,7 @@ The game sorts your spells by name, so the tag puts spells that do the same job 
 | [AS5] Fourth Barrier | Shield 40 for 60 s | Self | 20 | 36 | 800 |
 | [AS6] Fifth Barrier | Shield 50 for 60 s | Self | 25 | 39 | 1,000 |
 | [AS7] Sixth Barrier | Shield 60 for 60 s | Self | 30 | 41 | 1,200 |
-| [AVJ] Tinur's Hoptoad | Jump 40 for 5 s | Self | 5 | 29 | 200 |
+| [AVJ] Tinur's Hoptoad | Jump 20 for 5 s | Self | 5 | 29 | 200 |
 | [AVL1] Levitate | Levitate 50 for 5 s | Self | 20 | 36 | 800 |
 | [AVL2] Strong Levitate | Levitate 100 for 5 s | Self | 40 | 46 | 1,600 |
 | [AVL3] Great Levitate | Levitate 220 for 5 s | Self | 75 | 64 | 3,000 |
