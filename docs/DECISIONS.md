@@ -1007,3 +1007,17 @@ For ESC and all patches 0.29.0. The rules are in DESIGN §16, every value in [SC
 - Healing takes 3 s now, and 63 to 108 health instead of a sure 75.
 - Until VARI gets its nerf, some potions are as good as a scroll or better: Night-Eye, Light, Resist Magicka and others.
 - Tamriel Rebuilt's own scrolls (182) don't follow these rules.
+
+## 47. Celerity, Soul Trap and Jump (2026-12-31)
+
+For ESC and all patches 0.29.1. All numbers in 1 to 3 are Remmy's.
+
+1. **Scroll of Celerity:** Speed 40 for 300 s, 25 gold (was 100 for 60 s, 80 gold). *Why (Remmy):* "I don't know what your obsession is with making this scroll 100 speed, but no." Claude had put it 25% above Feet of Notorgo (80). It now matches Quicksilver.
+2. **Soul Trap** costs 2 magicka (was 4) and its scroll, Fphyggi's Gem-Feeder, 5 gold (was 40). Remmy gave no reason.
+3. **No Jump above 10.** *Why (Remmy):* it is "a bit broken", and "10 points in both the spell and the scroll is more than enough". Tinur's Hoptoad was 20, its scroll 25, Scroll of Ulm Juiceda's Feather 12.
+4. **Tamriel Rebuilt's two Jump spells** follow, because Remmy wanted all of them adjusted. The numbers are Claude's: Jumping is 10 for 60 s (was 50 for 5 s), and Waft of Lightness 5 for 300 s (was 10). With 10, Waft would be Tinur's Hoptoad for half the magicka. This goes further than the slight nerfs that ESC otherwise allows for Tamriel Rebuilt's spells.
+
+*Known costs:*
+- Celerity and the two Jump scrolls are an exception to "10 to 25% stronger than the spell" (decision 46).
+- The prices of Tinur's Hoptoad (10 magicka, 400 gold) and its scroll (60 gold) stay, for half the jump or less.
+- Things that already had Jump in vanilla, such as enchanted items, keep it. So do homemade spells.

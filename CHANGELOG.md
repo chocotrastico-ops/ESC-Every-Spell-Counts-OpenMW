@@ -2,6 +2,15 @@
 
 Notable project and release changes are recorded here.
 
+## 0.29.1 — Celerity, Soul Trap and lower jumps (2026-12-31)
+
+Decision 47. ESC, the installer and all patches are 0.29.1. Spells and scrolls you already own change too.
+
+- **Scroll of Celerity:** Speed 40 for 5 minutes (was 100 for 1 minute), and 25 gold (was 80). Its tag is now `[RFD1]`.
+- **Soul Trap** costs 2 magicka (was 4), so 80 gold in shops (was 160). **Scroll of Fphyggi's Gem-Feeder** costs 5 gold (was 40).
+- **No Jump above 10:** Tinur's Hoptoad 10 (was 20), its scroll 10 (was 25), Scroll of Ulm Juiceda's Feather 10 (was 12).
+- **Tamriel Rebuilt patch:** Jumping is 10 for 60 s (was 50 for 5 s), Waft of Lightness 5 (was 10).
+
 ## 0.29.0 — Scrolls a little stronger than the spells (2026-12-31)
 
 Decision 46. ESC, the installer and all patches are 0.29.0. Only scrolls change. Scrolls you already own change too.

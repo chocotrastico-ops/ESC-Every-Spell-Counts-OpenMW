@@ -5,7 +5,7 @@
     "version": 1.3,
     "file_type": "Esp",
     "author": "chocotrastico-ops",
-    "description": "ESC - Every Spell Counts 0.29.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
+    "description": "ESC - Every Spell Counts 0.29.1: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
     "num_objects": 981,
     "masters": [
       [
@@ -14041,7 +14041,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 4,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -15425,8 +15425,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 20,
-        "max_magnitude": 20
+        "min_magnitude": 10,
+        "max_magnitude": 10
       }
     ],
     "data": {
@@ -26483,9 +26483,9 @@
         "attribute": "Speed",
         "range": "OnSelf",
         "area": 0,
-        "duration": 60,
-        "min_magnitude": 100,
-        "max_magnitude": 100
+        "duration": 300,
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
@@ -28867,8 +28867,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 25,
-        "max_magnitude": 25
+        "min_magnitude": 10,
+        "max_magnitude": 10
       }
     ],
     "data": {
@@ -28966,8 +28966,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 300,
-        "min_magnitude": 12,
-        "max_magnitude": 12
+        "min_magnitude": 10,
+        "max_magnitude": 10
       }
     ],
     "data": {
@@ -29429,7 +29429,7 @@
     "type": "Book",
     "flags": "",
     "id": "sc_celerity",
-    "name": "[RFD2] Celerity",
+    "name": "[RFD1] Celerity",
     "script": "",
     "mesh": "m\\text_scroll_01.nif",
     "icon": "m\\tx_scroll_open_01.tga",
@@ -29437,7 +29437,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">INVOKE IN THE NAME OF RIGHTEOUSNESS</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 80,
+      "value": 25,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0
@@ -29869,7 +29869,7 @@
     "text": "<DIV ALIGN=\"center\"><FONT COLOR=\"000000\" SIZE=\"2\" FACE=\"Daedric\">WOE UPON YOU</FONT><BR>",
     "data": {
       "weight": 0.2,
-      "value": 40,
+      "value": 5,
       "book_type": "Scroll",
       "skill": "None",
       "enchantment": 0

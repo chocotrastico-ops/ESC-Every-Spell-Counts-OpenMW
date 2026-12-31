@@ -330,7 +330,13 @@
 > "The scrolls don’t follow the conventions used for other spells, aside from their durations.
 > For instance, the *Celerity* scroll shouldn’t last 300 seconds, and it ought to have a magnitude of 50. There are several other cases like this." (2026-12-22)
 
-*Claude: Celerity is 50 for 60 s, the strength of VARI's best Speed potion for the length of a fight.*
+*Claude: Celerity was 50 for 60 s, the strength of VARI's best Speed potion for the length of a fight. Since 2026-12-31 it is 40 for 5 minutes and 25 gold (Remmy, decision 47).*
+
+> "Celerity: I don't know what your obsession is with making this scroll 100 speed, but no. Make it cost 25 and then 40 speed for 5 minutes." (2026-12-31)
+
+> "The Soul Trap spell and its scroll version: Make the spell cost 2 magic and the scroll 5 gold." (2026-12-31)
+
+> "The Jump spell: A bit broken. 10 points in both the spell and the scroll is more than enough (it adjusts all the spells; I don't remember the exact numbers, but it's quite broken)." (2026-12-31)
 
 > "beats a potion as intended, scrolls should be better than potions" (2026-12-22, about the Healing scroll)
 

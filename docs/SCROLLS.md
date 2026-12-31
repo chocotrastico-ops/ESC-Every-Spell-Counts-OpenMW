@@ -33,7 +33,7 @@ The 125 scrolls in the plugin, with the new values. This list is made by `tools/
 | [IHC?] Golnara's Eye-Maze | vanilla | vanilla | 150 |
 | [IHI1&] Windform | Invisibility for 10 s + Levitate 500 for 10 s + Slow Fall 10 for 20 s | Self | 150 |
 | [AVL~] Uth's Hand of Heaven | Levitate 60 for 30 s | Self | 120 |
-| [AVJ] Tinur's Hoptoad | Jump 25 for 300 s | Self | 60 |
+| [AVJ] Tinur's Hoptoad | Jump 10 for 300 s | Self | 60 |
 | [MVD] Divine Intervention | vanilla | vanilla | 50 |
 | [MVA] Almsivi Intervention | vanilla | vanilla | 50 |
 | [MVM] Mark | vanilla | vanilla | 50 |
@@ -117,7 +117,7 @@ The 125 scrolls in the plugin, with the new values. This list is made by `tools/
 | --- | --- | --- | --- |
 | [RFS2] Savage Might | Fortify Strength 40 for 60 s | Self | 80 |
 | [RFA] Dawn Sprite | Fortify Agility 40 for 60 s | Self | 80 |
-| [RFD2] Celerity | Fortify Speed 100 for 60 s | Self | 80 |
+| [RFD1] Celerity | Fortify Speed 40 for 300 s | Self | 25 |
 | [RFP2] Heartwise | Fortify Personality 40 for 5 s | Self | 60 |
 | [RFI] Insight | Fortify Intelligence 40 for 60 s | Self | 80 |
 | [RFW3&] Oathfast | Fortify Willpower 40 for 60 s + Resist Magicka 25% for 60 s | Self | 80 |
@@ -165,11 +165,11 @@ The 125 scrolls in the plugin, with the new values. This list is made by `tools/
 | [AOT1] Ondusi's Unhinging | Open 25 | Touch | 18 |
 | [AO3] Ekash's Lock Splitter | vanilla | vanilla | 300 |
 | [AK] Galmes' Seal | Lock 5, area 1 | Target | 8 |
-| [MO] Fphyggi's Gem-Feeder | vanilla | vanilla | 40 |
+| [MO] Fphyggi's Gem-Feeder | vanilla | vanilla | 5 |
 | [AWB2] Daynar's Airy Bubble | Water Breathing for 300 s | Self | 30 |
 | [AWW] Selyn's Mist Slippers | Water Walking for 300 s | Self | 30 |
 | [AWS2&] Reynos' Fins | Swift Swim 100 for 300 s + Water Breathing for 300 s | Self | 40 |
-| [AF3&] Ulm Juiceda's Feather | Feather 350 for 300 s + Jump 12 for 300 s | Self | 150 |
+| [AF3&] Ulm Juiceda's Feather | Feather 350 for 300 s + Jump 10 for 300 s | Self | 150 |
 | [ILN] Lliros' Glowing Eye | Night Eye 25 for 300 s | Self | 12 |
 | [ILL] Prince Ov's Brightball | Light 25 for 300 s | Self | 8 |
 | [MDE] Mage's Eye | Detect Enchantment 180 for 5 s | Self | 10 |

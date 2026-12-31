@@ -25,7 +25,7 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 ## Versions
 
-ESC, its installer and all patches are version **0.29.0**. They have shared one number since 0.21.0. Everything becomes 1.0.0 after Remmy has played it.
+ESC, its installer and all patches are version **0.29.1**. They have shared one number since 0.21.0. Everything becomes 1.0.0 after Remmy has played it.
 
 ## Installation (OpenMW 0.51 or newer)
 
