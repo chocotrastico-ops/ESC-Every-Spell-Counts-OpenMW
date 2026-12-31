@@ -6,7 +6,9 @@ Notable project and release changes are recorded here.
 
 Decision 47. ESC, the installer and all patches are 0.29.1. **Update ESC and its patches together.** Spells and scrolls you already own change too.
 
-- **Paralyze is expensive to unlock, like Absorb Health:** Paralysis and Medusa's Gaze cost 125 magicka and 5,000 gold each (were 10 and 40 magicka, 400 and 1,600 gold). Buy one, then make your own. **If you already know one, you need 125 magicka to cast it now.**
+- **Paralysis** holds an enemy for 25 s and costs 50 magicka, 2,000 gold (was 3 s for 10 magicka, 400 gold).
+- **Medusa's Gaze** ends a fight: 30 s for everyone within 50 ft, for 150 magicka, 6,000 gold (was 8 s on one target for 40 magicka, 1,600 gold). It hits friends too, but never you. Its tag is now `[IP2+]`.
+- **If you already know them, you need that much magicka to cast them now.**
 - **Enemies paralyze you as before,** with Spider Touch and the new Petrifying Gaze. Nobody sells them.
 - **Tinur's Hoptoad** is short: Jump 20 for 5 s, 5 magicka (was 20 for 300 s, 10 magicka). The landing hurts.
 - **Levitate** 50, 100 and 220 for 5 s, for 20, 40 and 75 magicka (was 25, 50 and 100 for 10, 20 and 40). **Wild Levitate** costs 80 (was 100).

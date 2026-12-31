@@ -1010,20 +1010,25 @@ For ESC and all patches 0.29.0. The rules are in DESIGN §16, every value in [SC
 
 ## 47. Jump, Levitate, Paralyze and two scrolls (2026-12-31)
 
-For ESC and all patches 0.29.1. The numbers in 1 to 5 are Remmy's.
+For ESC and all patches 0.29.1. The numbers in 1 to 4 are Remmy's, and the magicka in 5.
 
 1. **Scroll of Celerity:** Speed 40 for 300 s, 25 gold (was 100 for 60 s, 80 gold). *Why (Remmy):* "I don't know what your obsession is with making this scroll 100 speed, but no." Claude had put it 25% above Feet of Notorgo (80). It now matches Quicksilver.
 2. **Soul Trap** costs 2 magicka (was 4) and lasts 30 s (was 60). *Why (Remmy):* 60 "is overkill and feels (but is not) overpower". Its scroll, Fphyggi's Gem-Feeder, costs 5 gold (was 40) and keeps vanilla's 60 s.
 3. **Jump: the spell is short and strong, the scrolls are long and weak.** *Why (Remmy):* 20 for 5 minutes was "a bit broken". Tinur's Hoptoad is 20 for 5 s, 5 magicka: vanilla's strength for half the time. Remmy first said 40, and chose 20 after the test of the landing (below). Its scroll is 10 for 300 s (was 25), Scroll of Ulm Juiceda's Feather 10 (was 12). The spell Ulms' Juicedaw's Feather keeps its 10 for 300 s.
 4. **Levitate:** 50, 100 and 220 for 5 s, for 20, 40 and 75 magicka (was 25, 50 and 100 for 10, 20 and 40). Wild Levitate stays 50 for 60 s and costs 80 (was 100). Claude had suggested 20, 40 and 60.
-5. **Paralyze gets "the same treatment" as Absorb Health** (Remmy; decision 45): you buy the spell to unlock the effect. Paralysis and Medusa's Gaze keep their effects and cost 125 magicka, 5,000 gold. The script gives enemies, creatures included, their own versions: Spider Touch for Paralysis, which was already the same (3 s by touch, 10 magicka), and the new Petrifying Gaze for Medusa's Gaze (8 s at range, 40). The name is Claude's.
+5. **Paralyze is for the player who saves up, and enemies have their own.** Remmy first asked for "the same treatment" as Absorb Health (decision 45): 125 magicka for the old effects. Later that morning Remmy gave both spells a job instead: "a solid Paralysis effect for 50 Magicka", and for Medusa's Gaze 150 magicka with "a strong area-of-effect", "a true "fight-ender" spell". The effects follow vanilla's formula (2 magicka per second by touch, half as much again at range, 1.5 per foot):
+   - Paralysis: 25 s by touch, exactly 50. 2,000 gold.
+   - Medusa's Gaze: 30 s in 50 ft. That would be 165, and Remmy wanted it rounded up in the player's favor. 6,000 gold. The split between seconds and feet is Claude's.
+   - The script gives enemies, creatures included, the short ones: Spider Touch for Paralysis (3 s by touch, 10 magicka) and the new Petrifying Gaze for Medusa's Gaze (8 s at range, 40). The name is Claude's.
 6. **Tamriel Rebuilt's two Jump spells** have their own numbers again, 10 to 30 for 3 s. *Why (Remmy):* "leave this vanilla". Only the tag is ESC's.
 
 *Known costs:*
 - **The landing after Hoptoad hurts.** Measured in OpenMW 0.51 with eight people who carried little: Jump 20 went 10 to 14 m up and cost 16 to 29 health. Jump 40 went 31 to 42 m up, and six of the eight died. A heavier load means a lower jump.
 - Celerity and the two Jump scrolls are an exception to "10 to 25% stronger than the spell" (decision 46).
-- **Cheaper ways to unlock Paralyze stay:** Flash Freeze (70 magicka, 2,800 gold) in ESC, and in Tamriel Rebuilt Living Statue and Mountain Wind (30), Poison Sting (15), Halt, Light that Holds and Dazzling Flourish (50). Claude left them alone, because Remmy had said no to the same change for Lifesteal.
-- Someone who has bought Paralysis or Medusa's Gaze before still has it, but needs 125 magicka to cast it.
-- Merchants who sell the two can't cast them in a fight any more.
+- **Paralyze is unlocked for 2,000 gold,** not 5,000, because Paralysis costs 50 magicka. In Tamriel Rebuilt it is cheaper still: Poison Sting 600 gold, Living Statue and Mountain Wind 1,200. Claude left those alone, because Remmy had said no to the same change for Lifesteal.
+- Someone who has bought Paralysis or Medusa's Gaze before still has it, but needs 50 or 150 magicka to cast it.
+- Merchants keep the spells they sell. One who sells Paralysis, has 50 magicka and gets into a fight with you can hold you for 25 s.
+- Medusa's Gaze hits everyone in its 50 ft but the caster, so also friends and people in the street.
+- The scrolls of Paralyze are shorter than the spells now (15 and 30 s on one target). They stay as they are.
 - There is no cheap first Levitate any more: the first one costs 20 magicka and 800 gold.
 - Great Levitate goes about 55 m in 5 s. If the time ends high up, you fall.

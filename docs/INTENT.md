@@ -344,6 +344,9 @@
 
 > "Apply the same treatment to "paralyze" that we applied to "absorb life."" (2026-12-31)
 
+> "Give it a solid Paralysis effect for 50 Magicka (ensure the effect value is rounded in line with vanilla game calculations).
+> Medusa's Gaze: 150 Magicka (give this a strong area-of-effect; improve round up its cost-efficiency based on vanilla calculations—a true "fight-ender" spell)." (2026-12-31, later: this one counts)
+
 > "beats a potion as intended, scrolls should be better than potions" (2026-12-22, about the Healing scroll)
 
 > A scroll should be "10%, 20%, or even 25% more powerful (depending on the specific spell) than its spell counterpart", with "a few specific exceptions" (2026-12-30)

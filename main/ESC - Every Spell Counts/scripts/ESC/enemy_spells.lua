@@ -125,14 +125,14 @@ return {
         } },
     },
 
-    -- The Absorb Health and Paralyze spells that merchants sell cost 125 magicka, because buying one unlocks the effect for spellmaking.
-    -- Nobody can cast that in a fight. So every enemy who knows one, creatures too, gets the second spell for it.
+    -- The Absorb Health spells that merchants sell cost 125 magicka, because buying one unlocks the effect for spellmaking.
+    -- Nobody can cast that in a fight. The Paralyze spells for sale cost 50 and 150 and hold you for 25 and 30 seconds, which would be your end. So every enemy who knows one, creatures too, gets the second spell for it.
     enemyVersion = {
         ['absorb health'] = 'esc_leeching_touch',
         ['absorb health [ranged]'] = 'esc_leeching_bolt',
         ['esc_blood_tithe'] = 'esc_leeching_bite',
         ['righteousness'] = 'esc_leeching_bite',
-        ['paralysis'] = 'spider touch', -- the same: 3 seconds by touch
+        ['paralysis'] = 'spider touch', -- 3 seconds by touch
         ["medusa's gaze"] = 'esc_petrifying_gaze',
     },
 

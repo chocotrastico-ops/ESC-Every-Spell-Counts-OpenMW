@@ -12023,22 +12023,22 @@
     "type": "Spell",
     "flags": "",
     "id": "medusa's gaze",
-    "name": "[IP2] Medusa's Gaze",
+    "name": "[IP2+] Medusa's Gaze",
     "effects": [
       {
         "magic_effect": "Paralyze",
         "skill": "None",
         "attribute": "None",
         "range": "OnTarget",
-        "area": 0,
-        "duration": 8,
+        "area": 50,
+        "duration": 30,
         "min_magnitude": 1,
         "max_magnitude": 1
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 125,
+      "cost": 150,
       "flags": ""
     }
   },
@@ -12281,14 +12281,14 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 3,
+        "duration": 25,
         "min_magnitude": 1,
         "max_magnitude": 1
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 125,
+      "cost": 50,
       "flags": ""
     }
   },

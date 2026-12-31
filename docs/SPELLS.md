@@ -376,8 +376,8 @@ The game sorts your spells by name, so the tag puts spells that do the same job 
 | [ILN] Night-Eye | Night Eye 20 for 300 s | Self | 4 | 28 | 160 |
 | [IM1] Charm Mortal | Charm 10 for 5 s | Target | 20 | 36 | 800 |
 | [IMT2] Charming Touch | Charm 20 for 5 s | Touch | 30 | 41 | 1,200 |
-| [IP2] Medusa's Gaze | Paralyze for 8 s | Target | 125 | 89 | 5,000 |
-| [IPT1] Paralysis | Paralyze for 3 s | Touch | 125 | 89 | 5,000 |
+| [IP2+] Medusa's Gaze | Paralyze for 30 s, area 50 | Target | 150 | 101 | 6,000 |
+| [IPT1] Paralysis | Paralyze for 25 s | Touch | 50 | 51 | 2,000 |
 | [IRC&] Rally Beast | Rally Creature 85 for 30 s, area 10 + Restore Fatigue 5 for 30 s, area 10 | Target | 15 | 34 | 600 |
 | [IRC&] Rally Creature | Rally Creature 85 for 30 s + Restore Fatigue 5 for 30 s | Target | 10 | 31 | 400 |
 | [IRH&] Rally Humanoid | Rally Humanoid 85 for 30 s + Restore Fatigue 5 for 30 s | Target | 10 | 31 | 400 |
