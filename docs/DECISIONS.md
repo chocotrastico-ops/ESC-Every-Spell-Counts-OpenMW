@@ -975,10 +975,11 @@ For ESC and all patches 0.28.0. The numbers are in DESIGN §15 and the tables, R
 **6. Cheap first spells.** Remmy's: First Barrier 3; Fire, Frost and Shock Barrier 2; every first resistance 3, Free Action and Vivec's Mercy included; Feather 4; Light 2; Night-Eye 4; Minor Fire Bite and Minor Frostbite 4 like Minor Shockbite, but no poisons. Claude's, included with Remmy's "Apply everything": Cure Poison, Vivec's Kiss, Fenrick's Doorjam, Poet's Whim and three Variable resistances 3; Telekinesis, Soul Trap by touch, Turn Undead, Seryn's Blessing, Strong Resist Poison and the eleven single bound items 4.
 
 *Known costs:*
-- A homemade spell costs about a sixth of the gold of a bought one, and some need less magicka too: 28 instead of 40 for a copy of Medusa's Gaze. Remmy knows and accepts it.
+- A homemade spell costs about a sixth of the gold of a bought one, and some need less magicka too: 28 instead of 40 for a copy of Medusa's Gaze. Remmy knew about the gold before the go.
+- Cheaper spells also make it cheaper to train their skills.
 - Enemies use Absorb Health and Paralyze later in a fight, because the AI multiplies by the base cost (DESIGN §2.16).
 - Items with these effects recharge as fast as in vanilla again, two to three times faster than before.
-- A vampire has Vampire Touch, and with it the effect for free. That stays as a perk.
+- A vampire has Vampire Touch, and with it the effect for free. Claude suggested keeping that as a perk; Remmy knew it before the go.
 - Tamriel Rebuilt's Lifesteal (60 magicka, 2,400 gold) and Amatarya's Repurposing (80) are cheaper ways to unlock the effect. Open: Remmy decides whether Lifesteal goes to 125 as well.
 - Enemies who only knew Righteousness (10 health) now have Leeching Bite (5-25), a little stronger.
 - Someone who has bought one of the four before still has it, but needs 125 magicka to cast it.
