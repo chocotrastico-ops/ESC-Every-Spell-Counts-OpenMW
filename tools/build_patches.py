@@ -87,6 +87,15 @@ PATCHES = [
                  for ours in ("absorb health [ranged]", "esc_blood_tithe", "righteousness")
                  for theirs in ("tr_m7_sigillahshock", "t_com_mys_lifesteal", "tr_m7_amataryaabsorb")
                  if (ours, theirs) != ("esc_blood_tithe", "tr_m7_amataryaabsorb")},
+              # and its two Paralyze spells too (decision 47)
+              **{("medusa's gaze", theirs): "ESC's costs 5,000 gold because it unlocks the effect"
+                 for theirs in ("tr_m3_dravaynparalyze", "tr_m7_baezaparalyze")},
+              **{("paralysis", theirs): "ESC's costs 5,000 gold because it unlocks the effect"
+                 for theirs in ("t_nor_des_mountainwind", "t_com_ilu_livingstatue", "tr_m3_dravaynparalyze",
+                                "tr_m7_baezaparalyze", "tr_m3_renasogalslight")},
+              **{pair: "TR's own numbers; Remmy: leave this vanilla (decision 47)" for pair in (
+                  ("t_com_alt_lightness", "tinur's hoptoad"), ("t_com_alt_jumping", "tinur's hoptoad"),
+                  ("t_com_alt_jumping", "t_com_alt_lightness"))},
           },
           dearer={"t_com_mys_lifesteal": "60 was set for ESC's old base cost; Remmy keeps it (decision 45)"}),
     Patch("Beware the Sixth House", "design-btsh.md", "BTSH", "Beware the Sixth House's spells with ESC's numbers",

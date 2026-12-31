@@ -83,9 +83,9 @@ return {
             { 50, "alad's caliginy" },
         } },
         { job = 'paralyze', school = 'illusion', rows = {
-            { 70, "medusa's gaze" },
+            { 70, 'esc_petrifying_gaze' },
             { 60, 'scrib_paralysis' },
-            { 50, 'paralysis' },
+            { 50, 'spider touch' },
         } },
         { job = 'silence', school = 'illusion', rows = {
             { 60, 'far silence' },
@@ -125,13 +125,15 @@ return {
         } },
     },
 
-    -- The Absorb Health spells that merchants sell cost 125 magicka, because buying one unlocks the effect for spellmaking.
+    -- The Absorb Health and Paralyze spells that merchants sell cost 125 magicka, because buying one unlocks the effect for spellmaking.
     -- Nobody can cast that in a fight. So every enemy who knows one, creatures too, gets the second spell for it.
     enemyVersion = {
         ['absorb health'] = 'esc_leeching_touch',
         ['absorb health [ranged]'] = 'esc_leeching_bolt',
         ['esc_blood_tithe'] = 'esc_leeching_bite',
         ['righteousness'] = 'esc_leeching_bite',
+        ['paralysis'] = 'spider touch', -- the same: 3 seconds by touch
+        ["medusa's gaze"] = 'esc_petrifying_gaze',
     },
 
     -- Enemies with a hand-written spell list keep it, except for these spells. They wasted their magicka on them instead

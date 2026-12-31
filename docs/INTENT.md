@@ -286,7 +286,7 @@
 
 > "u know what? 3 magika. spell useless" (2026-12-31, about First Barrier)
 
-*Claude: the quotes of 2026-12-31 replace "We will also nerf their base cost" and the wish to make Paralysis, Absorb Health and Invisibility dearer at the spellmaker.*
+*Claude: the quotes of 2026-12-31 also hold for Paralyze (decision 47). They replace "We will also nerf their base cost" and the wish to make Paralysis, Absorb Health and Invisibility dearer at the spellmaker.*
 
 ## 13. Sound
 
@@ -337,6 +337,10 @@
 > "The Soul Trap spell and its scroll version: Make the spell cost 2 magic and the scroll 5 gold." (2026-12-31)
 
 > "The Jump spell: A bit broken. 10 points in both the spell and the scroll is more than enough (it adjusts all the spells; I don't remember the exact numbers, but it's quite broken)." (2026-12-31)
+
+> "Okay, look—let's set the Jump spell to 5 seconds and the scrolls to a long duration." (2026-12-31)
+
+> "Apply the same treatment to "paralyze" that we applied to "absorb life."" (2026-12-31)
 
 > "beats a potion as intended, scrolls should be better than potions" (2026-12-22, about the Healing scroll)
 

@@ -238,7 +238,7 @@ def test_npcs(args, work: Path) -> bool:
           f"{unsure} of them checked less strictly (vampires, and people whom a script hides)")
     print(f"npcs: {len(lists)} merchants have a list in merchant_spells.lua, {len(set().union(*lists.values()))} spells in all")
     swapped = [line[8:] for line in lines if line.startswith("SWAPPED ")]
-    print(f"npcs: {'ok' if swapped else 'FAILED'}, creatures get the enemies' Absorb Health instead of the shop's: {', '.join(swapped) or 'none'}")
+    print(f"npcs: {'ok' if swapped else 'FAILED'}, creatures get the enemies' Absorb Health and Paralyze instead of the shop's: {', '.join(swapped) or 'none'}")
     for what, found in problems.items():
         print("".join(f"  {line}\n" for line in found[:20]), end="")
         print(f"npcs: {'FAILED' if found else 'ok'}, {len(found)} {what}")

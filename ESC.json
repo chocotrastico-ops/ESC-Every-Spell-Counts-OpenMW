@@ -6,7 +6,7 @@
     "file_type": "Esp",
     "author": "chocotrastico-ops",
     "description": "ESC - Every Spell Counts 0.29.1: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
-    "num_objects": 981,
+    "num_objects": 982,
     "masters": [
       [
         "Morrowind.esm",
@@ -7613,6 +7613,29 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "esc_petrifying_gaze",
+    "name": "[IP2] Petrifying Gaze",
+    "effects": [
+      {
+        "magic_effect": "Paralyze",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 8,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 40,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "esc_pyrolysis",
     "name": "[DHP4&] Pyrolysis",
     "effects": [
@@ -10613,13 +10636,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 5,
-        "min_magnitude": 100,
-        "max_magnitude": 100
+        "min_magnitude": 220,
+        "max_magnitude": 220
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 75,
       "flags": ""
     }
   },
@@ -11585,13 +11608,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 5,
-        "min_magnitude": 25,
-        "max_magnitude": 25
+        "min_magnitude": 50,
+        "max_magnitude": 50
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -12015,7 +12038,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 40,
+      "cost": 125,
       "flags": ""
     }
   },
@@ -12265,7 +12288,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 125,
       "flags": ""
     }
   },
@@ -14528,13 +14551,13 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 5,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "min_magnitude": 100,
+        "max_magnitude": 100
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 40,
       "flags": ""
     }
   },
@@ -15424,14 +15447,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 300,
-        "min_magnitude": 10,
-        "max_magnitude": 10
+        "duration": 5,
+        "min_magnitude": 40,
+        "max_magnitude": 40
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -16898,7 +16921,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 100,
+      "cost": 80,
       "flags": ""
     }
   },

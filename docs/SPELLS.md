@@ -127,11 +127,11 @@ The game sorts your spells by name, so the tag puts spells that do the same job 
 | [AS5] Fourth Barrier | Shield 40 for 60 s | Self | 20 | 36 | 800 |
 | [AS6] Fifth Barrier | Shield 50 for 60 s | Self | 25 | 39 | 1,000 |
 | [AS7] Sixth Barrier | Shield 60 for 60 s | Self | 30 | 41 | 1,200 |
-| [AVJ] Tinur's Hoptoad | Jump 10 for 300 s | Self | 10 | 31 | 400 |
-| [AVL1] Levitate | Levitate 25 for 5 s | Self | 10 | 31 | 400 |
-| [AVL2] Strong Levitate | Levitate 50 for 5 s | Self | 20 | 36 | 800 |
-| [AVL3] Great Levitate | Levitate 100 for 5 s | Self | 40 | 46 | 1,600 |
-| [AVL~] Wild Levitate | Levitate 50 for 60 s | Self | 100 | 76 | 4,000 |
+| [AVJ] Tinur's Hoptoad | Jump 40 for 5 s | Self | 5 | 29 | 200 |
+| [AVL1] Levitate | Levitate 50 for 5 s | Self | 20 | 36 | 800 |
+| [AVL2] Strong Levitate | Levitate 100 for 5 s | Self | 40 | 46 | 1,600 |
+| [AVL3] Great Levitate | Levitate 220 for 5 s | Self | 75 | 64 | 3,000 |
+| [AVL~] Wild Levitate | Levitate 50 for 60 s | Self | 80 | 66 | 3,200 |
 | [AVS] Slowfall | Slow Fall 5 for 300 s | Self | 10 | 31 | 400 |
 | [AWB1] Vivec's Kiss | Water Breathing for 60 s | Self | 3 | 28 | 120 |
 | [AWB2] Water Breathing | Water Breathing for 300 s | Self | 10 | 31 | 400 |
@@ -376,8 +376,8 @@ The game sorts your spells by name, so the tag puts spells that do the same job 
 | [ILN] Night-Eye | Night Eye 20 for 300 s | Self | 4 | 28 | 160 |
 | [IM1] Charm Mortal | Charm 10 for 5 s | Target | 20 | 36 | 800 |
 | [IMT2] Charming Touch | Charm 20 for 5 s | Touch | 30 | 41 | 1,200 |
-| [IP2] Medusa's Gaze | Paralyze for 8 s | Target | 40 | 46 | 1,600 |
-| [IPT1] Paralysis | Paralyze for 3 s | Touch | 10 | 31 | 400 |
+| [IP2] Medusa's Gaze | Paralyze for 8 s | Target | 125 | 89 | 5,000 |
+| [IPT1] Paralysis | Paralyze for 3 s | Touch | 125 | 89 | 5,000 |
 | [IRC&] Rally Beast | Rally Creature 85 for 30 s, area 10 + Restore Fatigue 5 for 30 s, area 10 | Target | 15 | 34 | 600 |
 | [IRC&] Rally Creature | Rally Creature 85 for 30 s + Restore Fatigue 5 for 30 s | Target | 10 | 31 | 400 |
 | [IRH&] Rally Humanoid | Rally Humanoid 85 for 30 s + Restore Fatigue 5 for 30 s | Target | 10 | 31 | 400 |
