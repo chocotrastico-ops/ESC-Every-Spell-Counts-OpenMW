@@ -37,7 +37,7 @@ from build_esc import MAIN, PLUGIN_NAME, ROOT, canonical, find_converter, run_co
 from gen_npc_spell_data import to_json
 from make_spell_list import effects_and_range
 from sync_spells import (
-    CREATURE_STATS, FOR_SALE, SPELL_VALUE_MULT, build_creatures, build_name_index, effect_text, parse_effect, read_creatures, read_economy,
+    CREATURE_STATS, FOR_SALE, SPELL_VALUE_MULT, build_creatures, build_name_index, effect_text, parse_effect, read_creatures,
     same_effect,
 )
 
@@ -60,6 +60,7 @@ class Patch:
     intro: str
     for_sale: bool = False  # the balance checks and the gold column are only for spells that a player can buy
     worse_copies: dict = field(default_factory=dict)  # (worse, better) -> why: the other mod's idea comes first (Remmy)
+    dearer: dict = field(default_factory=dict)  # spell -> why it may cost more than its homemade version
     add_on: str = ""  # an optional plugin of the mod: the patch holds its spells and creatures, but doesn't need it (decision 36)
     esc_first: bool = False  # ESC's design comes first, so the other mod's effects may change (Remmy, decisions 26 and 33)
 
@@ -81,7 +82,13 @@ PATCHES = [
               ("dispel", "t_com_mys_removeenchantment"): "Remove Enchantment is only Dispel 100, so it is a twin",
               ("t_com_mys_removeenchantment", "dispel"): "the same twin",
               ("slowfall", "t_com_alt_fuchongentledescent"): "a lower Slow Fall falls faster, which isn't worse",
-          }),
+              # ESC's four Absorb Health spells cost 125 on purpose (decision 45)
+              **{(ours, theirs): "ESC's costs 5,000 gold because it unlocks the effect"
+                 for ours in ("absorb health [ranged]", "esc_blood_tithe", "righteousness")
+                 for theirs in ("tr_m7_sigillahshock", "t_com_mys_lifesteal", "tr_m7_amataryaabsorb")
+                 if (ours, theirs) != ("esc_blood_tithe", "tr_m7_amataryaabsorb")},
+          },
+          dearer={"t_com_mys_lifesteal": "60 was set for ESC's old base cost; Remmy hasn't decided on a new one (decision 45)"}),
     Patch("Beware the Sixth House", "design-btsh.md", "BTSH", "Beware the Sixth House's spells with ESC's numbers",
           "The {count} spells of the ash creatures, the Ash Vampires and Dagoth Ur",
           esc_first=True),
@@ -137,7 +144,6 @@ def sync(patch: Patch, design: Path, data: Path, converter: str) -> None:
                 elif rec["type"] == "MagicEffect":
                     base_costs[rec["effect_id"]] = rec["data"]["base_cost"]
     index = build_name_index(list(base_costs))
-    base_costs |= {name.replace(" ", ""): esc for name, (_, esc) in read_economy(design)[1].items()}
 
     in_npc_table = {i.lower() for i in re.findall(r'id = "([^"]+)"', NPC_TABLE.read_text(encoding="utf-8"))}
     names = ["Spell", "Effect", "Range", "Magicka", *(["Gold"] if patch.for_sale else []), "Why"]
@@ -179,7 +185,8 @@ def sync(patch: Patch, design: Path, data: Path, converter: str) -> None:
     sold = {i.lower() for ids in json.loads(FOR_SALE.read_text(encoding="utf-8")).values() for i in ids}
     if patch.for_sale:
         errors += balance_checks.check([r for r in esc_spells() if r["id"].lower() in sold] + records, base_costs,
-                                       balance_checks.WORSE_COPIES | patch.worse_copies)
+                                       balance_checks.WORSE_COPIES | patch.worse_copies,
+                                       balance_checks.DEARER_THAN_HOMEMADE | patch.dearer)
     records.sort(key=lambda r: r["id"].lower())
     count, creature_rows = len(records), read_creatures(design / patch.table)
     if patch.add_on:  # ESC's version of a creature comes first; the add-on has the rest

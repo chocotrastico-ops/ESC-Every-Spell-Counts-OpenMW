@@ -2,6 +2,22 @@
 
 Notable project and release changes are recorded here.
 
+## 0.28.0 — Vanilla spellmaking, and something to spend gold on (2026-12-31)
+
+Decision 45. ESC, the installer and all patches are 0.28.0. **Update ESC and its patches together.**
+
+- **ESC works with mods that change how spells look.** It no longer changes the magic effects Paralyze, Absorb Health and Invisibility.
+- **Spellmaking is vanilla again,** in magicka and in gold.
+- **Spells cost twice as much gold in shops:** magicka × 40 (was × 20, vanilla × 10).
+- **Absorb Health is expensive to unlock:** Absorb Health, its ranged version, Blood Tithe and Righteousness cost 125 magicka and 5,000 gold each. Buy one, then make your own. **If you already know one, you need 125 magicka to cast it now.**
+- **Enemies have their own Absorb Health spells:** Leeching Bite, Leeching Touch and Leeching Bolt. Creatures of other mods get them too.
+- **Vampire Touch is stronger:** 20-40 health (was 10-30) for 8 magicka, and it never fails.
+- **Elemental shields give back 50% of their strength as damage** (was 60%).
+- **Many first spells are cheaper to cast:**
+  - 2 magicka: Light (was 5), Fire, Frost and Shock Barrier (were 3).
+  - 3 magicka: First Barrier (was 5), Resist Fire, Frost and Shock (were 4), Free Action (was 5), Vivec's Mercy (was 10), Cure Poison, Vivec's Kiss, Fenrick's Doorjam, Poet's Whim, Variable Resist Fire, Frost and Shock (were 5).
+  - 4 magicka: Feather, Night-Eye (was 10), Minor Fire Bite, Minor Frostbite, Telekinesis, Soul Trap by touch, Turn Undead, Seryn's Blessing, Strong Resist Poison and all single bound items (were 5).
+
 ## 0.27.0 — Spells sorted by what they do (2026-12-30)
 
 Decisions 42, 43 and 44. ESC, the installer and all patches are 0.27.0. **Update ESC and its patches together,** or your list shows two kinds of tags.

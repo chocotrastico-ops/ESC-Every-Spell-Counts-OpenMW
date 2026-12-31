@@ -110,9 +110,8 @@ return {
 
         -- Mysticism
         { job = 'drain life', school = 'mysticism', minor = true, rows = {
-            { 50, 'absorb health', 'absorb health [ranged]' },
-            { 40, 'esc_blood_tithe' }, -- ESC's own, between the other two
-            { 35, 'righteousness' },
+            { 50, 'esc_leeching_touch', 'esc_leeching_bolt' }, -- the second is ranged
+            { 35, 'esc_leeching_bite' },
         } },
         { job = 'remove effects', school = 'mysticism', rows = {
             { 40, 'dispel' },
@@ -124,6 +123,15 @@ return {
             { 50, 'hearth heal' },
             { 35, "balyna's perfect balm", "mother's kiss", "veloth's grace", "troll's blood" },
         } },
+    },
+
+    -- The Absorb Health spells that merchants sell cost 125 magicka, because buying one unlocks the effect for spellmaking.
+    -- Nobody can cast that in a fight. So every enemy who knows one, creatures too, gets the second spell for it.
+    enemyVersion = {
+        ['absorb health'] = 'esc_leeching_touch',
+        ['absorb health [ranged]'] = 'esc_leeching_bolt',
+        ['esc_blood_tithe'] = 'esc_leeching_bite',
+        ['righteousness'] = 'esc_leeching_bite',
     },
 
     -- Enemies with a hand-written spell list keep it, except for these spells. They wasted their magicka on them instead

@@ -20,8 +20,9 @@ design-creature-spells.md also lists the creatures that get another spell or mor
 design-scrolls.md holds the scrolls. A new effect becomes an Enchanting record, a new name or
 price a Book record; what a scroll keeps from vanilla is left out (decision 12).
 
-economy.md in the same folder adds the game settings and the effect base costs whose
-ESC value differs from vanilla (decision 9), and the price and weight of the antidotes (decision 28).
+economy.md in the same folder adds the game settings whose ESC value differs from vanilla
+(decision 9), and the price and weight of the antidotes (decision 28). Magic effect records are never
+changed: they also hold the visual effects, which other mods replace (decision 45).
 
 Before writing, every table row's "Vanilla" column is re-created from the masters and
 compared, so a table that no longer matches the game data is caught.
@@ -67,7 +68,7 @@ DESCRIPTION = (
     "OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too."
 )
 
-SPELL_VALUE_MULT = 20  # fSpellValueMult in economy.md; main() checks that they agree
+SPELL_VALUE_MULT = 40  # fSpellValueMult in economy.md; main() checks that they agree
 BANDS = [(10, "Novice"), (46, "Apprentice"), (96, "Journeyman"), (146, "Expert")]
 RANGES = {"Self": "OnSelf", "Touch": "OnTouch", "Target": "OnTarget"}
 RANGE_NAMES = {v: k for k, v in RANGES.items()}
@@ -219,27 +220,24 @@ def read_tables(folder: Path) -> list[dict]:
     return rows
 
 
-def read_economy(folder: Path) -> tuple[dict[str, tuple[float, float]], dict[str, tuple[float, float]]]:
-    """economy.md's two tables, name -> (vanilla, ESC): game settings and effect base costs."""
+def read_settings(folder: Path) -> dict[str, tuple[float, float]]:
+    """economy.md's table of game settings, name -> (vanilla, ESC)."""
     settings: dict[str, tuple[float, float]] = {}
-    base_costs: dict[str, tuple[float, float]] = {}
-    current = None
+    in_table = False
     for line in (folder / "economy.md").read_text(encoding="utf-8").splitlines():
         if line.startswith("| Setting | Vanilla | ESC |"):
-            current = settings
-        elif line.startswith("| Effect | Vanilla base cost | ESC |"):
-            current = base_costs
+            in_table = True
         elif not line.startswith("|"):
-            current = None
-        elif current is not None and not line.startswith("|---"):
+            in_table = False
+        elif in_table and not line.startswith("|---"):
             name, vanilla, esc = [c.strip() for c in line.strip().strip("|").split("|")][:3]
             m = re.match(r"\**(\d+(?:\.\d+)?)\**(?: |$)", esc)
-            if m is None or name in current:
+            if m is None or name in settings:
                 raise ValueError(f"economy.md: cannot read row {line[:80]!r}")
-            current[name] = (float(vanilla), float(m[1]))
-    if not settings or not base_costs:
-        raise ValueError("economy.md: the game settings or base cost table is missing")
-    return settings, base_costs
+            settings[name] = (float(vanilla), float(m[1]))
+    if not settings:
+        raise ValueError("economy.md: the table of game settings is missing")
+    return settings
 
 
 def build_potions(path: Path, potions: dict[str, dict], errors: list[str]) -> list[dict]:
@@ -504,11 +502,11 @@ def main() -> int:
 
     records.sort(key=lambda r: r["id"])  # tes3conv's own order, so the build round-trip matches
 
-    # Game settings and effect base costs: the master's whole record with one number changed.
-    settings, base_costs = read_economy(args.design)
+    # Game settings: the master's whole record with one number changed.
+    settings = read_settings(args.design)
     if settings.get("fSpellValueMult", (0, 0))[1] != SPELL_VALUE_MULT:
         errors.append(f"economy.md: fSpellValueMult is not {SPELL_VALUE_MULT}; update SPELL_VALUE_MULT too")
-    new_settings, new_effects = [], []
+    new_settings = []
     for name, (vanilla, esc) in settings.items():
         rec = gmst.get(name)
         if rec is None or float(rec["value"]["data"]) != vanilla:
@@ -516,14 +514,7 @@ def main() -> int:
         elif esc != vanilla:
             number = type(rec["value"]["data"])(esc)
             new_settings.append(dict(rec, value=dict(rec["value"], data=number)))
-    for name, (vanilla, esc) in base_costs.items():
-        rec = mgef.get(name.replace(" ", ""))
-        if rec is None or float(rec["data"]["base_cost"]) != vanilla:
-            errors.append(f"economy.md: base cost of {name} is not {vanilla:g} in the masters")
-        elif esc != vanilla:
-            new_effects.append(dict(rec, data=dict(rec["data"], base_cost=esc)))
     costs = {me: rec["data"]["base_cost"] for me, rec in mgef.items()}
-    costs.update({name.replace(" ", ""): esc for name, (_, esc) in base_costs.items()})
     sold = [r for r in records if design[r["id"].lower()]["sold"]]
     errors += balance_checks.check(sold, costs)
     scroll_rows = read_scrolls(args.design / "design-scrolls.md")
@@ -543,8 +534,7 @@ def main() -> int:
         return 1
 
     new_settings.sort(key=lambda r: r["id"])
-    new_effects.sort(key=lambda r: effect_ids.index(r["effect_id"]))
-    records = new_settings + new_effects + records + new_creatures + new_enchantments + new_books + new_potions
+    records = new_settings + records + new_creatures + new_enchantments + new_books + new_potions
 
     header = {
         "type": "Header", "flags": "", "version": 1.3, "file_type": "Esp",
@@ -566,7 +556,7 @@ def main() -> int:
         SCROLL_GROUPS.write_text(json.dumps(groups, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{args.output.name}: {changed} designed spells, {len(new_books)} scroll names and prices, "
           f"{len(new_enchantments)} scroll effects, {len(new_settings)} game settings, "
-          f"{len(new_effects)} effect base costs, {len(new_creatures)} creatures, {len(new_potions)} potions, {len(records)} records.")
+          f"{len(new_creatures)} creatures, {len(new_potions)} potions, {len(records)} records.")
     return 0
 
 

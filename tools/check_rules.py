@@ -162,12 +162,7 @@ def check(records: Any) -> tuple[list[str], Counter[str]]:
             if not isinstance(value, (int, float)) or isinstance(value, bool) or value <= 0:
                 errors.append(f"GameSetting {record_id!r}: value must be a number above 0; found {value!r}.")
         elif record_type == "MagicEffect":
-            value = record.get("data", {}).get("base_cost")
-            if not isinstance(value, (int, float)) or isinstance(value, bool) or value <= 0:
-                errors.append(f"MagicEffect {record_id!r}: base_cost must be a number above 0; found {value!r}.")
-            for field in ("icon", "texture", "description"):
-                if not record.get(field):
-                    errors.append(f"MagicEffect {record_id!r}: {field} is empty; the plugin replaces the whole record.")
+            errors.append(f"MagicEffect {record_id!r}: it would undo mods that change the look of spells (docs/DECISIONS.md, decision 45).")
         else:
             errors.append(f"Unexpected record type {record_type!r} ({record_id!r}).")
 
