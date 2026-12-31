@@ -338,6 +338,8 @@
 
 > "The Jump spell: A bit broken. 10 points in both the spell and the scroll is more than enough (it adjusts all the spells; I don't remember the exact numbers, but it's quite broken)." (2026-12-31)
 
+> "[soul trap] (spell) 30 [seconds] duration as 60 is overkill and feels (but is not) overpower" (2026-12-31)
+
 > "Okay, look—let's set the Jump spell to 5 seconds and the scrolls to a long duration." (2026-12-31)
 
 > "Apply the same treatment to "paralyze" that we applied to "absorb life."" (2026-12-31)

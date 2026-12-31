@@ -422,7 +422,7 @@ The game sorts your spells by name, so the tag puts spells that do the same job 
 | [MN1] Almalexia's Grace | Dispel 50% | Self | 5 | 29 | 200 |
 | [MN2] Dispel | Dispel 100% | Self | 10 | 31 | 400 |
 | [MNR1] Purge Magic | Dispel 50% | Target | 5 | 29 | 200 |
-| [MOT] Soul Trap | Soul Trap for 60 s | Touch | 2 | 27 | 80 |
+| [MOT] Soul Trap | Soul Trap for 30 s | Touch | 2 | 27 | 80 |
 | [MP] Demoralize Humanoid | Demoralize Humanoid 85 for 10 s | Target | 20 | 36 | 800 |
 | [MPT] Demoralizing Touch | Demoralize Humanoid 85 for 10 s | Touch | 15 | 34 | 600 |
 | [MSA1] Spell Absorption | Spell Absorption 3% for 300 s | Self | 2 | 27 | 80 |
