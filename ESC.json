@@ -5,7 +5,7 @@
     "version": 1.3,
     "file_type": "Esp",
     "author": "chocotrastico-ops",
-    "description": "ESC - Every Spell Counts 0.27.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
+    "description": "ESC - Every Spell Counts 0.28.0: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
     "num_objects": 975,
     "masters": [
       [
@@ -28,16 +28,7 @@
     "id": "fElementalShieldMult",
     "value": {
       "type": "Float",
-      "data": 0.6
-    }
-  },
-  {
-    "type": "GameSetting",
-    "flags": "",
-    "id": "fSpellMakingValueMult",
-    "value": {
-      "type": "Float",
-      "data": 30.0
+      "data": 0.5
     }
   },
   {
@@ -46,94 +37,7 @@
     "id": "fSpellValueMult",
     "value": {
       "type": "Float",
-      "data": 20.0
-    }
-  },
-  {
-    "type": "MagicEffect",
-    "flags": "",
-    "effect_id": "Invisibility",
-    "icon": "s\\Tx_S_invisible.tga",
-    "texture": "vfx_greenball.tga",
-    "bolt_sound": "",
-    "cast_sound": "",
-    "hit_sound": "",
-    "area_sound": "",
-    "cast_visual": "VFX_IllusionCast",
-    "bolt_visual": "VFX_IllusionBolt",
-    "hit_visual": "VFX_IllusionHit",
-    "area_visual": "VFX_IllusionArea",
-    "description": "This effect conceals the presence of the subject from observers. If the subject attacks, speaks, or activates an object, the effect is dispelled. This magnitude of this effect is not variable; the subject is always 100% invisible.",
-    "data": {
-      "school": "Illusion",
-      "base_cost": 40.0,
-      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
-      "color": [
-        0,
-        242,
-        188
-      ],
-      "speed": 1.0,
-      "size": 1.0,
-      "size_cap": 50.0
-    }
-  },
-  {
-    "type": "MagicEffect",
-    "flags": "",
-    "effect_id": "Paralyze",
-    "icon": "s\\Tx_S_paralyse.tga",
-    "texture": "vfx_greenglow.tga",
-    "bolt_sound": "",
-    "cast_sound": "",
-    "hit_sound": "",
-    "area_sound": "",
-    "cast_visual": "VFX_IllusionCast",
-    "bolt_visual": "VFX_IllusionBolt",
-    "hit_visual": "VFX_IllusionHit",
-    "area_visual": "VFX_IllusionArea",
-    "description": "This effect renders the target unable to move.  This effect has no magnitude, only duration.",
-    "data": {
-      "school": "Illusion",
-      "base_cost": 80.0,
-      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
-      "color": [
-        0,
-        128,
-        64
-      ],
-      "speed": 1.0,
-      "size": 1.0,
-      "size_cap": 50.0
-    }
-  },
-  {
-    "type": "MagicEffect",
-    "flags": "",
-    "effect_id": "AbsorbHealth",
-    "icon": "s\\Tx_S_Ab_Health.tga",
-    "texture": "vfx_myst_flare01.tga",
-    "bolt_sound": "Restoration Bolt",
-    "cast_sound": "Restoration Cast",
-    "hit_sound": "Restoration Hit",
-    "area_sound": "Restoration Area",
-    "cast_visual": "VFX_MysticismCast",
-    "bolt_visual": "VFX_MysticismBolt",
-    "hit_visual": "VFX_MysticismHit",
-    "area_visual": "VFX_MysticismArea",
-    "description": "This effect transfers health from the victim to the caster, injuring the victim and vitalizing the caster. The caster may exceed his maximum health for the duration. When the effect ends, the caster loses the borrowed health, and the victim regains lost health.",
-    "data": {
-      "school": "Mysticism",
-      "base_cost": 24.0,
-      "flags": "ALLOW_SPELLMAKING | ALLOW_ENCHANTING",
-      "color": [
-        255,
-        223,
-        255
-      ],
-      "speed": 1.0,
-      "size": 1.0,
-      "size_cap": 50.0
+      "data": 40.0
     }
   },
   {
@@ -712,7 +616,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 30,
+      "cost": 125,
       "flags": ""
     }
   },
@@ -735,7 +639,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 20,
+      "cost": 125,
       "flags": ""
     }
   },
@@ -1722,7 +1626,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -1745,7 +1649,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -1768,7 +1672,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -1791,7 +1695,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": "PC_START_SPELL"
     }
   },
@@ -1814,7 +1718,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -1837,7 +1741,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -1860,7 +1764,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -1883,7 +1787,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -1906,7 +1810,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -1929,7 +1833,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -1952,7 +1856,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -2807,7 +2711,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -5026,7 +4930,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 125,
       "flags": ""
     }
   },
@@ -7287,6 +7191,75 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "esc_leeching_bite",
+    "name": "[MBHT1] Leeching Bite",
+    "effects": [
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 5,
+        "max_magnitude": 25
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_leeching_bolt",
+    "name": "[MBH2] Leeching Bolt",
+    "effects": [
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTarget",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 5,
+        "max_magnitude": 15
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 20,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "esc_leeching_touch",
+    "name": "[MBHT2] Leeching Touch",
+    "effects": [
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 5,
+        "max_magnitude": 40
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 30,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "esc_lesser_fire_bite",
     "name": "[DHFT2] Lesser Fire Bite",
     "effects": [
@@ -8666,7 +8639,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -8712,7 +8685,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -8827,7 +8800,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 3,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -8860,7 +8833,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": "PC_START_SPELL"
     }
   },
@@ -9051,7 +9024,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -9512,7 +9485,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -9660,7 +9633,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 3,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -9838,7 +9811,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -11641,7 +11614,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -12111,7 +12084,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -12315,7 +12288,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -12835,7 +12808,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 4,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -12858,7 +12831,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 4,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -12950,7 +12923,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 4,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -13180,7 +13153,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 125,
       "flags": ""
     }
   },
@@ -13417,7 +13390,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -13690,7 +13663,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 3,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -13713,7 +13686,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 3,
+      "cost": 2,
       "flags": ""
     }
   },
@@ -14068,7 +14041,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -14722,7 +14695,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -15320,7 +15293,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -15800,7 +15773,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 4,
       "flags": ""
     }
   },
@@ -15835,6 +15808,29 @@
       "spell_type": "Spell",
       "cost": 35,
       "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
+    "id": "vampire touch",
+    "name": "[MBHT] Vampire Touch",
+    "effects": [
+      {
+        "magic_effect": "AbsorbHealth",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 0,
+        "min_magnitude": 20,
+        "max_magnitude": 40
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 8,
+      "flags": "ALWAYS_SUCCEEDS"
     }
   },
   {
@@ -15902,7 +15898,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -15925,7 +15921,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -15994,7 +15990,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -16201,7 +16197,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 5,
+      "cost": 3,
       "flags": ""
     }
   },
@@ -16224,7 +16220,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 10,
+      "cost": 3,
       "flags": ""
     }
   },

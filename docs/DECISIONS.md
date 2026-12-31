@@ -91,7 +91,7 @@ The plugin holds only the spells in the tables. The other vanilla auto-calc spel
 
 ## 9. Economy by game settings and base costs, no scripts (2026-12-21)
 
-Shop prices double (`fSpellValueMult` 20), spellmaking gold goes up (`fSpellMakingValueMult` 10; 30 since decision 11), and Paralyze, Absorb Health and Invisibility get higher base costs. Details in DESIGN.md §15.
+Shop prices double (`fSpellValueMult` 20), spellmaking gold goes up (`fSpellMakingValueMult` 10; 30 since decision 11), and Paralyze, Absorb Health and Invisibility get higher base costs. Details in DESIGN.md §15. **Replaced by decision 45,** except for the idea that shop prices do the work: spellmaking is vanilla again.
 
 *Why (Remmy):* "A large part of the balance is progression. We will indirectly nerf powerful spells". And: "It's not that they're overpowered—it's just that they're actually worth buying now."
 
@@ -119,7 +119,7 @@ Remmy made Claude project director for one plan and approved it as a whole. It c
 - **Burden is a short pin** (10-15 s instead of 30). An overloaded foe can't move at all, and enemies cast it on you too.
 - **Vitality and Powerwell are no longer traps.** Vitality killed an NPC at 30 health when it ended; now it is smaller and lasts 300 s. Powerwell cost more than it gave; now it is a real loan.
 - **Drain and Absorb attributes:** 20 for 60 s, at half the price or less. *Why (Remmy's own test):* "why would anyone use one of these spells instead of just casting a damage spell... twice?" This replaces "10 for 40 magicka".
-- **Spellmaking gold × 30** (it was × 10, from decision 9). At × 10 a homemade spell cost half the gold of the shop's, against 70% in vanilla.
+- **Spellmaking gold × 30** (it was × 10, from decision 9; vanilla again since decision 45). At × 10 a homemade spell cost half the gold of the shop's, against 70% in vanilla.
 - **Blessed Touch can fail**, like every other spell for sale.
 - **Two rules are checked on every build:** no spell for sale is a worse copy of another, and none costs over 1 magicka more than its homemade version (`tools/balance_checks.py`).
 
@@ -758,7 +758,7 @@ For ESC and all patches 0.23.0. Remmy designed this in a shared document, correc
 
 **Protection has two jobs.** Resistances prepare you for a dungeon and last 5 or 10 minutes. Elemental shields hurt whoever hits you, for 60 s. *Why (Remmy):* the shields were "just a worse version of the elemental resistance spells".
 
-- **Elemental shields** are weaker and much cheaper, and `fElementalShieldMult` goes from 0.1 to 0.6. Claude suggested 0.5; Remmy chose 60%.
+- **Elemental shields** are weaker and much cheaper, and `fElementalShieldMult` goes from 0.1 to 0.6. Claude suggested 0.5; Remmy chose 60% (0.5 since decision 45).
 - **Resistances** add up to 90% for an element, 45% for magicka and 125% for poison. Two steps were enough to be immune before.
 - **Barriers** keep their armor for about half the magicka, except Shield (5) and the First Barrier (10).
 
@@ -957,3 +957,30 @@ For ESC and all patches 0.27.0. `[DF1] Minor Flamebolt` is now `[DHF1] Minor Fla
 - An old patch with the new ESC, or the other way round, shows both kinds of tags.
 
 **Rejected:** *one letter per effect, handed out in family order* (the same list and at most 4 characters, but most letters would mean nothing, nobody could see the family, and Destruction would use 23 of the 26); *Demoralize Humanoid under Illusion* (its tag would name the wrong skill).
+
+## 45. Spellmaking is vanilla again, prices do the work, first spells are cheaper (2026-12-31)
+
+For ESC and all patches 0.28.0. The numbers are in DESIGN §15 and the tables, Remmy's words in INTENT §12.
+
+**1. ESC changes no magic effect records any more.** The base costs of Paralyze (80), Absorb Health (24) and Invisibility (40) are vanilla's again: 40, 8 and 20. *Why (Remmy):* "changing this record makes the mod incompatible with mods that change the visual effects of spells. It's unnecessary; let's not mess with spellmaking balance." The gold price of spellmaking is vanilla's too (× 7, was × 30). The build refuses magic effect records from now on.
+
+**2. Spells cost magicka × 40 in shops** (was × 20). *Why (Remmy):* they "are underpriced, especially considering that they're actually useful now", and "you often don't know what to do with all that gold". Remmy's first idea was × 50, which then looked "a bit expensive".
+
+**3. The four Absorb Health spells for sale cost 125 magicka, 5,000 gold.** You need to know an effect to use it in your own spells, so the price is for that. Remmy first said 250 magicka, at × 40 that is 10,000 gold, and then called 5,000 gold reasonable. Claude took 125 for that reason. Their effects didn't change.
+
+**4. Enemies get versions they can cast.** Leeching Touch (5-40, 30 magicka), Leeching Bite (5-25, 15) and Leeching Bolt (5-15 at range, 20) do what the old four did, and nobody sells them. The script swaps them for whoever doesn't sell spells, creatures included. Vampire Touch is 20-40 for 8 magicka and never fails, "cheap and effective". Names and numbers are Claude's, shown to Remmy before the go.
+
+**5. Elemental shields give back half of their strength** (was 60%), an easier number to remember.
+
+**6. Cheap first spells.** Remmy's: First Barrier 3; Fire, Frost and Shock Barrier 2; every first resistance 3, Free Action and Vivec's Mercy included; Feather 4; Light 2; Night-Eye 4; Minor Fire Bite and Minor Frostbite 4 like Minor Shockbite, but no poisons. Claude's, included with Remmy's "Apply everything": Cure Poison, Vivec's Kiss, Fenrick's Doorjam, Poet's Whim and three Variable resistances 3; Telekinesis, Soul Trap by touch, Turn Undead, Seryn's Blessing, Strong Resist Poison and the eleven single bound items 4.
+
+*Known costs:*
+- A homemade spell costs about a sixth of the gold of a bought one, and some need less magicka too: 28 instead of 40 for a copy of Medusa's Gaze. Remmy knows and accepts it.
+- Enemies use Absorb Health and Paralyze later in a fight, because the AI multiplies by the base cost (DESIGN §2.16).
+- Items with these effects recharge as fast as in vanilla again, two to three times faster than before.
+- A vampire has Vampire Touch, and with it the effect for free. That stays as a perk.
+- Tamriel Rebuilt's Lifesteal (60 magicka, 2,400 gold) and Amatarya's Repurposing (80) are cheaper ways to unlock the effect. Open: Remmy decides whether Lifesteal goes to 125 as well.
+- Enemies who only knew Righteousness (10 health) now have Leeching Bite (5-25), a little stronger.
+- Someone who has bought one of the four before still has it, but needs 125 magicka to cast it.
+
+**Left out:** the second rework of the scrolls. Remmy parked it for now. **Idea for later (Remmy):** people give you spells when you finish quests of the Mages Guild.

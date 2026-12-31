@@ -6,7 +6,7 @@ A mistake there doesn't stop the game. An enemy or a merchant just lacks a spell
 Both: only known parts, small letters, no ID twice in a list, and every spell exists (in ESC.json, or in
 npc_spell_data.lua for those that ESC leaves vanilla).
 enemy_spells.lua: the schools are real, every job has its own name, its rows go from the highest skill to the
-lowest, and no enemy gets a curse (docs/DECISIONS.md, decision 29).
+lowest, and no enemy gets a curse (docs/DECISIONS.md, decision 29) or an Absorb Health spell from a shop (decision 45).
 merchant_spells.lua: every spell is in tools/spells_for_sale.json, so the balance checks and docs/SPELLS.md know it.
 
 Not checked, because it needs the game's master files: whether a merchant exists and sells spells. The script names
@@ -79,7 +79,7 @@ def is_number(value) -> bool:
 
 def check_enemies(table: dict, known: set[str]) -> list[str]:
     file = "enemy_spells.lua"
-    errors = parts(file, table, {"costLimit", "beforePoison", "jobs", "handWritten"})
+    errors = parts(file, table, {"costLimit", "beforePoison", "jobs", "enemyVersion", "handWritten"})
     if errors:
         return errors
     if not is_number(table["costLimit"]) or not 0 < table["costLimit"] <= 1:
@@ -106,6 +106,14 @@ def check_enemies(table: dict, known: set[str]) -> list[str]:
             before = row[0]
             errors += ids(f"{where}, skill {row[0]}", row[1:], known)
             errors += [f"{where}, skill {row[0]}: '{i}' is a curse" for i in row[1:] if "curse" in str(i).lower()]
+            errors += [f"{where}, skill {row[0]}: '{i}' is in enemyVersion" for i in row[1:] if i in table["enemyVersion"]]
+
+    where = f"{file}, enemyVersion"
+    errors += ids(where, list(table["enemyVersion"]), known)
+    for other in dict.fromkeys(table["enemyVersion"].values()):
+        errors += ids(where, [other], known)
+        if other in table["enemyVersion"]:
+            errors.append(f"{where}: '{other}' is given, but it is also taken away")
 
     rules, where = table["handWritten"], f"{file}, handWritten"
     wrong = parts(where, rules, {"never", "expertSkill", "expertsOnly", "instead"})

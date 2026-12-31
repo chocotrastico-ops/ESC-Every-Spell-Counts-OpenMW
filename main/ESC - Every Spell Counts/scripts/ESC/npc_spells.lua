@@ -9,6 +9,7 @@
 -- Enemies are everyone who doesn't sell spells. If the game would pick their spells, they get
 -- the ones of enemy_spells.lua instead: by class, skill and magicka (docs/DECISIONS.md, decision 39).
 -- Enemies with a hand-written spell list keep it, except for a few spells (decisions 21, 39 and 40).
+-- Creatures keep theirs too, but for the Absorb Health spells they get the enemies' versions (decision 45).
 -- Everyone who knows some Restoration and isn't a vendor also gets Bandit's Cure (decision 18).
 --
 -- Cost: the choice is made once per NPC record per session (cached), then each
@@ -116,6 +117,13 @@ for id, school in pairs(HAND_WRITTEN.expertsOnly) do
 end
 for id, other in pairs(HAND_WRITTEN.instead) do
     INSTEAD[spellId('enemy_spells', id)] = spellId('enemy_spells', other)
+end
+-- The spells that only a player should cast, and what enemies get for them. Also for creatures.
+local ENEMY_VERSION = {}
+for id, other in pairs(ENEMY.enemyVersion or {}) do -- nil in somebody's own copy of the table, from ESC 0.27.0 or older
+    id, other = spellId('enemy_spells', id), spellId('enemy_spells', other)
+    ENEMY_VERSION[id], INSTEAD[id] = other, other
+    OLD_SPELLS[id] = true -- in an older save, enemies whose spells the game picks may know it
 end
 
 -- What merchant_spells.lua adds: NPC record ID -> list of spell IDs.
@@ -398,7 +406,18 @@ end
 
 local cache = {} -- NPC record ID -> what decide returned
 
+local function onCreatureActive(creature)
+    local spells = types.Actor.spells(creature)
+    for id, other in pairs(ENEMY_VERSION) do
+        if spells[id] and records[other] then
+            spells:remove(id)
+            if not spells[other] then spells:add(other) end
+        end
+    end
+end
+
 local function onActorActive(actor)
+    if actor.type == types.Creature then return onCreatureActive(actor) end
     if actor.type ~= types.NPC then return end
     local known = cache[actor.recordId]
     if not known then

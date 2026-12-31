@@ -272,6 +272,22 @@
 
 > "I like the idea that a mage has a 1/20, 1/10, or even 3/20 chance to negate a spell—but if you want to play that gambling game, it will constantly cost you all your mana and require a high level of mysticism." (2026-12-27, about the same spells; the same day Remmy lowered the chances to 3, 5, 8, 10 and 13%)
 
+> "Simply put, the spellmaking changes. I need you to remove them. […] I realized that changing this record makes the mod incompatible with mods that change the visual effects of spells. It's unnecessary; let's not mess with spellmaking balance." (2026-12-31, about the base costs of effects)
+
+> "This way, unlocking the spell for spellmaking is expensive on its own." (2026-12-31, why the Absorb Health spells for sale cost so much)
+
+> "I do know that spells are underpriced, especially considering that they're actually useful now. There are reasons to use them beyond messing with spellmaking." (2026-12-31)
+
+> "5,000 gold is a reasonable price to pay for a spell in the mid-late game. A problem with this game is that you often don't know what to do with all that gold." (2026-12-31)
+
+> "We could simply create a spell they can cast and put it in the poll. Also, a special one for vampires, cheap and effective." (2026-12-31, about enemies and Absorb Health)
+
+> "These spells do NOTHING unless you're using a mod that makes caves dark; there's never a situation where you can't see" (2026-12-31, why Light and Night-Eye are so cheap)
+
+> "u know what? 3 magika. spell useless" (2026-12-31, about First Barrier)
+
+*Claude: the quotes of 2026-12-31 replace "We will also nerf their base cost" and the wish to make Paralysis, Absorb Health and Invisibility dearer at the spellmaker.*
+
 ## 13. Sound
 
 > "I like the idea of variable sound; it adds flavor to the "noise is preventing you from thinking" or "it interrupts your casting" scenario." (2026-12-21)
@@ -436,7 +452,7 @@
 
 > "Do not confuse this with the "potent poison" gimmick" (2026-12-25, about spells with several kinds of damage, which get no damage over time)
 
-> "make this 60%" (2026-12-27, about the part of an elemental shield that hurts whoever hits you)
+> "make this 60%" (2026-12-27, about the part of an elemental shield that hurts whoever hits you; changed to 50% on 2026-12-31, because it is easier to remember)
 
 > "do not sound to intimidating, subtract 5 points from the Magika costs" (2026-12-27, about the weak drains)
 

@@ -18,10 +18,15 @@ from gen_npc_spell_data import APPLIED_ONCE, HARDCODED_FLAGS, NO_DURATION, NO_MA
 
 # spell ID -> why it may cost more than its homemade version
 DEARER_THAN_HOMEMADE: dict[str, str] = {
+    **{i: "5,000 gold on purpose: buying it unlocks Absorb Health for spellmaking (decision 45)"
+       for i in ("absorb health", "absorb health [ranged]", "esc_blood_tithe", "righteousness")},
+    "medusa's gaze": "Remmy set 40; homemade costs less since vanilla's base costs are back (decision 45)",
     "sp_rangedheal": "Healing Word: 20 is the price in the plan that Remmy approved, a round number (vanilla: 19)",
 }
 # (worse spell ID, better spell ID) -> why it may stay
-WORSE_COPIES: dict[tuple[str, str], str] = {}
+WORSE_COPIES: dict[tuple[str, str], str] = {
+    ("esc_blood_tithe", "absorb health"): "all four Absorb Health spells cost the same on purpose (decision 45)",
+}
 
 # scrolls outside the comparison: a test copy that is not in the game, and quest items
 SCROLLS_LEFT_ALONE = {"sc_chappy_sniper_test", "sc_hiddenkiller", "sc_chridittepanacea"}
@@ -176,8 +181,9 @@ def check_scroll_conventions(scrolls: list[dict], sold: list[dict]) -> list[str]
     return errors
 
 
-def check(spells: list[dict], base_costs: dict[str, float], worse_copies: dict[tuple[str, str], str] = WORSE_COPIES) -> list[str]:
-    """spells: the Spell records of the spells for sale; worse_copies: the exceptions. Returns the broken rules."""
+def check(spells: list[dict], base_costs: dict[str, float], worse_copies: dict[tuple[str, str], str] = WORSE_COPIES,
+          dearer: dict[str, str] = DEARER_THAN_HOMEMADE) -> list[str]:
+    """spells: the Spell records of the spells for sale; worse_copies and dearer: the exceptions. Returns the broken rules."""
     errors = []
     used_dearer, used_worse = set(), set()
     for s in spells:
@@ -185,7 +191,7 @@ def check(spells: list[dict], base_costs: dict[str, float], worse_copies: dict[t
         homemade = homemade_cost(s["effects"], base_costs)
         if cost > homemade + 1:
             used_dearer.add(sid)
-            if sid not in DEARER_THAN_HOMEMADE:
+            if sid not in dearer:
                 errors.append(f"{s['id']!r} ({s['name']}) costs {cost}, but {homemade} at a spellmaker")
         for other in spells:
             if other is s or other["data"]["cost"] > cost:
@@ -197,5 +203,5 @@ def check(spells: list[dict], base_costs: dict[str, float], worse_copies: dict[t
                     errors.append(f"{s['id']!r} ({s['name']}, {cost}) is a worse copy of "
                                   f"{other['id']!r} ({other['name']}, {other['data']['cost']})")
     errors += [f"balance_checks.py: {x!r} is no longer an exception" for x in
-               sorted(set(DEARER_THAN_HOMEMADE) - used_dearer) + sorted(set(worse_copies) - used_worse)]
+               sorted(set(dearer) - used_dearer) + sorted(set(worse_copies) - used_worse)]
     return errors

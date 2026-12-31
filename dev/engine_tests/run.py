@@ -5,7 +5,8 @@
           fails if an NPC who sells spells loses one it has in vanilla. With ESC it spawns the other
           NPCs too, and gives the auto-stat ones some spells of an older save. The auto-stat enemies must know
           exactly what enemy_spells.lua gives them, by class, skill and magicka, and every one with
-          Destruction as a class skill a poison (decision 39). The enemies with a hand-written list must not know the
+          Destruction as a class skill a poison (decision 39). A few creatures get the spells of enemyVersion and must
+          swap them (decision 45). The enemies with a hand-written list must not know the
           spells that enemy_spells.lua takes from them, Toxic Clouds and Blasts among them. The merchants of
           merchant_spells.lua must sell everything on their lists (decision 40),
           and somebody must sell every spell that docs/SPELLS.md lists (decision 42). Bandit's Cure must go to everyone with Restoration 20
@@ -130,7 +131,7 @@ def npc_spells(args, work: Path, with_esc: bool) -> tuple[dict[str, Npc], list[s
             schools = [s.split("=") for s in schools.split(",")]
             result[npc] = Npc(names(spells), {s: float(v) for s, v, _ in schools}, {s: rank for s, _, rank in schools},
                               float(magicka), names(powers), stats == "auto", sells, bool(unsure))
-    return result, [line for line in dict.fromkeys(lines) if line.startswith(("TABLE ", "ROW ", "NEVER ", "EXPERT ", "SELLS "))]
+    return result, [line for line in dict.fromkeys(lines) if line.startswith(("TABLE ", "ROW ", "NEVER ", "EXPERT ", "SELLS ", "SWAPPED "))]
 
 
 def read_table(lines: list[str]) -> tuple[float, set[str], dict[str, list[Row]], list[str]]:
@@ -236,6 +237,8 @@ def test_npcs(args, work: Path) -> bool:
     print(f"npcs: {len(esc)} NPCs: {sum(npc.sells == 'spells' for npc in esc.values())} sell spells, {enemies} are enemies whose spells ESC picks, "
           f"{unsure} of them checked less strictly (vampires, and people whom a script hides)")
     print(f"npcs: {len(lists)} merchants have a list in merchant_spells.lua, {len(set().union(*lists.values()))} spells in all")
+    swapped = [line[8:] for line in lines if line.startswith("SWAPPED ")]
+    print(f"npcs: {'ok' if swapped else 'FAILED'}, creatures get the enemies' Absorb Health instead of the shop's: {', '.join(swapped) or 'none'}")
     for what, found in problems.items():
         print("".join(f"  {line}\n" for line in found[:20]), end="")
         print(f"npcs: {'FAILED' if found else 'ok'}, {len(found)} {what}")
@@ -244,7 +247,7 @@ def test_npcs(args, work: Path) -> bool:
     print(f"npcs: for information, {len(emptied)} have spells in vanilla and none with ESC, because no school of magic is a class skill of theirs "
           f"or they are too weak: {', '.join(emptied[:10])}")
     print(f"npcs: for information, spells of other mods and scripts that stay: {others or 'none'}")
-    return not (unknown or any(problems.values()))
+    return bool(swapped) and not (unknown or any(problems.values()))
 
 
 def weak_creatures(records: list[dict], lines: list[str]) -> tuple[int, list[str]]:
