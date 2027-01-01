@@ -84,7 +84,7 @@ return {
         } },
         { job = 'paralyze', school = 'illusion', rows = {
             { 70, 'esc_petrifying_gaze' },
-            { 60, 'scrib_paralysis' },
+            { 60, 'esc_mephalas_touch' },
             { 50, 'spider touch' },
         } },
         { job = 'silence', school = 'illusion', rows = {
@@ -132,7 +132,7 @@ return {
         ['absorb health [ranged]'] = 'esc_leeching_bolt',
         ['esc_blood_tithe'] = 'esc_leeching_bite',
         ['righteousness'] = 'esc_leeching_bite',
-        ['paralysis'] = 'spider touch', -- 3 seconds by touch
+        ['paralysis'] = 'spider touch', -- 6 seconds by touch
         ["medusa's gaze"] = 'esc_petrifying_gaze',
     },
 

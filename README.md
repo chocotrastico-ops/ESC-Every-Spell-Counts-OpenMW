@@ -21,11 +21,11 @@ ESC is a companion to [VARI — Vanilla Alchemy Re-Implemented](https://github.c
 
 ## Status
 
-**Testing phase.** The plugin holds 647 spells (112 of them new), 125 scrolls, 100 creatures, three antidotes and two game settings (spell prices and the damage of elemental shields). It changes no magic effects, so it works with mods that change how spells look. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
+**Testing phase.** The plugin holds 648 spells (113 of them new), 125 scrolls, 100 creatures, three antidotes and two game settings (spell prices and the damage of elemental shields). It changes no magic effects, so it works with mods that change how spells look. Vanilla spells and scrolls it doesn't change are left alone. Remmy has tried the patches in game; the changes of 0.10.0 and later are not played yet. Parts are tested in the real engine ([dev/engine_tests](dev/engine_tests/README.md)). An MWSE version comes later.
 
 ## Versions
 
-ESC, its installer and all patches are version **0.29.1**. They have shared one number since 0.21.0. Everything becomes 1.0.0 after Remmy has played it.
+ESC, its installer and all patches are version **0.29.2**. They have shared one number since 0.21.0. Everything becomes 1.0.0 after Remmy has played it.
 
 ## Installation (OpenMW 0.51 or newer)
 

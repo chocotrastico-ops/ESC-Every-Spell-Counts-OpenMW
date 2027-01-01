@@ -2,6 +2,19 @@
 
 Notable project and release changes are recorded here.
 
+## 0.29.2 — Prepare for paralysis, and better cures (2027-01-01)
+
+Decision 48. ESC, the installer and all patches are 0.29.2. **Update ESC and its patches together.** Spells and scrolls you already own change too.
+
+- **Free Action** lasts 5 minutes (was 1). Still 50% for 3 magicka.
+- **Resist Paralysis** makes you immune for 5 minutes, for 40 magicka and 1,600 gold (was 95% for 1 minute, 15 magicka and 600 gold). Enemies then stop trying to paralyze you.
+- **Scroll of Salen's Vivication** makes you immune to paralysis for 1 minute (was 50%). Still 25 gold.
+- **Enemies hold you longer:** Spider Touch 6 s (was 3) and Petrifying Gaze 15 s (was 8), for the same magicka. Better Illusion mages get the new Mephala's Touch, 9 s for 15 magicka.
+- **Strong Resist Fire, Frost and Shock** cost 20 magicka (were 21).
+- **Panacea** costs 60 magicka (was 70).
+- **Balyna's Antidote** costs 5 magicka (was 7), and its Resist Poison lasts 5 minutes (was 1).
+- **Vivec's Tears** resists 70% of blight (was 50%). **Scroll of Daerir's Miracle** resists 80% (was 60%).
+
 ## 0.29.1 — Jump, Levitate and an expensive Paralyze (2026-12-31)
 
 Decision 47. ESC, the installer and all patches are 0.29.1. **Update ESC and its patches together.** Spells and scrolls you already own change too.
