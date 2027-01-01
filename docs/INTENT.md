@@ -347,6 +347,12 @@
 > "Give it a solid Paralysis effect for 50 Magicka (ensure the effect value is rounded in line with vanilla game calculations).
 > Medusa's Gaze: 150 Magicka (give this a strong area-of-effect; improve round up its cost-efficiency based on vanilla calculations—a true "fight-ender" spell)." (2026-12-31, later: this one counts)
 
+> "I feel that paralysis is a "preparation check," much like poison—it's very powerful, but only if you haven't prepared to face it. That's why I set the effectiveness of poison-resistance spells so high: it kills you if you aren't prepared, but if you invest 2 mana or a potion "just in case," you save yourself a huge amount of damage. Paralysis is much the same; few enemies can paralyze you, but if they do, it's usually "game over."" (2027-01-01)
+
+> "They sound a bit weak; give it a slightly improved version of the vanilla calculation." (2027-01-01, about the enemies' Paralyze spells; also: "scrolls should be a real help in avoiding paralysis, since it's a rare but deadly spell")
+
+> "Tier 1 should always offer the maximum amount of utility for the minimum possible Magicka cost—within the bounds of what's reasonable for the early game. If you're level 1–4 and have roughly 250–850 gold, why would you buy this spell instead of another? You have to be proficient in that school of magic, you have to make a conscious choice to cast this specific spell over any other, and there's always the option to just buy health potions instead—so why choose this one?" (2027-01-01; also: "my philosophy is that there are no useless spells (unless their whole point or gimmick is that they're odd, niche, or intentionally useless)")
+
 > "beats a potion as intended, scrolls should be better than potions" (2026-12-22, about the Healing scroll)
 
 > A scroll should be "10%, 20%, or even 25% more powerful (depending on the specific spell) than its spell counterpart", with "a few specific exceptions" (2026-12-30)

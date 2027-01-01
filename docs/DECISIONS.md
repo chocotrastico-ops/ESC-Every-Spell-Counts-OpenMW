@@ -1032,3 +1032,28 @@ For ESC and all patches 0.29.1. The numbers in 1 to 4 are Remmy's, and the magic
 - The scrolls of Paralyze are shorter than the spells now (15 and 30 s on one target). They stay as they are.
 - There is no cheap first Levitate any more: the first one costs 20 magicka and 800 gold.
 - Great Levitate goes about 55 m in 5 s. If the time ends high up, you fall.
+
+## 48. Prepare for paralysis, and cures that are worth it (2027-01-01)
+
+For ESC and all patches 0.29.2.
+
+1. **Paralysis is a preparation check.** *Why (Remmy):* "much like poison—it's very powerful, but only if you haven't prepared to face it." Remmy wanted two spells: a cheap one, 50% for 300 s at 2 to 5 magicka, and one of 95 or 100% at 40 to 60.
+   - Free Action: 50% for 300 s, 3 magicka (was 60 s).
+   - Resist Paralysis: 100% for 300 s, 40 magicka, 1,600 gold (was 95% for 60 s, 15 magicka). The 300 s, the 40 and the choice of 100% are Claude's. At 95% OpenMW already stops practically every paralysis, because Willpower adds to it, and at 100% an enemy gives Paralyze no value and picks another spell (read in the code of OpenMW 0.51, not seen in play).
+   - Scroll of Salen's Vivication: 100% for 60 s, still 25 gold. *Why (Remmy):* "scrolls should be a real help in avoiding paralysis".
+2. **Enemies paralyze a bit longer.** *Why (Remmy):* 3 and 8 s "sound a bit weak; give it a slightly improved version of the vanilla calculation". By the formula 10 magicka is 5 s by touch, 15 is 7.5 s, and 40 is 13 s at range. They get 6, 9 and 15 s: Spider Touch, the new Mephala's Touch (Illusion 60) and Petrifying Gaze. Scribs keep their own 6 s. The name Mephala's Touch is Claude's.
+3. **Three cures were worse than casting their parts one by one.** Claude found them, and Remmy said "Let's do this".
+   - Panacea 60 magicka (was 70; its three cures cost 63).
+   - Balyna's Antidote 5 magicka, Resist Poison 50% for 300 s (was 7, for 60 s).
+   - Vivec's Tears: Resist Blight 70% (was 50), like Vivec's Mercy. Its scroll, Daerir's Miracle, 80% (was 60).
+4. **The second Resist Fire, Frost and Shock** cost 20 magicka (were 21). *Why (Remmy):* "it bothers me that it's an odd number."
+5. **Tier 1 is strong on purpose.** Claude had suggested cheaper second and third steps of Resist Fire, Frost, Shock and Magicka, because the first step costs 3 for 20% and the second 21 for 30%. Remmy said no: "It's not that Tiers 2 and 3 are weak; it's just that I tend to make Tier 1 stronger than it logically "should" be." The full reason is in INTENT. Don't bring it up as a mistake again.
+
+*Known costs:*
+- Paralysis isn't very rare. In the main game and its two expansions 59 people who attack on sight know a Paralyze spell, 14 enemies always carry an item that paralyzes, and about 100 more may get one from random loot. Most of those weapons hold you for 10 s, and ESC doesn't change them.
+- 15 s without moving will often kill a weak character. The Hungers, Ascended Sleepers and Dagoths who know Paralysis use Spider Touch, so they hold you for 6 s now.
+- A mage who can't paralyze you spends the magicka on damage.
+- Free Action and the scroll are so cheap that whoever remembers them is fairly safe. That is the idea.
+- Balyna's Antidote gives 50% for 5 magicka, near Greater Resist Poison (55% for 10), but for half as long.
+
+**Talked about, not decided:** a middle step of Feather; the missing Fortify Destruction and Conjuration steps.

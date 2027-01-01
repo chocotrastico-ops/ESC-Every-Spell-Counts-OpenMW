@@ -456,15 +456,15 @@ The game sorts your spells by name, so the tag puts spells that do the same job 
 | [RAS] Restore Strength | Restore Strength 50 | Self | 5 | 29 | 200 |
 | [RAW] Restore Willpower | Restore Willpower 50 | Self | 5 | 29 | 200 |
 | [RCB1] Cure Blight Disease | Cure Blight Disease | Self | 50 | 51 | 2,000 |
-| [RCB2&] Vivec's Tears | Cure Blight Disease + Resist Blight Disease 50% for 600 s | Self | 55 | 54 | 2,200 |
+| [RCB2&] Vivec's Tears | Cure Blight Disease + Resist Blight Disease 70% for 600 s | Self | 55 | 54 | 2,200 |
 | [RCC1] Cure Common Disease | Cure Common Disease | Self | 10 | 31 | 400 |
 | [RCC2&] Rilm's Cure | Cure Common Disease + Resist Common Disease 50% for 600 s | Self | 12 | 32 | 480 |
 | [RCCR2] Cure Disease Victim | Cure Common Disease | Target | 15 | 34 | 600 |
 | [RCCT1] Cure Disease on Other | Cure Common Disease | Touch | 10 | 31 | 400 |
 | [RCCT3&] Rilm's Gift | Cure Common Disease + Cure Blight Disease | Touch | 60 | 56 | 2,400 |
 | [RCP1] Cure Poison | Cure Poison | Self | 3 | 28 | 120 |
-| [RCP2&] Balyna's Antidote | Cure Poison + Resist Poison 50% for 60 s | Self | 7 | 30 | 280 |
-| [RCP3&] Panacea | Cure Poison + Cure Common Disease + Cure Blight Disease | Self | 70 | 61 | 2,800 |
+| [RCP2&] Balyna's Antidote | Cure Poison + Resist Poison 50% for 300 s | Self | 5 | 29 | 200 |
+| [RCP3&] Panacea | Cure Poison + Cure Common Disease + Cure Blight Disease | Self | 60 | 56 | 2,400 |
 | [RCPT1] Seryn's Gift | Cure Poison | Touch | 3 | 28 | 120 |
 | [RDB1] Vivec's Mercy | Resist Blight Disease 70% for 600 s | Self | 3 | 28 | 120 |
 | [RDB2^] Shield of the Armiger | Resist Blight Disease 95% for 600 s | Self | 20 | 36 | 800 |
@@ -520,12 +520,12 @@ The game sorts your spells by name, so the tag puts spells that do the same job 
 | [RGU2] Fluid Evasion | Fortify Unarmored 10 for 300 s | Self | 40 | 46 | 1,600 |
 | [RGU3] Fluid Evasion | Fortify Unarmored 20 for 300 s | Self | 80 | 66 | 3,200 |
 | [RMF1] Resist Fire | Resist Fire 20% for 300 s | Self | 3 | 28 | 120 |
-| [RMF2] Strong Resist Fire | Resist Fire 30% for 300 s | Self | 21 | 37 | 840 |
+| [RMF2] Strong Resist Fire | Resist Fire 30% for 300 s | Self | 20 | 36 | 800 |
 | [RMF3] Great Resist Fire | Resist Fire 40% for 300 s | Self | 30 | 41 | 1,200 |
 | [RMF?] Variable Resist Fire | Resist Fire 25-50% for 30 s | Self | 3 | 28 | 120 |
 | [RMF^] Flameguard | Resist Fire 95% for 5 s | Self | 7 | 30 | 280 |
 | [RMI1] Resist Frost | Resist Frost 20% for 300 s | Self | 3 | 28 | 120 |
-| [RMI2] Strong Resist Frost | Resist Frost 30% for 300 s | Self | 21 | 37 | 840 |
+| [RMI2] Strong Resist Frost | Resist Frost 30% for 300 s | Self | 20 | 36 | 800 |
 | [RMI3] Great Resist Frost | Resist Frost 40% for 300 s | Self | 30 | 41 | 1,200 |
 | [RMI?] Variable Resist Frost | Resist Frost 25-50% for 30 s | Self | 3 | 28 | 120 |
 | [RMI^] Frostguard | Resist Frost 95% for 5 s | Self | 7 | 30 | 280 |
@@ -540,12 +540,12 @@ The game sorts your spells by name, so the tag puts spells that do the same job 
 | [RMP?] Variable Resist Poison | Resist Poison 25-95% for 30 s | Self | 4 | 28 | 160 |
 | [RMP^] Poisonguard | Resist Poison 95% for 5 s | Self | 3 | 28 | 120 |
 | [RMS1] Resist Shock | Resist Shock 20% for 300 s | Self | 3 | 28 | 120 |
-| [RMS2] Strong Resist Shock | Resist Shock 30% for 300 s | Self | 21 | 37 | 840 |
+| [RMS2] Strong Resist Shock | Resist Shock 30% for 300 s | Self | 20 | 36 | 800 |
 | [RMS3] Great Resist Shock | Resist Shock 40% for 300 s | Self | 30 | 41 | 1,200 |
 | [RMS?] Variable Resist Shock | Resist Shock 25-50% for 30 s | Self | 3 | 28 | 120 |
 | [RMS^] Shockguard | Resist Shock 95% for 5 s | Self | 7 | 30 | 280 |
-| [RP1] Free Action | Resist Paralysis 50% for 60 s | Self | 3 | 28 | 120 |
-| [RP2^] Resist Paralysis | Resist Paralysis 95% for 60 s | Self | 15 | 34 | 600 |
+| [RP1] Free Action | Resist Paralysis 50% for 300 s | Self | 3 | 28 | 120 |
+| [RP2^] Resist Paralysis | Resist Paralysis 100% for 300 s | Self | 40 | 46 | 1,600 |
 | [RRF1] Catch Breath | Restore Fatigue 25-75 for 2 s | Self | 2 | 27 | 80 |
 | [RRF2] Rest of St. Merris | Restore Fatigue 80-140 | Self | 4 | 28 | 160 |
 | [RRF2] Stamina | Restore Fatigue 1 for 300 s | Self | 9 | 31 | 360 |

@@ -5,8 +5,8 @@
     "version": 1.3,
     "file_type": "Esp",
     "author": "chocotrastico-ops",
-    "description": "ESC - Every Spell Counts 0.29.1: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
-    "num_objects": 982,
+    "description": "ESC - Every Spell Counts 0.29.2: every vanilla spell and scroll reworked so it is usable, useful and worth casting. OpenMW 0.51+. Enable '[ESC] - [Every Spell Counts].omwscripts' too.",
+    "num_objects": 983,
     "masters": [
       [
         "Morrowind.esm",
@@ -1290,14 +1290,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 60,
+        "duration": 300,
         "min_magnitude": 50,
         "max_magnitude": 50
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 7,
+      "cost": 5,
       "flags": ""
     }
   },
@@ -7425,6 +7425,29 @@
   {
     "type": "Spell",
     "flags": "",
+    "id": "esc_mephalas_touch",
+    "name": "[IPT2] Mephala's Touch",
+    "effects": [
+      {
+        "magic_effect": "Paralyze",
+        "skill": "None",
+        "attribute": "None",
+        "range": "OnTouch",
+        "area": 0,
+        "duration": 9,
+        "min_magnitude": 1,
+        "max_magnitude": 1
+      }
+    ],
+    "data": {
+      "spell_type": "Spell",
+      "cost": 15,
+      "flags": ""
+    }
+  },
+  {
+    "type": "Spell",
+    "flags": "",
     "id": "esc_minor_heartbolt",
     "name": "[DHD1] Minor Heartbolt",
     "effects": [
@@ -7622,7 +7645,7 @@
         "attribute": "None",
         "range": "OnTarget",
         "area": 0,
-        "duration": 8,
+        "duration": 15,
         "min_magnitude": 1,
         "max_magnitude": 1
       }
@@ -9501,7 +9524,7 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 60,
+        "duration": 300,
         "min_magnitude": 50,
         "max_magnitude": 50
       }
@@ -12265,7 +12288,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 70,
+      "cost": 60,
       "flags": ""
     }
   },
@@ -12893,14 +12916,14 @@
         "attribute": "None",
         "range": "OnSelf",
         "area": 0,
-        "duration": 60,
-        "min_magnitude": 95,
-        "max_magnitude": 95
+        "duration": 300,
+        "min_magnitude": 100,
+        "max_magnitude": 100
       }
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 15,
+      "cost": 40,
       "flags": ""
     }
   },
@@ -14241,7 +14264,7 @@
         "attribute": "None",
         "range": "OnTouch",
         "area": 0,
-        "duration": 3,
+        "duration": 6,
         "min_magnitude": 1,
         "max_magnitude": 1
       }
@@ -14649,7 +14672,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 21,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -14672,7 +14695,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 21,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -14741,7 +14764,7 @@
     ],
     "data": {
       "spell_type": "Spell",
-      "cost": 21,
+      "cost": 20,
       "flags": ""
     }
   },
@@ -16270,8 +16293,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 600,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "min_magnitude": 70,
+        "max_magnitude": 70
       }
     ],
     "data": {
@@ -26573,8 +26596,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 600,
-        "min_magnitude": 60,
-        "max_magnitude": 60
+        "min_magnitude": 80,
+        "max_magnitude": 80
       }
     ],
     "data": {
@@ -28462,8 +28485,8 @@
         "range": "OnSelf",
         "area": 0,
         "duration": 60,
-        "min_magnitude": 50,
-        "max_magnitude": 50
+        "min_magnitude": 100,
+        "max_magnitude": 100
       }
     ],
     "data": {

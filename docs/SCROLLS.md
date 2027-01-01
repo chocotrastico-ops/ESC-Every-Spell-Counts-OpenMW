@@ -17,9 +17,9 @@ The 125 scrolls in the plugin, with the new values. This list is made by `tools/
 | [RRH3&] Warrior's Blessing | Restore Health 40-160 + Restore Fatigue 40-160 + Fortify Attack Bonus 10-30 for 60 s | Self | 150 |
 | [RCC&] Purity of Body | Cure Common Disease + Cure Blight Disease + Cure Poison + Restore Health 50 + Restore Fatigue 200 | Self | 120 |
 | [RRF2&] Argent Glow | Restore Fatigue 2 for 100 s + Restore Health 1 for 100 s + Restore Magicka 1 for 100 s | Self | 100 |
-| [RCP3&] Salen's Vivication | Cure Poison + Cure Common Disease + Resist Poison 70% for 600 s + Resist Paralysis 50% for 60 s | Self | 25 |
+| [RCP3&] Salen's Vivication | Cure Poison + Cure Common Disease + Resist Poison 70% for 600 s + Resist Paralysis 100% for 60 s | Self | 25 |
 | [RCC2&] Daydene's Panacea | Cure Common Disease + Resist Common Disease 60% for 600 s | Self | 40 |
-| [RCB2&] Daerir's Miracle | Cure Blight Disease + Resist Blight Disease 60% for 600 s | Self | 80 |
+| [RCB2&] Daerir's Miracle | Cure Blight Disease + Resist Blight Disease 80% for 600 s | Self | 80 |
 | [RCBR] Daerir's Blessing | vanilla | vanilla | 100 |
 | [RRF2] Vigor | Restore Fatigue 2 for 300 s | Self | 50 |
 | [RRF4&] Bloodfire | Restore Fatigue 10 for 60 s + Fortify Attack Bonus 10 for 60 s | Self | 60 |
